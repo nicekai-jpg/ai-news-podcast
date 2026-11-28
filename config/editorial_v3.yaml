@@ -10,6 +10,11 @@
 # （11-21~25 五天 74 条正例），取 8 条能把回收的好内容写进日报。
 report_top_n: 8
 
+# S6 文稿可用的素材条数；0 = 跟随 shortlist 全量。
+# 2026-11-28 新增：此前文稿误用了 report_top_n，shortlist 放宽到 15 后仍只喂 8 条给模型，
+# 剩下的 7 条既没进日报也没进文稿（11-27 实测 shortlist=15 / report_rows=7）。
+script_material_n: 0
+
 # 是否把 Stage 2.5 机器抽取的 A 档事实注入 S4 prompt 的「已核验事实」块。
 # 默认关闭，原因（2026-11-23 实测，见 docs/kg_triple_benchmark_method.md §7）：
 #   - A 档每天仅 5~11 条，只能对上 7/470 个事件（1.5%），98.5% 的事件注入的是空块；

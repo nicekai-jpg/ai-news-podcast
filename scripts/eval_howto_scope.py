@@ -9,11 +9,12 @@ from __future__ import annotations
 import json
 import sys
 import tempfile
-from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+
+from ai_news_podcast.business.recommend.base import reference_time_for_day  # noqa: E402
 
 GOLD_FILES = (
     ROOT / "data/eval/recommend/gold_v1_llm.jsonl",
@@ -83,7 +84,7 @@ def evaluate(events_by_day: dict[str, list[dict]], gold: dict[str, dict[str, dic
         shortlist = recommend(
             events,
             config_path=ROOT / "config" / "recommend_v3.yaml",
-            reference_time=datetime.strptime(date, "%Y-%m-%d").replace(hour=12, tzinfo=UTC),
+            reference_time=reference_time_for_day(date),
         )
         for entry in shortlist:
             event = by_id[str(entry.event_id)]

@@ -240,6 +240,34 @@ def _script_common_rules(config: EditorialConfig) -> str:
   偶尔冷幽默，不端着。"""
 
 
+def select_script_material(
+    shortlist: Sequence[ShortlistEntry],
+    events: Sequence[Event],
+    config: EditorialConfig,
+) -> list[Event]:
+    """S6 文稿可用的事件素材，按 shortlist 名次取前 N 条（去重）。
+
+    N 由 ``editorial.script_material_n`` 决定，0 表示跟随 shortlist 全量。
+    **不要**退化成 ``report_top_n``：日报只写前几条，文稿要覆盖更多素材，
+    两者口径不同（2026-11-27：shortlist 15 条、日报只 8 条，复用会把 7 条素材丢掉）。
+
+    文稿 prompt 与 S7 的事实核对底稿必须都走这里，否则两边语料不一致会误报。
+    """
+    event_by_id = {str(event.event_id): event for event in events}
+    limit = config.script_material_n
+    selected: list[Event] = []
+    seen: set[str] = set()
+    for entry in shortlist:
+        event = event_by_id.get(str(entry.event_id))
+        if event is None or event.event_id in seen:
+            continue
+        seen.add(event.event_id)
+        selected.append(event)
+        if limit and len(selected) >= limit:
+            break
+    return selected
+
+
 def _event_evidence_block(
     index: int,
     event: Event,
@@ -285,17 +313,7 @@ def build_script_prompt(
     ``radar_text`` 是「项目雷达」栏目的结构化素材（由编排层从 ``data/gh_radar``
     格式化后注入）。它与新闻是两条独立轨，单独成章；为空时整段不出现。
     """
-    event_by_id = {str(event.event_id): event for event in events}
-    ordered: list[Event] = []
-    seen: set[str] = set()
-    for entry in shortlist:
-        event = event_by_id.get(str(entry.event_id))
-        if event is None or event.event_id in seen:
-            continue
-        seen.add(event.event_id)
-        ordered.append(event)
-        if len(ordered) >= max(config.report_top_n, config.chapters + 1):
-            break
+    ordered = select_script_material(shortlist, events, config)
     blocks = [
         _event_evidence_block(index, event, item_evidence)
         for index, event in enumerate(ordered, start=1)

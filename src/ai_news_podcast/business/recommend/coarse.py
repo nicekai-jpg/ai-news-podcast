@@ -237,7 +237,13 @@ def _matched_junk(event: Event, settings: CoarseSettings) -> str:
 
 
 def _is_uncorroborated_major_claim(event: Event, settings: CoarseSettings) -> bool:
-    """高管变动/融资/收购/上市/诉讼等重大事项，单一媒体来源不入围。"""
+    """高管变动/融资/收购/上市/诉讼等重大事项，单一媒体来源不入围。
+
+    ``coarse.disable_major_claim_gate`` 可关闭（默认开启）；关闭会放进大量单源弱源
+    新闻，17 天金标实测净亏 21 条正例，仅用于 A/B。
+    """
+    if settings.disable_major_claim_gate:
+        return False
     actions = {str(action) for action in event.labels.actions}
     major = bool(actions & set(settings.major_claim_actions))
     if not major:

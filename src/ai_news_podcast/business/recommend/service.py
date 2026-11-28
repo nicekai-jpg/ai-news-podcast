@@ -203,16 +203,27 @@ def _apply_llm_judge(
 
 
 def _median_judgements(samples: list[dict]) -> dict[str, dict]:
-    """多次 LLM 采样按维度取中位数，降低单次打分波动。"""
+    """多次 LLM 采样按维度取中位数，降低单次打分波动。
+
+    事件顺序按第一次采样的出现顺序（不用 set，保证可复现）；某个事件出现次数
+    不足半数时丢弃该事件而非按「剩几次算几次」——否则 Flash 偶发漏 key 会让
+    「被漏得少的事件」凭空排前。
+    """
     from ai_news_podcast.business.recommend.base import JUDGE_DIMENSIONS
 
     merged: dict[str, dict] = {}
-    event_ids: set[str] = set()
+    event_ids: list[str] = []
+    seen: set[str] = set()
     for sample in samples:
-        event_ids.update(str(key) for key in sample)
+        for key in sample:
+            text = str(key)
+            if text not in seen:
+                seen.add(text)
+                event_ids.append(text)
+    min_votes = (len(samples) + 1) // 2
     for event_id in event_ids:
         rows = [sample[event_id] for sample in samples if isinstance(sample.get(event_id), dict)]
-        if not rows:
+        if len(rows) < min_votes:
             continue
         row: dict = {}
         for dimension in JUDGE_DIMENSIONS:

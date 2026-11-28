@@ -34,9 +34,19 @@ def _write_clean_transcript(
     transcript_path: Path,
 ) -> None:
     # Save clean plain text transcript (bracketed format) to .txt file
-    clean_lines = [f"[Host {chunk.host}] {strip_tts_tags(chunk.text)}" for chunk in chunks]
+    #
+    # 必须保留 [CHAPTER] 章节行：这个函数会覆写 site/episodes/{date}.txt 本身，
+    # 若只写 Host 行，章节导航会整块消失（跨进程重跑时 publish 只能退化为
+    # 转场词启发式）。章节来自 chunk.chapter，按「章节发生变化」插入。
+    lines: list[str] = []
+    current_chapter: str | None = None
+    for chunk in chunks:
+        if chunk.chapter and chunk.chapter != current_chapter:
+            current_chapter = chunk.chapter
+            lines.append(f"[CHAPTER] {chunk.chapter}")
+        lines.append(f"[Host {chunk.host}] {strip_tts_tags(chunk.text)}")
     transcript_path.parent.mkdir(parents=True, exist_ok=True)
-    transcript_path.write_text("\n\n".join(clean_lines) + "\n", encoding="utf-8")
+    transcript_path.write_text("\n\n".join(lines) + "\n", encoding="utf-8")
 
 
 def _write_chunks_and_playlist(

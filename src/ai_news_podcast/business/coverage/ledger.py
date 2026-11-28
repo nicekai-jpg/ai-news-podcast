@@ -13,6 +13,9 @@ from typing import Any
 
 from ai_news_podcast.business.contracts import canonical_link
 
+# 与 ocean.dedupe 的跨日标题去重阈值保持一致（0.85）。
+COVERED_TITLE_THRESHOLD = 0.85
+
 
 @dataclass
 class CoverageEntry:
@@ -82,14 +85,43 @@ def is_covered(
     return False
 
 
+def _is_same_event(existing: CoverageEntry, entry: CoverageEntry) -> bool:
+    """判断两条账本记录是否是同一个新闻事件。
+
+    不能只比 ``event_id``：它是「成员条目 id 排序后哈希」，次日多出一条同事件报道
+    就会生成新的 event_id，同一个事件会在账本里堆成很多条（链接匹配永远对不上）。
+    这里按「链接交集」和「标题高度相似」兜一层。
+    """
+    if existing.event_id == entry.event_id:
+        return True
+    existing_links = {canonical_link(link) for link in existing.links if link}
+    new_links = {canonical_link(link) for link in entry.links if link}
+    if existing_links & new_links:
+        return True
+    if entry.continuity_id and existing.continuity_id == entry.continuity_id:
+        return True
+    if existing.title and entry.title:
+        from difflib import SequenceMatcher
+
+        ratio = SequenceMatcher(None, existing.title, entry.title).ratio()
+        if ratio >= COVERED_TITLE_THRESHOLD:
+            return True
+    return False
+
+
 def append_entry(ledger: dict[str, Any], entry: CoverageEntry) -> dict[str, Any]:
-    """幂等追加：同 event_id 已存在则更新 last_covered/sequence。"""
+    """幂等追加：同一事件只保留一条，重复出现时更新 last_covered/sequence。"""
     entries = ledger.setdefault("entries", [])
     for raw in entries:
         existing = CoverageEntry.from_dict(raw)
-        if existing.event_id == entry.event_id:
+        if _is_same_event(existing, entry):
             existing.last_covered = entry.last_covered or existing.last_covered
             existing.sequence = max(existing.sequence, entry.sequence)
+            # 链接/主体取并集，避免后来的报道把先前链接挤掉
+            if entry.links:
+                existing.links = sorted(
+                    {canonical_link(link) for link in [*existing.links, *entry.links] if link}
+                )
             raw.update(existing.to_dict())
             return ledger
     entries.append(entry.to_dict())

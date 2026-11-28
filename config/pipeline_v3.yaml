@@ -30,22 +30,19 @@ stage2_5:
 
 stage1:
   window_hours: 72
-  per_source_limit: 15
-  http_timeout: 20
-  retries: 2
+  http_timeout: 20       # 单次 HTTP 超时（秒）
+  retries: 2             # 单源重试次数
   fetch_fulltext: true   # 关闭可显著加速（正文/证据质量下降），GHA 快速验证可传 --no-fulltext
-  max_workers: 24
+  max_workers: 24        # 源级并发；CLI 传 --max-workers 会覆盖本值
+  # 单源条数上限在 config/sources_v3.yaml 的 limit 里按源设置（默认 15），这里不重复配。
   request_interval: 0.5   # 同域请求间隔（秒）；越小越快，但可能被站点限流
   # C3 全部路由都指向同一个 RSSHub 容器（同一域），与外部站点共用 24 并发会把
   # 容器压出 503/超时（2026-11-25 实测：串行探测 200，24 并发下失败 8 个）。
   rsshub_workers: 4
   rsshub_timeout: 45      # RSSHub 需现抓上游再渲染，比直连站慢得多
 
-stage4:
-  report_top_n: 5
-
-stage5:
-  target_minutes: 15
+# S4/S6 的条数、字数、章节等编辑参数不在本文件：统一在 config/editorial_v3.yaml，
+# 由 editorial.config.load_config 读取。这里曾有的 stage4/stage5 节是死配置，已删除。
 
 # 各 Stage 使用的模型；未列出的 Stage 用 config.yaml 里的 llm.model。
 # M3.1 Flash 已发布（2026-10-19），先用 M3 跑通，A/B 后再切 stage2/stage3。

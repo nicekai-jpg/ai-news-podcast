@@ -19,9 +19,13 @@ from ai_news_podcast.business.pipeline.llm_backends.base_service import LLMBacke
 logger = logging.getLogger(__name__)
 
 
+class EmptyResponseError(ValueError):
+    """模型返回空/过短内容（多为推理模型思考 token 耗尽），重试无益。"""
+
+
 def _validate_llm_text(t: str) -> None:
     if not t or len(t) < 10:
-        raise ValueError(f"LLM 返回过滤后内容为空或过短 ({len(t)} 字符)")
+        raise EmptyResponseError(f"LLM 返回过滤后内容为空或过短 ({len(t)} 字符)")
 
 
 class OpenAILLMBackend(LLMBackend):
@@ -49,9 +53,11 @@ class OpenAILLMBackend(LLMBackend):
         base_url = self.config.get("base_url")
         timeout = self.config.get("timeout", 60)
 
-        client = OpenAI(api_key=api_key, base_url=base_url, timeout=timeout)
+        # max_retries=0：重试由下面的循环统一负责。否则 SDK 自己再重试 2 次，
+        # 叠加本循环 3 次 = 单次调用最长 timeout×3×3（stage6 600s → 最坏 90 分钟）。
+        client = OpenAI(api_key=api_key, base_url=base_url, timeout=timeout, max_retries=0)
 
-        max_retries = 3
+        max_retries = int(self.config.get("max_retries", 3) or 3)
         for attempt in range(max_retries):
             try:
                 logger.info(
@@ -110,7 +116,10 @@ class OpenAILLMBackend(LLMBackend):
 
             except (httpx.HTTPError, json.JSONDecodeError, OSError, ValueError, RuntimeError) as e:
                 logger.warning("LLM 调用失败 (第 %d 次重试): %s", attempt + 1, e)
-                time.sleep((attempt + 1) * 2)
+                # 空输出/内容太短是模型侧的确定性结果，重试只会白等（每次 timeout 起步）；
+                # 只有真正的传输类错误才值得退避重试。
+                if not isinstance(e, EmptyResponseError):
+                    time.sleep((attempt + 1) * 2)
             except Exception as e:
                 # OpenAI SDK 的 APITimeoutError / RateLimitError / APIStatusError 不是
                 # httpx.HTTPError 子类；不兜住会让 writer/TTS 直接崩掉，而不是降级 fallback。

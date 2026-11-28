@@ -266,6 +266,46 @@ def _load_stage1_settings(config_root: Path) -> dict[str, Any]:
     return stage1 if isinstance(stage1, dict) else {}
 
 
+def _stage1_int(settings: dict[str, Any], key: str, fallback: int) -> int:
+    value = settings.get(key)
+    if value is None:
+        return fallback
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        logger.warning("stage1.%s 不是整数，使用默认值 %s", key, fallback)
+        return fallback
+
+
+def _stage1_options(
+    settings: dict[str, Any],
+    *,
+    window_hours: int | None = None,
+    fetch_fulltext: bool | None = None,
+    max_workers: int | None = None,
+) -> dict[str, Any]:
+    """把 ``pipeline_v3.yaml`` 的 ``stage1`` 节转成采集参数；显式传参优先。
+
+    写死默认值是这里最容易被破坏的地方：配置改了不生效、也没有任何报错。
+    """
+    if fetch_fulltext is None:
+        fetch_fulltext = bool(settings.get("fetch_fulltext", True))
+    return {
+        "window_hours": window_hours
+        if window_hours is not None
+        else _stage1_int(settings, "window_hours", 72),
+        "max_workers": max_workers
+        if max_workers is not None
+        else _stage1_int(settings, "max_workers", 8),
+        "fetch_fulltext": fetch_fulltext,
+        "request_interval": float(settings.get("request_interval", 1.0)),
+        "retries": _stage1_int(settings, "retries", 2),
+        "timeout": float(settings.get("http_timeout", 20.0)),
+        "rsshub_workers": _stage1_int(settings, "rsshub_workers", 4),
+        "rsshub_timeout": float(settings.get("rsshub_timeout", 45.0)),
+    }
+
+
 def _load_gh_radar_settings(config_root: Path) -> dict[str, Any]:
     path = config_root / "config.yaml"
     if not path.is_file():
@@ -634,9 +674,9 @@ def run_v3_pipeline(
     data_dir: str | Path = DEFAULT_DATA_DIR,
     config_dir: str | Path = DEFAULT_CONFIG_DIR,
     rsshub_base: str | None = None,
-    window_hours: int = 72,
-    fetch_fulltext: bool = True,
-    max_workers: int = 8,
+    window_hours: int | None = None,
+    fetch_fulltext: bool | None = None,
+    max_workers: int | None = None,
     llm_cfg: Any | None = None,
     llm_call_factory: LLMCallFactory | None = None,
     stage_options: dict[str, dict[str, Any]] | None = None,
@@ -645,7 +685,12 @@ def run_v3_pipeline(
     update_ledger: bool = True,
     radar_enabled: bool | None = None,
 ) -> V3RunResult:
-    """串联 Stage 1→7（S1–S7），返回产物路径。"""
+    """串联 Stage 1→7（S1–S7），返回产物路径。
+
+    Stage 1 的采集参数（``window_hours`` / ``fetch_fulltext`` / ``max_workers``）
+    传 ``None`` 时读 ``config/pipeline_v3.yaml`` 的 ``stage1`` 节，显式传参才覆盖。
+    不要再在签名里写死默认值——那会让配置文件形同虚设。
+    """
     from ai_news_podcast.business.pipeline.llm_usage_service import reset as _reset_usage
 
     _reset_usage()
@@ -661,18 +706,17 @@ def run_v3_pipeline(
     # ---- Stage 1 采集入海 ----
     from ai_news_podcast.business.collect.runner import collect_and_write
 
-    stage1_settings = _load_stage1_settings(config_root)
     raw_path = collect_and_write(
         config_root / "sources_v3.yaml",
         date_str,
         raw_dir / f"raw-{date_str}.json.gz",
         rsshub_base=rsshub_base,
-        window_hours=window_hours,
-        fetch_fulltext=fetch_fulltext,
-        max_workers=max_workers,
-        request_interval=float(stage1_settings.get("request_interval", 1.0)),
-        rsshub_workers=int(stage1_settings.get("rsshub_workers", 4)),
-        rsshub_timeout=float(stage1_settings.get("rsshub_timeout", 45.0)),
+        **_stage1_options(
+            _load_stage1_settings(config_root),
+            window_hours=window_hours,
+            fetch_fulltext=fetch_fulltext,
+            max_workers=max_workers,
+        ),
     )
     logger.info("Stage 1 完成：%s", raw_path)
 
@@ -729,14 +773,18 @@ def run_v3_pipeline(
     _llm_for = _llm_for_factory
 
     # ---- Stage 3 选题推荐 ----
+    from ai_news_podcast.business.recommend.base import reference_time_for_day
     from ai_news_podcast.business.recommend.service import recommend
 
     if llm_judge is None and (llm_cfg is not None or llm_call_factory is not None):
         llm_judge = make_llm_judge(_llm_for_factory("stage3"))
 
+    # 时效基准固定为「该日北京时间 12:00」，与评测脚本同一口径；
+    # 不能交给 recommend() 内部的 datetime.now()（凌晨跑会把时效算成 0 小时）。
     shortlist = recommend(
         events,
         config_path=config_root / "recommend_v3.yaml",
+        reference_time=reference_time_for_day(date_str),
         llm_judge=llm_judge,
     )
     shortlist_path = _write_json(

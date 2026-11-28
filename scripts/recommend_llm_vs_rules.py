@@ -18,7 +18,6 @@ import argparse
 import dataclasses
 import json
 import sys
-from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +25,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from ai_news_podcast.business.contracts import Event  # noqa: E402
 from ai_news_podcast.business.eval.recommend_eval import normalize_title  # noqa: E402
+from ai_news_podcast.business.recommend.base import reference_time_for_day  # noqa: E402
 from ai_news_podcast.business.recommend.config import RecommendConfig  # noqa: E402
 from ai_news_podcast.business.recommend.fine import score_events  # noqa: E402
 from ai_news_podcast.business.recommend.service import recommend_with_audit  # noqa: E402
@@ -110,7 +110,7 @@ def evaluate(gold, cfg, cache, use_llm: bool):
     for day in DAYS:
         events = load_events(day)
         judgements = judgements_for(day, cache, cfg, use_llm)
-        reference = datetime.strptime(day, "%Y-%m-%d").replace(hour=12, tzinfo=UTC)
+        reference = reference_time_for_day(day)
         result = recommend_with_audit(
             events,
             config_path=CONFIG,

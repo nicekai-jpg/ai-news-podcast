@@ -171,9 +171,21 @@ def _align_chapters(
     notes.append(
         f"章节数与文稿不一致（点评 {len(chapters)} 章 / 文稿 {len(script_titles)} 章），已按文稿重建"
     )
+    # 按标题对齐（先精确、再模糊），对不上的再按位置兜底——只按位置对齐会让
+    # 章节错位后 intro/highlights 张冠李戴，且合成出来的章永远缺 highlights，
+    # 判别器却要求非空，必然判失败。
+    used: set[int] = set()
     aligned: list[dict[str, Any]] = []
     for index, title in enumerate(script_titles):
-        source = chapters[index] if index < len(chapters) else {}
+        match = _match_chapter(chapters, title, used)
+        if match is not None:
+            used.add(match)
+            source = chapters[match]
+        elif index < len(chapters) and index not in used:
+            used.add(index)
+            source = chapters[index]
+        else:
+            source = {}
         aligned.append(
             {
                 "title": title,
@@ -183,6 +195,26 @@ def _align_chapters(
         )
     review.chapters = aligned
     return review, notes
+
+
+def _match_chapter(chapters: list[dict[str, Any]], title: str, used: set[int]) -> int | None:
+    """在未使用的章节里找与 ``title`` 最匹配的一条的下标。"""
+    from difflib import SequenceMatcher
+
+    target = _normalize_title(title)
+    best: tuple[float, int] | None = None
+    for index, chapter in enumerate(chapters):
+        if index in used:
+            continue
+        current = _normalize_title(str(chapter.get("title") or ""))
+        if not current:
+            continue
+        if current == target:
+            return index
+        ratio = SequenceMatcher(None, current, target).ratio()
+        if ratio >= 0.6 and (best is None or ratio > best[0]):
+            best = (ratio, index)
+    return best[1] if best else None
 
 
 def _deterministic_fact_notes(

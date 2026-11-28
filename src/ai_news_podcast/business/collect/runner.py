@@ -196,6 +196,8 @@ def collect_all(
     fetch_fulltext: bool = True,
     request_interval: float = 1.0,
     retry_wait: float = 1.0,
+    timeout: float | None = None,
+    retries: int | None = None,
     rsshub_workers: int = 4,
     rsshub_timeout: float = 45.0,
     now: datetime | None = None,
@@ -208,7 +210,9 @@ def collect_all(
     - ``max_workers``：源级并发数（``1`` 为串行）；
     - ``rsshub_workers``：C3 源独立并发池大小。所有 C3 路由都指向同一个 RSSHub
       容器（同一域），与外部站点共用 24 并发会把容器压出 503/超时，故单独限流；
-    - ``rsshub_timeout``：C3 的单次超时。RSSHub 需要现抓上游再渲染，比直连站慢得多。
+    - ``rsshub_timeout``：C3 的单次超时。RSSHub 需要现抓上游再渲染，比直连站慢得多；
+    - ``timeout`` / ``retries``：单次 HTTP 超时与重试次数，``None`` 用 FetchContext 默认值
+      （由 ``config/pipeline_v3.yaml`` 的 ``stage1.http_timeout`` / ``stage1.retries`` 传入）。
     """
     sources = load_sources(config_path)
     context = FetchContext(
@@ -220,7 +224,10 @@ def collect_all(
         fetch_fulltext=fetch_fulltext,
         throttle_interval=request_interval,
         retry_wait=retry_wait,
+        **({"timeout": timeout} if timeout is not None else {}),
+        **({"retries": retries} if retries is not None else {}),
     )
+    # C3 用单独的超时，但重试次数沿用同一配置（上游是同一类 RSS 解析失败）
     rsshub_context = dataclasses.replace(context, timeout=rsshub_timeout)
     try:
         rsshub_ready = _ensure_rsshub(context, sources)

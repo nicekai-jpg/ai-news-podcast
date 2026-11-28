@@ -345,6 +345,12 @@ class CoarseSettings:
     demote_angles: tuple[str, ...] = ("howto",)
     angle_penalty: float = 0.8
     require_ai_relevance: bool = True
+    # 高管变动/融资/收购/上市/诉讼等重大事项：单源且非一手来源的不入围。
+    # 2026-11-28 补的显式开关：这条规则此前硬编码隐式生效，没有配置项也没进
+    # docs/todo.md 的证否表。17 天金标实测（reference=当日北京 12:00，与评测同口径）
+    # 开启=正例 83/P 0.589，关闭=67/0.593——开启多捞 16 条正例的同时多进 14 条负例，
+    # 精确率基本持平，故默认保持开启；要 A/B 时把 disable_major_claim_gate 置 true。
+    disable_major_claim_gate: bool = False
     major_claim_actions: tuple[str, ...] = ("personnel", "funding", "acquisition", "ipo", "lawsuit")
     major_claim_min_sources: int = 2
     ai_text_keywords: tuple[str, ...] = DEFAULT_AI_TEXT_KEYWORDS
@@ -443,6 +449,7 @@ class RecommendConfig:
             demote_angles=_tuple_of_str(coarse_raw.get("demote_angles"), ("howto",)),
             angle_penalty=to_float_config(coarse_raw.get("angle_penalty"), 0.8),
             require_ai_relevance=bool(coarse_raw.get("require_ai_relevance", True)),
+            disable_major_claim_gate=bool(coarse_raw.get("disable_major_claim_gate", False)),
             major_claim_actions=_tuple_of_str(
                 coarse_raw.get("major_claim_actions"),
                 ("personnel", "funding", "acquisition", "ipo", "lawsuit"),

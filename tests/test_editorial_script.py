@@ -10,7 +10,7 @@ import yaml
 
 from ai_news_podcast.business.contracts import Event, Labels, ShortlistEntry
 from ai_news_podcast.business.editorial import build_script, normalize_script, quality
-from ai_news_podcast.business.editorial.config import load_config
+from ai_news_podcast.business.editorial.config import DEFAULT_CONFIG_PATH, load_config
 
 _BASE = "这是用于测试的播客对白内容，讨论事实与观点以及行业影响。"
 EVIDENCE = {"item-1": "该公司今日发布 2.1 版本，融资 10 亿美元。"}
@@ -149,13 +149,17 @@ class TestBuildScript:
         assert quality(result)["ok"]
 
     def test_keeps_better_version_when_rewrite_worse(self) -> None:
+        """重写结果更差时保留原稿，但要把 max_rewrites 的次数用完（不再提前 break）。"""
         first = make_script(3300, 1)
         second = make_script(600, 2)
-        llm = FakeLLM([first, second])
+        third = make_script(700, 2)
+        llm = FakeLLM([first, second, third])
 
         result = build_script([make_entry()], [make_event()], EVIDENCE, llm)
 
-        assert len(llm.prompts) == 2
+        # 默认 max_rewrites=1：1 次初稿 + 1 次重写
+        default_rewrites = load_config(DEFAULT_CONFIG_PATH).max_rewrites
+        assert len(llm.prompts) == 1 + default_rewrites
         assert quality(result)["chars"] == 3300
 
     def test_trims_when_rewrite_still_too_long(self, tmp_path: Path) -> None:

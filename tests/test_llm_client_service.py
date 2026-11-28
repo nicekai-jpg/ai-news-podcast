@@ -27,10 +27,11 @@ class FakeChat:
 
 
 class FakeOpenAI:
-    def __init__(self, *, api_key: str, base_url: str | None, timeout: int):
+    def __init__(self, *, api_key: str, base_url: str | None, timeout: int, max_retries: int = 0):
         self.api_key = api_key
         self.base_url = base_url
         self.timeout = timeout
+        self.max_retries = max_retries
         self.chat = FakeChat("Generated content")
 
 
@@ -98,10 +99,18 @@ class TestCallLlm:
         captured: dict[str, Any] = {}
 
         class CapturingOpenAI(FakeOpenAI):
-            def __init__(self, *, api_key: str, base_url: str | None, timeout: int):
+            def __init__(
+                self,
+                *,
+                api_key: str,
+                base_url: str | None,
+                timeout: int,
+                max_retries: int = 0,
+            ):
                 captured["api_key"] = api_key
                 captured["base_url"] = base_url
                 captured["timeout"] = timeout
+                captured["max_retries"] = max_retries
                 self.chat = FakeChat("ok")
 
         fake_openai_module = MagicMock()

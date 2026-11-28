@@ -40,6 +40,10 @@ class EditorialConfig:
     """S4–S7 的运行参数（不可变，便于测试注入）。"""
 
     report_top_n: int = 5
+    # S6 文稿可用的素材条数。必须独立于 report_top_n：日报只写前几条，
+    # 而文稿要在整份 shortlist 里挑（2026-11-27 实测：shortlist 15 条、
+    # 却因为复用了 report_top_n 只喂了 8 条给模型）。0 = 跟随 shortlist。
+    script_material_n: int = 0
     target_minutes: int = 15
     min_chars: int = 3000
     max_chars: int = 3600
@@ -119,6 +123,44 @@ def _pick_banned_words(flat: dict[str, Any]) -> tuple[str, ...]:
     return words or DEFAULT_BANNED_WORDS
 
 
+# 已知的配置键；未列出的键视为拼写错误/死配置，加载时告警而不是静默失效。
+_KNOWN_KEYS: frozenset[str] = frozenset(
+    {
+        "report_top_n",
+        "script_material_n",
+        "target_minutes",
+        "min_chars",
+        "max_chars",
+        "chapters",
+        "min_chapters",
+        "max_chapters",
+        "min_host_char_ratio",
+        "max_unmarked_ratio",
+        "max_rewrites",
+        "host_a",
+        "host_b",
+        "fact_min_chars",
+        "fact_max_chars",
+        # 旧别名：yaml 里写成 max_fact_chars 时也要认（见 _pick_int 的别名回退）
+        "min_fact_chars",
+        "max_fact_chars",
+        "inject_verified_facts",
+        "fact_grades",
+        "banned_words",
+        "hosts",
+    }
+)
+_SECTION_KEYS: frozenset[str] = frozenset({"stage4", "stage5", "commentary", "hosts"})
+
+
+def _warn_unknown_keys(flat: dict[str, Any]) -> None:
+    unknown = sorted(set(flat) - _KNOWN_KEYS - _SECTION_KEYS)
+    if unknown:
+        logger.warning(
+            "editorial 配置里有本版代码不认识的键（拼写错误会静默失效）：%s", ", ".join(unknown)
+        )
+
+
 def _merge_mapping(data: dict[str, Any]) -> dict[str, Any]:
     """展开 stage4/stage5/commentary 子节；子节键覆盖同名顶层键。"""
     flat: dict[str, Any] = dict(data)
@@ -126,6 +168,7 @@ def _merge_mapping(data: dict[str, Any]) -> dict[str, Any]:
         sub = data.get(section)
         if isinstance(sub, dict):
             flat.update(sub)
+    _warn_unknown_keys(flat)
     return flat
 
 
@@ -138,6 +181,7 @@ def config_from_mapping(data: dict[str, Any] | None = None) -> EditorialConfig:
     host_b = str(hosts.get("host_b") or flat.get("host_b") or "陈默")
     cfg = EditorialConfig(
         report_top_n=_pick_int(flat, "report_top_n", 5),
+        script_material_n=_pick_int(flat, "script_material_n", 0),
         target_minutes=_pick_int(flat, "target_minutes", 15),
         min_chars=_pick_int(flat, "min_chars", 3000),
         max_chars=_pick_int(flat, "max_chars", 3600),
@@ -163,6 +207,8 @@ def _validate(cfg: EditorialConfig) -> None:
     """配置自相矛盾时尽早报错，而不是产出不可用的文稿。"""
     if cfg.report_top_n < 1:
         raise ValueError("editorial.report_top_n 必须 >= 1")
+    if cfg.script_material_n < 0:
+        raise ValueError("editorial.script_material_n 必须 >= 0（0 表示跟随 shortlist）")
     if cfg.min_chars >= cfg.max_chars:
         raise ValueError(
             f"editorial.min_chars({cfg.min_chars}) 必须小于 max_chars({cfg.max_chars})"

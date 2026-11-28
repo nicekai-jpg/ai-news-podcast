@@ -12,11 +12,12 @@ import argparse
 import json
 import sys
 from collections import Counter
-from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+
+from ai_news_podcast.business.recommend.base import reference_time_for_day  # noqa: E402
 
 OCEAN = ROOT / "data" / "ocean"
 RECO_GOLD = [
@@ -104,7 +105,7 @@ def eval_recommend(days: list[str]) -> dict:
         shortlist = recommend(
             events,
             config_path=ROOT / "config" / "recommend_v3.yaml",
-            reference_time=datetime.strptime(day, "%Y-%m-%d").replace(hour=12, tzinfo=UTC),
+            reference_time=reference_time_for_day(day),
         )
         judged = positive = 0
         for entry in shortlist:

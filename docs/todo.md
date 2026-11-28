@@ -1,7 +1,7 @@
 # 待办清单（TODO）
 
 > 项目里所有「还没做完」的事集中在这里，一条一行，带数据、带结论。
-> **最后更新**：2026-11-26
+> **最后更新**：2026-11-28
 
 ## 图例
 
@@ -12,6 +12,97 @@
 | 🟡 | 有价值，可独立推进 |
 | 🟢 | 观察类 |
 | ⛔ | 已决定不做（附理由） |
+
+---
+
+## 本轮完成（2026-11-28）：代码审查后的 9 处修复
+
+四路并行审查（v3 主链路 / 推荐链路 / 编辑发布 / 旧链+基础设施）后落地的改动，均已跑
+`953 passed` 与 `ruff`/`lint-imports` 全绿。
+
+### ✅ 1 素材条数被卡在 8（**影响每天产出**）
+
+`prompts.py` 与 `script.py` 用 `max(report_top_n, chapters+1)` = `max(8, 6)` = **8** 截素材。
+shortlist 已放宽到 15，但只有前 8 条能进文稿。11-27 生产实物：`shortlist=15` / `report_rows=7`，
+第 9~15 名**既没进日报也没进账本**，次日不会被跨日去重屏蔽，会重新竞争名额。
+
+- 修法：新增 `editorial.script_material_n`（0 = 跟随 shortlist），文稿 prompt 与 S7 核对底稿
+  共用 `prompts.select_script_material()`
+- 验证：同一批 15 条素材，改前选 8 条 → 改后 15 条
+
+### ✅ 2 时效基准线上与评测不同源（**口径变更，见下**）
+
+`service.py:98` 不传 `reference_time` 时用 `datetime.now()`；事件时间取 `last_update_at`
+（发现时间）。GHA 实际约北京 05:00 启动，事件时间落在同日 07:24–17:29 → age 被 `max(0.0)`
+截成 0，时效信号整块失效。评测脚本则各写各的 `12:00 UTC`。
+
+- 修法：新增 `recommend.base.reference_time_for_day()` = **该日北京时间 12:00**，
+  `run_v3_pipeline` 与 **9 个评测脚本**全部改用它
+
+**这个改动让指标变了（不是噪声）**：
+
+| 口径 | 已判 | 正例 | P |
+|---|---|---|---|
+| 旧（12:00 UTC = 北京 20:00） | 152 | 92 | 0.61 |
+| **新（北京 12:00）** | **141** | **83** | **0.59** |
+
+单日会换掉两条入选（11-24 新旧 shortlist 重合 13/15）。**此前所有基于旧口径的
+P@8 结论（含 todo 里 0.594/0.62/0.67 等）都不能直接与新数字对比，需要重跑。**
+
+### ✅ 3 S6 素材与 S7 核对底稿同源
+
+`script_evidence_text()` 注释写「必须与 build_script_prompt 一致」，但实现各写一份，
+已经漂移。改为共用 `select_script_material()`。
+
+### ✅ 4 精排降级分数与融合分不同量纲
+
+LLM 成功 `final = 0.6×rule + 0.4×llm`，失败直接返回 `rule_score`。实测同一批事件：
+失败落在 **3.43~3.84**、成功落在 **2.06~4.31**，两次运行排名与阈值不可比。
+
+- 修法：`fine._rule_baseline()` 把纯规则分也乘 `blend_rule+blend_llm`，两条路径同量纲
+- 验证：改后失败/成功区间都收敛到 3.43~3.84
+
+### ✅ 5 LLM 空输出重试放大 6 倍
+
+空 content 抛 `ValueError` 被自身循环重试，SDK 又自带 2 次 → stage6 最坏 600s×3×3 ≈ 90min。
+
+- 修法：`OpenAI(..., max_retries=0)` 交给外层循环；新增 `EmptyResponseError`，
+  空输出**不再 sleep 重试**（确定性失败，重试只是白等）
+
+### ✅ 6 `pipeline_v3.yaml` 的 stage1 参数完全不生效
+
+`window_hours/max_workers/fetch_fulltext/http_timeout/retries` 全不读，只认 CLI 写死的
+72/8/true（GHA 靠 `--max-workers 24` 掩盖）；另删掉无对应代码的 `per_source_limit` 和与
+`editorial_v3.yaml` 冲突的 `stage4/stage5` 节。
+
+- 修法：`_stage1_options()` 统一读配置，CLI 默认值改 `None`（显式传参才覆盖）
+
+### ✅ 7 覆盖账本不幂等
+
+`append_entry` 幂等键是 `event_id = hash(排序 item_ids)`，次日多一条同事件报道就换 id，
+同一事件在账本里堆多条。本地 80 条账本已能找出重复（「蚂蚁OceanBase」）。
+
+- 修法：`_is_same_event()` 按「链接交集 / continuity_id / 标题相似度 ≥0.85」判重，
+  命中则合并更新并取链接并集
+
+### ✅ 8 零散缺陷
+
+| 位置 | 问题 | 修法 |
+|---|---|---|
+| `review.py` 章节重建 | 只按位置对齐，合成章缺 highlights，判别器必判失败 | 按标题匹配（精确→模糊→位置兜底） |
+| `script.py` 重写循环 | `break` 让 `max_rewrites=2` 实际只重写 1 次 | 改 `continue`，只保留更好版本 |
+| `script.py` 截断判断 | 用循环前的旧 `report` | 循环后对最终稿重新量一次 |
+| `cosyvoice2_service.py` | `--with-audio` 覆写文稿时丢 `[CHAPTER]` | 按 `chunk.chapter` 重建章节行 |
+| `major_claim` 门槛 | 未经评测的隐式硬规则 | 加 `coarse.disable_major_claim_gate` 开关 + 实测注释 |
+| `prune_pages.yml` | 只 `fetch-depth: 1`，用旧 `episodes.json` 当有效集会误删新一期 | 增加 `git pull --rebase` |
+
+### ⛔ 审查后决定不改的
+
+- **MMR 配额补位**：想让 shortlist 填满 15 条，但 `max_per_subject/max_per_tech_stack`
+  是刻意的质量闸门（同类规则已在 N3 三次证否），且生产 shortlist 一直填满 15 条。
+  改为只打日志「未填满」，不补位。
+- **S7 != S6 底稿**（review 子代理报的）：实际 `v3_runner_service.py:531` 已拼 `radar_text`，
+  报告不成立，未改。
 
 ---
 

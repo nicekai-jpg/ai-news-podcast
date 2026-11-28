@@ -9,11 +9,16 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections.abc import Iterable, Mapping
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, time, timedelta, timezone
 from difflib import SequenceMatcher
 from typing import Any
 
 from ai_news_podcast.business.contracts import Event, Labels
+
+# 播客口径时区（Asia/Shanghai 无夏令时，固定 +08:00，不依赖 tzdata）。
+SHANGHAI_TZ = timezone(timedelta(hours=8))
+# 每日参考时点：北京时间中午（= 当日 04:00 UTC）。评测脚本固定用同一个点。
+REFERENCE_HOUR_LOCAL = 12
 
 # 精排规则特征（七个分量）；其中 evidence / risk 对应 LLM rubric 的「证据与风险」一维。
 DIMENSIONS = (
@@ -70,6 +75,39 @@ def parse_iso(value: str) -> datetime | None:
 def ensure_utc(value: datetime) -> datetime:
     """把无时区 datetime 视为 UTC。"""
     return value if value.tzinfo is not None else value.replace(tzinfo=UTC)
+
+
+def parse_day(value: str | date | None) -> date | None:
+    """把 ``YYYY-MM-DD``（或 date）解析成 date；无法解析返回 None。"""
+    if isinstance(value, date) and not isinstance(value, datetime):
+        return value
+    if isinstance(value, datetime):
+        return value.astimezone(SHANGHAI_TZ).date()
+    text = (value or "").strip()
+    if not text:
+        return None
+    try:
+        return date.fromisoformat(text[:10])
+    except ValueError:
+        return None
+
+
+def reference_time_for_day(day: str | date | None) -> datetime | None:
+    """某期节目的参考时点：该日北京时间 12:00，无法解析日期时返回 None。
+
+    为什么要固定，而不是 ``datetime.now()``：
+    - 事件时间取 ``last_update_at``（发现/上次变化时间），凌晨跑流水线时它可能只比
+      「现在」早几分钟，freshness 会算成 0.x 小时，时效衰减和「48h 内 +1 分」全部失真；
+    - 评测脚本（``scripts/eval_17day.py`` 等）用的是固定时点，线上若用 now()，
+      两者不是同一个口径，评测结论无法代表线上。
+
+    所有按日期重放/回测/线上生成都必须走这里，不要自己拼「当天几点」。
+    """
+    parsed = parse_day(day)
+    if parsed is None:
+        return None
+    naive = datetime.combine(parsed, time(hour=REFERENCE_HOUR_LOCAL))
+    return naive.replace(tzinfo=SHANGHAI_TZ).astimezone(UTC)
 
 
 def event_time(event: Event) -> datetime | None:

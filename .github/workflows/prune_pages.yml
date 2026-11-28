@@ -26,6 +26,12 @@ jobs:
         with:
           fetch-depth: 1
 
+      # 并发组只保证「不重叠」，不保证「prune 在当天的 daily 之后跑」。
+      # 队列里可能先拿到一份旧 main，用旧 episodes.json 当有效集会把当天新一期的
+      # 音频当孤儿清掉，所以显式拉一次最新 main。
+      - name: Pull latest main
+        run: git pull --rebase --autostash origin main
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:

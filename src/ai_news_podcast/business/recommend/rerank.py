@@ -172,6 +172,18 @@ def _mmr_select(
         for category in features.categories:
             category_counts[category] = category_counts.get(category, 0) + 1
         remaining.remove(chosen)
+
+    if remaining and len(selected) < limit:
+        # 正常情况下填不满说明候选质量不够，**不要**按分数补位：
+        # max_per_subject / max_per_tech_stack 是刻意的质量闸门（docs/todo.md 记过
+        # 同类规则「看着不精确但净收益为正」），补位会把同主体同技术栈的内容塞回来。
+        # 这里只记录，供运维判断是不是候选池太小。
+        logger.info(
+            "MMR 配额使 shortlist 未填满：%d/%d 条（剩余 %d 条候选）",
+            len(selected),
+            limit,
+            len(remaining),
+        )
     return selected
 
 

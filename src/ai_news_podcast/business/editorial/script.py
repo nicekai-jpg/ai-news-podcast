@@ -23,7 +23,7 @@ from typing import Any
 from ai_news_podcast.business.contracts import Event, ShortlistEntry
 
 from .config import DEFAULT_CONFIG_PATH, EditorialConfig, LLMCall, load_config
-from .prompts import build_script_prompt, build_script_repair_prompt
+from .prompts import build_script_prompt, build_script_repair_prompt, select_script_material
 from .quality import check_script
 
 logger = logging.getLogger(__name__)
@@ -164,14 +164,8 @@ def script_evidence_text(
     选取口径必须与 ``prompts.build_script_prompt`` 完全一致，否则核对的语料
     和模型看到的底稿不是同一份，会误报。
     """
-    event_by_id = {str(event.event_id): event for event in events}
     parts: list[str] = []
-    seen: set[str] = set()
-    for entry in shortlist:
-        event = event_by_id.get(str(entry.event_id))
-        if event is None or event.event_id in seen:
-            continue
-        seen.add(event.event_id)
+    for event in select_script_material(shortlist, events, config):
         parts.append(event.representative_title or "")
         parts.append(event.summary or "")
         if item_evidence:
@@ -179,8 +173,6 @@ def script_evidence_text(
                 snippet = item_evidence.get(str(item_id))
                 if snippet:
                     parts.append(snippet)
-        if len(seen) >= max(config.report_top_n, config.chapters + 1):
-            break
     return "\n".join(parts)
 
 
@@ -232,21 +224,27 @@ def build_script(
         if _defect_score(candidate_report) <= _defect_score(report):
             script, report = candidate, candidate_report
         else:
-            logger.warning("重写结果更差，保留原稿：%s", "；".join(candidate_report["issues"]))
-            break
+            # 只保留更好的版本，但继续尝试后续重写次数：
+            # 用 break 会让 max_rewrites=2 实际只重写 1 次。
+            logger.warning(
+                "重写结果更差，保留原稿并继续重试：%s", "；".join(candidate_report["issues"])
+            )
 
     if not report["ok"]:
         logger.warning(
             "文稿质量为 %s（重写 %s 次）：%s", "未达标", attempts, "；".join(report["issues"])
         )
-    if report["chars"] > config.max_chars:
+    # 用最终稿重新量一次，而不是循环里最后一次记录的报告：
+    # 重写后的稿子可能已经超长，但 report 还停在前一版。
+    final_report = check_script(script, config, evidence_text=evidence_text)
+    if final_report["chars"] > config.max_chars:
         script = _trim_to_max(script, config.max_chars)
-        final_report = check_script(script, config, evidence_text=evidence_text)
+        trimmed_report = check_script(script, config, evidence_text=evidence_text)
         logger.warning(
             "文稿超长已截断：%s → %s 字，剩余问题：%s",
-            report["chars"],
             final_report["chars"],
-            "；".join(final_report["issues"]) or "无",
+            trimmed_report["chars"],
+            "；".join(trimmed_report["issues"]) or "无",
         )
     return script
 

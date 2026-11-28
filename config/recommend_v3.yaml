@@ -64,6 +64,11 @@ recall:
 coarse:
   max_candidates: 20
   require_ai_relevance: true   # 无 AI 信号（汽车/消费/社会新闻）直接淘汰
+  # 「高管变动/融资/收购/上市/诉讼」类重大事项，单源且非一手来源的不入围。
+  # 之前是硬编码隐式生效；17 天金标实测（当日北京 12:00 口径）开启 83 正例/P 0.589、
+  # 关闭 67/P 0.593——开启多捞 16 条正例、精确率基本持平，故默认开启；
+  # 置 true 关闭仅用于 A/B 复现。
+  disable_major_claim_gate: false
   subject_cap: 2            # 同一主体先留 2 条
   fact_consistency_min: 0.5 # labels.confidence.fact_consistency 低于阈值 → 事实矛盾，淘汰
   rumor_tiers: [rumor]      # 单一来源 + 该分级 → 淘汰

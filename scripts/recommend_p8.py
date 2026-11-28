@@ -15,7 +15,6 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +22,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from ai_news_podcast.business.contracts import Event  # noqa: E402
 from ai_news_podcast.business.eval.recommend_eval import normalize_title  # noqa: E402
+from ai_news_podcast.business.recommend.base import reference_time_for_day  # noqa: E402
 from ai_news_podcast.business.recommend.service import recommend  # noqa: E402
 
 GOLD = ROOT / "data" / "eval" / "recommend" / "gold_v1_llm.jsonl"
@@ -73,7 +73,7 @@ def eval_day(day: str, gold: dict[str, dict], k: int, llm_judge: object = None) 
     if not events_path.exists():
         return {"day": day, "error": "no events"}
     events = [Event.from_dict(row) for row in json.loads(events_path.read_text(encoding="utf-8"))]
-    reference = datetime.strptime(day, "%Y-%m-%d").replace(hour=12, tzinfo=UTC)
+    reference = reference_time_for_day(day)
     shortlist = recommend(
         events,
         config_path=ROOT / "config" / "recommend_v3.yaml",

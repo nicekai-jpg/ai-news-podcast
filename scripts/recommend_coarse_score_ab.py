@@ -21,7 +21,6 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +30,7 @@ from ai_news_podcast.business.recommend import coarse as coarse_mod  # noqa: E40
 from ai_news_podcast.business.recommend.base import (  # noqa: E402
     event_age_hours,
     max_subject_significance,
+    reference_time_for_day,
 )
 from ai_news_podcast.business.recommend.coarse import (  # noqa: E402
     _EVIDENCE_BONUS,
@@ -125,7 +125,7 @@ def run(gold, days):
             Event.from_dict(row)
             for row in json.loads((OCEAN / day / "events.json").read_text(encoding="utf-8"))
         ]
-        reference = datetime.strptime(day, "%Y-%m-%d").replace(hour=12, tzinfo=UTC)
+        reference = reference_time_for_day(day)
         result = recommend_with_audit(
             events, config_path=CONFIG, reference_time=reference, config=cfg
         )

@@ -65,6 +65,18 @@ def score_events(events: list[Event], settings: FineSettings) -> list[FineScore]
     return scored
 
 
+def _rule_baseline(rule_score: float, settings: FineSettings) -> float:
+    """纯规则路径的分数，与融合分落在同一量纲。
+
+    融合分是 ``blend_rule*rule + blend_llm*llm``，量纲为 ``(blend_rule+blend_llm)×分``；
+    若 LLM 失败时直接返回未经缩放的 ``rule_score``，两种路径的分数就不可比——
+    实测同一批事件：LLM 失败落在 3.43~3.84，LLM 成功落在 2.06~4.31，
+    跨运行/跨评测的排名与阈值全都失真。这里统一乘以 ``blend_rule+blend_llm``。
+    """
+    scale = settings.blend_rule + settings.blend_llm
+    return clamp(scale * rule_score) if scale > 0 else rule_score
+
+
 def apply_judgements(
     scores: list[FineScore],
     judgements: JudgeOutput | None,
@@ -72,21 +84,24 @@ def apply_judgements(
 ) -> list[FineScore]:
     """把 LLM rubric 评分融合进规则分：final = rule_w * rule + llm_w * llm。
 
-    LLM 缺该事件 / 维度非法时回退纯规则分（llm_score 保持 None），保证不丢候选。
+    LLM 缺该事件 / 维度非法时回退纯规则分（llm_score 保持 None），保证不丢候选；
+    回退值经 ``_rule_baseline`` 缩放到与融合分同量纲。
     """
     if not judgements:
-        return list(scores)
+        return [
+            replace(item, final_score=_rule_baseline(item.rule_score, settings)) for item in scores
+        ]
     weights = judge_dimension_weights(settings)
     updated: list[FineScore] = []
     for item in scores:
         raw = judgements.get(item.event.event_id)
         if not isinstance(raw, dict):
-            updated.append(item)
+            updated.append(replace(item, final_score=_rule_baseline(item.rule_score, settings)))
             continue
         normalized, reason = _normalize_judgement(raw)
         llm_score = _weighted_judge_score(normalized, weights)
         if llm_score is None:
-            updated.append(item)
+            updated.append(replace(item, final_score=_rule_baseline(item.rule_score, settings)))
             continue
         final = clamp(settings.blend_rule * item.rule_score + settings.blend_llm * llm_score)
         reasons = [*item.reasons, f"LLM 复核分 {llm_score:.2f}/5"]
@@ -125,7 +140,8 @@ def _score_event(event: Event, settings: FineSettings) -> FineScore:
         event=event,
         components=components,
         rule_score=rule_score,
-        final_score=rule_score,
+        # 与 apply_judgements 的融合分同量纲（见 _rule_baseline）
+        final_score=_rule_baseline(rule_score, settings),
         reasons=_build_reasons(event, components),
     )
 

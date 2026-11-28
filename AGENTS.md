@@ -89,6 +89,18 @@ Stage CLIs (console scripts in pyproject):
 - 素材时效：`material_service.build_material_text` 给每条素材注入「发布时间（北京时间，
   约 X 小时前）」；`strategies/base_service.py` 的 `effective_score` 对 >24h/>48h 的素材
   扣 1/3 分，选材（播客与日报共用）不会让旧闻挤掉新事件。
+- **v3 Stage 1 参数只认 `config/pipeline_v3.yaml` 的 `stage1` 节**（2026-11-28 修）：
+  `window_hours` / `max_workers` / `fetch_fulltext` / `http_timeout` / `retries` /
+  `request_interval` / `rsshub_workers` / `rsshub_timeout` 全部由
+  `v3_runner_service._stage1_options()` 读取，CLI 只在显式传参时覆盖
+  （`podcast-pipeline-v3` 的默认值已改成 `None`）。此前这些默认值写死在函数签名和
+  argparse 里，配置改了完全不生效。单源条数上限在 `sources_v3.yaml` 的 `limit`。
+- **时效基准统一**：推荐链路的 `reference_time` 一律走
+  `recommend.base.reference_time_for_day(date)`（= 该日北京时间 12:00），线上与
+  所有评测脚本共用；不要再用 `datetime.now()` 或各自拼 `12:00 UTC`。
+- **S6 素材条数**由 `editorial.script_material_n` 控制（0 = 跟随 shortlist 全量），
+  **不要**复用它旁边的 `report_top_n`——日报只写前几条，文稿要覆盖更多，2026-11-27
+  就因为这个复用让 15 条 shortlist 只喂了 8 条给模型。
 - Stage 1 过滤（`ingest_filter_service.filter_ingested_items`）：`selection.prefer_recent_hours`
   / `fallback_recent_hours`（窗口内条目 <20 时退化到 96h）、`include_keywords` /
   `exclude_keywords`、`per_feed_cap` 现在真正生效；统计写入 brief `metadata.ingest_filter`。
@@ -120,7 +132,7 @@ Stage CLIs (console scripts in pyproject):
   字段映射自 shortlist/events/items，供旧 `podcast-publish`（依赖 brief）直接消费，无需改 publish。
 - **GHA（生产）**：`.github/workflows/v3_daily.yml` 三步 job（pipeline S1–S7 + RSSHub service
   container → tts → publish）。2026-11-10 起 **cron `30 17 * * *` 切到 v3**（定时任务默认**回源全文**
-  `fulltext=true`、`max_workers=12`、自动部署 gh-pages 并提交 main）。GHA 半夜跑不赶时间，
+  `fulltext=true`、`max_workers=24`、自动部署 gh-pages 并提交 main）。GHA 半夜跑不赶时间，
   全文用于 Stage 2 标注/Stage 3 推荐更准确，慢可以接受；手动 dispatch 可覆盖参数
   （fulltext/max_workers/deploy 等）。旧 `daily.yml` 保留 `workflow_dispatch` 仅作回滚，不再定时。
   Notify job 汇总各 job 结果，失败时开/评论 `⚠️ v3 pipeline failed: {date}` issue；

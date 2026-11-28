@@ -30,7 +30,6 @@ import logging
 import sys
 from collections import Counter
 from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,6 +42,7 @@ from ai_news_podcast.business.collect.base import (  # noqa: E402
     within_window,
 )
 from ai_news_podcast.business.collect.runner import _FETCHERS  # noqa: E402
+from ai_news_podcast.business.recommend.base import reference_time_for_day  # noqa: E402
 
 # 已知的「历史失败源」，用于快速复查
 KNOWN_BROKEN = ("synced_review", "36kr_native", "sensetime_news")
@@ -74,7 +74,7 @@ class SourceResult:
 
 def _context(date_str: str, window_hours: int) -> FetchContext:
     """参考时间必须是数据日期，不是今天——这是之前最大的坑。"""
-    day = datetime.strptime(date_str, "%Y-%m-%d").replace(hour=12, tzinfo=UTC)
+    day = reference_time_for_day(date_str)
     return FetchContext(
         date_str=date_str,
         window_hours=window_hours,

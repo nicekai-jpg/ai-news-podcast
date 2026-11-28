@@ -15,7 +15,6 @@ from __future__ import annotations
 import dataclasses
 import json
 import sys
-from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +22,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from ai_news_podcast.business.contracts import Event  # noqa: E402
 from ai_news_podcast.business.eval.recommend_eval import normalize_title  # noqa: E402
+from ai_news_podcast.business.recommend.base import reference_time_for_day  # noqa: E402
 from ai_news_podcast.business.recommend.config import RecommendConfig  # noqa: E402
 from ai_news_podcast.business.recommend.service import recommend_with_audit  # noqa: E402
 
@@ -57,7 +57,7 @@ def run(gold, cfg, days) -> dict:
     total = recalled = coarse = short = judged = positive = 0
     for day in days:
         events = load_events(day)
-        reference = datetime.strptime(day, "%Y-%m-%d").replace(hour=12, tzinfo=UTC)
+        reference = reference_time_for_day(day)
         result = recommend_with_audit(
             events, config_path=CONFIG, reference_time=reference, config=cfg
         )
