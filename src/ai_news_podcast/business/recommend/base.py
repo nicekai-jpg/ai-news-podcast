@@ -17,8 +17,13 @@ from ai_news_podcast.business.contracts import Event, Labels
 
 # 播客口径时区（Asia/Shanghai 无夏令时，固定 +08:00，不依赖 tzdata）。
 SHANGHAI_TZ = timezone(timedelta(hours=8))
-# 每日参考时点：北京时间中午（= 当日 04:00 UTC）。评测脚本固定用同一个点。
-REFERENCE_HOUR_LOCAL = 12
+# 每日参考时点：该日北京时间 20:00（= UTC 12:00），与历史评测脚本口径一致。
+#
+# 为什么是 20:00 而不是 12:00：事件时间取 last_update_at，媒体发布高峰在
+# 北京时间上午到傍晚。实测 11-24 有 4%、11-25 有 1% 的事件晚于「北京 12:00」，
+# 会被 max(0.0) 截成 age=0（当成最新）；挪到 20:00 后分别降到 2 条和 0 条，
+# age 中位数也从 17.9h 回到 25.9h（更贴近「当天新闻的典型年龄」）。
+REFERENCE_HOUR_LOCAL = 20
 
 # 精排规则特征（七个分量）；其中 evidence / risk 对应 LLM rubric 的「证据与风险」一维。
 DIMENSIONS = (

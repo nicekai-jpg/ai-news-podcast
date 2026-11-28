@@ -242,7 +242,7 @@ def _deterministic_fact_notes(
     return notes, chapter_titles(script)
 
 
-def _fallback_review(script: str, config: EditorialConfig) -> PodcastReview:
+def _fallback_review(script: str) -> PodcastReview:
     """S7 失败时的降级产物：只保留文稿自身的章节骨架。
 
     直接返回空 PodcastReview 会让页面的章节导航整块消失（只能退化成转场词启发式）；
@@ -281,10 +281,10 @@ def build_podcast_review(
         review = parse_podcast_review(payload, config)
     except EditorialValidationError as exc:
         logger.warning("播客点评未通过解析，已降级为仅章节骨架：%s", exc)
-        return _fallback_review(script, config)
+        return _fallback_review(script)
     except Exception:
         logger.exception("播客点评 LLM 调用失败，已降级为仅章节骨架")
-        return _fallback_review(script, config)
+        return _fallback_review(script)
 
     notes, script_chapters = _deterministic_fact_notes(script, config, evidence_text)
     review, chapter_notes = _align_chapters(review, script_chapters)

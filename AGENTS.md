@@ -96,7 +96,7 @@ Stage CLIs (console scripts in pyproject):
   （`podcast-pipeline-v3` 的默认值已改成 `None`）。此前这些默认值写死在函数签名和
   argparse 里，配置改了完全不生效。单源条数上限在 `sources_v3.yaml` 的 `limit`。
 - **时效基准统一**：推荐链路的 `reference_time` 一律走
-  `recommend.base.reference_time_for_day(date)`（= 该日北京时间 12:00），线上与
+  `recommend.base.reference_time_for_day(date)`（= 该日北京时间 20:00 = UTC 12:00），线上与
   所有评测脚本共用；不要再用 `datetime.now()` 或各自拼 `12:00 UTC`。
 - **S6 素材条数**由 `editorial.script_material_n` 控制（0 = 跟随 shortlist 全量），
   **不要**复用它旁边的 `report_top_n`——日报只写前几条，文稿要覆盖更多，2026-11-27

@@ -454,15 +454,16 @@ def within_window(published_at: str, *, now: datetime, window_hours: int) -> boo
 
 
 def _item_sort_key(item: Item) -> tuple[bool, datetime, str]:
-    """时间倒序排序键：优先 published_at，缺失时回落到 fetched_at。
+    """时间倒序排序键：**有发布时间的优先**，同类内再按标题保证确定性。
 
-    以前缺失时间的条目统一排到最后，``limit`` 截断时会被整批丢掉（导航锚点、
-    feed 只给 updated 的源都会命中）；而 published_at 全为空时排序退化成「解析顺序」，
-    结果不可复现。现在回落到 fetched_at，并用标题做最后的确定性 tie-break。
+    缺 ``published_at`` 的条目必须排在最后，不能回落到 ``fetched_at``：那样它们会
+    被当成「最新」，在 ``limit`` 截断下挤掉真实新闻（实测 limit=3 时两条无时间条目
+    直接顶掉两条 2~10 小时前的新闻；``zread_trending`` 这类源每天有 59 条无时间条目）。
+
+    标题只作为最后一个 tie-break：以前同一源里同时间的条目顺序取决于解析顺序，
+    结果不可复现。
     """
     parsed = parse_datetime(item.published_at) if item.published_at else None
-    if parsed is None and item.fetched_at:
-        parsed = parse_datetime(item.fetched_at)
     return (
         parsed is not None,
         parsed or datetime.min.replace(tzinfo=UTC),

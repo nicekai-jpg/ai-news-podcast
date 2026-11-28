@@ -199,7 +199,21 @@ def _apply_llm_judge(
         logger.warning("LLM judge 返回空结果，降级为纯规则分")
         return scored
     logger.debug("LLM judge 评分 %d 条", len(judgements))
-    return apply_judgements(scored, judgements, config.fine)
+    judged = apply_judgements(scored, judgements, config.fine)
+    # LLM 只覆盖前 llm_top_k 条时，未判分条目会停在纯规则基线上：
+    # LLM 打低分的条目反而排到「没被看过」的条目后面（实测 2.56~2.71 vs 3.54~3.61）。
+    # 默认配置 llm_top_k=20 = 粗排 max_candidates，全部覆盖不会触发；
+    # 一旦候选数超过 llm_top_k 就会出现「没被 LLM 看过 = 占便宜」的排序错位。
+    missed = [item for item in judged if item.llm_score is None]
+    if missed:
+        logger.warning(
+            "LLM 精排未覆盖 %d/%d 条候选（超过 llm_top_k=%d），这些条目按纯规则分参与排序，"
+            "与已判分条目不可比",
+            len(missed),
+            len(judged),
+            config.fine.llm_top_k,
+        )
+    return judged
 
 
 def _median_judgements(samples: list[dict]) -> dict[str, dict]:

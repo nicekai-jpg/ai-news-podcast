@@ -31,12 +31,24 @@ def review_quality(
         if not checks["show_notes"]:
             issues.append("show_notes 缺失或过短")
         chapters = review.get("chapters") or []
+        # S7 失败时会降级为「只用文稿 [CHAPTER] 生成的骨架」：这种章节只有 title，
+        # 天然没有 intro/highlights。把它判成缺 intro 会让降级路径 100% 判失败，
+        # 判别器就失去了区分「降级」和「LLM 正常但写漏」的能力。
+        degraded = any(
+            isinstance(note, str) and "S7" in note and "失败" in note
+            for note in (review.get("fact_check_notes") or [])
+        )
         checks["chapters"] = len(chapters) >= 3 and all(
-            isinstance(chapter, dict) and chapter.get("title") and chapter.get("intro")
+            isinstance(chapter, dict)
+            and chapter.get("title")
+            and (degraded or chapter.get("intro"))
             for chapter in chapters
         )
         if not checks["chapters"]:
-            issues.append("chapters 少于 3 或缺少 title/intro")
+            issues.append(
+                "chapters 少于 3 或缺少 title"
+                + ("（S7 已降级，仅校验 title）" if degraded else "/intro")
+            )
         if script_chapters:
             # 章节标题必须与文稿 [CHAPTER] 一致，否则页面导航与音频不符
             got = [str(c.get("title") or "") for c in chapters if isinstance(c, dict)]

@@ -278,7 +278,6 @@ def build_facts(  # noqa: C901, PLR0912, PLR0915
 
     processed = 0
     for job in jobs:
-        processed += 1
         if time.monotonic() - started > config.max_seconds:
             # 静默截断是看不见的质量损失：必须记进 manifest，否则产物看起来是完整的。
             result.truncated = True
@@ -289,6 +288,7 @@ def build_facts(  # noqa: C901, PLR0912, PLR0915
                 len(jobs),
             )
             break
+        processed += 1
         row = job.item
         lang = detect_language(row)
         if lang not in config.langs:

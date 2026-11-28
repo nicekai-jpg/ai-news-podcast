@@ -68,10 +68,12 @@ def score_events(events: list[Event], settings: FineSettings) -> list[FineScore]
 def _rule_baseline(rule_score: float, settings: FineSettings) -> float:
     """纯规则路径的分数，与融合分落在同一量纲。
 
-    融合分是 ``blend_rule*rule + blend_llm*llm``，量纲为 ``(blend_rule+blend_llm)×分``；
-    若 LLM 失败时直接返回未经缩放的 ``rule_score``，两种路径的分数就不可比——
-    实测同一批事件：LLM 失败落在 3.43~3.84，LLM 成功落在 2.06~4.31，
-    跨运行/跨评测的排名与阈值全都失真。这里统一乘以 ``blend_rule+blend_llm``。
+    融合分是 ``blend_rule*rule + blend_llm*llm``；若回退路径不乘 ``blend_rule+blend_llm``，
+    两者量纲就不一致。当前配置 0.6+0.4=1.0 时是恒等变换，但调权重后会失真，
+    所以显式写出来而不是依赖「权重和恰好为 1」。
+
+    注意：这只解决「量纲」问题，**不解决** LLM 只覆盖前 llm_top_k 条时的排序错位
+    （见 apply_judgements 里对未判分条目的处理）。
     """
     scale = settings.blend_rule + settings.blend_llm
     return clamp(scale * rule_score) if scale > 0 else rule_score
