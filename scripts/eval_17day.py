@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""T1/T2 评测脚本：17 天推荐 P@8 + 标注 P/R。
+"""T1/T2 评测脚本：17 天推荐 P@k（k=shortlist_size）+ 标注 P/R。
 
 用法：
-    python scripts/eval_17day.py            # 只算推荐 P@8
+    python scripts/eval_17day.py            # 只算推荐 P@k
     python scripts/eval_17day.py --tags     # 同时算标注 P/R（需 label_gold_llm.jsonl）
 """
 
@@ -25,6 +25,9 @@ RECO_GOLD = [
     ROOT / "data/eval/recommend/gold_8day_pool4_llm.jsonl",
     ROOT / "data/eval/recommend/gold_coarse_grid_llm.jsonl",
     ROOT / "data/eval/recommend/gold_17day_llm.jsonl",
+    # 2026-11-28 扩标：补齐 17 天里 shortlist 上未判过的 112 个槽位，
+    # 已判槽位 141 -> 253，接近项目「≥20 天」的门槛口径
+    ROOT / "data/eval/recommend/gold_shortlist_extra_llm.jsonl",
 ]
 LABEL_GOLD = ROOT / "data/eval/label_gold_llm.jsonl"
 
@@ -121,7 +124,55 @@ def eval_recommend(days: list[str]) -> dict:
     return {"rows": rows, "judged": total_j, "positive": total_p}
 
 
-def eval_tags() -> dict | None:
+# relabel 模式下，按 (tech_stack, topics) 的固定下标取值
+TAG_FIELD_INDEX = {"tech_stack": 0, "topics": 1}
+
+
+def relabel_events(items_dir: Path) -> dict[str, tuple[set[str], set[str]]]:
+    """用**当前**词表重新标注，而不是读归档快照里的旧标签。
+
+    为什么需要：归档 events.json 里的标签是当时那次采集打的，词表收紧后
+    （2026-11-26 的 tech.yaml / topics.yaml）已有数据不会变，于是评测一直在
+    测旧词表——实测同一批 210 条金标，归档口径 tech_stack 精度 0.30，
+    用当前词表重算是 0.33。
+
+    标签逐 item 打、再按事件成员取并集；items.json 只在 GHA artifact 里
+    （本地 data/ocean 不含），所以目录由 --items-dir 指定，结构为
+    ``<items_dir>/<date>/items.json``。
+    """
+    from ai_news_podcast.business.contracts import Event, Item
+    from ai_news_podcast.business.ocean.config import load_ocean_config
+    from ai_news_podcast.business.ocean.labels import label_item, load_lexicon
+
+    cfg = load_ocean_config(ROOT / "config" / "ocean_v3.yaml")
+    lexicon = load_lexicon(ROOT / "config" / "nlp")
+    out: dict[str, tuple[set[str], set[str]]] = {}
+    for day in _ocean_days():
+        items_path = items_dir / day / "items.json"
+        events_path = OCEAN / day / "events.json"
+        if not items_path.is_file() or not events_path.is_file():
+            continue
+        labels_by_item = {
+            it.item_id: label_item(it, lexicon, cfg).labels
+            for it in (
+                Item.from_dict(r) for r in json.loads(items_path.read_text(encoding="utf-8"))
+            )
+        }
+        for row in json.loads(events_path.read_text(encoding="utf-8")):
+            event = Event.from_dict(row)
+            tech: set[str] = set()
+            topics: set[str] = set()
+            for item_id in event.item_ids:
+                lab = labels_by_item.get(item_id)
+                if lab is None:
+                    continue
+                tech |= set(lab.tech_stack or [])
+                topics |= set(lab.topics or [])
+            out[str(event.event_id)] = (tech, topics)
+    return out
+
+
+def eval_tags(items_dir: Path | None = None) -> dict | None:
     from ai_news_podcast.business.contracts import Event
     from ai_news_podcast.business.eval.tagging_eval import _multi_metrics, load_gold
 
@@ -136,10 +187,17 @@ def eval_tags() -> dict | None:
         for row in json.loads(path.read_text(encoding="utf-8")):
             events[str(row["event_id"])] = Event.from_dict(row)
     matched = [r for r in gold if r.event_id in events]
+    relabeled = relabel_events(items_dir) if items_dir is not None else None
     out: dict[str, dict] = {}
     for field, mapping in (("tech_stack", TECH_MAP), ("topics", TOPIC_MAP)):
         gold_sets = [_to_enum(r.fields.get(field), mapping) for r in matched]
-        pred_sets = [set(getattr(events[r.event_id].labels, field) or []) for r in matched]
+        if relabeled is not None:
+            pred_sets = [
+                set(relabeled.get(str(r.event_id), (set(), set()))[TAG_FIELD_INDEX[field]])
+                for r in matched
+            ]
+        else:
+            pred_sets = [set(getattr(events[r.event_id].labels, field) or []) for r in matched]
         out[field] = _multi_metrics([sorted(g) for g in gold_sets], [sorted(p) for p in pred_sets])
         # 精度损失来源
         fp: Counter[str] = Counter()
@@ -153,11 +211,21 @@ def eval_tags() -> dict | None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="17 天推荐与标注评测")
     parser.add_argument("--tags", action="store_true", help="同时计算标注 P/R")
+    parser.add_argument(
+        "--items-dir",
+        default=None,
+        help="配合 --tags：用当前词表从 <dir>/<date>/items.json 重算标签，而不是读归档旧标签",
+    )
     args = parser.parse_args(argv)
 
     reco = eval_recommend(_ocean_days())
-    print("## 推荐 P@8\n")
-    print("| 日期 | 已判 | 正例 | P@8 |")
+    # k 用 shortlist_size 而不是写死 8：标题写 P@8 而实际统计整份 shortlist
+    # （2026-11-26 起是 15 条）会让人误读成「前 8 名精确率」。
+    from ai_news_podcast.business.recommend.config import RecommendConfig
+
+    k = RecommendConfig.load(ROOT / "config" / "recommend_v3.yaml").rerank.shortlist_size
+    print(f"## 推荐 P@{k}（整份 shortlist，empty=未匹配到金标）\n")
+    print(f"| 日期 | 已判 | 正例 | P@{k} |")
     print("|---|---|---|---|")
     for day, judged, positive in reco["rows"]:
         rate = f"{positive / judged:.2f}" if judged else "-"
@@ -166,7 +234,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"| **合计** | **{reco['judged']}** | **{reco['positive']}** | **{rate:.2f}** |")
 
     if args.tags:
-        tags = eval_tags()
+        tags = eval_tags(Path(args.items_dir) if args.items_dir else None)
         if not tags:
             print("\n标注金标缺失，跳过")
             return 0

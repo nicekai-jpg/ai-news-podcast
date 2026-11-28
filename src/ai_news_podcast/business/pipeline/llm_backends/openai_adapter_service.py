@@ -23,8 +23,18 @@ class EmptyResponseError(ValueError):
     """模型返回空/过短内容（多为推理模型思考 token 耗尽），重试无益。"""
 
 
-def _validate_llm_text(t: str) -> None:
-    if not t or len(t) < 10:
+# 短输出场景允许的最小长度。原实现一律要求 >=10 字符，把「值得」「是」这类
+# 正常的两字判定当成空响应判失败——实测 judge/分类类调用因此必然降级。
+SHORT_OUTPUT_MIN_CHARS = 2
+
+
+def _validate_llm_text(t: str, *, min_chars: int = 10) -> None:
+    """过滤后内容为空/过短则抛 EmptyResponseError。
+
+    ``min_chars`` 由调用方按场景给出：长文本 Stage 用默认 10（防截断），
+    短判定类调用传 ``SHORT_OUTPUT_MIN_CHARS``。
+    """
+    if not t or len(t) < max(1, min_chars):
         raise EmptyResponseError(f"LLM 返回过滤后内容为空或过短 ({len(t)} 字符)")
 
 
@@ -96,7 +106,7 @@ class OpenAILLMBackend(LLMBackend):
                             text = host_match.group(1).strip()
                             logger.info("从思考链或未闭合标签中自动找回对白: %d 字符", len(text))
 
-                    _validate_llm_text(text)
+                    _validate_llm_text(text, min_chars=int(self.config.get("min_output_chars", 10)))
                     try:
                         from ai_news_podcast.business.pipeline.llm_usage_service import (
                             record_usage,
