@@ -21,6 +21,7 @@ from datetime import UTC, datetime
 from ai_news_podcast.business.contracts import Event
 from ai_news_podcast.business.recommend.base import (
     event_age_hours,
+    has_ai_signal,
     matched_keywords,
     max_subject_significance,
 )
@@ -104,22 +105,12 @@ def recall_events(
 
 
 def _has_ai_signal(event: Event, settings: RecallSettings) -> bool:
-    """召回准入前提：事件标题/摘要必须带 AI 信号。
+    """召回准入前提：见 ``base.has_ai_signal``（召回与粗排共用同一份实现）。
 
     多路召回的各通道（时效/主体/连续性）只回答“是否值得关注”，不回答“是不是 AI”；
     因此 AI 相关性必须作为前置标准，避免汽车/消费/社会新闻靠时效或主体混进来。
     """
-    head_signal = bool(matched_keywords(event.representative_title, settings.ai_text_keywords))
-    domain = str(getattr(event.labels, "primary_domain", "unknown") or "unknown")
-    if domain == "other":
-        return False
-    grade = str(getattr(event.labels, "ai_relevance", "unknown") or "unknown")
-    if grade in ("core", "adjacent"):
-        # 只有一手/研究来源才允许“正文里提 AI”算相关；新闻/社区必须标题或摘要带 AI 信号
-        return head_signal or int(getattr(event, "best_source_tier", 3) or 3) == 1
-    if grade == "none":
-        return False
-    return head_signal
+    return has_ai_signal(event, settings.ai_text_keywords)
 
 
 def _fallback_event_id(event: Event) -> str:

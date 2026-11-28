@@ -142,8 +142,15 @@ class DepParser:
         return tuple(self.nlps)
 
     def analyze(self, text: str, lang: str = "zh", title: str = "") -> ParseResult:
-        """解析一个子句：先合并词表实体/未登录实体，再跑依存。"""
-        nlp = self.nlps.get(lang) or next(iter(self.nlps.values()))
+        """解析一个子句：先合并词表实体/未登录实体，再跑依存。
+
+        目标语言模型缺失时**不跨语言降级**：用 zh 模型解析英文（或反之）产出的
+        依存树看着正常、实际是错的，会被当成有效结果写进 ``data/facts/``。
+        这里直接抛错，由 ``analyze_many`` 记为失败，上层照常跳过该条。
+        """
+        nlp = self.nlps.get(lang)
+        if nlp is None:
+            raise LookupError(f"缺少 {lang} 语言的依存模型（已加载：{sorted(self.nlps)}）")
         spans = detect_spans(self.lexicon, text, lang, title)
         doc = nlp.tokenizer(text)
         self._merge_spans(doc, spans)
@@ -174,6 +181,10 @@ class DepParser:
         for text, lang in items:
             try:
                 results.append(self.analyze(text, lang))
+            except LookupError:
+                # 模型缺失是配置问题，不是单条坏数据：warning 级别，别只在 debug 里躺着。
+                logger.warning("缺少 %s 依存模型，该条子句跳过解析：%s", lang, text[:50])
+                results.append(None)
             except Exception:
                 logger.debug("子句解析失败：%s", text[:50], exc_info=True)
                 results.append(None)

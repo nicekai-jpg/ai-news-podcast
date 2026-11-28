@@ -148,7 +148,9 @@ def build_item_from_entry(
     if content_text:
         body, status = content_text, "ok"
     elif len(summary_text) >= FULL_TEXT_MIN_CHARS:
-        body, status = summary_text, "ok"
+        # 长摘要不是正文：标 truncated 而不是 ok。否则 evidence._full_text_ratio
+        # 会把它算作「有全文」，单源事件可能因此从 weak 被抬到 medium/strong。
+        body, status = summary_text, "truncated"
     elif allow_page_fetch and ctx.fetch_fulltext:
         body, status = _fetch_page_body(ctx, entry.link)
     elif summary_text:

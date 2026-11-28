@@ -18,11 +18,13 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass, field
 from datetime import datetime
+from typing import Any
 
 from ai_news_podcast.business.contracts import Event, Labels
 from ai_news_podcast.business.recommend.base import (
     contains_keyword,
     event_age_hours,
+    has_ai_signal,
     matched_keywords,
     max_subject_significance,
 )
@@ -102,8 +104,11 @@ def coarse_rank(
             )
         )
 
-    # 先按粗排分降序（同分按 event_id 稳定排序），再做同主体截断。
-    scored.sort(key=lambda item: (-item.coarse_score, item.event.event_id))
+    # 先按粗排分降序，再做同主体截断。
+    # 同分必须用**业务键**做 tie-break：此前用 event_id（成员条目 id 的 sha256），
+    # 实测 20 条候选里有 12~15 条同分，名次实际由 hash 决定、不可复现，也会让
+    # subject_cap 在 0 分区间随机挑人。见 _stable_sort_key()。
+    scored.sort(key=lambda item: (-item.coarse_score, *_stable_sort_key(item.event)))
     kept: list[CoarseCandidate] = []
     subject_counts: dict[str, int] = {}
     for candidate in scored:
@@ -212,28 +217,30 @@ def _subject_names(event: Event) -> str:
 
 
 def _is_ai_related(event: Event, settings: CoarseSettings) -> bool:
-    """事件必须带 AI 信号（标题/摘要命中 AI 关键词）。
+    """事件必须带 AI 信号（与召回同一份实现，见 ``base.has_ai_signal``）。
 
     汽车/消费/社会新闻常因主体（如华为、特斯拉）命中所属主体通道而进入候选；
-    这里只在标题/摘要上做 AI 关键词硬门槛，避免被正文里的偶然词或宽泛主题标签误放行。
+    这里只在标题上做 AI 关键词硬门槛，避免被正文里的偶然词或宽泛主题标签误放行。
     """
-    head_signal = bool(matched_keywords(event.representative_title, settings.ai_text_keywords))
-    domain = str(getattr(event.labels, "primary_domain", "unknown") or "unknown")
-    if domain == "other":
-        return False
-    grade = str(getattr(event.labels, "ai_relevance", "unknown") or "unknown")
-    if grade in ("core", "adjacent"):
-        # 只有一手/研究来源才允许“正文里提 AI”算相关；新闻/社区必须标题或摘要带 AI 信号
-        return head_signal or int(getattr(event, "best_source_tier", 3) or 3) == 1
-    if grade == "none":
-        return False
-    return head_signal
+    return has_ai_signal(event, settings.ai_text_keywords)
 
 
 def _matched_junk(event: Event, settings: CoarseSettings) -> str:
     text = f"{event.representative_title} {event.summary}"
     matches = matched_keywords(text, settings.junk_keywords)
     return "、".join(matches)
+
+
+def _stable_sort_key(event: Event) -> tuple[Any, ...]:
+    """同分时的确定性排序键：来源可信 → 事件更早 → 标题字典序。
+
+    刻意不用 event_id：它随成员条目变化，换一次采集顺序就会换名次。
+    """
+    return (
+        int(getattr(event, "best_source_tier", 3) or 3),
+        str(event.first_seen_at or ""),
+        str(event.representative_title or ""),
+    )
 
 
 def _is_uncorroborated_major_claim(event: Event, settings: CoarseSettings) -> bool:

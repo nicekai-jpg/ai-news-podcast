@@ -863,8 +863,16 @@ async def _probe_readme(
             generated = intro_fallback(p.repo, p.description, readme)
             if generated and str(generated).strip():
                 intro = str(generated).strip()[:intro_chars]
+            else:
+                # LLM 不可用(常见：GHA/本地没有 .env 密钥)时只能退回 README 原文，
+                # 通常是半句英文。必须留痕，否则线上只会看到「英文简介」而查不到原因。
+                logger.warning(
+                    "radar intro LLM 无输出，%s 退回 README 原文摘要（可能为英文）", p.repo
+                )
+                p.intro_fallback_used = True  # type: ignore[attr-defined]
         except Exception as e:
             logger.warning("radar intro LLM failed for %s: %s", p.repo, e)
+            p.intro_fallback_used = True  # type: ignore[attr-defined]
     p.readme_intro = intro
 
 

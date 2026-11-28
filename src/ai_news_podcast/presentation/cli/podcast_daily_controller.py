@@ -5,7 +5,6 @@ import logging
 import re
 from datetime import UTC, datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 from ai_news_podcast.business.pipeline.podcast_writer_service import generate_podcast
 from ai_news_podcast.business.pipeline.runner_service import run_pipeline
@@ -15,8 +14,11 @@ from ai_news_podcast.data.text_utils_dao import clean_tts_text_preserving_chapte
 from ai_news_podcast.data.text_utils_dao import episode_title as build_episode_title
 from ai_news_podcast.data.utils_dao import load_sources, write_text
 from ai_news_podcast.presentation.cli.base_controller import AsyncCommand
-from ai_news_podcast.presentation.cli.episode_utils_controller import episode_id as _episode_id
+from ai_news_podcast.presentation.cli.episode_utils_controller import (
+    episode_id as _episode_id,
+)
 from ai_news_podcast.presentation.cli.episode_utils_controller import get_base_url as _get_base_url
+from ai_news_podcast.presentation.cli.episode_utils_controller import parse_episode_day
 from ai_news_podcast.presentation.site_builder.show_notes_view import generate_show_notes_html
 
 log = logging.getLogger(__name__)
@@ -60,13 +62,10 @@ class DailyCommand(AsyncCommand):
         parser.add_argument("--with-report", action="store_true", help="同时生成日报")
         parser.add_argument("--force-refresh", action="store_true", help="强制重新抓取")
 
-    async def execute_async(  # noqa: PLR0912, PLR0915
+    async def execute_async(  # noqa: PLR0915
         self, args: argparse.Namespace, cfg: AppConfig, root: Path
     ) -> int:
-        if args.date:
-            day = datetime.fromisoformat(args.date).replace(tzinfo=UTC)
-        else:
-            day = datetime.now(tz=ZoneInfo("Asia/Shanghai"))
+        day = parse_episode_day(args.date)
 
         ep_id = _episode_id(day)
         # 防御命令行日期参数派生的路径注入：ep_id 必须是纯 YYYY-MM-DD

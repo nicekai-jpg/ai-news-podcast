@@ -481,8 +481,11 @@ jobs:
         run: |
           EP="${{ needs.pipeline.outputs.episode_id }}"
           if [ -z "$EP" ]; then EP=$(TZ=Asia/Shanghai date +%F); fi
-          TITLE="⚠️ v3 pipeline failed: $EP"
-          NUMBER=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
-          if [ -n "$NUMBER" ]; then
-            gh issue close "$NUMBER" --comment "流水线已恢复（run ${{ github.run_id }}）"
-          fi
+          # 只关当天那条会让历史失败 issue 永远挂着（旧链 daily.yml 是全前缀扫描）。
+          # 这里按前缀把所有未关闭的 v3 失败 issue 一并关掉。
+          gh issue list --state open --limit 50 \
+            --search 'in:title "⚠️ v3 pipeline failed:"' --json number --jq '.[].number' \
+          | while read -r NUMBER; do
+              [ -z "$NUMBER" ] && continue
+              gh issue close "$NUMBER" --comment "流水线已恢复（run ${{ github.run_id }}，日期 $EP）"
+            done

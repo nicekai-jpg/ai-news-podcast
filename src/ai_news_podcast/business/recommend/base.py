@@ -146,6 +146,24 @@ def contains_keyword(text: str, keyword: str) -> bool:
     return re.search(pattern, normalized_text) is not None
 
 
+def has_ai_signal(event: Event, ai_text_keywords: Iterable[str]) -> bool:
+    """AI 相关性准入前提：标题必须带 AI 信号（一手/研究来源可用标签等级兜底）。
+
+    召回与粗排此前各自抄了一份同样的判断，改一处就会静默不一致；统一放这里。
+    """
+    head_signal = bool(matched_keywords(event.representative_title, ai_text_keywords))
+    domain = str(getattr(event.labels, "primary_domain", "unknown") or "unknown")
+    if domain == "other":
+        return False
+    grade = str(getattr(event.labels, "ai_relevance", "unknown") or "unknown")
+    if grade in ("core", "adjacent"):
+        # 只有一手/研究来源才允许“正文里提 AI”算相关；新闻/社区必须标题带 AI 信号
+        return head_signal or int(getattr(event, "best_source_tier", 3) or 3) == 1
+    if grade == "none":
+        return False
+    return head_signal
+
+
 def matched_keywords(text: str, keywords: Iterable[str]) -> list[str]:
     """返回文本命中的关键词（保持配置顺序、去重）。"""
     matches: list[str] = []

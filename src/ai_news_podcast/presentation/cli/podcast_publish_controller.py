@@ -9,7 +9,6 @@ import shutil
 from datetime import UTC, datetime
 from email.utils import format_datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 from ai_news_podcast.business.pipeline.podcast_writer_service import script_quality
 from ai_news_podcast.data.config.models_dao import AppConfig
@@ -20,6 +19,7 @@ from ai_news_podcast.presentation.cli.episode_utils_controller import (
     coerce_episode_list,
     episode_id,
     get_base_url,
+    parse_episode_day,
     prune_episodes,
 )
 from ai_news_podcast.presentation.site_builder.html_gen_view import build_index_html
@@ -59,10 +59,7 @@ class PublishCommand(AsyncCommand):
         parser.add_argument("--date", default=None, help="Episode date YYYY-MM-DD")
 
     async def execute_async(self, args: argparse.Namespace, cfg: AppConfig, root: Path) -> int:  # noqa: PLR0915
-        if args.date:
-            day = datetime.fromisoformat(args.date).replace(tzinfo=ZoneInfo("Asia/Shanghai"))
-        else:
-            day = datetime.now(tz=ZoneInfo("Asia/Shanghai"))
+        day = parse_episode_day(args.date)
 
         ep_id = episode_id(day)
         episode_title = build_episode_title(ep_id)

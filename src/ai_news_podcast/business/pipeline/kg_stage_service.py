@@ -297,7 +297,9 @@ def run_facts_stage(
         alert = ""
         if not cards:
             alert = "zero_cards"
-        partial = False
+        partial = bool(result.truncated)
+        if partial:
+            alert = alert or "timeout_truncated"
         write_day(
             facts_dir,
             date_str,

@@ -229,11 +229,16 @@ class TestFetchFeedBodyPriority:
         assert items[0].summary == "只有很短的一段摘要"
 
     def test_long_summary_used_as_body_without_page_fetch(self) -> None:
+        """长摘要当作正文用，但状态必须是 truncated 而不是 ok。
+
+        evidence._full_text_ratio 只认 ok，长摘要标 ok 会虚抬事件证据分，
+        单源事件可能因此从 weak 被抬到 medium/strong。
+        """
         client = _FakeClient({FEED_URL: RSS_LONG_SUMMARY.encode("utf-8")})
         items = rss.fetch_feed(_source(), _ctx(client))
 
         assert len(items) == 1
-        assert items[0].full_text_status == "ok"
+        assert items[0].full_text_status == "truncated"
         assert "足够长的摘要" in items[0].full_text
         assert client.calls == [FEED_URL]
 
@@ -314,7 +319,10 @@ class TestFinalizeItems:
         missing = make("missing", "")
         kept = finalize_items([old, missing, recent], _source(), _ctx(_FakeClient()))
 
-        assert kept == [recent, missing]
+        # 缺 published_at 的条目保留（由 Stage 2 决定去留），且排序回落到 fetched_at
+        # （真实当前时间，晚于 NOW），所以排在 recent 之前而不是被塞到最后。
+        assert {item.title for item in kept} == {"recent", "missing"}
+        assert len(kept) == 2
 
     def test_limit_keeps_newest(self) -> None:
         items = [

@@ -290,6 +290,8 @@ class FactsBuildResult:
     cards: list[FactCard] = field(default_factory=list)
     stats: DayStats = field(default_factory=DayStats)
     c_samples: list[dict[str, object]] = field(default_factory=list)
+    # 是否因 max_seconds 超时被截断（结果不完整，manifest 必须标出来）
+    truncated: bool = False
 
 
 __all__ += [

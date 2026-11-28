@@ -131,6 +131,11 @@ def _mmr_select(
     remaining = list(items)
     selected: list[RerankedItem] = []
     max_relevance = max((item.final_score for item in remaining), default=0.0) or 1.0
+    # 特征只和事件本身有关，预先算一次：否则 _pick_best 每轮对每个候选重算，
+    # 15 槽 × 20 候选就是 O(n²) 次归一化（每个事件还要重复 normalize_text 两次）。
+    feature_of: dict[str, _Features] = {
+        item.event.event_id: _features(item.event, settings) for item in remaining
+    }
     subject_counts: dict[str, int] = {}
     tech_counts: dict[str, int] = {}
     topic_counts: dict[str, int] = {}
@@ -146,6 +151,7 @@ def _mmr_select(
             tech_counts,
             topic_counts,
             category_counts,
+            feature_of,
         )
         if picked is None:
             logger.debug("MMR 严格上限下已无可用候选，提前结束")
@@ -162,7 +168,7 @@ def _mmr_select(
                 + ((f"MMR 多样性惩罚 {penalty:.2f}",) if penalty > 0.01 else ()),
             )
         )
-        features = _features(chosen.event, settings)
+        features = feature_of[chosen.event.event_id]
         for subject in features.subjects:
             subject_counts[subject] = subject_counts.get(subject, 0) + 1
         for tech in features.tech_stack:
@@ -196,12 +202,13 @@ def _pick_best(
     tech_counts: dict[str, int],
     topic_counts: dict[str, int],
     category_counts: dict[str, int],
+    feature_of: dict[str, _Features],
 ) -> tuple[RerankedItem, float, float] | None:
     """返回 (原始候选, MMR utility, 多样性惩罚)，保持原对象以便从 remaining 移除。"""
     best: tuple[RerankedItem, float, float] | None = None
     best_key: tuple[float, float, int, str] | None = None
     for item in remaining:
-        features = _features(item.event, settings)
+        features = feature_of[item.event.event_id]
         if _capped(
             features,
             settings,

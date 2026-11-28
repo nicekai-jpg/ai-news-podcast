@@ -155,6 +155,9 @@ def filter_ingested_items(
     )
     stats["after_recency"] = len(kept)
     stats["window"] = window
+    # 实际生效的窗口小时数（字符串形如 prefer_36h / fallback_96h）。
+    # 下游三层去重必须至少覆盖这个跨度，否则兜底窗口放进来的旧条目永远配不上对。
+    stats["window_hours"] = fallback_hours if window.startswith("fallback") else prefer_hours
 
     kept = _keyword_filter(
         kept,

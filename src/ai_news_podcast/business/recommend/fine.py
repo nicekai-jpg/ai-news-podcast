@@ -106,9 +106,13 @@ def apply_judgements(
         final = clamp(settings.blend_rule * item.rule_score + settings.blend_llm * llm_score)
         reasons = [*item.reasons, f"LLM 复核分 {llm_score:.2f}/5"]
         is_event = _parse_bool(raw.get("is_event"))
-        if is_event is False:
+        if is_event is False and settings.eventness_gate:
+            # 只有闸门开启时才把分数置零；闸门关闭时 is_event 只作审计字段，
+            # 否则「关闭」了却仍在通过置 0 影响排序，语义自相矛盾。
             final = 0.0
             reasons.append("LLM 判定：非具体新闻事件")
+        elif is_event is False:
+            reasons.append("LLM 判定：非具体新闻事件（闸门已关闭，仅审计）")
         updated.append(
             replace(
                 item,

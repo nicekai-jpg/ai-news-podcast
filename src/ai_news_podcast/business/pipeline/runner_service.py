@@ -105,6 +105,29 @@ def _to_dict(cfg: AppConfig | dict[str, Any]) -> dict[str, Any]:
     return json.loads(json.dumps(dataclasses.asdict(cfg), default=str))
 
 
+def _align_dedup_window(
+    processing_cfg: dict[str, Any], ingest_stats: dict[str, Any]
+) -> dict[str, Any]:
+    """让三层去重的比较窗口至少覆盖 ingest 实际放行的跨度。
+
+    ingest 在 36h 内条目不足 20 条时会回退到 96h；若去重仍用 48h，
+    36~96h 的旧条目两两比对全部超出窗口，等于永远不参与去重。
+    """
+    dedup_window = int(processing_cfg.get("dedup", {}).get("dedup_window_hours", 48))
+    effective = max(dedup_window, int(ingest_stats.get("window_hours") or 0))
+    if effective == dedup_window:
+        return processing_cfg
+    log.info(
+        "Dedup window widened to %sh to cover ingest window (config was %sh)",
+        effective,
+        dedup_window,
+    )
+    return {
+        **processing_cfg,
+        "dedup": {**processing_cfg.get("dedup", {}), "dedup_window_hours": effective},
+    }
+
+
 async def run_pipeline(  # noqa: PLR0915
     cfg: AppConfig | dict[str, Any],
     sources: list[Any],
@@ -261,7 +284,7 @@ async def run_pipeline(  # noqa: PLR0915
     event_bus.emit(
         StageStarted(stage="process", episode_id=date_str, timestamp=datetime.now(tz=UTC))
     )
-    brief = process(raw_items, processing_cfg=processing_cfg)
+    brief = process(raw_items, processing_cfg=_align_dedup_window(processing_cfg, ingest_stats))
 
     # ── 注入过滤/去重统计 ──────────────────────────────────────────────────────
     brief.setdefault("metadata", {})["dedup_details"] = dedup_details

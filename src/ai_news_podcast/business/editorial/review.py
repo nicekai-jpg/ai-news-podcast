@@ -242,6 +242,21 @@ def _deterministic_fact_notes(
     return notes, chapter_titles(script)
 
 
+def _fallback_review(script: str, config: EditorialConfig) -> PodcastReview:
+    """S7 失败时的降级产物：只保留文稿自身的章节骨架。
+
+    直接返回空 PodcastReview 会让页面的章节导航整块消失（只能退化成转场词启发式）；
+    这里用文稿的 [CHAPTER] 生成骨架，fact_check_notes 里显式记一条失败原因。
+    """
+    from .quality import chapter_titles
+
+    titles = chapter_titles(script)
+    review = PodcastReview()
+    review.chapters = [{"title": title, "intro": "", "highlights": []} for title in titles]
+    review.fact_check_notes = ["S7 点评生成失败，章节按文稿 [CHAPTER] 骨架生成"]
+    return review
+
+
 def build_podcast_review(
     script: str,
     report_rows: Sequence[Commentary],
@@ -265,11 +280,11 @@ def build_podcast_review(
         payload = extract_json_object(raw)
         review = parse_podcast_review(payload, config)
     except EditorialValidationError as exc:
-        logger.warning("播客点评未通过解析，已跳过：%s", exc)
-        return PodcastReview()
+        logger.warning("播客点评未通过解析，已降级为仅章节骨架：%s", exc)
+        return _fallback_review(script, config)
     except Exception:
-        logger.exception("播客点评 LLM 调用失败，已跳过")
-        return PodcastReview()
+        logger.exception("播客点评 LLM 调用失败，已降级为仅章节骨架")
+        return _fallback_review(script, config)
 
     notes, script_chapters = _deterministic_fact_notes(script, config, evidence_text)
     review, chapter_notes = _align_chapters(review, script_chapters)

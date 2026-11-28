@@ -136,7 +136,13 @@ def write_day(
         "elapsed_ms": int(elapsed_ms),
         "alert": alert,
     }
-    write_jsonl_atomic(manifest_path(facts_dir, date).with_suffix(".json"), [manifest])
+    # manifest 是 .json 文件，内容必须是 JSON 对象；此前用 write_jsonl_atomic 写成
+    # 单行 JSON 数组，任何按对象读取的脚本都会 TypeError。
+    manifest_file = manifest_path(facts_dir, date)
+    manifest_file.parent.mkdir(parents=True, exist_ok=True)
+    tmp = manifest_file.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(manifest_file)
     return path
 
 

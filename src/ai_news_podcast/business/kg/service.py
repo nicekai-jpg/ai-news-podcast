@@ -276,9 +276,18 @@ def build_facts(  # noqa: C901, PLR0912, PLR0915
     object_counter: Counter[str] = Counter()
     c_samples: list[dict[str, object]] = []
 
+    processed = 0
     for job in jobs:
+        processed += 1
         if time.monotonic() - started > config.max_seconds:
-            result.stats.errors += 0
+            # 静默截断是看不见的质量损失：必须记进 manifest，否则产物看起来是完整的。
+            result.truncated = True
+            logger.warning(
+                "事实层达到 max_seconds=%ss 上限，已截断（处理了 %s/%s 个条目）",
+                config.max_seconds,
+                processed,
+                len(jobs),
+            )
             break
         row = job.item
         lang = detect_language(row)

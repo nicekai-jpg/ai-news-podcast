@@ -453,9 +453,21 @@ def within_window(published_at: str, *, now: datetime, window_hours: int) -> boo
     return parsed >= now - timedelta(hours=window_hours)
 
 
-def _item_sort_key(item: Item) -> tuple[bool, datetime]:
+def _item_sort_key(item: Item) -> tuple[bool, datetime, str]:
+    """时间倒序排序键：优先 published_at，缺失时回落到 fetched_at。
+
+    以前缺失时间的条目统一排到最后，``limit`` 截断时会被整批丢掉（导航锚点、
+    feed 只给 updated 的源都会命中）；而 published_at 全为空时排序退化成「解析顺序」，
+    结果不可复现。现在回落到 fetched_at，并用标题做最后的确定性 tie-break。
+    """
     parsed = parse_datetime(item.published_at) if item.published_at else None
-    return (parsed is not None, parsed or datetime.min.replace(tzinfo=UTC))
+    if parsed is None and item.fetched_at:
+        parsed = parse_datetime(item.fetched_at)
+    return (
+        parsed is not None,
+        parsed or datetime.min.replace(tzinfo=UTC),
+        item.title or "",
+    )
 
 
 def finalize_items(

@@ -8,6 +8,7 @@ import shutil
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from ai_news_podcast.data.config.models_dao import AppConfig
 
@@ -39,6 +40,26 @@ def get_base_url(cfg: dict[str, Any] | AppConfig, cli_base_url: str | None) -> s
 
 def episode_id(day: datetime) -> str:
     return day.strftime("%Y-%m-%d")
+
+
+def parse_episode_day(value: str | None) -> datetime:
+    """把 ``--date`` 参数解析成「Asia/Shanghai 时区的当天 00:00」。
+
+    各 controller 此前各自拼时区：daily 用 ``replace(tzinfo=UTC)``、publish 用
+    ``Asia/Shanghai``，同一个带时间的入参（如 ``2026-11-27T23:30``）会得到两个不同的
+    ep_id。统一走这里，只取日期部分、时区固定为上海。
+    """
+    if value:
+        parsed = datetime.fromisoformat(value)
+        # 带时区时先折算到上海，再取日期；不带时区就按「本来就是上海时间」处理
+        if parsed.tzinfo is not None:
+            parsed = parsed.astimezone(ZoneInfo("Asia/Shanghai"))
+        return parsed.replace(
+            hour=0, minute=0, second=0, microsecond=0, tzinfo=ZoneInfo("Asia/Shanghai")
+        )
+    return datetime.now(tz=ZoneInfo("Asia/Shanghai")).replace(
+        hour=0, minute=0, second=0, microsecond=0
+    )
 
 
 def coerce_episode_list(value: Any) -> list[dict[str, Any]]:

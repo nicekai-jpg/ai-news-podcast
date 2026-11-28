@@ -349,12 +349,17 @@ def parse_changelog(html: str) -> list[tuple[datetime, str, str]]:
     return entries
 
 
-def _fetch_deepseek_page(ctx: FetchContext, en_url: str) -> tuple[str, str] | None:
-    """优先中文页，失败回退英文页；返回 ``(最终链接, HTML)``。"""
-    for candidate in (to_zh_url(en_url), en_url):
-        page = try_fetch_text(ctx, candidate)
+def _fetch_deepseek_page(ctx: FetchContext, en_url: str) -> tuple[str, str, str] | None:
+    """优先中文页，失败回退英文页；返回 ``(最终链接, HTML, 实际语言)``。
+
+    必须把实际语言带出来：回退到英文页时若仍写死 ``lang="zh"``，
+    英文正文会被当成中文送进 Stage 2 标注和 S4/S6 事实底稿。
+    """
+    zh_url = to_zh_url(en_url)
+    for link, lang in ((zh_url, "zh"), (en_url, "en")):
+        page = try_fetch_text(ctx, link)
         if page is not None:
-            return candidate, page
+            return link, page, lang
     logger.warning("DeepSeek 新闻页抓取失败: %s", en_url)
     return None
 
@@ -415,7 +420,7 @@ def _fetch_deepseek(source: SourceConfig, ctx: FetchContext) -> list[Item]:
         page = _fetch_deepseek_page(ctx, en_url)
         if page is None:
             continue
-        link, html = page
+        link, html, lang = page
         title = parse_page_title(html)
         if not title:
             continue
@@ -434,8 +439,8 @@ def _fetch_deepseek(source: SourceConfig, ctx: FetchContext) -> list[Item]:
                 summary=body,
                 full_text=body,
                 full_text_status="ok" if body else "failed",
-                lang="zh",
-                extra={"entry": "news"},
+                lang=lang,
+                extra={"entry": "news", "fallen_back_to_en": lang != "zh"},
                 fetched_at=ctx.fetched_at,
             )
         )

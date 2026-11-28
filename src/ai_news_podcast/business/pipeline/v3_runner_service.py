@@ -252,6 +252,8 @@ class _EditorialOutputs:
     script_path: Path | None
     podcast_review: Any | None
     podcast_review_path: Path | None
+    # 文稿实际用到的事件（供覆盖账本记录「播报过」）；skip_script 时为空
+    script_events: list[Event] = dataclasses.field(default_factory=list)
 
 
 def _load_stage1_settings(config_root: Path) -> dict[str, Any]:
@@ -467,6 +469,7 @@ def _run_editorial_stages(
     """S4 日报生成 → S5 日报点评 → S6 文稿生成 → S7 播客点评。"""
     from ai_news_podcast.business.editorial.commentary import build_commentaries
     from ai_news_podcast.business.editorial.config import load_config as load_editorial_config
+    from ai_news_podcast.business.editorial.prompts import select_script_material
     from ai_news_podcast.business.editorial.report import render_daily_report
     from ai_news_podcast.business.editorial.review import (
         build_podcast_review,
@@ -509,6 +512,7 @@ def _run_editorial_stages(
     script_path: Path | None = None
     podcast_review_path: Path | None = None
     podcast_review: Any | None = None
+    script_events: list[Event] = []
     if not skip_script:
         script_text = build_script(
             shortlist,
@@ -542,6 +546,10 @@ def _run_editorial_stages(
             editorial_dir / "podcast_review.json", podcast_review.to_dict()
         )
         logger.info("S7 完成：播客点评 %s 章", len(podcast_review.chapters))
+        # 与文稿 prompt 同一口径，账本据此记录「这一期到底讲了哪些事件」
+        script_events = select_script_material(
+            shortlist, events, load_editorial_config(editorial_cfg)
+        )
 
     return _EditorialOutputs(
         report_rows=report_rows,
@@ -552,6 +560,7 @@ def _run_editorial_stages(
         script_path=script_path,
         podcast_review=podcast_review,
         podcast_review_path=podcast_review_path,
+        script_events=script_events,
     )
 
 
@@ -824,14 +833,21 @@ def run_v3_pipeline(
     logger.info("S4–S7 兼容 brief：%s", brief_path)
 
     if update_ledger:
-        # 只记录真正进入点评/文稿的事件，避免“入选但未播报”被跨日过滤
+        # 账本记的是「真的播报过」的事件。日报只写前 report_top_n 条，播客则覆盖
+        # script_material_n（0=整份 shortlist）；若只拿日报行去记账，第 9~15 名
+        # 既不在账本里、次日也不会被跨日去重挡住，会重新来抢名额。
+        broadcast_ids = (
+            [str(event.event_id) for event in editorial.script_events]
+            if editorial.script_events
+            else [str(row.event_id) for row in report_rows]
+        )
         _append_coverage(
             ledger_path=ledger_path,
             date_str=date_str,
             shortlist=shortlist,
             events=events,
             ocean_dir=ocean_dir,
-            event_ids=[str(row.event_id) for row in report_rows],
+            event_ids=broadcast_ids,
         )
 
     return V3RunResult(
