@@ -269,17 +269,34 @@ class TestNormalizeScript:
         assert result == "[CHAPTER] 收尾\n"
 
 
+# 实测 TTS 语速（生产 playlist 的正文字数 ÷ 音频时长，四期 318–339 字/分）取 330。
+MEASURED_CHARS_PER_MINUTE = 330
+
+
 def test_repo_config_defaults() -> None:
     config_path = Path(__file__).resolve().parents[1] / "config" / "editorial_v3.yaml"
     cfg = load_config(config_path)
 
-    # 2026-11-26 放宽：15 分钟/3000–3600 字/4 章 → 20 分钟/3600–4400 字/5 章
-    # （shortlist 8→15、report_top_n 5→8 之后，原时长装不下）
-    # 区间经实测确认：新配置下模型写到 3804 字/6 章，一次通过未触发重写
-    # （见 docs/editorial_quality.md §9）。
+    # 2026-11-26：15 分钟/3000–3600 字/4 章 → 3600–4400 字/5 章（shortlist 8→15 之后）
     assert (cfg.min_chars, cfg.max_chars, cfg.chapters) == (3600, 4400, 5)
     assert (cfg.min_chapters, cfg.max_chapters) == (4, 6)
-    assert cfg.target_minutes == 20
+
+
+def test_target_minutes_matches_char_budget() -> None:
+    """target_minutes 必须和字数区间对得上，否则就是挂空头承诺。
+
+    2026-11-28 发现：配置写着 20 分钟，但字数上限 4400 ÷ 实测 330 字/分 ≈ 13 分钟，
+    两个目标互斥，四期实际都只有 10~12 分钟。测试守住这条自洽性。
+    """
+    config_path = Path(__file__).resolve().parents[1] / "config" / "editorial_v3.yaml"
+    cfg = load_config(config_path)
+
+    lo = cfg.min_chars / MEASURED_CHARS_PER_MINUTE
+    hi = cfg.max_chars / MEASURED_CHARS_PER_MINUTE
+    assert lo <= cfg.target_minutes <= hi, (
+        f"target_minutes={cfg.target_minutes} 与字数区间 {cfg.min_chars}–{cfg.max_chars} 不符："
+        f"按实测 {MEASURED_CHARS_PER_MINUTE} 字/分约为 {lo:.1f}–{hi:.1f} 分钟"
+    )
 
 
 class TestScriptFactCheck:
