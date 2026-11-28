@@ -82,13 +82,13 @@ def _ocean_days() -> list[str]:
     return sorted(p.name for p in OCEAN.iterdir() if p.is_dir())
 
 
-def eval_recommend(days: list[str]) -> dict:
+def eval_recommend(days: list[str], gold_files: list[Path] | None = None) -> dict:
     from ai_news_podcast.business.contracts import Event
     from ai_news_podcast.business.eval.recommend_eval import normalize_title
     from ai_news_podcast.business.recommend.service import recommend
 
     gold: dict[str, dict[str, dict]] = {}
-    for path in RECO_GOLD:
+    for path in gold_files if gold_files is not None else RECO_GOLD:
         if not path.exists():
             continue
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -212,6 +212,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="17 天推荐与标注评测")
     parser.add_argument("--tags", action="store_true", help="同时计算标注 P/R")
     parser.add_argument(
+        "--split-gold",
+        action="store_true",
+        help="按金标来源分别报告 P（不同文件标注口径不同，混在一起会误导）",
+    )
+    parser.add_argument(
         "--items-dir",
         default=None,
         help="配合 --tags：用当前词表从 <dir>/<date>/items.json 重算标签，而不是读归档旧标签",
@@ -232,6 +237,19 @@ def main(argv: list[str] | None = None) -> int:
         print(f"| {day} | {judged} | {positive} | {rate} |")
     rate = reco["positive"] / reco["judged"] if reco["judged"] else 0
     print(f"| **合计** | **{reco['judged']}** | **{reco['positive']}** | **{rate:.2f}** |")
+
+    if args.split_gold:
+        # 不同金标文件的「正例率」从 26% 到 70% 不等，说明标注口径不同。
+        # 合并后的 P 会被口径差异带偏，所以按来源分开报告。
+        print("\n## 按金标来源拆分（口径不同，不要混用）\n")
+        print("| 金标来源 | 已判 | 正例 | P |")
+        print("|---|---|---|---|")
+        for path in RECO_GOLD:
+            if not path.is_file():
+                continue
+            sub = eval_recommend(_ocean_days(), [path])
+            r_ = sub["positive"] / sub["judged"] if sub["judged"] else 0
+            print(f"| {path.name} | {sub['judged']} | {sub['positive']} | {r_:.2f} |")
 
     if args.tags:
         tags = eval_tags(Path(args.items_dir) if args.items_dir else None)
