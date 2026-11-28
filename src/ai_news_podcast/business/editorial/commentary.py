@@ -409,4 +409,17 @@ def build_commentaries(
             continue
         logger.info("事件 %s 点评完成：%s", event.event_id, commentary.headline)
         commentaries.append(commentary)
+
+    # 逐条跳过只有单行 warning，运维在 GHA 日志里翻不到；补一条汇总，
+    # 让「日报本应 %d 条、实际 %d 条」这件事在上层一眼可见。
+    # 注意：跳过是刻意的质量闸门（客观性校验/LLM 失败），**不要**用后面的候选补位——
+    # 补位等于绕过闸门，把没过校验的内容顶上日报。
+    skipped = len(selected) - len(commentaries)
+    if skipped > 0:
+        logger.warning(
+            "S4 日报：目标 %d 条，实际产出 %d 条，跳过 %d 条（校验未过或 LLM 失败，详见上方日志）",
+            len(selected),
+            len(commentaries),
+            skipped,
+        )
     return commentaries

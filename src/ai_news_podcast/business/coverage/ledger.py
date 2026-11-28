@@ -71,18 +71,52 @@ def save_ledger(path: Path, ledger: dict[str, Any]) -> Path:
     return path
 
 
+def build_index(ledger: dict[str, Any]) -> tuple[set[str], set[str]]:
+    """把账本压成 (event_id 集合, 规范化链接集合)，供批量查询复用。
+
+    ``is_covered`` 原先每次调用都遍历全表、逐条重建 ``CoverageEntry`` 并重算
+    ``canonical_link``；Stage 2 会对**每个 item** 调一次，账本每天 +15 条后
+    一年约 5555 条，实测单日要 37s CPU（80 条时才 0.28s）。批量场景先用本函数
+    建一次索引，再走 ``covered_by_index``。
+    """
+    event_ids: set[str] = set()
+    links: set[str] = set()
+    for raw in ledger.get("entries") or []:
+        if not isinstance(raw, dict):
+            continue
+        entry = CoverageEntry.from_dict(raw)
+        if entry.event_id:
+            event_ids.add(entry.event_id)
+        for link in entry.links:
+            if link:
+                normalized = canonical_link(link)
+                if normalized:
+                    links.add(normalized)
+    return event_ids, links
+
+
+def covered_by_index(
+    index: tuple[set[str], set[str]], *, links: list[str] | None = None, event_id: str = ""
+) -> bool:
+    """用 ``build_index`` 的结果做查询，语义与 ``is_covered`` 完全一致。"""
+    event_ids, covered_links = index
+    if event_id and event_id in event_ids:
+        return True
+    if covered_links:
+        normalized = {canonical_link(u) for u in (links or []) if u}
+        if normalized & covered_links:
+            return True
+    return False
+
+
 def is_covered(
     ledger: dict[str, Any], *, links: list[str] | None = None, event_id: str = ""
 ) -> bool:
-    """事件/链接是否已被覆盖。"""
-    norm = {canonical_link(u) for u in (links or []) if u}
-    for raw in ledger.get("entries") or []:
-        entry = CoverageEntry.from_dict(raw)
-        if event_id and entry.event_id == event_id:
-            return True
-        if norm and norm & {canonical_link(u) for u in entry.links if u}:
-            return True
-    return False
+    """事件/链接是否已被覆盖。
+
+    单次查询用；循环里请改用 ``build_index`` + ``covered_by_index``。
+    """
+    return covered_by_index(build_index(ledger), links=links, event_id=event_id)
 
 
 def _is_same_event(existing: CoverageEntry, entry: CoverageEntry) -> bool:

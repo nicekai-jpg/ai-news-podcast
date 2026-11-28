@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from ai_news_podcast.business.contracts import Event, Item, canonical_link
-from ai_news_podcast.business.coverage.ledger import CoverageEntry, is_covered
+from ai_news_podcast.business.coverage.ledger import CoverageEntry, build_index, covered_by_index
 from ai_news_podcast.business.ocean.config import cfg_get
 from ai_news_podcast.business.ocean.continuity import detect_new_progress
 from ai_news_podcast.business.ocean.labels import LabeledItem
@@ -263,21 +263,26 @@ def _ledger_covers_item(
     item: Item,
     matched_event: Event,
     entries: list[CoverageEntry],
-    ledger: dict[str, Any],
+    index: tuple[set[str], set[str]],
     config: dict[str, Any],
 ) -> bool:
-    link = canonical_link(item.link)
-    links = [link] if link else []
-    if is_covered(ledger, links=links, event_id=matched_event.event_id):
+    """item 所属事件是否已被账本覆盖（跨日去重用）。
+
+    ``index`` 由 ``ledger.build_index`` 一次性建好并复用——原实现对每个 item
+    都重建全表 ``CoverageEntry`` 并重算 ``canonical_link``，账本按 15 条/天增长后
+    单日要 37s CPU。
+
+    链接判断只走 ``index``：下面循环里的 ``link in entry_links`` 与它完全等价，
+    是冗余的重复匹配，已删除。
+    """
+    link = item.normalized_link or canonical_link(item.link)
+    if covered_by_index(index, links=[link] if link else [], event_id=matched_event.event_id):
         return True
     if matched_event.covered_before:
         return True
     title_threshold = float(cfg_get(config, "continuity.covered_title_threshold", 0.85))
     for entry in entries:
         if matched_event.continuity_id and entry.continuity_id == matched_event.continuity_id:
-            return True
-        entry_links = {canonical_link(entry_link) for entry_link in entry.links if entry_link}
-        if link and link in entry_links:
             return True
         if (
             entry.title
@@ -319,6 +324,8 @@ def _cross_day_dedupe(
 ) -> tuple[list[Item], set[str], dict[str, int]]:
     """L4：与历史 events + coverage ledger 比对。"""
     entries = _coverage_entries(ledger)
+    # 索引只建一次，供本批所有 item 复用（见 _ledger_covers_item 的说明）
+    ledger_index = build_index(ledger)
     history_docs = [
         clean_text(f"{event.representative_title} {event.summary}") or event.representative_title
         for event in history
@@ -342,7 +349,7 @@ def _cross_day_dedupe(
             previous_numbers=matched.labels.novelty_numbers,
             config=config,
         )
-        covered = _ledger_covers_item(item, matched, entries, ledger, config)
+        covered = _ledger_covers_item(item, matched, entries, ledger_index, config)
         if covered and not progress.is_new:
             duplicates[item.item_id] = DupInfo(
                 dup_of=matched.event_id,

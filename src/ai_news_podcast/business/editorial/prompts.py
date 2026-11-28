@@ -2,7 +2,7 @@
 
 - S4 日报正文：事实/观点分离、evidence_ids 强制、数字逐字、反方观点、禁用营销词。
 - S5 日报点评：对已生成日报做事实核对与编辑评价。
-- S6 播客文稿：15 分钟 3000–3600 字、3–4 章节、`[CHAPTER]` 标记、双主持林夏/陈默、
+- S6 播客文稿：字数/章节区间由配置决定（见 ``editorial_v3.yaml``）、`[CHAPTER]` 标记、双主持林夏/陈默、
   纯对话体、禁止列表式与 Markdown；事实底稿来自 Stage 2 全文证据。
 - S7 播客点评：对已生成文稿做审读，产出 show notes / 章节导语 / 点评。
 
@@ -216,8 +216,8 @@ def _script_common_rules(config: EditorialConfig) -> str:
    全文严格 {config.min_chapters}–{config.max_chapters} 章（建议 {config.chapters} 章）：
    开场、主体多章、收尾；开场与收尾各一章。
 3. **长度**：口语正文合计 {config.min_chars}–{config.max_chars} 字（不含 `[Host A]`/`[Host B]`/
-   `[CHAPTER]` 标记与章节标题），对应约 {config.target_minutes} 分钟；主角章节每章约 700–900 字，
-   开场/收尾各约 120–180 字。宁可信息密度高一些，也不要凑字。
+   `[CHAPTER]` 标记与章节标题），对应约 {config.target_minutes} 分钟。**总字数是最硬的约束**：
+   按上面的章数把字数摊到各章即可（开场/收尾可短些）。宁可信息密度高一些，也不要凑字。
 4. **事实一致**：事实、数字、版本号、金额、来源只能来自下方「今日点评」的 headline 与 facts；
    禁止引入点评之外的新事实、新数字、新来源。事件标题/摘要只用于理解背景主题，不得从中抽取
    新数字。引用数字时逐字照抄，不改写单位或四舍五入。

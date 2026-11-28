@@ -8,7 +8,7 @@
   config_path=...)`` → 标准 ``[Host A]/[Host B]/[CHAPTER]`` 纯文本文稿；
 - ``quality(script)`` → 字数/章节/主持占比/禁用词/未标记行质量报告。
 
-配置见 ``config/editorial_v3.yaml``（report_top_n=5、15 分钟、3000–3600 字、3–4 章）。
+配置见 ``config/editorial_v3.yaml``（条数/时长/字数/章节都以该文件为准，不要在这里写具体数值）。
 """
 
 from __future__ import annotations
