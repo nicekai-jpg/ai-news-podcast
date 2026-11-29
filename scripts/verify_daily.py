@@ -27,11 +27,22 @@ LEDGER = ROOT / "data" / "coverage" / "ledger.json"
 EPISODES = ROOT / "site" / "episodes"
 
 # 基线（2026-11-29 定）——改这些数字前先想清楚为什么
+#
+# 这些值**绑当前配置**，不是普适常量：
+#   EXPECTED_SHORTLIST  <= config/recommend_v3.yaml  rerank.shortlist_size
+#   EXPECTED_REPORT_MAX <= config/editorial_v3.yaml  report_top_n
+#   DURATION_RANGE      <= config/editorial_v3.yaml  min_chars/max_chars ÷ 实测语速 330 字/分
+#
+# 改了上面任何一个配置，这里必须同步改，否则检查要么失效、要么变成假警报。
+# 下面的 test_thresholds_match_config 会在配置文件变了而常量没改时失败。
 EXPECTED_SHORTLIST = 15
 EXPECTED_LEDGER = 15
 EXPECTED_REPORT_MAX = 8  # LLM 校验不过会跳过，少几条正常
 MIN_S7_CHAPTERS = 4
-DURATION_RANGE = (11.0, 13.0)  # 分钟；实测语速 330 字/分 × 3600~4400 字
+# 分钟；由字数区间 ÷ 实测语速 330 字/分 推导：3600/330=10.9, 4400/330=13.3
+# 取 [10.5, 13.5] 而不是精确值：给模型少写一点/语速略快留余量，
+# 只要落在配置的理论范围内就不报警
+DURATION_RANGE = (10.5, 13.5)
 
 
 def _today_shanghai() -> str:
