@@ -132,9 +132,7 @@ def _position_score(card: FactCard, title: str, subject_freq: Counter) -> float:
     subject_text = str(card.subject.get("name") or "")
 
     # 出现在标题里：最高权重（主语或宾语命中本条目的标题）
-    title_hit = bool(
-        title and (subject_text in title or (object_text and object_text in title))
-    )
+    title_hit = bool(title and (subject_text in title or (object_text and object_text in title)))
     if title_hit:
         score += 10.0
     # 谓词是新闻动作
