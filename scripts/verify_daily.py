@@ -34,6 +34,16 @@ MIN_S7_CHAPTERS = 4
 DURATION_RANGE = (11.0, 13.0)  # 分钟；实测语速 330 字/分 × 3600~4400 字
 
 
+def _today_shanghai() -> str:
+    """今天（Asia/Shanghai）。本机 TZ 不一定是上海，显式换算。
+
+    不用 zoneinfo：容器里可能没有 tzdata；上海无夏令时，固定 +08:00 即可。
+    """
+    from datetime import datetime, timedelta, timezone
+
+    return datetime.now(tz=timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+
+
 def _load(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -88,6 +98,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="每日产出核对")
     parser.add_argument("--date", default=None, help="只核对指定日期")
     parser.add_argument("--days", type=int, default=1, help="核对最近 N 期（默认 1）")
+    parser.add_argument(
+        "--expect-today",
+        action="store_true",
+        help="要求存在「今天（Asia/Shanghai）」那一期数据；缺失即判失败",
+    )
     args = parser.parse_args(argv)
 
     ledger_counts = Counter(e.get("last_covered") for e in _load(LEDGER)["entries"])
@@ -97,6 +112,15 @@ def main(argv: list[str] | None = None) -> int:
         dates = sorted(p.stem.replace("brief_", "") for p in BRIEFS.glob("brief_*.json"))[
             -max(1, args.days) :
         ]
+
+    if args.expect_today:
+        today = _today_shanghai()
+        if today not in dates and not (BRIEFS / f"brief_{today}.json").is_file():
+            print(
+                f"今天（{today}）没有产出 brief_{today}.json —— 流水线可能没跑或失败了。\n"
+                f"最新一期是 {dates[-1] if dates else '无'}；注意不要把「没产出」当成「核对通过」。"
+            )
+            return 1
 
     failed = 0
     print(f"{'日期':12s} {'shortlist':>9s} {'日报':>5s} {'账本':>5s} {'S7章':>5s} {'时长':>7s}")

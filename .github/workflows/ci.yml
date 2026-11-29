@@ -47,6 +47,8 @@ jobs:
         run: uv run pytest tests/ -q
 
       # 产出回归：确认「素材/账本/时长」这些修复没被后续改动弄坏。
-      # 只核对最新一期——历史期数是在旧代码下跑的，必然不符（见脚本注释）。
+      # 只核最新一期——历史期数是在旧代码下跑的，必然不符（见脚本注释）。
+      # --expect-today：要求存在当天数据。否则某天流水线失败、没产出新期时，
+      # 脚本会去核昨天那期，仍然显示通过（已实测）。
       - name: Verify latest episode output
-        run: uv run python scripts/verify_daily.py
+        run: uv run python scripts/verify_daily.py --expect-today
