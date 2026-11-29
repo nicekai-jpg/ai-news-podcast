@@ -256,6 +256,45 @@ class _EditorialOutputs:
     script_events: list[Event] = dataclasses.field(default_factory=list)
 
 
+def _load_pipeline_settings(config_root: Path) -> dict[str, Any]:
+    """读取 pipeline_v3.yaml 的 ``pipeline`` 节（路径类配置）。"""
+    path = config_root / "pipeline_v3.yaml"
+    if not path.is_file():
+        return {}
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return {}
+    section = data.get("pipeline") if isinstance(data, dict) else {}
+    return section if isinstance(section, dict) else {}
+
+
+def _resolve_data_path(data_root: Path, configured: Any, default_rel: str) -> Path:
+    """把配置里的路径解析成绝对路径。
+
+    配置写 ``data/...`` 这类相对路径时，按仓库根（``data_root.parent``）解析，
+    避免在任意 cwd 下跑出不同的目录。未配置则用 ``data_root/<default_rel>``。
+    """
+    text = str(configured or "").strip()
+    if not text:
+        return data_root / default_rel
+    path = Path(text)
+    return path if path.is_absolute() else data_root.parent / path
+
+
+def _resolve_paths(data_root: Path, settings: dict[str, Any]) -> tuple[Path, Path]:
+    """解析 (selection_root, ledger_path)。
+
+    此前 ``pipeline.selection_dir`` / ``pipeline.coverage_ledger`` 写在 yaml 里却没人读，
+    实际用的是硬编码路径。现在读配置，未配置时退回原默认值（行为不变）。
+    """
+    selection_root = _resolve_data_path(data_root, settings.get("selection_dir"), "selection")
+    ledger_path = _resolve_data_path(
+        data_root, settings.get("coverage_ledger"), "coverage/ledger.json"
+    )
+    return selection_root, ledger_path
+
+
 def _load_stage1_settings(config_root: Path) -> dict[str, Any]:
     path = config_root / "pipeline_v3.yaml"
     if not path.is_file():
@@ -707,9 +746,10 @@ def run_v3_pipeline(
     config_root = Path(config_dir)
     raw_dir = data_root / "raw"
     ocean_root = data_root / "ocean"
-    selection_root = data_root / "selection"
+    pipeline_settings = _load_pipeline_settings(config_root)
+    selection_root, ledger_path = _resolve_paths(data_root, pipeline_settings)
     editorial_root = data_root / "editorial"
-    ledger_path = data_root / "coverage" / "ledger.json"
+
     ocean_dir = ocean_root / date_str
 
     # ---- Stage 1 采集入海 ----
