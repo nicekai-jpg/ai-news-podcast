@@ -48,9 +48,19 @@ def _fake_modules(monkeypatch: Any, tmp_path: Path) -> dict[str, Any]:
     )
 
     def fake_build_ocean(
-        raw_path: Any, *, date_str: str, history_dir: Any, ledger_path: Any, config_path: Any
+        raw_path: Any,
+        *,
+        date_str: str,
+        history_dir: Any,
+        ledger_path: Any,
+        config_path: Any,
+        mode: str = "components",
     ) -> Any:
-        calls["ocean"] = {"raw_path": str(raw_path), "history_dir": str(history_dir)}
+        calls["ocean"] = {
+            "raw_path": str(raw_path),
+            "history_dir": str(history_dir),
+            "mode": mode,
+        }
         ocean_dir = Path(history_dir) / date_str
         ocean_dir.mkdir(parents=True, exist_ok=True)
         (ocean_dir / "events.json").write_text(json.dumps([event.to_dict()]), encoding="utf-8")

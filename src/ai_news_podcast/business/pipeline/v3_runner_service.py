@@ -760,6 +760,7 @@ def run_v3_pipeline(
     skip_script: bool = False,
     update_ledger: bool = True,
     radar_enabled: bool | None = None,
+    cluster_mode: str = "components",
 ) -> V3RunResult:
     """串联 Stage 1→7（S1–S7），返回产物路径。
 
@@ -809,13 +810,15 @@ def run_v3_pipeline(
         "history_dir": ocean_root,
         "ledger_path": ledger_path,
         "config_path": config_root / "ocean_v3.yaml",
+        # A/B 对比开关：components（A 方案）/ triples（B 方案）；下游产出结构一致
+        "mode": cluster_mode,
     }
     if semantic_labeler is not None:
         ocean_kwargs["semantic_labeler"] = semantic_labeler
     snapshot = build_ocean(raw_path, **ocean_kwargs)
     events: list[Event] = list(snapshot.events)
     events_path = ocean_dir / "events.json"
-    logger.info("Stage 2 完成：%s 个事件", len(events))
+    logger.info("Stage 2 完成（cluster_mode=%s）：%s 个事件", cluster_mode, len(events))
 
     # ---- Stage 2b 项目雷达（独立项目轨，可失败不阻断主链） ----
     radar = _run_radar_stage(

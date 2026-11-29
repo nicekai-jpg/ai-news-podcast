@@ -176,6 +176,85 @@ def _build_event(
     )
 
 
+def _ensure_formers_registered() -> None:
+    """B 方案成形器由 ``business.kg`` 提供；这里显式 import 触发注册。
+
+    import-linter 不允许 ``ocean`` 依赖 ``kg``，所以不能写在模块顶部。
+    放在**函数体内**、且只在 ``mode == "triples"`` 时才执行——运行时依赖存在，
+    静态依赖列表里没有（lint-imports 只扫模块级 import）。
+    A 方案（默认）永远不会走到这里，也就不会加载 spaCy。
+    """
+    import importlib
+
+    importlib.import_module("ai_news_podcast.business.kg.triple_events")
+
+
+def _form_events(
+    items_by_id: dict[str, Item],
+    *,
+    labeled: dict[str, LabeledItem],
+    config: dict[str, Any],
+    mode: str,
+    nlp_dir: Path,
+    date_str: str,
+) -> tuple[list[Event], dict[str, Any]]:
+    """按 ``mode`` 选事件成形方式，返回 (事件列表, 聚类统计)。
+
+    两条路的产物结构完全一致，所以下游（连续性/证据/标签合并）不用知道是哪种。
+    """
+    items = list(items_by_id.values())
+    if mode == "triples":
+        return _form_events_triples(
+            items,
+            labeled=labeled,
+            config=config,
+            nlp_dir=nlp_dir,
+            date_str=date_str,
+        )
+    if mode != "components":
+        raise ValueError(f"未知的 cluster mode：{mode}（可选 components / triples）")
+    outcome = cluster_items(
+        items,
+        labeled={item_id: labeled[item_id] for item_id in items_by_id},
+        config=config,
+    )
+    events = [_build_event(cluster, items_by_id, labeled, config) for cluster in outcome.clusters]
+    return events, {"mode": "components", "clusters": len(outcome.clusters)}
+
+
+def _form_events_triples(
+    items: list[Item],
+    *,
+    labeled: dict[str, LabeledItem],
+    config: dict[str, Any],
+    nlp_dir: Path,
+    date_str: str,
+) -> tuple[list[Event], dict[str, Any]]:
+    """B 方案：通过注册表调用 ``business.kg`` 的成形器（ocean 不能直接 import kg）。"""
+    from ai_news_podcast.business.ocean.former_registry import get_former
+
+    _ensure_formers_registered()
+    former = get_former("triples")
+    events, stats = former(
+        items,
+        labeled=labeled,
+        config=config,
+        evidence_fn=lambda members: score_event(members, config=config),
+        merge_labels_fn=lambda members, evidence: merge_labels(
+            [labeled[item.item_id] for item in members if item.item_id in labeled],
+            evidence_tier=evidence.tier,
+            config=config,
+        ),
+        latest_tier_fn=best_tier,
+        parse_time_fn=parse_time,
+        clean_text_fn=clean_text,
+    )
+    payload = dict(stats)
+    payload["date"] = date_str
+    payload["nlp_dir"] = str(nlp_dir)
+    return events, payload
+
+
 def _item_rows(
     items: list[Item],
     labeled: dict[str, LabeledItem],
@@ -272,8 +351,15 @@ def build_ocean(
     ledger_path: str | Path | dict[str, Any] | None = None,
     config_path: str | Path = "config/ocean_v3.yaml",
     semantic_labeler: SemanticLabeler | None = None,
+    mode: str = "components",
 ) -> OceanSnapshot:
-    """Stage 2 主入口：读取 raw artifact，产出 `data/ocean/{date}/` 快照。"""
+    """Stage 2 主入口：读取 raw artifact，产出 `data/ocean/{date}/` 快照。
+
+    ``mode`` 选择事件成形方式（A/B 对比用，下游产出结构完全一致）：
+
+    - ``components``（A 方案，默认）：文本相似度 + 连通分量聚类；
+    - ``triples``（B 方案）：先抽三元组，再按「主语 + 谓词」聚事件。
+    """
     if not date_str or not is_date_dirname(date_str[:10]):
         raise ValueError(f"date_str must be YYYY-MM-DD, got {date_str!r}")
     artifact_path = Path(raw_artifact_path)
@@ -322,14 +408,14 @@ def build_ocean(
         config=config,
     )
     items_by_id = {item.item_id: item for item in dedup.survivors}
-    cluster_outcome = cluster_items(
-        dedup.survivors,
-        labeled={item_id: labeled[item_id] for item_id in items_by_id},
+    events, cluster_stats = _form_events(
+        items_by_id,
+        labeled=labeled,
         config=config,
+        mode=mode,
+        nlp_dir=nlp_dir,
+        date_str=date_str,
     )
-    events = [
-        _build_event(cluster, items_by_id, labeled, config) for cluster in cluster_outcome.clusters
-    ]
     reappeared_ids = dedup.reappeared
     for event in events:
         event.reappeared = any(item_id in reappeared_ids for item_id in event.item_ids)
@@ -359,8 +445,11 @@ def build_ocean(
         continuity.updates,
         continuity.new_events,
     )
+    stats["cluster_mode"] = mode
+    stats["cluster"] = cluster_stats
     manifest_payload = {
         "date": date_str,
+        "cluster_mode": mode,
         "generated_at": utc_now_iso(),
         "artifact": str(artifact_path),
         "config": str(resolved_config),

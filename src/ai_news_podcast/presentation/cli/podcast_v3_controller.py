@@ -84,6 +84,12 @@ class V3PipelineCommand(AsyncCommand):
             "--with-audio", action="store_true", help="Stage 6：合成音频（需 CosyVoice 环境）"
         )
         parser.add_argument("--publish", action="store_true", help="Stage 7：发布站点（隐含音频）")
+        parser.add_argument(
+            "--cluster-mode",
+            default="components",
+            choices=("components", "triples"),
+            help="Stage 2 事件成形方式：components=A 方案（默认），triples=B 方案（A/B 对比用）",
+        )
 
     async def _stage_audio_publish(
         self,
@@ -175,6 +181,7 @@ class V3PipelineCommand(AsyncCommand):
                 stage_options=stage_options,
                 skip_script=args.skip_script,
                 update_ledger=not args.no_ledger,
+                cluster_mode=args.cluster_mode,
             )
         except Exception:
             log.exception("新流水线执行失败")

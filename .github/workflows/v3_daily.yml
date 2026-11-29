@@ -4,6 +4,14 @@ name: Daily Podcast v3
 # - 默认只跑完、上传产物，不部署 gh-pages、不提交 main；
 # - 勾选 deploy 才部署并提交（与旧 daily.yml 串行，共享 podcast-pipeline 并发组）。
 # 旧 daily.yml 保持不变，可随时回滚。
+#
+# Stage 2 A/B 对比（方案 A=文本相似度聚类，方案 B=三元组聚类）：
+#   同一个日期跑两次，两次都设 skip_script=true（跑完 S7 就停，不合成音频、不发布）：
+#     run 1: cluster_mode=components   ← A 方案
+#     run 2: cluster_mode=triples      ← B 方案
+#   两个 run 在 Actions 页面上分别下载 v3-output-{date} artifact 对比。
+#   产物结构完全一致：data/ocean/{date}/events.json、data/selection/{date}/shortlist.json、
+#   data/editorial/{date}/*；B 方案的聚类统计在 data/ocean/{date}/manifest.json 的 stats.cluster。
 on:
   schedule:
     - cron: "30 17 * * *"   # 17:30 UTC ≈ 北京 01:30；GitHub 调度通常延迟 0–3h
@@ -23,6 +31,14 @@ on:
         required: false
         type: string
         default: "24"
+      cluster_mode:
+        description: "Stage 2 事件成形方式（A/B 对比用）：components=A 方案，triples=B 方案"
+        required: false
+        type: choice
+        options:
+          - components
+          - triples
+        default: components
       skip_script:
         description: "只跑到点评，不生成文稿/音频"
         required: false
@@ -135,6 +151,9 @@ jobs:
           if [ "$FULLTEXT" = "false" ]; then
             EXTRA="$EXTRA --no-fulltext"
           fi
+          CLUSTER_MODE="${{ github.event.inputs.cluster_mode }}"
+          if [ -z "$CLUSTER_MODE" ]; then CLUSTER_MODE="components"; fi   # 定时任务固定 A 方案
+          EXTRA="$EXTRA --cluster-mode $CLUSTER_MODE"
           uv run python -m ai_news_podcast.presentation.cli.podcast_v3_controller \
             --date "$EPISODE" \
             --rsshub-base http://127.0.0.1:1200 \
