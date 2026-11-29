@@ -28,6 +28,9 @@ RECO_GOLD = [
     # 2026-11-28 扩标：补齐 17 天里 shortlist 上未判过的 112 个槽位，
     # 已判槽位 141 -> 253，接近项目「≥20 天」的门槛口径
     ROOT / "data/eval/recommend/gold_shortlist_extra_llm.jsonl",
+    # 2026-11-28 统一口径重标（同一 prompt，覆盖全部 shortlist 槽位）。
+    # 优先于上面几个文件——它们口径不一，混用会让 P 失真 0.11（0.65 -> 0.54）。
+    ROOT / "data/eval/recommend/gold_shortlist_unified_llm.jsonl",
 ]
 LABEL_GOLD = ROOT / "data/eval/label_gold_llm.jsonl"
 
