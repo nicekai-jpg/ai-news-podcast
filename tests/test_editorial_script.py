@@ -352,3 +352,67 @@ class TestRadarSection:
         build_script([make_entry()], [make_event()], EVIDENCE, llm, radar_text=self.RADAR)
 
         assert len(llm.prompts) == 1  # 星数来自雷达素材，不应触发重写
+
+
+# 章节约束是 1 <= min_chapters <= chapters <= max_chapters，这里给一组自洽值
+_VALID_CFG = {"report_top_n": 8, "chapters": 5, "min_chapters": 4, "max_chapters": 6}
+
+
+class TestScriptMaterialSelection:
+    """S6 素材条数：必须跟随 shortlist，不能被 report_top_n 截断。
+
+    2026-11-27 的实际故障：shortlist 有 15 条，`max(report_top_n=8, chapters+1=6)` = 8，
+    只喂 8 条给模型，第 9~15 名既没进日报也没进文稿。
+    """
+
+    @staticmethod
+    def _events(count: int) -> list[Event]:
+        return [
+            Event(event_id=f"e{i}", representative_title=f"标题{i}", item_ids=[f"i{i}"])
+            for i in range(count)
+        ]
+
+    @staticmethod
+    def _shortlist(count: int) -> list[ShortlistEntry]:
+        return [
+            ShortlistEntry(rank=i + 1, event_id=f"e{i}", score=5.0 - i * 0.1) for i in range(count)
+        ]
+
+    def test_uses_whole_shortlist_by_default(self) -> None:
+        """script_material_n=0 时应取全部 15 条，而不是 report_top_n 的 8 条。"""
+        from ai_news_podcast.business.editorial.config import config_from_mapping
+        from ai_news_podcast.business.editorial.prompts import select_script_material
+
+        config = config_from_mapping(_VALID_CFG)
+        picked = select_script_material(self._shortlist(15), self._events(15), config)
+
+        assert len(picked) == 15, "素材被 report_top_n 截断了（2026-11-27 的回归）"
+
+    def test_respects_explicit_limit(self) -> None:
+        from ai_news_podcast.business.editorial.config import config_from_mapping
+        from ai_news_podcast.business.editorial.prompts import select_script_material
+
+        config = config_from_mapping({**_VALID_CFG, "script_material_n": 5})
+        picked = select_script_material(self._shortlist(15), self._events(15), config)
+
+        assert len(picked) == 5
+
+    def test_prompt_and_factcheck_use_same_material(self) -> None:
+        """文稿 prompt 与 S7 核对底稿必须同源，否则数字核对会误报。"""
+        from ai_news_podcast.business.editorial.config import config_from_mapping
+        from ai_news_podcast.business.editorial.prompts import (
+            build_script_prompt,
+            select_script_material,
+        )
+        from ai_news_podcast.business.editorial.script import script_evidence_text
+
+        config = config_from_mapping({**_VALID_CFG, "script_material_n": 0})
+        shortlist, events = self._shortlist(15), self._events(15)
+        picked = select_script_material(shortlist, events, config)
+
+        prompt = build_script_prompt(shortlist, events, None, config=config)
+        evidence = script_evidence_text(shortlist, events, None, config)
+
+        for event in picked:
+            assert event.representative_title in prompt
+            assert event.representative_title in evidence

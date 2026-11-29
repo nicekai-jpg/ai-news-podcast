@@ -6,7 +6,7 @@ import json
 import sys
 import types
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 
 from ai_news_podcast.business.contracts import (
     Commentary,
@@ -224,3 +224,78 @@ class TestRadarStage:
             )
             is None
         )
+
+
+class TestStage1Options:
+    """Stage 1 采集参数必须读 config/pipeline_v3.yaml，而不是写死在签名里。
+
+    2026-11-28 修之前：window_hours/max_workers/fetch_fulltext 只认 argparse 默认值，
+    yaml 改了完全不生效（只有 GHA 传 --max-workers 才掩盖了问题）。
+    """
+
+    SETTINGS: ClassVar[dict] = {
+        "window_hours": 48,
+        "max_workers": 16,
+        "fetch_fulltext": False,
+        "request_interval": 0.25,
+        "retries": 5,
+        "http_timeout": 30,
+        "rsshub_workers": 2,
+        "rsshub_timeout": 60,
+    }
+
+    def test_reads_config_when_no_override(self) -> None:
+        from ai_news_podcast.business.pipeline.v3_runner_service import _stage1_options
+
+        opts = _stage1_options(self.SETTINGS)
+
+        assert opts["window_hours"] == 48
+        assert opts["max_workers"] == 16
+        assert opts["fetch_fulltext"] is False
+        assert opts["retries"] == 5
+        assert opts["timeout"] == 30.0
+
+    def test_explicit_args_override_config(self) -> None:
+        from ai_news_podcast.business.pipeline.v3_runner_service import _stage1_options
+
+        opts = _stage1_options(self.SETTINGS, max_workers=24, fetch_fulltext=True)
+
+        assert opts["max_workers"] == 24
+        assert opts["fetch_fulltext"] is True
+        assert opts["window_hours"] == 48  # 未覆盖的仍读配置
+
+    def test_falls_back_when_config_missing(self) -> None:
+        from ai_news_podcast.business.pipeline.v3_runner_service import _stage1_options
+
+        opts = _stage1_options({})
+
+        assert opts["window_hours"] == 72
+        assert opts["max_workers"] == 8
+        assert opts["fetch_fulltext"] is True
+
+
+class TestResolvePaths:
+    """pipeline.selection_dir / coverage_ledger 此前写在 yaml 里却没人读。"""
+
+    def test_uses_configured_paths(self) -> None:
+        from pathlib import Path
+
+        from ai_news_podcast.business.pipeline.v3_runner_service import _resolve_paths
+
+        selection, ledger = _resolve_paths(
+            Path("data"),
+            {"selection_dir": "data/sel", "coverage_ledger": "data/cov/led.json"},
+        )
+
+        assert selection.name == "sel"
+        assert ledger.name == "led.json"
+
+    def test_defaults_when_unconfigured(self) -> None:
+        from pathlib import Path
+
+        from ai_news_podcast.business.pipeline.v3_runner_service import _resolve_paths
+
+        selection, ledger = _resolve_paths(Path("data"), {})
+
+        assert selection == Path("data/selection")
+        assert ledger == Path("data/coverage/ledger.json")

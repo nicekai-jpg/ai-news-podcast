@@ -5,6 +5,8 @@ from __future__ import annotations
 from typing import Any
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from ai_news_podcast.business.pipeline.llm_client_service import call_llm
 
 
@@ -155,3 +157,40 @@ def test_sdk_exception_falls_back_to_none(monkeypatch) -> None:
     ):
         result = call_llm("prompt", {"api_key_env": "FAKE_KEY", "model": "test"})
     assert result is None
+
+
+class TestShortOutputValidation:
+    """短输出不能被误判成空响应。
+
+    2026-11-28 实测：MiniMax 正常返回 content='值得'（2 字符），但
+    `_validate_llm_text` 一律要求 >=10 字符，判成空响应并重试 3 次后降级。
+    stage3 的 judge 类调用因此必然走降级路径。
+    """
+
+    def test_default_threshold_rejects_long_form(self) -> None:
+        from ai_news_podcast.business.pipeline.llm_backends.openai_adapter_service import (
+            EmptyResponseError,
+            _validate_llm_text,
+        )
+
+        with pytest.raises(EmptyResponseError):
+            _validate_llm_text("短")
+
+        _validate_llm_text("这是一段足够长的正常返回文本内容")  # 不抛
+
+    def test_configurable_threshold_accepts_short_verdict(self) -> None:
+        from ai_news_podcast.business.pipeline.llm_backends.openai_adapter_service import (
+            _validate_llm_text,
+        )
+
+        _validate_llm_text("值得", min_chars=2)  # 不抛
+
+    def test_empty_always_rejected(self) -> None:
+        from ai_news_podcast.business.pipeline.llm_backends.openai_adapter_service import (
+            EmptyResponseError,
+            _validate_llm_text,
+        )
+
+        for bad in ("", None):
+            with pytest.raises(EmptyResponseError):
+                _validate_llm_text(bad or "", min_chars=1)

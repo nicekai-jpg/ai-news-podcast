@@ -223,3 +223,54 @@ def test_review_quality_flags_chapter_mismatch() -> None:
 
     ok = review_quality(review, kind="podcast")
     assert "chapter_alignment" not in ok["checks"]
+
+
+class TestFallbackReview:
+    """S7 失败时的降级产物必须有章节骨架。
+
+    2026-11-28 第一次修时只让骨架生成出来，但判别器仍要求每章有 intro，
+    评分和空产物一模一样（0.333），等于没修。
+    """
+
+    SCRIPT = "[CHAPTER] 开场\n[Host A] 大家好\n\n[CHAPTER] 主线\n[Host B] 讲一下\n\n[CHAPTER] 收尾\n[Host A] 再见\n"
+
+    def test_llm_failure_keeps_chapter_skeleton(self) -> None:
+        from ai_news_podcast.business.editorial.review import build_podcast_review
+
+        def boom(_prompt: str) -> str:
+            raise RuntimeError("LLM down")
+
+        review = build_podcast_review(self.SCRIPT, [], [], boom)
+
+        assert [c["title"] for c in review.chapters] == ["开场", "主线", "收尾"]
+        assert any("失败" in note for note in review.fact_check_notes)
+
+    def test_degraded_review_scores_better_than_empty(self) -> None:
+        """降级产物不能被判别器判成「和空产物一样差」，否则降级没有意义。"""
+        from ai_news_podcast.business.contracts import PodcastReview
+        from ai_news_podcast.business.editorial.review import build_podcast_review
+        from ai_news_podcast.business.editorial.review_quality import review_quality
+
+        def boom(_prompt: str) -> str:
+            raise RuntimeError("LLM down")
+
+        degraded = build_podcast_review(self.SCRIPT, [], [], boom)
+        titles = [c["title"] for c in degraded.chapters]
+        degraded_q = review_quality(degraded.to_dict(), kind="podcast", script_chapters=titles)
+        empty_q = review_quality(PodcastReview().to_dict(), kind="podcast")
+
+        assert degraded_q["checks"]["chapters"] is True
+        assert degraded_q["structure_score"] > empty_q["structure_score"]
+
+    def test_genuinely_missing_intro_still_fails(self) -> None:
+        """没降级但真的缺 intro，判别器仍须判失败——不能因为这条修复放松标准。"""
+        from ai_news_podcast.business.contracts import PodcastReview
+        from ai_news_podcast.business.editorial.review_quality import review_quality
+
+        review = PodcastReview(
+            overall="x" * 60,
+            items=[{"comment": "c"}],
+            chapters=[{"title": f"章{i}", "intro": "", "highlights": []} for i in range(3)],
+        )
+
+        assert review_quality(review.to_dict(), kind="podcast")["checks"]["chapters"] is False
