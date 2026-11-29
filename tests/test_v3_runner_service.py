@@ -334,3 +334,52 @@ class TestBroadcastEventIds:
         ids = _broadcast_event_ids([], self._rows(8))
 
         assert len(ids) == 8
+
+
+class TestBriefMetadataRawCount:
+    """metadata.total_raw 必须是真实采集条目数，不是「事件来源数之和」。
+
+    2026-11-29 修之前：11-28 报 525，真实 items 598，于是去重率算成 2%
+    （真实 16.2%），差 8 倍。
+    """
+
+    def test_total_raw_counts_items_not_source_sum(self, tmp_path) -> None:
+        from ai_news_podcast.business.contracts import Event, ShortlistEntry
+        from ai_news_podcast.business.pipeline.v3_runner_service import build_brief_compat
+
+        # 3 个事件，共 4 个成员条目；每个事件 source_count 都被标成 5（模拟虚高）
+        events = [
+            Event(
+                event_id="e1",
+                representative_title="t1",
+                item_ids=["i1", "i2"],
+                source_count=5,
+                summary="s",
+            ),
+            Event(event_id="e2", representative_title="t2", item_ids=["i3"], source_count=5),
+            Event(event_id="e3", representative_title="t3", item_ids=["i4"], source_count=5),
+        ]
+        ocean = tmp_path / "ocean"
+        ocean.mkdir()
+        (ocean / "items.json").write_text(
+            json.dumps(
+                [
+                    {"item_id": f"i{n}", "title": f"i{n}", "link": f"https://x/{n}"}
+                    for n in range(1, 5)
+                ]
+            ),
+            encoding="utf-8",
+        )
+        shortlist = [ShortlistEntry(rank=1, event_id="e1", score=5.0)]
+
+        brief = build_brief_compat(
+            date_str="2026-11-29",
+            events=events,
+            shortlist=shortlist,
+            ocean_dir=ocean,
+        )
+
+        assert brief["metadata"]["total_raw"] == 4, "应为真实条目数 4，而不是 source_count 之和 15"
+        # total_deduped 是「进入事件的条目数」，与事件数 3 区分开
+        assert brief["metadata"]["total_deduped"] == 4
+        assert brief["metadata"]["total_clusters"] == 3

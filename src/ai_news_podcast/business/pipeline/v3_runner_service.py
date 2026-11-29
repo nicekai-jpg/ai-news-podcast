@@ -633,7 +633,8 @@ def build_brief_compat(
     旧 `podcast-publish` 依赖 `data/briefs/brief_{date}.json` 的 thesis/stories/metadata/radar；
     这里只做兼容转换，不改 publish 逻辑，保证新链可以直接复用 Stage 8/9。
     """
-    items_by_id = {str(row.get("item_id")): row for row in load_ocean_items(ocean_dir)}
+    item_rows = load_ocean_items(ocean_dir)
+    items_by_id = {str(row.get("item_id")): row for row in item_rows}
     event_by_id = {str(event.event_id): event for event in events}
     stories: list[dict[str, Any]] = []
     for index, entry in enumerate(shortlist):
@@ -682,13 +683,26 @@ def build_brief_compat(
                 "items": member_items,
             }
         )
+    # total_raw 必须是**真实采集条目数**（items.json 的行数），不是「事件来源数之和」。
+    # 2026-11-29 修之前用 sum(event.source_count)：11-28 报 525，而真实 items 是 598，
+    # 于是「去重率」算出来 2%，真实是 16.2%——差 8 倍，任何按这两个字段
+    # 评估去重效果的人都会被误导。
+    # 用**原始行数**而不是 items_by_id 的长度：后者按 item_id 去重过，
+    # 会把「采集到的总条数」报小（11-28 实测 598 行 / 571 个唯一 id）。
+    raw_count = len(item_rows) if item_rows else sum(max(1, event.source_count) for event in events)
     return {
         "thesis": stories[0]["representative_title"] if stories else "",
         "stories": stories,
         "metadata": {
             "generated_at": utc_now_iso(),
-            "total_raw": sum(max(1, event.source_count) for event in events),
-            "total_deduped": len(events),
+            "total_raw": raw_count,
+            # 语义与旧链（processor_service）对齐：
+            #   total_raw      = 采集条目总数（items.json 行数）
+            #   total_deduped  = 去重后进入事件的条目数（被跨日覆盖/标题近似/语义重复的已剔除）
+            #   total_clusters = 事件（簇）数
+            # 之前 total_deduped 直接填 len(events)，与 total_clusters 完全相同，
+            # 让人误以为去重和聚类是同一件事、看不出中间环节丢了多少。
+            "total_deduped": sum(len(event.item_ids) for event in events) or len(events),
             "total_clusters": len(events),
             "pipeline": "v3",
             "shortlist": len(shortlist),
