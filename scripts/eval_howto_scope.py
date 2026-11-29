@@ -14,6 +14,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gold_lock  # noqa: E402
+
+gold_lock.guard()  # 金标指纹校验：判据变了就拒绝运行，见 scripts/gold_lock.py
+
 from ai_news_podcast.business.recommend.base import reference_time_for_day  # noqa: E402
 
 GOLD_FILES = (
