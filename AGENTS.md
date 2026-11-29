@@ -311,6 +311,9 @@ Stage CLIs (console scripts in pyproject):
   **L1 采集达成；L4 推荐 2026-11-26 修正口径——真瓶颈是槽位不够，shortlist 已 8→15**
 - `docs/editorial_quality.md` — S4–S7 成品质量的检查项与已修缺陷（改日报/文稿/点评前先看）；
   改 `presentation/site_builder/static/` 必须按其中 §7 做浏览器验证，pytest 覆盖不到前端
+- `docs/entity_labeling_quality.md` — **S2 实体标注的已确认问题清单**（实体全文兜底抽取误标、
+  出现次数在抽取时丢失、事件级合并取并集）。改 `ocean/labels.py` 前先看；末节列了
+  已确认**不是**问题的项（confidence 双字段、taxonomy vs actions 两套值域等），别重复排查
 - `docs/recommend_evaluation.md` — 推荐评测口径；**P@k 会随 k 变化、不能跨档位比较**，六条调参路已证否；末节「2026-11-26 增补」记了三条规则护栏（不精确≠该改）、标注传导不到排序的三关卡、以及改链路前必看的两处陷阱；
   最新基线见末节「2026-11-29 统一标注口径」——**P@15 = 0.54，唯一可信数字**
 
