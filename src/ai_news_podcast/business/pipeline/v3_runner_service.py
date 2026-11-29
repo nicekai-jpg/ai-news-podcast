@@ -176,6 +176,20 @@ def make_llm_judge(llm_call: LLMCall) -> LLMJudge:
     return judge
 
 
+def _broadcast_event_ids(script_events: list[Event], report_rows: list[Commentary]) -> list[str]:
+    """账本该记哪些事件：以「真的播报过」为准，而不是「日报点评过」。
+
+    日报只写前 report_top_n(=8) 条，播客覆盖 script_material_n(0=整份 shortlist=15)。
+    若只拿日报行去记账，第 9~15 名既不在账本里、次日也不会被跨日去重挡住，
+    会重新来抢名额（2026-11-27 实际发生：账本只记 7 条）。
+
+    ``--skip-script`` 时没有文稿，退回日报行。
+    """
+    if script_events:
+        return [str(event.event_id) for event in script_events]
+    return [str(row.event_id) for row in report_rows]
+
+
 def _append_coverage(
     *,
     ledger_path: Path,
@@ -873,14 +887,7 @@ def run_v3_pipeline(
     logger.info("S4–S7 兼容 brief：%s", brief_path)
 
     if update_ledger:
-        # 账本记的是「真的播报过」的事件。日报只写前 report_top_n 条，播客则覆盖
-        # script_material_n（0=整份 shortlist）；若只拿日报行去记账，第 9~15 名
-        # 既不在账本里、次日也不会被跨日去重挡住，会重新来抢名额。
-        broadcast_ids = (
-            [str(event.event_id) for event in editorial.script_events]
-            if editorial.script_events
-            else [str(row.event_id) for row in report_rows]
-        )
+        broadcast_ids = _broadcast_event_ids(editorial.script_events, report_rows)
         _append_coverage(
             ledger_path=ledger_path,
             date_str=date_str,

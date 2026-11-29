@@ -140,3 +140,59 @@ class TestPruneEpisodes:
 
         assert (tmp_path / "2024-03-01.txt").exists()
         assert (tmp_path / "weird-id.txt").exists()
+
+
+class TestParseEpisodeDay:
+    """--date 归一化：daily 和 publish 必须得到同一个 ep_id。
+
+    2026-11-28 修之前：daily 用 replace(tzinfo=UTC)、publish 用 Asia/Shanghai，
+    同一个带时间的入参（2026-11-27T23:30）会算出两个不同的日期。
+    """
+
+    def test_plain_date(self) -> None:
+        from ai_news_podcast.presentation.cli.episode_utils_controller import (
+            episode_id,
+            parse_episode_day,
+        )
+
+        assert episode_id(parse_episode_day("2026-11-27")) == "2026-11-27"
+
+    def test_naive_datetime_keeps_date(self) -> None:
+        from ai_news_podcast.presentation.cli.episode_utils_controller import (
+            episode_id,
+            parse_episode_day,
+        )
+
+        # 不带时区时按「本来就是上海时间」处理，日期不变
+        assert episode_id(parse_episode_day("2026-11-27T23:30")) == "2026-11-27"
+
+    def test_utc_evening_rolls_to_next_day_in_shanghai(self) -> None:
+        from ai_news_podcast.presentation.cli.episode_utils_controller import (
+            episode_id,
+            parse_episode_day,
+        )
+
+        # 23:30 UTC = 次日 07:30 北京
+        assert episode_id(parse_episode_day("2026-11-27T23:30+00:00")) == "2026-11-28"
+
+    def test_result_is_shanghai_midnight(self) -> None:
+        from datetime import timedelta
+
+        from ai_news_podcast.presentation.cli.episode_utils_controller import parse_episode_day
+
+        day = parse_episode_day("2026-11-27")
+        # 比较 utcoffset 而不是 tzinfo 对象：ZoneInfo("Asia/Shanghai") 与
+        # timezone(timedelta(hours=8)) 语义相同但不 == （第一次写测试时踩到）
+        assert day.utcoffset() == timedelta(hours=8)
+        assert (day.hour, day.minute, day.second) == (0, 0, 0)
+
+    def test_none_returns_today_shanghai(self) -> None:
+        from datetime import datetime, timedelta, timezone
+
+        from ai_news_podcast.presentation.cli.episode_utils_controller import (
+            episode_id,
+            parse_episode_day,
+        )
+
+        today = datetime.now(tz=timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+        assert episode_id(parse_episode_day(None)) == today

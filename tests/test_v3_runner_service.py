@@ -299,3 +299,38 @@ class TestResolvePaths:
 
         assert selection == Path("data/selection")
         assert ledger == Path("data/coverage/ledger.json")
+
+
+class TestBroadcastEventIds:
+    """账本记「播报过」的事件，不是「日报点评过」的。
+
+    2026-11-27 实际故障：日报只有 7 条、播客讲 15 条，但账本只记了 7 条，
+    第 8~15 名次日不会被跨日去重挡住，会重新来抢名额。
+    """
+
+    @staticmethod
+    def _events(n: int) -> list:
+        from ai_news_podcast.business.contracts import Event
+
+        return [Event(event_id=f"e{i}", representative_title=f"t{i}") for i in range(n)]
+
+    @staticmethod
+    def _rows(n: int) -> list:
+        from ai_news_podcast.business.contracts import Commentary
+
+        return [Commentary(event_id=f"e{i}", headline=f"h{i}") for i in range(n)]
+
+    def test_prefers_script_events_over_report_rows(self) -> None:
+        from ai_news_podcast.business.pipeline.v3_runner_service import _broadcast_event_ids
+
+        ids = _broadcast_event_ids(self._events(15), self._rows(7))
+
+        assert len(ids) == 15, "账本只记了日报行（2026-11-27 的回归）"
+
+    def test_falls_back_to_report_rows_without_script(self) -> None:
+        """--skip-script 时没有文稿，退回日报行。"""
+        from ai_news_podcast.business.pipeline.v3_runner_service import _broadcast_event_ids
+
+        ids = _broadcast_event_ids([], self._rows(8))
+
+        assert len(ids) == 8

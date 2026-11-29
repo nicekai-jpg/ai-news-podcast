@@ -281,3 +281,48 @@ def test_engine_sample_rate_falls_back_to_config(tmp_path: Path) -> None:
     cfg = load_cosyvoice_config({"tts": {"cosyvoice": {}}}, project_root=tmp_path)
     engine = CosyVoice2Engine(cfg)
     assert engine.sample_rate == 24000
+
+
+class TestCleanTranscriptKeepsChapters:
+    """TTS 覆写文稿时必须保留 [CHAPTER]。
+
+    `_write_clean_transcript` 会写到 site/episodes/{date}.txt 本身（本地 --with-audio 时），
+    2026-11-28 修之前只写 Host 行，章节行全丢，章节导航退化成转场词启发式。
+    """
+
+    def test_chapter_markers_preserved(self, tmp_path) -> None:
+        from ai_news_podcast.business.pipeline.tts_backends.cosyvoice2_service import (
+            _write_clean_transcript,
+        )
+        from ai_news_podcast.business.pipeline.tts_types_service import DialogueChunk
+
+        chunks = [
+            DialogueChunk(host="A", text="开场白", chapter="开场"),
+            DialogueChunk(host="B", text="接一句", chapter="开场"),
+            DialogueChunk(host="A", text="第二章内容", chapter="蛋白质设计"),
+            DialogueChunk(host="B", text="没有章节", chapter=None),
+        ]
+        target = tmp_path / "2026-11-27.txt"
+
+        _write_clean_transcript(chunks=chunks, transcript_path=target)
+
+        text = target.read_text(encoding="utf-8")
+        assert text.count("[CHAPTER]") == 2
+        assert "[CHAPTER] 开场" in text
+        assert "[CHAPTER] 蛋白质设计" in text
+
+    def test_same_chapter_not_repeated(self, tmp_path) -> None:
+        from ai_news_podcast.business.pipeline.tts_backends.cosyvoice2_service import (
+            _write_clean_transcript,
+        )
+        from ai_news_podcast.business.pipeline.tts_types_service import DialogueChunk
+
+        chunks = [
+            DialogueChunk(host="A", text="一", chapter="开场"),
+            DialogueChunk(host="B", text="二", chapter="开场"),
+        ]
+        target = tmp_path / "x.txt"
+
+        _write_clean_transcript(chunks=chunks, transcript_path=target)
+
+        assert target.read_text(encoding="utf-8").count("[CHAPTER] 开场") == 1
