@@ -307,3 +307,38 @@ class TestHasNewProgress:
         from ai_news_podcast.business.recommend.recall import _has_new_progress
 
         assert _has_new_progress(self._event(sequence=1, reappeared=True)) is True
+
+
+class TestContinuityChannel:
+    """连续性召回通道必须真的筛掉东西。
+
+    2026-11-29 逐行读代码发现：原实现里有 `or event.continuity_id`，
+    但 assign_continuity 给**每个**事件都分配 continuity_id（新事件新 id，
+    老事件继承历史 id），所以该通道恒为真。实测 11-25 全部 539 条命中 100%，
+    等于没有筛选作用。
+    """
+
+    @staticmethod
+    def _event(**kw):
+        from ai_news_podcast.business.contracts import Event, Labels
+
+        base: dict = {"event_id": "e1", "representative_title": "t", "labels": Labels()}
+        base.update(kw)
+        return Event(**base)
+
+    def test_continuity_id_alone_is_not_progress(self) -> None:
+        """有 continuity_id 但没有新东西 -> 不算连续性命中。"""
+        from ai_news_podcast.business.recommend.recall import _hits_continuity
+
+        assert _hits_continuity(self._event(continuity_id="c_abc")) is False
+
+    def test_real_new_progress_hits(self) -> None:
+        from ai_news_podcast.business.recommend.recall import _hits_continuity
+
+        assert _hits_continuity(self._event(is_update=True)) is True
+        assert _hits_continuity(self._event(reappeared=True)) is True
+
+    def test_inherited_sequence_alone_does_not_hit(self) -> None:
+        from ai_news_podcast.business.recommend.recall import _hits_continuity
+
+        assert _hits_continuity(self._event(sequence=5, continuity_id="c_x")) is False

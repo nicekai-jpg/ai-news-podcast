@@ -189,14 +189,20 @@ def _hits_evidence(event: Event, settings: RecallSettings) -> bool:
 
 
 def _hits_continuity(event: Event) -> bool:
-    """连续性召回：历史事件有新进展/新动作/再次出现。"""
-    return bool(
-        event.is_update
-        or event.reappeared
-        or event.sequence > 1
-        or event.continuity_id
-        or event.labels.novelty_numbers
-    )
+    """连续性召回：历史事件有新进展/新动作/再次出现。
+
+    2026-11-29 修两处（逐行读代码时发现，此前跑统计看不出来）：
+
+    1. 去掉 ``event.continuity_id``：``assign_continuity`` 会给**每个**事件都分配
+       continuity_id（新事件是新 id，老事件继承历史 id），所以它恒为真。实测
+       11-25 全部 539 条事件都有 continuity_id，本通道返回 True 的比例是 100%
+       —— 等于没有筛选作用，白白让所有事件都"命中"一路通道。
+    2. 去掉 ``sequence > 1``：理由同 ``_has_new_progress``——连续性阶段会给
+       「匹配历史但无新进展」的事件继承 sequence 并置 is_update=False。
+
+    修完后本通道只回答「这条事件相对历史确实有新东西」。
+    """
+    return bool(event.is_update or event.reappeared or event.labels.novelty_numbers)
 
 
 def _channel_counts(candidates: list[RecallCandidate]) -> dict[str, int]:
