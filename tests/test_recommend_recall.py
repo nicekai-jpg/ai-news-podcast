@@ -274,3 +274,36 @@ class TestAiPrecondition:
             source_tier=1,
         )
         assert recall_events([car], RecallSettings(), reference_time=REFERENCE) == []
+
+
+class TestHasNewProgress:
+    """`_has_new_progress` 判据。
+
+    2026-11-29 修：此前把 ``sequence > 1`` 也算新进展，但连续性阶段会给
+    「匹配历史但无新进展」的事件继承 sequence（元数据）并置 is_update=False，
+    于是这类事件被误判为有新进展（11-25 实测 12 条）。
+    """
+
+    @staticmethod
+    def _event(**kw):
+        from ai_news_podcast.business.contracts import Event, Labels
+
+        base: dict = {"event_id": "e1", "representative_title": "t", "labels": Labels()}
+        base.update(kw)
+        return Event(**base)
+
+    def test_inherited_sequence_is_not_progress(self) -> None:
+        from ai_news_podcast.business.recommend.recall import _has_new_progress
+
+        # 写端明确 is_update=False 且没 reappeared/新数字 -> 继承的 sequence 不算进展
+        assert _has_new_progress(self._event(sequence=5, is_update=False)) is False
+
+    def test_is_update_counts(self) -> None:
+        from ai_news_podcast.business.recommend.recall import _has_new_progress
+
+        assert _has_new_progress(self._event(sequence=2, is_update=True)) is True
+
+    def test_reappeared_counts(self) -> None:
+        from ai_news_podcast.business.recommend.recall import _has_new_progress
+
+        assert _has_new_progress(self._event(sequence=1, reappeared=True)) is True

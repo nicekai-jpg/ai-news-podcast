@@ -152,10 +152,16 @@ def _hits_freshness(event: Event, settings: RecallSettings, age_hours: float | N
 
 
 def _has_new_progress(event: Event) -> bool:
-    """是否存在可验证的新进展（新版本/新数字/新动作/更新标记）。"""
-    return bool(
-        event.is_update or event.reappeared or event.sequence > 1 or event.labels.novelty_numbers
-    )
+    """是否存在可验证的新进展（新版本/新数字/新动作/更新标记）。
+
+    不把 ``sequence > 1`` 当成新进展（2026-11-29 修）：连续性阶段对「匹配上历史
+    但没有新进展」的事件会 ``event.sequence = history.sequence``（继承轮次，属于
+    元数据），同时明确置 ``is_update=False``。若这里按 sequence 判断，这类
+    「明确没新进展」的事件会被当成有新进展——11-25 实测 12 条。
+
+    写端置 ``is_update=True`` 时 sequence 必然 > 1，所以去掉该项不损失信息。
+    """
+    return bool(event.is_update or event.reappeared or event.labels.novelty_numbers)
 
 
 def _hits_topic(event: Event, settings: RecallSettings) -> bool:
