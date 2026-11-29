@@ -311,7 +311,9 @@ Stage CLIs (console scripts in pyproject):
   **L1 采集达成；L4 推荐 2026-11-26 修正口径——真瓶颈是槽位不够，shortlist 已 8→15**
 - `docs/editorial_quality.md` — S4–S7 成品质量的检查项与已修缺陷（改日报/文稿/点评前先看）；
   改 `presentation/site_builder/static/` 必须按其中 §7 做浏览器验证，pytest 覆盖不到前端
-- `docs/recommend_evaluation.md` — 推荐评测口径；**P@k 会随 k 变化、不能跨档位比较**，六条调参路已证否；末节「2026-11-26 增补」记了三条规则护栏（不精确≠该改）、标注传导不到排序的三关卡、以及改链路前必看的两处陷阱
+- `docs/recommend_evaluation.md` — 推荐评测口径；**P@k 会随 k 变化、不能跨档位比较**，六条调参路已证否；末节「2026-11-26 增补」记了三条规则护栏（不精确≠该改）、标注传导不到排序的三关卡、以及改链路前必看的两处陷阱；
+  最新基线见末节「2026-11-29 统一标注口径」——**P@15 = 0.54，唯一可信数字**
+
 - `docs/rsshub_cache_relay.md` — RSSHub 快照缓存中转（GHA 临时实例）设计
 - `docs/development.md`, `docs/contributing.md` — dev workflow
 - `docs/tts_complete_guide.md`, `docs/gha_cosyvoice2_deployment_log.md` — CosyVoice setup
@@ -319,3 +321,31 @@ Stage CLIs (console scripts in pyproject):
   + import contracts + pytest; bot commits carry `[skip ci]` so they don't re-trigger
   it), `daily.yml`, and `prune_pages.yml`. READMEs were corrected on 2026-09-08;
   trust the code over the docs when they conflict.
+
+### 评测判据纪律（2026-11-29 定，改推荐/标注前必读）
+
+推荐指标对**判据**极其敏感：同一批推荐，换一套标注 prompt，P 就从 0.65 掉到 0.54。
+所以改判据要按规矩来，否则历史数字全部失去可比性。
+
+**改判据前（prompt / 词表 / 打分规则）：**
+
+1. 先用旧数据测「新旧一致率」：拿新判据重判 30~40 条**旧金标**，看一致率与翻转方向。
+2. 一致率 < 85%，或翻转方向**单向**（比如全是「旧负→新正」），一律判为新判据太宽/太紧，
+   **不得直接采用**——先收紧或放宽再测。2026-11-29 就是靠「10 条翻转全单向」这一条
+   才发现第一版 prompt 偏宽。
+3. 一致率贴近 LLM 自洽率上限（同 prompt 重跑的一致率，实测约 90%）时，才算口径对齐。
+
+**金标锁（脚本会强制执行）：**
+
+`scripts/eval_17day.py` 启动时校验 `GOLD_FINGERPRINTS` 里登记的 sha256，
+金标内容一变就直接退出（退出码 2），不会悄悄算出个不一样的 P。
+
+确实要换金标（扩标/重标/修错）时：
+
+- 加 `--accept-new-gold` 跑一次，把打印出的指纹贴回脚本
+- commit 里写明**为什么换、新旧一致率多少**
+- 换取后，**旧数字作废**，文档里统一改成新口径的数值，不要新旧混着列
+
+**不要跨判据比较 P**：不同时间点的 P 只有在判据完全相同时才可比。
+扩标能增加样本，但**只有用同一套判据重标全量**，扩出来的样本才算数——
+2026-11-28 混用三套判据的扩标，让 P 虚高了 0.11。

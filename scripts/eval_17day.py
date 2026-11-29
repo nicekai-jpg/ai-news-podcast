@@ -34,6 +34,46 @@ RECO_GOLD = [
 ]
 LABEL_GOLD = ROOT / "data/eval/label_gold_llm.jsonl"
 
+# 金标指纹：判据一变，P 就会平移（2026-11-29 实测：混用口径 0.65 -> 统一口径 0.54）。
+# 锁死哈希，让「悄悄换了标注」变成一次显式的、看得见的失败，而不是指标突然变了
+# 却没人知道为什么。
+#
+# 要换金标（新增/重标/修错）时：
+#   1. uv run python scripts/eval_17day.py --accept-new-gold
+#   2. 把输出里打印的新指纹贴回这里
+#   3. commit 里说明「为什么换、新旧一致率多少」
+GOLD_FINGERPRINTS = {
+    "gold_v1_llm.jsonl": "5670513040cfc2bf64ff9b29d7360e9fd05964ebd8c36eb3f2db18e4979b1093",
+    "gold_8day_pool4_llm.jsonl": "8983f7893b5c87d94b4899e7438819619d5e9f4bb8ed7f722020434795141f37",
+    "gold_coarse_grid_llm.jsonl": "1d0766f585e615648cd60c3bbc6a59e8a8f39bdb755c4b640772b19c882b0505",
+    "gold_17day_llm.jsonl": "6cc951bdb24bd8630250eb0b77c9343a7b76bb0e1eb8dcef8fc7838da793e882",
+    "gold_shortlist_extra_llm.jsonl": (
+        "6a969d97098ace231aa0e95de825768540c308b0ac9b00359d22eea2e03343d8"
+    ),
+    "gold_shortlist_unified_llm.jsonl": (
+        "d4af5222f11a888a27a2cf68360a81c85b524a36bbe62f1ef31f45e4de0b2234"
+    ),
+}
+
+
+def verify_gold_fingerprints(*, accept_new: bool = False) -> list[str]:
+    """校验金标文件未被改动；返回错误信息列表（空表示通过）。"""
+    import hashlib
+
+    problems: list[str] = []
+    for path in RECO_GOLD:
+        if not path.is_file():
+            problems.append(f"缺少金标文件：{path.name}")
+            continue
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        expected = GOLD_FINGERPRINTS.get(path.name)
+        if expected is None:
+            problems.append(f"{path.name} 未登记指纹（新增金标请补进 GOLD_FINGERPRINTS）")
+        elif digest != expected:
+            problems.append(f"{path.name} 内容已变更：{digest}")
+    return problems
+
+
 # 金标（LLM 自由标注）→ 规则受控枚举 的映射
 TECH_MAP = {
     "llm": ["大语言模型", "语言模型", "llm"],
@@ -83,6 +123,30 @@ def _load_json(path: Path, default):
 
 def _ocean_days() -> list[str]:
     return sorted(p.name for p in OCEAN.iterdir() if p.is_dir())
+
+
+def gate_gold_fingerprints(*, accept_new: bool) -> int:
+    """评测前的金标闸门：指纹不符则拒绝运行（返 2），除非显式接受新金标。"""
+    problems = verify_gold_fingerprints()
+    if not problems:
+        return 0
+    print("金标文件与脚本登记的指纹不一致：")
+    for line in problems:
+        print(f"  - {line}")
+    if not accept_new:
+        print(
+            "\n判据一变 P 就会平移（实测混用 0.65 -> 统一 0.54），所以这里直接拒绝。\n"
+            "若这是有意的变更：重跑时加 --accept-new-gold，把打印出的指纹贴回\n"
+            "GOLD_FINGERPRINTS，并在 commit 里写明「为什么换、新旧一致率多少」。"
+        )
+        return 2
+    import hashlib
+
+    print("\n已指定 --accept-new-gold，继续评测。请把下列指纹更新到 GOLD_FINGERPRINTS：")
+    for path in RECO_GOLD:
+        if path.is_file():
+            print(f'    "{path.name}": "{hashlib.sha256(path.read_bytes()).hexdigest()}",')
+    return 0
 
 
 def eval_recommend(days: list[str], gold_files: list[Path] | None = None) -> dict:
@@ -215,6 +279,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="17 天推荐与标注评测")
     parser.add_argument("--tags", action="store_true", help="同时计算标注 P/R")
     parser.add_argument(
+        "--accept-new-gold",
+        action="store_true",
+        help="金标已变更时仍继续（会用新内容重算，并把指纹打印出来贴回脚本）",
+    )
+    parser.add_argument(
         "--split-gold",
         action="store_true",
         help="按金标来源分别报告 P（不同文件标注口径不同，混在一起会误导）",
@@ -225,6 +294,10 @@ def main(argv: list[str] | None = None) -> int:
         help="配合 --tags：用当前词表从 <dir>/<date>/items.json 重算标签，而不是读归档旧标签",
     )
     args = parser.parse_args(argv)
+
+    rc = gate_gold_fingerprints(accept_new=args.accept_new_gold)
+    if rc != 0:
+        return rc
 
     reco = eval_recommend(_ocean_days())
     # k 用 shortlist_size 而不是写死 8：标题写 P@8 而实际统计整份 shortlist
