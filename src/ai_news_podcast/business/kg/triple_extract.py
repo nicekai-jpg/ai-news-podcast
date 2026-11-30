@@ -159,6 +159,38 @@ _GENERIC_SUBJECTS = frozenset(
         "论坛",
         "峰会",
         "一定程度上",
+        "人类",
+        "思维",
+        "详情",
+        "空间",
+        "产线",
+        "片段",
+        "榜单",
+        "评测",
+        "基准",
+        "提案",
+        "外界",
+        "此前",
+        "此后",
+        "目前",
+        "现在",
+        "今年",
+        "本次",
+        "此次",
+        "赛场",
+        "全程",
+        "整体",
+        "本质",
+        "核心",
+        "关键",
+        "重点",
+        "细节",
+        "资金",
+        "融资",
+        "投资",
+        "资本",
+        "赛道",
+        "门槛",
     }
 )
 
@@ -224,6 +256,12 @@ def _normalize_subject(value: SlotValue | None) -> tuple[str, str]:
     # 泛词主语（"模型""问题""能力"）当键会把无关新闻连成一坨，必须挡掉。
     # 实测 2026-11-25：不过滤时共享键 Top 全是这类泛词，覆盖率高但全是假合并。
     if key in _GENERIC_SUBJECTS or len(key) <= 1:
+        return "", ""
+    # 太短的中文词（2 字）多半是普通名词而不是机构/人名：
+    # 「思维」「详情」「空间」「产线」「片段」都被误当成主语过。
+    # 只有词表实体才允许短名，词表外的至少要 3 个字或含拉丁字母（OpenAI/UMI 这类）。
+    latin = any(c.isascii() and c.isalpha() for c in key)
+    if not latin and len(key) < 3:
         return "", ""
     return f"{OPEN_PREFIX}{key}", value.text.strip()
 
@@ -307,8 +345,19 @@ def _predicate_triples(
             inherited_subject=inherited,
         )
 
+    # 谓词识别不出来（other）→ 这不是一条新闻动作，丢掉。
+    # 实测 2026-11-29：77% 的三元组是 other（让/有/是/看/表示/称…），
+    # 全是功能动词，留着只会把聚类键淹没在噪声里。
+    if predicate == "other":
+        return [], subject_value
+
+    # **继承来的主语一律不信**（2026-11-29 实测：占 49%，且多数根本不是那句话的主语）。
+    # 原文没写谁，就不要替它指定谁；丢了这条也不能污染聚类键。
+    if inherited:
+        return [], subject_value
+
     if not candidates:
-        # 抽不到宾语也要留一条：它仍能当 L2 弱键（主语 + 谓词）用
+        # 动作认得出来但没有宾语：仍可当 L2 弱键（主语 + 谓词）用
         return [build()], subject_value
     rows = []
     for candidate in candidates:

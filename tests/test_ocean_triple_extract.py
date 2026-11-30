@@ -146,10 +146,12 @@ class TestExtractItemTriples:
         assert triple.object_id == "gpt-5"
         assert triple.item_id == "i1"
 
-    def test_subject_falls_back_to_title_subject(self, monkeypatch, lexicon) -> None:
-        """句内没主语 → 兜底到标题主体，而不是丢掉这条三元组。
+    def test_inherited_subject_is_dropped(self, monkeypatch, lexicon) -> None:
+        """句内没主语 → **丢弃**这条三元组，不再兜底到标题主体。
 
-        这是方案 B 相对事实层的关键放宽：不兜底的话覆盖率会掉到 1%~2%。
+        修订（2026-11-29 实测）：原先兜底让 63% 的三元组主语是「继承」来的，
+        原文并没有说这句话的主语是谁，退回去填的多半不对。宁可少抽，不能瞎填。
+        （覆盖率从 97% 降到 70%，这个代价是有意接受的。）
         """
         _TITLE_SUBJECT["OpenAI 发布 GPT-5"] = SlotValue("s", "OpenAI", "openai", "company")
         _PREDICATES["推出了新模型"] = [
@@ -167,9 +169,7 @@ class TestExtractItemTriples:
             sentences=["推出了新模型"],
         )
 
-        assert len(rows) == 1
-        assert rows[0].subject_id == "openai"
-        assert rows[0].object_id == "gpt-6"
+        assert rows == []
 
     def test_no_subject_anywhere_skips(self, monkeypatch, lexicon) -> None:
         """主语既不在句中、也没有标题主体 → 跳过（不能瞎猜主语）。"""
@@ -232,8 +232,12 @@ class TestExtractItemTriples:
         assert len(rows) == 1
         assert rows[0].object_id == ""
 
-    def test_unknown_relation_becomes_other(self, monkeypatch, lexicon) -> None:
-        """分类不出来的谓词记 other，三元组仍然保留（可当弱键用）。"""
+    def test_other_predicate_is_dropped(self, monkeypatch, lexicon) -> None:
+        """谓词分类不出来（other）→ 丢弃。
+
+        修订（2026-11-29 实测）：原先保留 other 当弱键，结果 77% 的三元组是
+        「让/有/是/看/表示」这类功能动词，把聚类键彻底淹没。现在 other 一律不产出。
+        """
         _TITLE_SUBJECT["OpenAI 有动作"] = SlotValue("s", "OpenAI", "openai", "company")
         _PREDICATES["OpenAI 有动作"] = [
             Predicate(verb_index=1, verb_text="有", subjects=(0,), objects=(2,))
@@ -249,8 +253,7 @@ class TestExtractItemTriples:
             sentences=["OpenAI 有动作"],
         )
 
-        assert len(rows) == 1
-        assert rows[0].predicate == "other"
+        assert rows == []
 
     def test_parse_failure_is_skipped(self, monkeypatch, lexicon) -> None:
         """单子句解析抛错 → 跳过该句，不拖垮整条条目。"""
