@@ -39,8 +39,14 @@ continuity:
   history_days: 30            # 跨日匹配窗口（最近 30 天 ocean 快照）
   entity_jaccard_threshold: 0.60   # 实体集合 Jaccard
   title_threshold: 0.75            # 代表标题相似
-  entity_title_floor: 0.35         # 仅实体命中时，标题相似的最低兜底（防同主体不同事件误配）
-  entity_title_floor_single: 0.50  # 只共享 1 个主体时，标题相似需更高（单主体 Jaccard 无区分度）
+  # 主体重合只能当**辅助证据**，不能单独决定「是不是同一件事」。
+  # 2026-12-01 实测：单主体时 Jaccard 恒为 1.0，原 0.50 的 floor 让
+  # 「Anthropic delays its next AI model」和「Anthropic denies Claude is trained to
+  # sabotage」被判成同一事件，30 天累计串成一条 20 个事件的假线索。
+  # 12 个同天样本里：真续报标题相似 0.463~0.513，假链接 0.375，因此把 floor 提到 0.45，
+  # 假链接被挡、真续报留下。
+  entity_title_floor: 0.45         # 仅实体命中时，标题相似的最低兜底
+  entity_title_floor_single: 0.62  # 只共享 1 个主体时要求更高（单主体 Jaccard 恒为 1.0，无区分度）
   progress_number_types: [version, money, percent, score, count]  # 视为“新进展”的数字类型
   new_progress_actions: true       # 出现历史没有的新动作词 → 新进展
   covered_title_threshold: 0.85    # 与覆盖账本标题比对的阈值

@@ -172,6 +172,59 @@ class TestMatchingGuards:
         assert event.continuity_id != "c_fin"
         assert outcome.matched_events == {}
 
+    def test_single_shared_subject_is_not_enough(self) -> None:
+        """只共享 1 个主体时，标题相似度不够高就不能判为同一事件。
+
+        2026-12-01 实测的回归：单主体时主体 Jaccard 恒为 1.0，原单主体 floor 0.50
+        让「Anthropic delays its next AI model」和「Anthropic denies Claude is
+        trained to sabotage」被判成同一条线索，30 天累计串成 20 个事件的假线索。
+        两条标题相似度实测 0.544，现阈值 0.62 应当拒绝匹配。
+        """
+        history = make_event(
+            "Anthropic delays its next AI model as Amodei calls for rules",
+            summary="Anthropic 推迟下一代模型发布。",
+            labels=make_labels(actions=("release",), subjects=(("anthropic", 1.0),)),
+            event_id="h_delay",
+            continuity_id="c_delay",
+        )
+        event = make_event(
+            "Anthropic denies that Claude is trained to sabotage work",
+            summary="Anthropic 否认 Claude 被训练成破坏工作。",
+            labels=make_labels(actions=("info",), subjects=(("anthropic", 1.0),)),
+        )
+
+        outcome = _assign([event], history=[history])
+
+        assert outcome.matched_events == {}, "同主体但不同事件被误判为续报"
+        assert event.sequence == 1
+        assert event.continuity_id != "c_delay"
+
+    def test_real_continuation_still_matched(self) -> None:
+        """真续报不能被收紧的阈值误杀（Anthropic 推迟模型的两次报道，相似度 0.463）。"""
+        history = make_event(
+            "Anthropic pauses frontier model releases and shifts policy",
+            summary="Anthropic 暂停前沿模型发布。",
+            labels=make_labels(
+                actions=("release", "regulation"),
+                subjects=(("anthropic", 1.0), ("google", 1.0)),
+            ),
+            event_id="h_pause",
+            continuity_id="c_pause",
+        )
+        event = make_event(
+            "Anthropic Delays New Model, Urges Rules to Slow AI",
+            summary="Anthropic 推迟新模型并呼吁监管。",
+            labels=make_labels(
+                actions=("release", "regulation"),
+                subjects=(("anthropic", 1.0), ("google", 1.0)),
+            ),
+        )
+
+        outcome = _assign([event], history=[history])
+
+        assert outcome.matched_events, "真续报被判为新事件"
+        assert event.continuity_id == "c_pause", "真续报没有继承 history 的 continuity_id"
+
     def test_old_history_outside_window_ignored(self) -> None:
         history = _gpt5_history()
         history.last_update_at = "2026-08-01T08:00:00+00:00"
