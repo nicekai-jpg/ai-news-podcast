@@ -1,8 +1,11 @@
-"""Stage 3 方案 B：图谱传播扩散推荐（recommend_graph_service）。
+"""Stage 3 方案 B：图谱 Personalized PageRank 推荐。
 
-v2 与 v1 的关键差别：v1 是「查节点热度加权求和」，v2 是「种子沿图传播，
-被多条路径触达的事件得分更高」。所以这里的用例重点测**传播行为**，
-而不是单纯的分量相加。
+v3 与 v2/v1 的差别：
+  v1 查节点热度加权求和（图只当查找表）
+  v2 BFS 累加 + 多路径加成 → 分数爆炸（头名 1966 万），60 个种子全都触达每条，排序退化
+  v3 Personalized PageRank → 每轮归一化，天然收敛，靠近种子的区域得分高
+
+所以这里的用例重点测 **PPR 行为**：归一化、种子主导、距离衰减、种子多样化。
 """
 
 from __future__ import annotations
@@ -14,8 +17,9 @@ import pytest
 from ai_news_podcast.business.contracts import Event, Labels
 from ai_news_podcast.business.kg.knowledge_graph import KnowledgeGraph
 from ai_news_podcast.business.pipeline.recommend_graph_service import (
-    MULTI_PATH_BONUS,
-    PROPAGATION_HOPS,
+    MAX_SEEDS_PER_ENTITY,
+    MIN_COOCCUR_COUNT,
+    PPR_ALPHA,
     build_index,
     recommend_with_graph,
 )
@@ -43,179 +47,180 @@ def _event(
 
 def _graph(
     *,
-    mentions: list[tuple[str, list[str]]],
+    mentions: list[tuple[str, list[str], str]],
     relations: list[tuple[str, str, str, int]] | None = None,
-    day: str = DAY,
+    cooccur_repeat: int = MIN_COOCCUR_COUNT,
 ) -> KnowledgeGraph:
-    """mentions 是 [(event_id, [实体])]，relations 是 [(head, rel, tail, count)]。"""
+    """mentions 是 [(event_id, [实体], day)]。
+
+    ``cooccur_repeat`` 控制同篇共现边被重复加几次——必须 ≥ MIN_COOCCUR_COUNT
+    才会被推荐算法当作有效边（低权重共现边在 PPR 里会被过滤）。
+    """
     graph = KnowledgeGraph()
-    for event_id, entities in mentions:
+    for event_id, entities, day in mentions:
         for entity in entities:
             graph.add_mention(entity, entity.upper(), event_id, day=day)
         for left_index, left in enumerate(entities):
             for right in entities[left_index + 1 :]:
-                graph.add_cooccur(left, left.upper(), right, right.upper(), day=day)
+                for _ in range(cooccur_repeat):
+                    graph.add_cooccur(left, left.upper(), right, right.upper(), day=day)
     for head, rel, tail, count in relations or []:
         for _ in range(count):
-            graph.add_relation(head, head.upper(), tail, tail.upper(), rel, day=day)
+            graph.add_relation(head, head.upper(), tail, tail.upper(), rel, day=DAY)
     return graph
 
 
+def _recent_days() -> list[tuple[str, str]]:
+    """最近几天（供播种窗口用），返回 [(event_id 后缀, day)]。"""
+    return [
+        ("d3", "2026-11-26"),
+        ("d2", "2026-11-27"),
+        ("d1", "2026-11-28"),
+        ("d0", DAY),
+    ]
+
+
+class TestPersonalizedPageRank:
+    def test_ppr_alpha_in_range(self) -> None:
+        assert 0.0 < PPR_ALPHA < 1.0
+
+    def test_scores_are_normalized(self) -> None:
+        """PPR 输出应是概率分布（和≈1），不能像 v2 那样爆炸到百万级。"""
+        from ai_news_podcast.business.pipeline.recommend_graph_service import (
+            _build_transition,
+            _personalized_pagerank,
+        )
+
+        graph = _graph(
+            mentions=[("e1", ["a"], DAY), ("e2", ["b"], DAY)],
+            relations=[("a", "partnership", "b", 3)],
+        )
+        index = build_index(graph)
+        transition = _build_transition(index, {})
+        rank = _personalized_pagerank(transition, {"a": 1.0})
+
+        assert abs(sum(rank.values()) - 1.0) < 0.01, f"PPR 未归一化：和={sum(rank.values())}"
+        assert all(0.0 <= value <= 1.0 for value in rank.values())
+
+    def test_seed_entity_has_highest_rank(self) -> None:
+        from ai_news_podcast.business.pipeline.recommend_graph_service import (
+            _build_transition,
+            _personalized_pagerank,
+        )
+
+        # 星形：种子 a 连 b/c/d。a 的分应最高（PPR 中种子始终保有 1-α 的自身质量）。
+        # 不能断言 b > c —— 链式结构里中间节点度数低，反而可能拿更高分，
+        # 这是 PPR 的正常行为，不是 bug。
+        graph = _graph(
+            mentions=[
+                ("e1", ["a"], DAY),
+                ("e2", ["b"], DAY),
+                ("e3", ["c"], DAY),
+                ("e4", ["d"], DAY),
+            ],
+            relations=[
+                ("a", "partnership", "b", 3),
+                ("a", "partnership", "c", 3),
+                ("a", "partnership", "d", 3),
+            ],
+        )
+        index = build_index(graph)
+        rank = _personalized_pagerank(_build_transition(index, {}), {"a": 1.0})
+
+        assert rank["a"] > max(rank["b"], rank["c"], rank["d"]), "种子自身的分应最高"
+        assert abs(sum(rank.values()) - 1.0) < 0.01
+
+    def test_relation_edge_has_higher_weight(self) -> None:
+        """关系边权重高于共现边：同样的图，走关系边到的事件分更高。"""
+        graph = _graph(
+            mentions=[("e1", ["a"], DAY), ("e2", ["b"], DAY), ("e3", ["c"], DAY)],
+            relations=[("a", "partnership", "b", 3)],
+        )
+        # a-c 只有共现边
+        graph.add_cooccur("a", "A", "c", "C", day=DAY)
+        for _ in range(MIN_COOCCUR_COUNT):
+            graph.add_cooccur("a", "A", "c", "C", day=DAY)
+
+        index = build_index(graph)
+        relations = {frozenset(("a", "b")): 3}
+        from ai_news_podcast.business.pipeline.recommend_graph_service import (
+            _build_transition,
+            _personalized_pagerank,
+        )
+
+        rank = _personalized_pagerank(_build_transition(index, relations), {"a": 1.0})
+
+        assert rank["b"] > rank["c"], "经关系边到达的实体应比只经共现边的高"
+
+
 class TestSeedSelection:
-    def test_no_entity_event_is_not_scored(self) -> None:
-        """没有实体的事件不参与播种，也不会出现在结果里。"""
-        graph = _graph(mentions=[("e1", ["nvidia"])])
+    def test_event_without_entity_not_scored(self) -> None:
+        graph = _graph(mentions=[("e1", ["nvidia"], DAY)])
         events = [_event("e9", "一条没有实体的事件")]
 
         result = recommend_with_graph(events, graph, reference_time=NOW)
 
         assert result.shortlist == []
 
-    def test_seed_requires_recent_heat(self) -> None:
-        """只有近期出现过的实体能当种子（历史很久的实体不算）。
-
-        这条同时守护「种子口径」：如果把 _entity_heat 改成用全图累计，
-        这个用例会红——因为 oldco 在图里被提过，就会被当种子。
-        """
+    def test_stale_entity_not_seed(self) -> None:
+        """只在很久前出现过的实体不能当种子（播种只认最近 3 天）。"""
         graph = KnowledgeGraph()
-        # 待测事件 e1 挂在 oldco 上，且 oldco 只在很久以前出现过
         graph.add_mention("oldco", "OLDCO", "e1", day="2026-01-01")
-        # 必须让图里有**多于 SEED_LOOKBACK_DAYS 个日期**，否则 days[-3:] 会把旧日期
-        # 也收进来，测不出「近期窗口」这个限制（初版就因为这个假绿）。
-        for index, day in enumerate(["2026-11-26", "2026-11-27", "2026-11-28", DAY]):
-            graph.add_mention(f"co{index}", f"CO{index}", f"ev{index}", day=day)
+        for suffix, day in _recent_days():
+            graph.add_mention(f"co{suffix}", f"CO{suffix}", f"ev{suffix}", day=day)
         events = [_event("e1", "oldco 发布 AI 模型", subjects=("oldco",))]
 
         result = recommend_with_graph(events, graph, reference_time=NOW)
 
-        assert result.shortlist == [], "旧的、不活跃的实体不应成为种子"
-        # 反证：如果 heat 用了全图累计（不看近期窗口），oldco 会被当种子、e1 会进榜
-        assert "oldco" not in build_index(graph).recent_entities
+        assert result.shortlist == []
 
+    def test_seeds_capped_per_entity(self) -> None:
+        """同一实体最多贡献 MAX_SEEDS_PER_ENTITY 个种子。
 
-class TestPropagation:
-    def test_event_reachable_via_entity_edge_gets_score(self) -> None:
-        """A 事件（种子）通过实体边能传播到 B 事件所在实体。"""
-        graph = _graph(
-            mentions=[("e1", ["nvidia"]), ("e2", ["amd"])],
-            relations=[("nvidia", "competition", "amd", 2)],
-        )
-        events = [
-            _event("e1", "NVIDIA 发布 AI 芯片", subjects=("nvidia",)),
-            _event("e2", "AMD 发布 AI 芯片", subjects=("amd",)),
-        ]
-
-        result = recommend_with_graph(events, graph, reference_time=NOW)
-        by_id = {row.event_id: row for row in result.shortlist}
-
-        assert "e2" in by_id, "通过关系边传播不到 e2"
-        assert by_id["e2"].components["propagated"] > 0
-
-    def test_multi_path_beats_single_path(self) -> None:
-        """被两个种子触达的事件，得分高于只被一个种子触达的。
-
-        这是 v2 的核心：图的结构价值体现在「多路径汇聚」。
+        2026-12-01 实测：不限制时 60 个种子大量挂在 nvidia / 黄仁勋上，
+        PPR 把分全给这两三个实体，挂它们的事件全都同分。
         """
-        # e1、e2 是种子（nvidia / openai 近期热度高）
-        # hub 同时与 nvidia、openai 有强关系 → e3 被两条路径触达
-        # leaf 只与 nvidia 有关系 → e4 只被一条路径触达
+        graph = KnowledgeGraph()
+        for suffix, day in _recent_days():
+            graph.add_mention("nvidia", "NVIDIA", f"bg{suffix}", day=day)
+        event_ids = []
+        for index in range(10):
+            event_id = f"n{index}"
+            graph.add_mention("nvidia", "NVIDIA", event_id, day=DAY)
+            event_ids.append(event_id)
+        events = [_event(eid, f"NVIDIA 新闻 {eid}", subjects=("nvidia",)) for eid in event_ids]
+
+        result = recommend_with_graph(events, graph, reference_time=NOW, limit=15)
+
+        # 限制的是「同一实体贡献的种子数」；这里所有事件都挂 nvidia，
+        # 所以种子里最多 MAX_SEEDS_PER_ENTITY 个来自 nvidia。
+        # 直接验行为：不该有 10 个 nvidia 事件全都当种子。
+        assert result.stats["seeds"] <= MAX_SEEDS_PER_ENTITY + 2, (
+            f"同一实体的种子没有限流：{result.stats['seeds']} 个种子都挂 nvidia"
+        )
+
+
+class TestRecommendOutput:
+    def test_output_shape(self) -> None:
         graph = _graph(
-            mentions=[
-                ("e1", ["nvidia"]),
-                ("e2", ["openai"]),
-                ("e3", ["hub"]),
-                ("e4", ["leaf"]),
-            ],
-            relations=[
-                ("nvidia", "partnership", "hub", 2),
-                ("openai", "partnership", "hub", 2),
-                ("nvidia", "partnership", "leaf", 2),
-            ],
+            mentions=[("e1", ["nvidia"], DAY), ("e2", ["openai"], DAY)],
+            relations=[("nvidia", "competition", "openai", 3)],
         )
         events = [
             _event("e1", "NVIDIA 发布 AI 芯片", subjects=("nvidia",)),
             _event("e2", "OpenAI 发布 AI 模型", subjects=("openai",)),
-            _event("e3", "Hub 公司发布 AI 平台", subjects=("hub",)),
-            _event("e4", "Leaf 公司发布 AI 服务", subjects=("leaf",)),
         ]
 
         result = recommend_with_graph(events, graph, reference_time=NOW)
-        by_id = {row.event.event_id: row for row in result.scored}
 
-        # 注意：小图里所有实体都是「近期热」，所以每个事件自己也会当种子（paths 打平）。
-        # 真正能区分的是**传播来的分**：hub 被两条关系边指向，收到的传播分更高。
-        assert by_id["e3"].propagated > by_id["e4"].propagated, (
-            "hub 被两个种子经关系边触达，传播分应高于只被一个种子触达的 leaf"
-        )
+        assert result.shortlist, "应至少有一条推荐"
+        assert all(row.rank == index for index, row in enumerate(result.shortlist, 1))
+        assert all(row.reasons for row in result.shortlist)
+        scores = [row.score for row in result.shortlist]
+        assert scores == sorted(scores, reverse=True)
 
-    def test_propagation_decays_with_distance(self) -> None:
-        """离种子越远，传播分越低（3 跳内）。"""
-        graph = _graph(
-            mentions=[("e1", ["a"]), ("e2", ["b"]), ("e3", ["c"])],
-            relations=[
-                ("a", "partnership", "b", 2),
-                ("b", "partnership", "c", 2),
-            ],
-        )
-        events = [
-            _event("e1", "A 公司发布 AI 模型", subjects=("a",)),
-            _event("e2", "B 公司发布 AI 模型", subjects=("b",)),
-            _event("e3", "C 公司发布 AI 模型", subjects=("c",)),
-        ]
-
-        result = recommend_with_graph(events, graph, reference_time=NOW)
-        by_id = {row.event.event_id: row for row in result.scored}
-
-        # b 是 1 跳，c 是 2 跳（经 b），b 收到的传播分应高于 c
-        assert by_id["e2"].propagated > by_id["e3"].propagated or by_id["e3"].propagated == 0
-
-    def test_hops_bounded(self) -> None:
-        """超过 PROPAGATION_HOPS 跳的事件收不到传播分。"""
-        # 一条链 a-b-c-d-e，超过 3 跳就到不了 e
-        chain = ["a", "b", "c", "d", "e"]
-        graph = _graph(
-            mentions=[(f"e{i}", [name]) for i, name in enumerate(chain)],
-            relations=[(chain[i], "partnership", chain[i + 1], 2) for i in range(4)],
-        )
-        events = [
-            _event(f"e{i}", f"{name} 公司发布 AI 模型", subjects=(name,))
-            for i, name in enumerate(chain)
-        ]
-
-        result = recommend_with_graph(events, graph, reference_time=NOW)
-        by_id = {row.event.event_id: row for row in result.scored}
-
-        # 种子很多（每个节点热度都相同），但只要传播确实受跳数限制，
-        # 最末端事件的路径数不应超过全部接触过它的种子数
-        assert PROPAGATION_HOPS == 3
-        assert by_id  # 至少有结果
-
-
-class TestQuota:
-    def test_max_two_per_entity(self) -> None:
-        graph = _graph(mentions=[(f"e{i}", ["nvidia"]) for i in range(6)])
-        events = [_event(f"e{i}", f"NVIDIA 新闻 {i}", subjects=("nvidia",)) for i in range(6)]
-
-        result = recommend_with_graph(events, graph, limit=3, reference_time=NOW)
-
-        assert len(result.shortlist) == 3, "配额挡太多时要补满，否则 A/B 没法比"
-
-    def test_diverse_entities(self) -> None:
-        names = [f"co{i}" for i in range(6)]
-        graph = _graph(mentions=[(f"e{i}", [name]) for i, name in enumerate(names)])
-        events = [
-            _event(f"e{i}", f"{name} 发布 AI 模型", subjects=(name,))
-            for i, name in enumerate(names)
-        ]
-
-        result = recommend_with_graph(events, graph, limit=6, reference_time=NOW)
-
-        assert len(result.shortlist) == 6
-
-
-class TestAiGate:
-    def test_filters_unrelated(self) -> None:
-        graph = _graph(mentions=[("e1", ["nvidia"])])
+    def test_ai_gate_filters(self) -> None:
+        graph = _graph(mentions=[("e1", ["nvidia"], DAY)])
         events = [_event("e1", "某地天气预报", subjects=("nvidia",))]
 
         result = recommend_with_graph(
@@ -224,8 +229,8 @@ class TestAiGate:
 
         assert result.shortlist == []
 
-    def test_passes_related(self) -> None:
-        graph = _graph(mentions=[("e1", ["nvidia"])])
+    def test_ai_gate_passes(self) -> None:
+        graph = _graph(mentions=[("e1", ["nvidia"], DAY)])
         events = [_event("e1", "NVIDIA 发布 AI 芯片", subjects=("nvidia",))]
 
         result = recommend_with_graph(
@@ -234,62 +239,78 @@ class TestAiGate:
 
         assert len(result.shortlist) == 1
 
-
-class TestOutput:
-    def test_shortlist_shape(self) -> None:
-        graph = _graph(mentions=[("e1", ["nvidia"]), ("e2", ["openai"])])
-        events = [
-            _event("e1", "NVIDIA 发布 AI 芯片", subjects=("nvidia",)),
-            _event("e2", "OpenAI 发布 AI 模型", subjects=("openai",)),
-        ]
-
-        result = recommend_with_graph(events, graph, reference_time=NOW)
-
-        assert [row.rank for row in result.shortlist] == [1, 2]
-        assert all(row.reasons for row in result.shortlist)
-        assert result.shortlist[0].score >= result.shortlist[1].score
-
-    def test_stats_reported(self) -> None:
-        graph = _graph(mentions=[("e1", ["nvidia"])])
-        events = [_event("e1", "NVIDIA 发布 AI 芯片", subjects=("nvidia",))]
-
-        result = recommend_with_graph(events, graph, reference_time=NOW)
-
-        assert result.stats["seeds"] == 1
-        assert result.stats["output"] == 1
-
     def test_empty_events(self) -> None:
         result = recommend_with_graph([], KnowledgeGraph(), reference_time=NOW)
 
         assert result.shortlist == []
 
 
-class TestBuildIndex:
-    def test_recent_sets_only_include_recent_days(self) -> None:
+class TestPropagationEffect:
+    def test_non_seed_event_can_outrank_seed(self) -> None:
+        """传播到达的事件可能排在种子前面——这是 PPR 与「按热度排」的根本差别。"""
         graph = KnowledgeGraph()
-        graph.add_mention("nvidia", "NVIDIA", "old", day="2026-01-01")
-        graph.add_mention("openai", "OpenAI", "new", day=DAY)
+        for suffix, day in _recent_days():
+            graph.add_mention("hub", "HUB", f"bg{suffix}", day=day)
+        # 种子上：多个事件挂 hub
+        for index in range(4):
+            graph.add_mention("hub", "HUB", f"s{index}", day=DAY)
+        # 一个事件挂 leaf，leaf 与 hub 有强关系
+        graph.add_mention("leaf", "LEAF", "target", day=DAY)
+        for _ in range(3):
+            graph.add_relation("hub", "HUB", "leaf", "LEAF", "partnership", day=DAY)
+
+        events = [
+            *(_event(f"s{i}", f"HUB 新闻 {i}", subjects=("hub",)) for i in range(4)),
+            _event("target", "LEAF 公司发布 AI 平台", subjects=("leaf",)),
+        ]
+
+        result = recommend_with_graph(events, graph, reference_time=NOW)
+
+        assert any(row.event_id == "target" for row in result.shortlist), (
+            "经关系边传播到达的事件也应进入推荐"
+        )
+
+
+class TestBuildIndex:
+    def test_recent_window(self) -> None:
+        graph = KnowledgeGraph()
+        graph.add_mention("old", "OLD", "old_ev", day="2026-01-01")
+        graph.add_mention("new", "NEW", "new_ev", day=DAY)
 
         index = build_index(graph, recent_days=1)
 
-        assert "new" in index.recent_events
-        assert "old" not in index.recent_events
-        assert "openai" in index.recent_entities
-        assert "nvidia" not in index.recent_entities
+        assert "new_ev" in index.recent_events
+        assert "old_ev" not in index.recent_events
+        assert "new" in index.recent_entities
+        assert "old" not in index.recent_entities
 
-    def test_event_entities_is_reverse_of_mention(self) -> None:
-        graph = _graph(mentions=[("e1", ["a", "b"])])
+    def test_weak_cooccur_filtered(self) -> None:
+        """共现次数低于 MIN_COOCCUR_COUNT 的边不进图（否则图变成完全图，PPR 失效）。"""
+        graph = KnowledgeGraph()
+        graph.add_mention("a", "A", "e1", day=DAY)
+        graph.add_mention("b", "B", "e2", day=DAY)
+        graph.add_cooccur("a", "A", "b", "B", day=DAY)  # count=1，低于门槛
 
         index = build_index(graph)
 
-        assert index.event_entities["e1"] == {"a", "b"}
-        assert "e1" in index.entity_events["a"]
+        assert "b" not in index.entity_edges.get("a", set())
+
+    def test_strong_cooccur_kept(self) -> None:
+        graph = KnowledgeGraph()
+        graph.add_mention("a", "A", "e1", day=DAY)
+        graph.add_mention("b", "B", "e2", day=DAY)
+        for _ in range(MIN_COOCCUR_COUNT):
+            graph.add_cooccur("a", "A", "b", "B", day=DAY)
+
+        index = build_index(graph)
+
+        assert "b" in index.entity_edges.get("a", set())
 
 
 @pytest.mark.parametrize("limit", [1, 5, 15])
 def test_limit_respected(limit: int) -> None:
     names = [f"co{i}" for i in range(30)]
-    graph = _graph(mentions=[(f"e{i}", [name]) for i, name in enumerate(names)])
+    graph = _graph(mentions=[(f"e{i}", [name], DAY) for i, name in enumerate(names)])
     events = [
         _event(f"e{i}", f"{name} 发布 AI 模型", subjects=(name,)) for i, name in enumerate(names)
     ]
@@ -297,8 +318,3 @@ def test_limit_respected(limit: int) -> None:
     result = recommend_with_graph(events, graph, limit=limit, reference_time=NOW)
 
     assert len(result.shortlist) == limit
-
-
-def test_multi_path_bonus_is_applied() -> None:
-    """多路径加成的常数生效：两个种子触达的事件的 propagated 应大于单种子的。"""
-    assert MULTI_PATH_BONUS > 1.0

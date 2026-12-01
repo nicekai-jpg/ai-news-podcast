@@ -69,15 +69,24 @@ NEWSWORTHY_RELATIONS = frozenset(
 )
 
 # 传播参数（集中在这里，便于调参时一眼看全）
-PROPAGATION_HOPS = 3
-RELATION_DECAY = 0.55
-COOCCUR_DECAY = 0.25
-MULTI_PATH_BONUS = 1.5  # 被 N 条路径触达时乘 (1 + (N-1) × bonus)
-MIN_PROPAGATED = 0.01  # 低于此分值不再继续扩散，避免尾部分数无穷累加
+#
+# 2026-12-01 踩过的坑：v2 初版用「BFS 累加 + 多路径加成」，分数爆炸——
+# 一天的头名事件总分 1966 万，propagated 单项 21.9 万，且 60 个种子全部触达每一条，
+# 排序彻底退化成噪声。根因是图太稠（136 实体 / 138 边，度数中位 17），
+# 3 跳后所有实体互相可达，累加只会趋向均匀。
+# 改成 Personalized PageRank：每轮归一化，天然收敛且不会爆炸。
+PPR_ALPHA = 0.85  # 继续传播的概率；0.15 回到种子分布
+PPR_ITERATIONS = 30  # 迭代轮数（PageRank 通常 20~30 轮足够收敛）
+PPR_TOLERANCE = 1e-6
+RELATION_WEIGHT = 3.0  # 关系边在随机游走里的权重（共现边记 1.0）
+# 共现边门槛：同篇出现几次才算「有实质关联」。
+# 2026-12-01 实测：共现边 1581 条、count>=3 的 874 条，几乎把图连成完全图，
+# PPR 在完全图上必然均匀分布（所有事件同分 0.11）。只保留 count>=3 后图变稀疏，
+# 传播才有区分度。
+MIN_COOCCUR_COUNT = 3
 SEED_LOOKBACK_DAYS = 3  # 播种用最近 N 天的提及次数
 MAX_SEEDS = 60
-# 单个种子一次传播最多访问的实体数（防止图稠密时 O(N²)）
-MAX_ENTITIES_PER_SEED = 400
+MAX_SEEDS_PER_ENTITY = 3  # 单个实体最多贡献几个种子，防止种子扎堆
 
 
 @dataclass
@@ -134,7 +143,9 @@ def build_index(graph: KnowledgeGraph, *, recent_days: int = SEED_LOOKBACK_DAYS)
             if edge.day in recent_day_set:
                 recent_events.add(edge.tail_id)
                 recent_entities.add(edge.head_id)
-        elif edge.edge_type in (EDGE_RELATION, EDGE_COOCCUR):
+        elif edge.edge_type == EDGE_RELATION or (
+            edge.edge_type == EDGE_COOCCUR and edge.count >= MIN_COOCCUR_COUNT
+        ):
             entity_edges[edge.head_id].add(edge.tail_id)
             entity_edges[edge.tail_id].add(edge.head_id)
             if edge.day in recent_day_set:
@@ -186,7 +197,13 @@ def _pick_seeds(
     *,
     reference_time: datetime,
 ) -> list[tuple[Event, float]]:
-    """播种：实体近期热度 × 事件新鲜度，取前 ``MAX_SEEDS``。"""
+    """播种：实体近期热度 × 事件新鲜度，取前 ``MAX_SEEDS``。
+
+    **每个实体最多贡献 ``MAX_SEEDS_PER_ENTITY`` 个种子**。
+    2026-12-01 实测：不限制时 60 个种子里大量挂在 nvidia / 黄仁勋上，
+    PPR 把分全给这两三个实体，挂它们的事件全都同分（0.12），排序退化。
+    限制后种子覆盖更多实体，PPR 的个性化分布才有形状。
+    """
     rows: list[tuple[Event, float]] = []
     for event in events:
         entities = index.event_entities.get(event.event_id, set())
@@ -199,7 +216,25 @@ def _pick_seeds(
         freshness = 1.0 if age is None or age <= 24 else max(0.0, 1.0 - (age - 24) / 48)
         rows.append((event, best_heat * (0.5 + 0.5 * freshness)))
     rows.sort(key=lambda item: (-item[1], item[0].event_id))
-    return rows[:MAX_SEEDS]
+
+    picked: list[tuple[Event, float]] = []
+    per_entity: Counter[str] = Counter()
+    deferred: list[tuple[Event, float]] = []
+    for event, score in rows:
+        entities = index.event_entities.get(event.event_id, set())
+        primary = max(entities, key=lambda node_id: heat.get(node_id, 0.0))
+        if per_entity[primary] >= MAX_SEEDS_PER_ENTITY:
+            deferred.append((event, score))
+            continue
+        per_entity[primary] += 1
+        picked.append((event, score))
+        if len(picked) >= MAX_SEEDS:
+            return picked
+    # **不用 deferred 补满**：补满会让限流形同虚设（2026-12-01 踩过——
+    # 10 条新闻全挂同一家时，限流选出 3 个、补满又塞回 7 个，等于没限）。
+    # 种子少一点没关系，PPR 本来就只需要一个有个性的起始分布。
+    del deferred
+    return picked
 
 
 # ---------------------------------------------------------------------------
@@ -207,75 +242,107 @@ def _pick_seeds(
 # ---------------------------------------------------------------------------
 
 
-def _propagate_from_seed(
-    seed_entities: set[str],
-    seed_score: float,
-    index: GraphIndex,
-    relations: dict[frozenset[str], int],
-    known_events: set[str],
-) -> dict[str, float]:
-    """一个种子 → {被传播到的事件: 分值}。"""
-    reached: dict[str, float] = defaultdict(float)
-    visited: set[str] = set(seed_entities)
-    frontier: list[tuple[str, float]] = [(entity_id, seed_score) for entity_id in seed_entities]
-    expanded = 0
+def _build_transition(
+    index: GraphIndex, relations: dict[frozenset[str], int]
+) -> dict[str, list[tuple[str, float]]]:
+    """实体图的加权邻接表：关系边权重高，共现边权重 1。
 
-    for _hop in range(PROPAGATION_HOPS):
-        next_frontier: list[tuple[str, float]] = []
-        for entity_id, score in frontier:
-            for neighbor in index.entity_edges.get(entity_id, ()):
-                if neighbor in visited:
-                    continue
-                visited.add(neighbor)
-                expanded += 1
-                if expanded > MAX_ENTITIES_PER_SEED:
-                    return dict(reached)
-                # 有语义关系走关系衰减，否则按共现衰减
-                has_relation = relations.get(frozenset((entity_id, neighbor)), 0) >= 2
-                next_score = score * (RELATION_DECAY if has_relation else COOCCUR_DECAY)
-                if next_score < MIN_PROPAGATED:
-                    continue
-                next_frontier.append((neighbor, next_score))
-                # 邻居实体上的「近期事件」收款
-                for event_id in index.entity_events.get(neighbor, ()):
-                    if event_id in known_events and event_id in index.recent_events:
-                        reached[event_id] += next_score
-        frontier = next_frontier
-        if not frontier:
-            break
-    return dict(reached)
-
-
-def _propagate(
-    seeds: list[tuple[Event, float]],
-    index: GraphIndex,
-    relations: dict[frozenset[str], int],
-    known_events: set[str],
-) -> tuple[dict[str, float], dict[str, int], dict[str, float]]:
-    """全部种子传播一遍。
-
-    返回 (事件→传播分, 事件→路径数, 种子事件→直接分)。
-    路径数统计「有多少个不同种子能到达这个事件」：被越多种子触达，
-    说明这个事件处在越密集的线索交汇处。
+    权重越高，随机游走越容易沿这类边扩散——语义关系（合作/诉讼/收购）
+    应该比「同篇被提到」更能把两件事连起来。
     """
-    propagated: dict[str, float] = defaultdict(float)
-    paths: dict[str, set[str]] = defaultdict(set)
-    direct: dict[str, float] = {}
+    rows: dict[str, list[tuple[str, float]]] = defaultdict(list)
+    for entity_id, neighbors in index.entity_edges.items():
+        for neighbor in neighbors:
+            has_relation = relations.get(frozenset((entity_id, neighbor)), 0) >= 2
+            rows[entity_id].append((neighbor, RELATION_WEIGHT if has_relation else 1.0))
+    return dict(rows)
 
-    for seed_event, seed_score in seeds:
-        seed_id = seed_event.event_id
-        direct[seed_id] = seed_score
-        seed_entities = index.event_entities.get(seed_id, set())
-        if not seed_entities:
-            continue
-        reached = _propagate_from_seed(seed_entities, seed_score, index, relations, known_events)
-        for event_id, score in reached.items():
-            if event_id == seed_id:
+
+def _personalized_pagerank(
+    transition: dict[str, list[tuple[str, float]]],
+    seed_weights: dict[str, float],
+) -> dict[str, float]:
+    """在实体图上跑 Personalized PageRank。
+
+    返回 实体 → PPR 分值（已归一化，和为 1）。
+
+    PPR = α × 沿边随机游走 + (1−α) × 跳回种子分布。
+    α=0.85 时，离种子 1 跳的实体会拿到显著分值，3 跳外基本衰减殆尽——
+    这正是想要的效果：**靠近种子的区域强，远处自然归零**，而不是 BFS 那种
+    「所有节点都被访问到、分值无差别累加」。
+    """
+    # 节点集合必须包含**只有种子、没有任何边**的实体（孤立节点），
+    # 否则小图上 PPR 直接返回空——2026-12-01 踩过：只有一条事件时推荐结果为空。
+    nodes = list(set(transition) | set(seed_weights))
+    personalization: dict[str, float] = defaultdict(float)
+    total_seed = sum(seed_weights.values()) or 1.0
+    for entity_id, weight in seed_weights.items():
+        personalization[entity_id] = weight / total_seed
+
+    rank: dict[str, float] = {node: personalization.get(node, 0.0) for node in nodes}
+    for _ in range(PPR_ITERATIONS):
+        next_rank: dict[str, float] = defaultdict(float)
+        dangling = 0.0
+        for node in nodes:
+            score = rank.get(node, 0.0)
+            if score <= 0:
                 continue
-            propagated[event_id] += score
-            paths[event_id].add(seed_id)
+            out_edges = transition.get(node, [])
+            out_weight = sum(weight for _, weight in out_edges)
+            if not out_edges or out_weight <= 0:
+                dangling += score
+                continue
+            for neighbor, weight in out_edges:
+                next_rank[neighbor] += PPR_ALPHA * score * weight / out_weight
+        # 无出边的节点按种子分布分配
+        for entity_id, weight in personalization.items():
+            next_rank[entity_id] += PPR_ALPHA * dangling * weight
+        # 回到种子分布
+        for entity_id, weight in personalization.items():
+            next_rank[entity_id] += (1.0 - PPR_ALPHA) * weight
+        delta = sum(abs(next_rank.get(node, 0.0) - rank.get(node, 0.0)) for node in nodes)
+        rank = {node: next_rank.get(node, 0.0) for node in nodes}
+        if delta < PPR_TOLERANCE:
+            break
+    return rank
 
-    return dict(propagated), {key: len(value) for key, value in paths.items()}, direct
+
+def _seed_weights(seeds: list[tuple[Event, float]], index: GraphIndex) -> dict[str, float]:
+    """把种子事件的分摊到它们涉及的实体上，作为 PPR 的个性化分布。"""
+    weights: dict[str, float] = defaultdict(float)
+    for event, score in seeds:
+        entities = index.event_entities.get(event.event_id, set())
+        if not entities:
+            continue
+        share = score / len(entities)
+        for entity_id in entities:
+            weights[entity_id] += share
+    return dict(weights)
+
+
+def _event_scores(
+    rank: dict[str, float],
+    index: GraphIndex,
+) -> dict[str, float]:
+    """实体 PPR 分 → 事件分。
+
+    **不能取最大值**：2026-12-01 实测，取 max 时 NVIDIA 的 PPR 分最高，
+    所有挂 NVIDIA 的事件拿到同一个分，前 15 条全是英伟达，等于没排序。
+
+    改为「该事件涉及实体的 PPR 和，除以 sqrt(实体数)」：
+    - 求和让「跨多个实体的事件」得到更多分（它们确实处在关系交汇处）
+    - 除以 sqrt(实体数) 惩罚「挂了一堆实体但每个都很弱」的情况
+    """
+    rows: dict[str, float] = {}
+    for event_id, entities in index.event_entities.items():
+        if event_id not in index.recent_events:
+            continue
+        values = [rank.get(entity_id, 0.0) for entity_id in entities]
+        total = sum(values)
+        if total <= 0:
+            continue
+        rows[event_id] = total / max(len(values), 1) ** 0.5
+    return rows
 
 
 # ---------------------------------------------------------------------------
@@ -328,31 +395,34 @@ def recommend_with_graph(
     index = build_index(graph)
     heat = _entity_heat(index)
     seeds = _pick_seeds(eligible, index, heat, reference_time=reference)
-    known_events = {event.event_id for event in eligible}
-    propagated, paths, direct = _propagate(seeds, index, _relation_edges(graph), known_events)
+    if not seeds:
+        log.info("图谱推荐：没有种子（近期无活跃实体）")
+        return GraphRecommendResult(stats={"events": float(len(events)), "seeds": 0.0})
+
+    # Personalized PageRank：种子 → 实体分布 → 沿图扩散
+    transition = _build_transition(index, _relation_edges(graph))
+    rank = _personalized_pagerank(transition, _seed_weights(seeds, index))
+    event_rank = _event_scores(rank, index)
+    seed_ids = {event.event_id for event, _ in seeds}
 
     scored: list[PropagationScore] = []
     for event in eligible:
         event_id = event.event_id
-        direct_score = direct.get(event_id, 0.0)
-        propagated_score = propagated.get(event_id, 0.0)
-        if direct_score <= 0 and propagated_score <= 0:
+        ppr = event_rank.get(event_id, 0.0)
+        if ppr <= 0:
             continue
-        path_count = paths.get(event_id, 0) + (1 if direct_score > 0 else 0)
-        bonus = 1.0 + max(0, path_count - 1) * MULTI_PATH_BONUS
-        total = (direct_score + propagated_score) * bonus
-        reasons: list[str] = []
-        if direct_score > 0:
-            reasons.append(f"种子（近期热度 {direct_score:.1f}）")
-        if propagated_score > 0:
-            reasons.append(f"从 {paths.get(event_id, 0)} 个种子传播到达")
+        is_seed = event_id in seed_ids
+        reasons = []
+        if is_seed:
+            reasons.append("种子事件（近期热门实体）")
+        reasons.append(f"图谱传播分 {ppr:.4f}")
         scored.append(
             PropagationScore(
                 event=event,
-                total=round(total, 4),
-                paths=path_count,
-                direct=round(direct_score, 4),
-                propagated=round(propagated_score, 4),
+                total=round(ppr, 6),
+                paths=1 if is_seed else 0,
+                direct=ppr if is_seed else 0.0,
+                propagated=0.0 if is_seed else ppr,
                 entities=sorted(index.event_entities.get(event_id, set())),
                 reasons=reasons,
             )
@@ -395,12 +465,13 @@ def recommend_with_graph(
 
 
 __all__ = [
-    "COOCCUR_DECAY",
     "DEFAULT_SHORTLIST_SIZE",
-    "MULTI_PATH_BONUS",
+    "MAX_SEEDS_PER_ENTITY",
+    "MIN_COOCCUR_COUNT",
     "NEWSWORTHY_RELATIONS",
-    "PROPAGATION_HOPS",
-    "RELATION_DECAY",
+    "PPR_ALPHA",
+    "RELATION_WEIGHT",
+    "SEED_LOOKBACK_DAYS",
     "GraphIndex",
     "GraphRecommendResult",
     "PropagationScore",
