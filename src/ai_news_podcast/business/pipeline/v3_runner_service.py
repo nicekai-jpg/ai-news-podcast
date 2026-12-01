@@ -744,6 +744,109 @@ def _build_semantic_labeler(
     )
 
 
+def _load_ai_keywords(config_root: Path) -> list[str]:
+    """从 recommend_v3.yaml 读 AI 关键词，保证两条推荐路的 AI 门槛同一口径。"""
+    try:
+        from ai_news_podcast.business.recommend.config import RecommendConfig
+
+        cfg = RecommendConfig.load(config_root / "recommend_v3.yaml")
+        return list(cfg.recall.ai_text_keywords)
+    except Exception:
+        logger.warning("读取 AI 关键词失败，图谱推荐将不做 AI 门槛", exc_info=True)
+        return []
+
+
+def _run_stage3(
+    *,
+    events: list[Event],
+    date_str: str,
+    data_root: Path,
+    config_root: Path,
+    ocean_dir: Path,
+    pipeline_settings: dict[str, Any],
+    recommend_mode: str,
+    llm_judge: Any,
+) -> list[Any]:
+    """Stage 3 分发：``pipeline``（A 方案，默认）或 ``graph``（B 方案）。
+
+    时效基准固定为「该日北京时间 12:00」，与评测脚本同一口径；
+    不能交给 recommend() 内部的 datetime.now()（凌晨跑会把时效算成 0 小时）。
+    """
+    if recommend_mode == "graph":
+        return _recommend_with_graph_mode(
+            events=events,
+            date_str=date_str,
+            data_root=data_root,
+            config_root=config_root,
+            ocean_dir=ocean_dir,
+            pipeline_settings=pipeline_settings,
+        )
+    from ai_news_podcast.business.recommend.base import reference_time_for_day
+    from ai_news_podcast.business.recommend.service import recommend
+
+    return recommend(
+        events,
+        config_path=config_root / "recommend_v3.yaml",
+        reference_time=reference_time_for_day(date_str),
+        llm_judge=llm_judge,
+    )
+
+
+def _recommend_with_graph_mode(
+    *,
+    events: list[Event],
+    date_str: str,
+    data_root: Path,
+    config_root: Path,
+    ocean_dir: Path,
+    pipeline_settings: dict[str, Any],
+) -> list[Any]:
+    """方案 B：抽取关系 → 增量合并当天图 → 图谱打分推荐。
+
+    独立成函数有两个原因：``run_v3_pipeline`` 已经太长（超 mccabe/语句数上限）；
+    并且图谱这条路**失败时应该退回 A 方案**，包在这一层里更好处理。
+    """
+    from ai_news_podcast.business.kg.entity_relations import (
+        extract_relations,
+        load_company_parser,
+    )
+    from ai_news_podcast.business.kg.knowledge_graph import (
+        build_day_graph,
+        load_graph,
+        merge_day_graph,
+    )
+    from ai_news_podcast.business.kg.lexicon import KGlexicon
+    from ai_news_podcast.business.pipeline.recommend_graph_service import (
+        recommend_with_graph,
+    )
+    from ai_news_podcast.business.recommend.base import reference_time_for_day
+
+    lex = KGlexicon.load(config_root / "nlp")
+    parser = load_company_parser(lex)
+    items = json.loads((ocean_dir / "items.json").read_text(encoding="utf-8"))
+    items = [row for row in items if not str(row.get("dup_of") or "")]
+    relations = extract_relations(items, lexicon=lex, parser=parser) if parser else None
+    day_graph = build_day_graph(
+        [event.to_dict() for event in events],
+        relations=[row.to_dict() for row in relations.relations] if relations else [],
+        day=date_str,
+    )
+    merge_day_graph(
+        data_root,
+        day_graph,
+        keep_days=int(pipeline_settings.get("graph_retention_days", 90) or 90),
+        today=date_str,
+    )
+    result = recommend_with_graph(
+        events,
+        load_graph(data_root),
+        ai_text_keywords=tuple(_load_ai_keywords(config_root)),
+        reference_time=reference_time_for_day(date_str),
+    )
+    logger.info("Stage 3（图谱模式）完成：shortlist=%s", len(result.shortlist))
+    return result.shortlist
+
+
 def run_v3_pipeline(
     date_str: str,
     *,
@@ -761,6 +864,7 @@ def run_v3_pipeline(
     update_ledger: bool = True,
     radar_enabled: bool | None = None,
     cluster_mode: str = "components",
+    recommend_mode: str = "pipeline",
 ) -> V3RunResult:
     """串联 Stage 1→7（S1–S7），返回产物路径。
 
@@ -853,18 +957,16 @@ def run_v3_pipeline(
     _llm_for = _llm_for_factory
 
     # ---- Stage 3 选题推荐 ----
-    from ai_news_podcast.business.recommend.base import reference_time_for_day
-    from ai_news_podcast.business.recommend.service import recommend
-
     if llm_judge is None and (llm_cfg is not None or llm_call_factory is not None):
         llm_judge = make_llm_judge(_llm_for_factory("stage3"))
-
-    # 时效基准固定为「该日北京时间 12:00」，与评测脚本同一口径；
-    # 不能交给 recommend() 内部的 datetime.now()（凌晨跑会把时效算成 0 小时）。
-    shortlist = recommend(
-        events,
-        config_path=config_root / "recommend_v3.yaml",
-        reference_time=reference_time_for_day(date_str),
+    shortlist = _run_stage3(
+        events=events,
+        date_str=date_str,
+        data_root=data_root,
+        config_root=config_root,
+        ocean_dir=ocean_dir,
+        pipeline_settings=pipeline_settings,
+        recommend_mode=recommend_mode,
         llm_judge=llm_judge,
     )
     shortlist_path = _write_json(

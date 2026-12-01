@@ -32,13 +32,21 @@ on:
         type: string
         default: "24"
       cluster_mode:
-        description: "Stage 2 事件成形方式（A/B 对比用）：components=A 方案，triples=B 方案"
+        description: "Stage 2 事件成形方式：components（默认）"
         required: false
         type: choice
         options:
           - components
           - triples
         default: components
+      recommend_mode:
+        description: "Stage 3 推荐方式（A/B 对比用）：pipeline=A 方案，graph=B 方案（知识图谱）"
+        required: false
+        type: choice
+        options:
+          - pipeline
+          - graph
+        default: pipeline
       skip_script:
         description: "只跑到点评，不生成文稿/音频"
         required: false
@@ -154,6 +162,9 @@ jobs:
           CLUSTER_MODE="${{ github.event.inputs.cluster_mode }}"
           if [ -z "$CLUSTER_MODE" ]; then CLUSTER_MODE="components"; fi   # 定时任务固定 A 方案
           EXTRA="$EXTRA --cluster-mode $CLUSTER_MODE"
+          RECOMMEND_MODE="${{ github.event.inputs.recommend_mode }}"
+          if [ -z "$RECOMMEND_MODE" ]; then RECOMMEND_MODE="pipeline"; fi  # 定时任务固定 A 方案
+          EXTRA="$EXTRA --recommend-mode $RECOMMEND_MODE"
           uv run python -m ai_news_podcast.presentation.cli.podcast_v3_controller \
             --date "$EPISODE" \
             --rsshub-base http://127.0.0.1:1200 \

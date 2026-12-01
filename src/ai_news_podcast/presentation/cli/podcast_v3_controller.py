@@ -85,6 +85,12 @@ class V3PipelineCommand(AsyncCommand):
         )
         parser.add_argument("--publish", action="store_true", help="Stage 7：发布站点（隐含音频）")
         parser.add_argument(
+            "--recommend-mode",
+            default="pipeline",
+            choices=("pipeline", "graph"),
+            help="Stage 3 推荐方式：pipeline=A 方案（默认），graph=B 方案（知识图谱）",
+        )
+        parser.add_argument(
             "--cluster-mode",
             default="components",
             choices=("components", "triples"),
@@ -182,6 +188,7 @@ class V3PipelineCommand(AsyncCommand):
                 skip_script=args.skip_script,
                 update_ledger=not args.no_ledger,
                 cluster_mode=args.cluster_mode,
+                recommend_mode=args.recommend_mode,
             )
         except Exception:
             log.exception("新流水线执行失败")
