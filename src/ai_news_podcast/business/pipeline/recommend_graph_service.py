@@ -41,6 +41,8 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
+import networkx as nx
+
 from ai_news_podcast.business.contracts import Event, ShortlistEntry
 from ai_news_podcast.business.kg.knowledge_graph import (
     EDGE_COOCCUR,
@@ -76,7 +78,7 @@ NEWSWORTHY_RELATIONS = frozenset(
 # 3 跳后所有实体互相可达，累加只会趋向均匀。
 # 改成 Personalized PageRank：每轮归一化，天然收敛且不会爆炸。
 PPR_ALPHA = 0.85  # 继续传播的概率；0.15 回到种子分布
-PPR_ITERATIONS = 30  # 迭代轮数（PageRank 通常 20~30 轮足够收敛）
+PPR_ITERATIONS = 100  # 传给 networkx 的 max_iter（它默认 100）
 PPR_TOLERANCE = 1e-6
 RELATION_WEIGHT = 3.0  # 关系边在随机游走里的权重（共现边记 1.0）
 # 共现边门槛：同篇出现几次才算「有实质关联」。
@@ -242,69 +244,48 @@ def _pick_seeds(
 # ---------------------------------------------------------------------------
 
 
-def _build_transition(
-    index: GraphIndex, relations: dict[frozenset[str], int]
-) -> dict[str, list[tuple[str, float]]]:
-    """实体图的加权邻接表：关系边权重高，共现边权重 1。
+def _build_entity_graph(index: GraphIndex, relations: dict[frozenset[str], int]) -> nx.Graph:
+    """实体图（networkx）：关系边权重高，共现边权重 1。
 
     权重越高，随机游走越容易沿这类边扩散——语义关系（合作/诉讼/收购）
     应该比「同篇被提到」更能把两件事连起来。
     """
-    rows: dict[str, list[tuple[str, float]]] = defaultdict(list)
+    graph = nx.Graph()
+    graph.add_nodes_from(index.entity_edges)
     for entity_id, neighbors in index.entity_edges.items():
         for neighbor in neighbors:
             has_relation = relations.get(frozenset((entity_id, neighbor)), 0) >= 2
-            rows[entity_id].append((neighbor, RELATION_WEIGHT if has_relation else 1.0))
-    return dict(rows)
+            graph.add_edge(entity_id, neighbor, weight=RELATION_WEIGHT if has_relation else 1.0)
+    return graph
 
 
 def _personalized_pagerank(
-    transition: dict[str, list[tuple[str, float]]],
+    graph: nx.Graph,
     seed_weights: dict[str, float],
 ) -> dict[str, float]:
-    """在实体图上跑 Personalized PageRank。
+    """Personalized PageRank，直接用 ``networkx.pagerank``。
 
-    返回 实体 → PPR 分值（已归一化，和为 1）。
+    返回 实体 → 分值（和为 1）。不在图里的种子会被补成孤立节点——
+    networkx 要求 personalization 的键是图中存在的节点，否则抛 NetworkXError。
 
-    PPR = α × 沿边随机游走 + (1−α) × 跳回种子分布。
-    α=0.85 时，离种子 1 跳的实体会拿到显著分值，3 跳外基本衰减殆尽——
-    这正是想要的效果：**靠近种子的区域强，远处自然归零**，而不是 BFS 那种
-    「所有节点都被访问到、分值无差别累加」。
+    **2026-12-01 为什么换掉手写实现**：早先自己写了 40 行 PPR，带一个真 bug
+    （孤立节点没进节点集合，只有一条事件时返回空）。PPR 是标准算法，
+    networkx 的实现经过大量项目使用，没有理由自己造。
     """
-    # 节点集合必须包含**只有种子、没有任何边**的实体（孤立节点），
-    # 否则小图上 PPR 直接返回空——2026-12-01 踩过：只有一条事件时推荐结果为空。
-    nodes = list(set(transition) | set(seed_weights))
-    personalization: dict[str, float] = defaultdict(float)
     total_seed = sum(seed_weights.values()) or 1.0
-    for entity_id, weight in seed_weights.items():
-        personalization[entity_id] = weight / total_seed
-
-    rank: dict[str, float] = {node: personalization.get(node, 0.0) for node in nodes}
-    for _ in range(PPR_ITERATIONS):
-        next_rank: dict[str, float] = defaultdict(float)
-        dangling = 0.0
-        for node in nodes:
-            score = rank.get(node, 0.0)
-            if score <= 0:
-                continue
-            out_edges = transition.get(node, [])
-            out_weight = sum(weight for _, weight in out_edges)
-            if not out_edges or out_weight <= 0:
-                dangling += score
-                continue
-            for neighbor, weight in out_edges:
-                next_rank[neighbor] += PPR_ALPHA * score * weight / out_weight
-        # 无出边的节点按种子分布分配
-        for entity_id, weight in personalization.items():
-            next_rank[entity_id] += PPR_ALPHA * dangling * weight
-        # 回到种子分布
-        for entity_id, weight in personalization.items():
-            next_rank[entity_id] += (1.0 - PPR_ALPHA) * weight
-        delta = sum(abs(next_rank.get(node, 0.0) - rank.get(node, 0.0)) for node in nodes)
-        rank = {node: next_rank.get(node, 0.0) for node in nodes}
-        if delta < PPR_TOLERANCE:
-            break
-    return rank
+    personalization = {node: weight / total_seed for node, weight in seed_weights.items()}
+    # 只把种子补成孤立节点；图里已有的节点不动（networkx 会忽略非节点的 personalization）
+    isolated = [node for node in personalization if node not in graph]
+    work = graph.copy()
+    work.add_nodes_from(isolated)
+    return nx.pagerank(
+        work,
+        alpha=PPR_ALPHA,
+        personalization=personalization,
+        max_iter=PPR_ITERATIONS,
+        tol=PPR_TOLERANCE,
+        weight="weight",
+    )
 
 
 def _seed_weights(seeds: list[tuple[Event, float]], index: GraphIndex) -> dict[str, float]:
@@ -400,8 +381,8 @@ def recommend_with_graph(
         return GraphRecommendResult(stats={"events": float(len(events)), "seeds": 0.0})
 
     # Personalized PageRank：种子 → 实体分布 → 沿图扩散
-    transition = _build_transition(index, _relation_edges(graph))
-    rank = _personalized_pagerank(transition, _seed_weights(seeds, index))
+    entity_graph = _build_entity_graph(index, _relation_edges(graph))
+    rank = _personalized_pagerank(entity_graph, _seed_weights(seeds, index))
     event_rank = _event_scores(rank, index)
     seed_ids = {event.event_id for event, _ in seeds}
 

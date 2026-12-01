@@ -87,7 +87,7 @@ class TestPersonalizedPageRank:
     def test_scores_are_normalized(self) -> None:
         """PPR 输出应是概率分布（和≈1），不能像 v2 那样爆炸到百万级。"""
         from ai_news_podcast.business.pipeline.recommend_graph_service import (
-            _build_transition,
+            _build_entity_graph,
             _personalized_pagerank,
         )
 
@@ -96,7 +96,7 @@ class TestPersonalizedPageRank:
             relations=[("a", "partnership", "b", 3)],
         )
         index = build_index(graph)
-        transition = _build_transition(index, {})
+        transition = _build_entity_graph(index, {})
         rank = _personalized_pagerank(transition, {"a": 1.0})
 
         assert abs(sum(rank.values()) - 1.0) < 0.01, f"PPR 未归一化：和={sum(rank.values())}"
@@ -104,7 +104,7 @@ class TestPersonalizedPageRank:
 
     def test_seed_entity_has_highest_rank(self) -> None:
         from ai_news_podcast.business.pipeline.recommend_graph_service import (
-            _build_transition,
+            _build_entity_graph,
             _personalized_pagerank,
         )
 
@@ -125,7 +125,7 @@ class TestPersonalizedPageRank:
             ],
         )
         index = build_index(graph)
-        rank = _personalized_pagerank(_build_transition(index, {}), {"a": 1.0})
+        rank = _personalized_pagerank(_build_entity_graph(index, {}), {"a": 1.0})
 
         assert rank["a"] > max(rank["b"], rank["c"], rank["d"]), "种子自身的分应最高"
         assert abs(sum(rank.values()) - 1.0) < 0.01
@@ -144,11 +144,11 @@ class TestPersonalizedPageRank:
         index = build_index(graph)
         relations = {frozenset(("a", "b")): 3}
         from ai_news_podcast.business.pipeline.recommend_graph_service import (
-            _build_transition,
+            _build_entity_graph,
             _personalized_pagerank,
         )
 
-        rank = _personalized_pagerank(_build_transition(index, relations), {"a": 1.0})
+        rank = _personalized_pagerank(_build_entity_graph(index, relations), {"a": 1.0})
 
         assert rank["b"] > rank["c"], "经关系边到达的实体应比只经共现边的高"
 
