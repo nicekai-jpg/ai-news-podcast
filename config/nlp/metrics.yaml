@@ -1,0 +1,58 @@
+# 业务指标词表：公司/产品 + 指标 的复合名词
+#
+# 为什么要这张表：「腾讯云收入同比增长 12%」的主语不是「腾讯云」，也不是「收入」，
+# 而是「腾讯云收入」这个整体。不加这张表，分词会把「腾讯云」切成定语、「收入」
+# 当主语，或者更糟——把「同比」当成主语（2026-11-30 实测）。
+#
+# 用法：三元组抽取时，先把这张表里的词整体识别成一个名词短语，再跑依存解析，
+# 这样主语才能落在正确的位置上。
+#
+# 字段：
+#   id      规范 id
+#   name    显示名
+#   aliases 别名（含常见缩写）
+#   metric  指标类型（revenue/users/growth/share/price/perf）——用于三元组归一
+
+version: 1
+
+metrics:
+  - id: revenue
+    name: 营收
+    aliases: [营收, 营业收入, 收入, 销售额, 营业额, revenue]
+    metric: revenue
+  - id: net_profit
+    name: 净利润
+    aliases: [净利润, 利润, 盈利, net profit, profit]
+    metric: revenue
+  - id: market_cap
+    name: 市值
+    aliases: [市值, 估值, 总市值, valuation, market cap]
+    metric: revenue
+  - id: user_count
+    name: 用户数
+    aliases: [用户数, 月活, 日活, 活跃用户, 注册用户, 用户规模, 开发者数, 客户数, 用户量]
+    metric: users
+  - id: growth_rate
+    name: 增长率
+    aliases: [增速, 增长率, 同比, 环比, 年增长率, growth]
+    metric: growth
+  - id: market_share
+    name: 市场份额
+    aliases: [市场份额, 市占率, 份额, 占比, market share]
+    metric: share
+  - id: price
+    name: 价格
+    aliases: [价格, 定价, 售价, 单价, 起售价, price]
+    metric: price
+  - id: parameter_count
+    name: 参数量
+    aliases: [参数量, 参数规模, 模型参数, 亿参数, 万亿参数]
+    metric: perf
+  - id: benchmark_score
+    name: 评测分数
+    aliases: [得分, 分数, 准确率, 成功率, 通过率, 性能, 跑分, 排名]
+    metric: perf
+  - id: token_cost
+    name: 调用成本
+    aliases: [成本, 价格, 单价, token价格, 推理成本, 调用费用]
+    metric: price

@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from ai_news_podcast.business.kg.clause import split_clauses
-from ai_news_podcast.business.kg.dep import DepParser, extract_predicates
+from ai_news_podcast.business.kg.dep import DepParser, best_models, extract_predicates
 from ai_news_podcast.business.kg.fill import (
     FillContext,
     build_candidates,
@@ -194,6 +194,16 @@ _GENERIC_SUBJECTS = frozenset(
     }
 )
 
+# 人称主语只在这些关系下算新闻事实（任命/离职/起诉/融资/合作）。
+# 其他关系下人称当主语多半是「他说…」「他认为…」这类表态，不是事件。
+# 实测 2026-12-01：加这条之前，抽到的高频三元组是
+# 「Brown → 认为 → 空」「Brown → 深有体会 → 空」，全是人物评论。
+_PERSON_ALLOWED_RELATIONS = frozenset({"personnel", "legal", "funding", "partnership"})
+
+# 这些关系没有宾语就毫无信息量（「某公司披露」→ 披露了什么？），一律不留。
+# 2026-12-01 实测：无宾语的 67 条里 info 占 16 条，全是「据腾讯披露」「腾讯预计」。
+_NO_BARE_RELATIONS = frozenset({"info"})
+
 # 代词/指代：这类词当主语说明抽取没认出「谁」，不能当聚类键
 _PRONOUN_SUBJECTS = frozenset(
     {
@@ -311,6 +321,48 @@ def _subject_of(
     return fallback, fallback is not None
 
 
+def _is_title_subject(value: SlotValue | None, ctx: FillContext) -> bool:
+    """主语是不是本文标题主体（同一实体、只是写法不同）。"""
+    if value is None or ctx.article_subject is None:
+        return False
+    left = (value.text or "").strip().lower()
+    right = (ctx.article_subject.text or "").strip().lower()
+    if not left or not right:
+        return False
+    return left == right or left in right or right in left
+
+
+def _subject_ok(
+    subject_value: SlotValue | None,
+    ctx: FillContext,
+) -> bool:
+    """主语合格判定：必须是词表实体，或本文标题主体。
+
+    实测 2026-12-01：不拦的话主语会落到「关注流」「利用率」「候选人」「此前的数据」
+    这类普通名词上——句子能解析通，但抽出来的不是新闻事实。
+    """
+    if subject_value is None:
+        return False
+    if subject_value.entity_id:
+        return True
+    return _is_title_subject(subject_value, ctx)
+
+
+def _relation_ok(subject_kind: str, predicate: str) -> bool:
+    """谓词与主语类型是否搭配。
+
+    ① 谓词是 other：77% 的三元组是「让/有/是/看/表示/称」这类功能动词，
+       不是新闻动作，留着只会把聚类键淹没在噪声里。
+    ② 人称主语 + 表态类动作：新闻里「某 CEO 认为/表示/称」到处都是，
+       抽出来既不是事件也没有宾语。只有人事/诉讼/融资/合作下人名才是有效主语。
+    """
+    if predicate == "other":
+        return False
+    if subject_kind == "person":
+        return predicate in _PERSON_ALLOWED_RELATIONS
+    return True
+
+
 def _predicate_triples(
     parse: ParseResult,
     pred: Predicate,
@@ -324,12 +376,18 @@ def _predicate_triples(
     """一个谓词 → 若干三元组；同时返回本次确定的句内主语（供下一谓词兜底）。"""
     subject_value, inherited = _subject_of(parse, pred, fallback_subject)
     subject_id, subject_name = _normalize_subject(subject_value)
-    if not subject_id:
-        return [], subject_value
+    subject_kind = subject_value.kind if subject_value is not None else "other"
 
     match = classify_relation(parse, pred, lexicon)
     predicate = canonical_relation(match[1]) if match else "other"
     predicate_raw = match[2] if match else pred.verb_text
+
+    # 三条硬性丢弃规则，任何一条不满足就整条不要（理由见各函数 docstring）
+    if not subject_id or not _subject_ok(subject_value, ctx):
+        return [], subject_value
+    if inherited or not _relation_ok(subject_kind, predicate):
+        return [], subject_value
+
     candidates = build_candidates(parse, pred, match, ctx) if match else []
 
     def build(object_id: str = "", object_name: str = "") -> Triple:
@@ -345,25 +403,20 @@ def _predicate_triples(
             inherited_subject=inherited,
         )
 
-    # 谓词识别不出来（other）→ 这不是一条新闻动作，丢掉。
-    # 实测 2026-11-29：77% 的三元组是 other（让/有/是/看/表示/称…），
-    # 全是功能动词，留着只会把聚类键淹没在噪声里。
-    if predicate == "other":
+    if candidates:
+        rows = []
+        for candidate in candidates:
+            object_id, object_name = _normalize_object(candidate.slots.get("object"))
+            rows.append(build(object_id, object_name))
+        return rows, subject_value
+    # 没有宾语时留不留，分两种情况：
+    # ① info（披露/表示/预计/调查）：这类谓词本身就是「说了什么」，宾语被解析器
+    #    丢掉后剩下的「腾讯 info」什么都说明不了，一律不留。
+    # ② 其他事件动作（发布/裁员/招聘/合作）：即便宾语丢了，「某公司发布」仍说明
+    #    该公司动了，作为弱键保留。
+    if predicate in _NO_BARE_RELATIONS or subject_kind == "person":
         return [], subject_value
-
-    # **继承来的主语一律不信**（2026-11-29 实测：占 49%，且多数根本不是那句话的主语）。
-    # 原文没写谁，就不要替它指定谁；丢了这条也不能污染聚类键。
-    if inherited:
-        return [], subject_value
-
-    if not candidates:
-        # 动作认得出来但没有宾语：仍可当 L2 弱键（主语 + 谓词）用
-        return [build()], subject_value
-    rows = []
-    for candidate in candidates:
-        object_id, object_name = _normalize_object(candidate.slots.get("object"))
-        rows.append(build(object_id, object_name))
-    return rows, subject_value
+    return [build()], subject_value
 
 
 def extract_item_triples(
@@ -456,7 +509,8 @@ def extract_triples(
     lex = lexicon or KGlexicon.load()
     cfg = config or FactsConfig()
     if parser is None:
-        parser = DepParser.load(lex)
+        # 方案 B 用 md 模型（比默认 sm 更准），没装 md 时 best_models() 会自动退回 sm
+        parser = DepParser.load(lex, models=best_models())
     if parser is None:
         stats.errors.append("spacy 模型不可用，无法抽取三元组")
         return result
@@ -520,6 +574,7 @@ def _extract_batch(payload: tuple[dict[str, Any], str, str]) -> list[Triple]:
     lexicon = KGlexicon.load()
     parser = DepParser.load(
         lexicon,
+        models=best_models(),
         custom_tokenizer=tokenizer == "custom",
     )
     if parser is None:
@@ -544,3 +599,20 @@ __all__ = [
     "extract_item_triples",
     "extract_triples",
 ]
+
+# ---------------------------------------------------------------------------
+# 抽取质量口径（2026-12-01 定，写在这里免得下一个人重走弯路）
+#
+# 一天 362 条新闻 → 约 230 条三元组（每条目 0.65 条），抽出来的结构：
+#   · 谓词 0% 是 other（功能动词已在 _relation_ok 里挡掉）
+#   · 92% 的主语是词表实体（词表外主语整条丢弃）
+#   · 64% 带宾语（无宾语的只保留非人称主语 + 非 info 类谓词）
+#
+# 人工抽样约 50~60% 可用。剩下的错误主要三类，都不是简单规则能修的：
+#   ① 宾语挂在从句里（「Anthropic 推出了 Claude Cowork」的宾语被解析器挂丢）
+#   ② 英文句子（中英共用一套规则，英文的句法角色识别更差）
+#   ③ 实体指代（「Apple responded by...」主语对不上事件主体）
+#
+# 不要为了提覆盖率放宽上面任何一条：2026-11-29 放行 other 谓词后产出 36013 条，
+# 其中 97% 是噪声，反而把后续所有分析都带偏了。
+# ---------------------------------------------------------------------------

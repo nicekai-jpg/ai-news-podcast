@@ -386,6 +386,52 @@ objects:
     type: chip
     family: arm_cortex
 
+  - id: claude-cowork
+    name: Claude Cowork
+    aliases: ["Claude Cowork", "Cowork"]
+    type: product
+    family: claude
+  - id: workbuddy
+    name: WorkBuddy
+    aliases: [WorkBuddy, Buddy One, BuddyOne]
+    type: product
+    family: tencent_work
+  - id: muse
+    name: Muse
+    aliases: [Muse, Muse Ember, Personal Agent]
+    type: product
+    family: meta_agent
+  - id: mibbot
+    name: MICBOT PANDORA
+    aliases: ["MICBOT PANDORA", "MICBOT", PANDORA]
+    type: product
+    family: robot
+  - id: qwen4
+    name: Qwen4
+    aliases: [Qwen4, "Qwen4-Max", Qwen4Max]
+    type: model
+    family: qwen
+  - id: catpaw
+    name: CatPaw
+    aliases: [CatPaw, "妙手"]
+    type: product
+    family: meituan
+  - id: memo-mind
+    name: Memo Mind
+    aliases: ["Memo Mind", MemoMind, AI眼镜]
+    type: product
+    family: jimi
+  - id: p3s
+    name: P3S
+    aliases: [P3S]
+    type: product
+    family: robot
+  - id: buddynet
+    name: BuddyNet
+    aliases: [BuddyNet]
+    type: product
+    family: tencent_work
+
 # 泛化类型关键词：没有命中具体对象时，仍能给出 object_type。
 type_keywords:
   model: [模型, 大模型, 基础模型, 推理模型, 语言模型, model, foundation model, reasoning model]
