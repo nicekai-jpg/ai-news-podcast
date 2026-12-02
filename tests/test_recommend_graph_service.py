@@ -277,7 +277,7 @@ class TestBuildIndex:
         graph.add_mention("old", "OLD", "old_ev", day="2026-01-01")
         graph.add_mention("new", "NEW", "new_ev", day=DAY)
 
-        index = build_index(graph, recent_days=1)
+        index = build_index(graph, recent_days=1, as_of=DAY)
 
         assert "new_ev" in index.recent_events
         assert "old_ev" not in index.recent_events
@@ -318,3 +318,53 @@ def test_limit_respected(limit: int) -> None:
     result = recommend_with_graph(events, graph, limit=limit, reference_time=NOW)
 
     assert len(result.shortlist) == limit
+
+
+class TestNoFutureLeak:
+    def test_future_edges_excluded_from_index(self) -> None:
+        """as_of 之后的边不能进索引。
+
+        2026-12-02 踩过的严重 bug：图是跨天累积的，跑 11-27 那天时图里已经有
+        12-02 的边，而近期窗口取的是「图里最新几天」，导致推荐结果全是未来新闻，
+        三天的 A/B 对比全部作废。
+        """
+        graph = KnowledgeGraph()
+        graph.add_mention("nvidia", "NVIDIA", "today_ev", day="2026-11-27")
+        graph.add_mention("openai", "OpenAI", "future_ev", day="2026-12-02")
+
+        index = build_index(graph, as_of="2026-11-27")
+
+        assert "today_ev" in index.recent_events
+        assert "future_ev" not in index.recent_events, "未来事件漏进了索引"
+        assert "openai" not in index.recent_entities, "未来实体漏进了索引"
+
+    def test_recommend_excludes_future_events(self) -> None:
+        """推荐 11-27 时，12-02 的新闻不能出现在结果里。"""
+        graph = KnowledgeGraph()
+        for day in ("2026-11-25", "2026-11-26", "2026-11-27"):
+            graph.add_mention("nvidia", "NVIDIA", f"old_{day}", day=day)
+        graph.add_mention("futureco", "FUTURECO", "future_ev", day="2026-12-02")
+
+        events = [
+            _event("old_2026-11-27", "NVIDIA 今天发布 AI 芯片", subjects=("nvidia",)),
+            _event("future_ev", "未来公司发布 AI 模型", subjects=("futureco",), hours_ago=-1),
+        ]
+
+        result = recommend_with_graph(
+            events, graph, reference_time=datetime(2026, 11, 27, 12, 0, tzinfo=UTC)
+        )
+
+        assert "future_ev" not in {row.event_id for row in result.shortlist}
+
+    def test_as_of_anchors_window_correctly(self) -> None:
+        """窗口以 as_of 为锚点往后倒推，不是取图里最后几天。"""
+        graph = KnowledgeGraph()
+        for day in ("2026-11-20", "2026-11-26", "2026-11-27", "2026-12-02"):
+            graph.add_mention("co", "CO", f"ev_{day}", day=day)
+
+        index = build_index(graph, as_of="2026-11-27", recent_days=3)
+
+        assert "ev_2026-11-27" in index.recent_events
+        assert "ev_2026-11-26" in index.recent_events
+        assert "ev_2026-11-20" not in index.recent_events, "窗口跨过了 as_of 往前多取"
+        assert "ev_2026-12-02" not in index.recent_events, "窗口取到了未来"

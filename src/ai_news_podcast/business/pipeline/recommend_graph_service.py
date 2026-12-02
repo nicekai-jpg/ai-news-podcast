@@ -39,7 +39,7 @@ from __future__ import annotations
 import logging
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import networkx as nx
 
@@ -127,10 +127,36 @@ class GraphIndex:
     recent_entities: set[str]  # 最近 N 天出现过的实体
 
 
-def build_index(graph: KnowledgeGraph, *, recent_days: int = SEED_LOOKBACK_DAYS) -> GraphIndex:
-    """建三份索引 + 近期集合。只保留最近 N 天相关的节点参与传播。"""
-    days = sorted({edge.day for edge in graph.edges.values() if edge.day})
-    recent_day_set = set(days[-recent_days:]) if days else set()
+def build_index(
+    graph: KnowledgeGraph,
+    *,
+    recent_days: int = SEED_LOOKBACK_DAYS,
+    as_of: str = "",
+) -> GraphIndex:
+    """建三份索引 + 近期集合。只保留「截至 as_of 的最近 N 天」参与传播。
+
+    **as_of 不能省略**（2026-12-02 踩过的严重 bug）：早先窗口取的是
+    ``days[-recent_days:]``，也就是**图里最新的那几天**。图是跨天累积的，
+    跑 11-27 那天时图里已经有 12-02 的数据，于是「最近 3 天」= 11-30 ~ 12-02，
+    推荐结果全是**未来日期**的新闻——三天的 A/B 对比因此全部作废。
+
+    正确做法：以推荐当天的日期为锚点，窗口往后倒推 N 天；
+    图里晚于 as_of 的边一律不参与（那是「未来」，推荐时不可能知道）。
+    """
+    # 窗口按**日期**倒推 N 天，不是「图里有数据的最后 N 个日期」——
+    # 后者在图中间断档时（如只有 11-20 和 11-26/27）会把 11-20 也当成「最近」。
+    if as_of:
+        try:
+            anchor = datetime.strptime(as_of[:10], "%Y-%m-%d").replace(tzinfo=UTC)
+            recent_day_set = {
+                (anchor - timedelta(days=offset)).strftime("%Y-%m-%d")
+                for offset in range(recent_days)
+            }
+        except ValueError:
+            recent_day_set = set()
+    else:
+        days = sorted({edge.day for edge in graph.edges.values() if edge.day})
+        recent_day_set = set(days[-recent_days:]) if days else set()
 
     entity_edges: dict[str, set[str]] = defaultdict(set)
     entity_events: dict[str, set[str]] = defaultdict(set)
@@ -139,6 +165,9 @@ def build_index(graph: KnowledgeGraph, *, recent_days: int = SEED_LOOKBACK_DAYS)
     recent_entities: set[str] = set()
 
     for edge in graph.edges.values():
+        # 未来日期的边不参与：推荐 11-27 时不该看到 12-02 的新闻
+        if as_of and edge.day and edge.day > as_of:
+            continue
         if edge.edge_type == EDGE_MENTION:
             entity_events[edge.head_id].add(edge.tail_id)
             event_entities[edge.tail_id].add(edge.head_id)
@@ -373,7 +402,7 @@ def recommend_with_graph(
         log.info("图谱推荐：没有通过 AI 门槛的事件")
         return GraphRecommendResult(stats={"events": float(len(events)), "eligible": 0.0})
 
-    index = build_index(graph)
+    index = build_index(graph, as_of=reference.strftime("%Y-%m-%d"))
     heat = _entity_heat(index)
     seeds = _pick_seeds(eligible, index, heat, reference_time=reference)
     if not seeds:
