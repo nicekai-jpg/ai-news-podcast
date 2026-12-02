@@ -368,3 +368,46 @@ class TestNoFutureLeak:
         assert "ev_2026-11-26" in index.recent_events
         assert "ev_2026-11-20" not in index.recent_events, "窗口跨过了 as_of 往前多取"
         assert "ev_2026-12-02" not in index.recent_events, "窗口取到了未来"
+
+
+class TestFreshness:
+    def test_stale_event_excluded(self) -> None:
+        """超过 STALE_HOURS 的事件不进推荐。
+
+        2026-12-02 实测：一篇 11-09 的旧闻因为在 12-01 被重新编辑过，
+        first_seen 落进近期窗口，PPR 分 0.1266 排到第 4。
+        纯图结构看不出「这是三周前的事」，必须靠时效压下去。
+        """
+        graph = KnowledgeGraph()
+        for suffix, day in _recent_days():
+            graph.add_mention("nvidia", "NVIDIA", f"bg{suffix}", day=day)
+        graph.add_mention("nvidia", "NVIDIA", "stale_ev", day=DAY)
+
+        events = [
+            _event("stale_ev", "NVIDIA 发布 AI 芯片", subjects=("nvidia",), hours_ago=24 * 20)
+        ]
+
+        result = recommend_with_graph(events, graph, reference_time=NOW)
+
+        assert result.shortlist == [], "三周前的旧闻不该进推荐"
+
+    def test_fresh_event_kept(self) -> None:
+        graph = KnowledgeGraph()
+        graph.add_mention("nvidia", "NVIDIA", "fresh_ev", day=DAY)
+        events = [_event("fresh_ev", "NVIDIA 发布 AI 芯片", subjects=("nvidia",), hours_ago=2)]
+
+        result = recommend_with_graph(events, graph, reference_time=NOW)
+
+        assert len(result.shortlist) == 1
+
+    def test_mid_age_is_decayed_not_dropped(self) -> None:
+        """24~72 小时之间衰减但保留。"""
+        graph = KnowledgeGraph()
+        graph.add_mention("nvidia", "NVIDIA", "mid_ev", day=DAY)
+
+        events = [_event("mid_ev", "NVIDIA 发布 AI 芯片", subjects=("nvidia",), hours_ago=48)]
+
+        result = recommend_with_graph(events, graph, reference_time=NOW)
+
+        assert len(result.shortlist) == 1, "48 小时的事件应保留（只是降权）"
+        assert any("时效衰减" in reason for reason in result.shortlist[0].reasons)

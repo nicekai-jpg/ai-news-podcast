@@ -88,6 +88,8 @@ RELATION_WEIGHT = 3.0  # 关系边在随机游走里的权重（共现边记 1.0
 MIN_COOCCUR_COUNT = 3
 SEED_LOOKBACK_DAYS = 3  # 播种用最近 N 天的提及次数
 MAX_SEEDS = 60
+FRESH_HOURS = 24.0  # 一天内不衰减
+STALE_HOURS = 72.0  # 超过 72 小时直接出局
 MAX_SEEDS_PER_ENTITY = 3  # 单个实体最多贡献几个种子，防止种子扎堆
 
 
@@ -219,6 +221,22 @@ def _entity_heat(index: GraphIndex) -> dict[str, float]:
         if entity_id in index.recent_entities:
             heat[entity_id] = float(len(events))
     return dict(heat)
+
+
+def _freshness_factor(event: Event, reference: datetime) -> float:
+    """时效因子：一天内 1.0，之后线性下降，超过 ``STALE_HOURS`` 直接归零。
+
+    用 ``first_seen_at``（首次出现）而不是 ``last_update_at``：
+    旧闻被聚合站重新编辑会刷新 last_update，但事件本身仍是旧的。
+    """
+    age = event_age_hours(event, reference)
+    if age is None:
+        return 1.0
+    if age <= FRESH_HOURS:
+        return 1.0
+    if age >= STALE_HOURS:
+        return 0.0
+    return 1.0 - (age - FRESH_HOURS) / (STALE_HOURS - FRESH_HOURS)
 
 
 def _pick_seeds(
@@ -421,15 +439,24 @@ def recommend_with_graph(
         ppr = event_rank.get(event_id, 0.0)
         if ppr <= 0:
             continue
+        # 时效衰减必须作用在**最终分**上，不能只在播种时考虑。
+        # 2026-12-02 实测：一篇 11-09 的旧闻因为在 12-01 被重新编辑过，
+        # first_seen 落到近期窗口内，PPR 分 0.1266 排到第 4。
+        # 纯图结构看不出「这条其实是三周前的事」，只能靠时间压下去。
+        freshness = _freshness_factor(event, reference)
+        if freshness <= 0:
+            continue
         is_seed = event_id in seed_ids
         reasons = []
         if is_seed:
             reasons.append("种子事件（近期热门实体）")
         reasons.append(f"图谱传播分 {ppr:.4f}")
+        if freshness < 1.0:
+            reasons.append(f"时效衰减 ×{freshness:.2f}")
         scored.append(
             PropagationScore(
                 event=event,
-                total=round(ppr, 6),
+                total=round(ppr * freshness, 6),
                 paths=1 if is_seed else 0,
                 direct=ppr if is_seed else 0.0,
                 propagated=0.0 if is_seed else ppr,
@@ -476,12 +503,14 @@ def recommend_with_graph(
 
 __all__ = [
     "DEFAULT_SHORTLIST_SIZE",
+    "FRESH_HOURS",
     "MAX_SEEDS_PER_ENTITY",
     "MIN_COOCCUR_COUNT",
     "NEWSWORTHY_RELATIONS",
     "PPR_ALPHA",
     "RELATION_WEIGHT",
     "SEED_LOOKBACK_DAYS",
+    "STALE_HOURS",
     "GraphIndex",
     "GraphRecommendResult",
     "PropagationScore",
