@@ -887,6 +887,7 @@ def run_v3_pipeline(
 
     # ---- Stage 1 采集入海 ----
     from ai_news_podcast.business.collect.runner import collect_and_write
+    from ai_news_podcast.business.recommend.base import reference_time_for_day
 
     raw_path = collect_and_write(
         config_root / "sources_v3.yaml",
@@ -899,6 +900,11 @@ def run_v3_pipeline(
             fetch_fulltext=fetch_fulltext,
             max_workers=max_workers,
         ),
+        # 采集窗口的「现在」必须锚定到**指定日期**，不能用 datetime.now()。
+        # 2026-12-02 踩过：补跑历史日期时 collect_all 默认 now=datetime.now()，
+        # 于是「2026-11-27」那一份 events.json 里 574 个事件有 456 个是
+        # 11-29~12-02 的新闻——按日期补跑根本没有回溯效果，A/B 对比全部作废。
+        now=reference_time_for_day(date_str),
     )
     logger.info("Stage 1 完成：%s", raw_path)
 

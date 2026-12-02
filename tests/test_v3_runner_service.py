@@ -28,7 +28,7 @@ def _fake_modules(monkeypatch: Any, tmp_path: Path) -> dict[str, Any]:
     calls: dict[str, Any] = {}
 
     def fake_collect(config_path: Any, date_str: str, output_path: Any, **kwargs: Any) -> Path:
-        calls["collect"] = {"config_path": str(config_path), "date_str": date_str}
+        calls["collect"] = {"config_path": str(config_path), "date_str": date_str, **kwargs}
         path = Path(output_path)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(b"fake-raw")
@@ -393,3 +393,27 @@ class TestBriefMetadataRawCount:
         # total_deduped 是「进入事件的条目数」，与事件数 3 区分开
         assert brief["metadata"]["total_deduped"] == 4
         assert brief["metadata"]["total_clusters"] == 3
+
+
+class TestStage1WindowAnchor:
+    """Stage 1 的采集窗口必须锚定到**指定日期**，不是 datetime.now()。
+
+    2026-12-02 踩过：补跑历史日期时 collect_all 的 now 默认取当前时间，
+    导致「2026-11-27」那份 events.json 里 574 个事件有 456 个是 11-29~12-02 的新闻，
+    按日期补跑完全没有回溯效果，三天的 A/B 对比全部作废。
+    """
+
+    def test_collect_gets_reference_time_of_target_date(
+        self, tmp_path: Path, monkeypatch: Any
+    ) -> None:
+        monkeypatch.chdir(tmp_path)
+        calls = _fake_modules(monkeypatch, tmp_path)
+
+        run_v3_pipeline(
+            "2026-11-09", data_dir=tmp_path / "data", llm_cfg={"model": "fake"}, radar_enabled=False
+        )
+
+        now = calls["collect"].get("now")
+        assert now is not None, "collect_and_write 没拿到 now，窗口会退回 datetime.now()"
+        assert now.strftime("%Y-%m-%d") == "2026-11-09", f"窗口锚点错了：{now}"
+        assert now.hour == 12, f"应为该日 UTC 12:00（北京 20:00），实际 {now}"
