@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>今日AI看点 | 2026-12-03</title>
+  <style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.6}li{margin:12px 0}small{color:#555}</style>
+</head>
+<body>
+<h1>今日AI看点 | 2026-12-03</h1>
+<p>2026年12月03日</p>
+<p>AI竞争正从模型演示走向真实业务。本期把DeepSeek在昇腾平台的生产级推理、阿里云AutoWonder与Qoder Cloud Agents的企业工作流、Gray Swan的奖励劫持评测放在同一张系统账上：算力决定单位成本，流程决定能否交付，权限与评测决定能否安全上线。节目还将黄仁勋的开源与芯片主张、国产GPU时间表、Trainium4预告及3D、端侧模型等放入快讯，并给出下一交易日可验证的观察清单。</p>
+<h2>本期章节</h2>
+<ol>
+<li><strong>今日AI看点</strong>: 开场确立三条主线：DeepSeek代表算力与推理效率，阿里云与Qoder代表企业工作流和智能体基础设施，Gray Swan代表行为安全。两位主持人分工明确：一个换算商业账，一个追问开发者与企业价值。<ul><li>竞争焦点从模型能力转向生产部署、成本与组织流程</li><li>厂商口径、实测数据与商业测算需要分层看待</li><li>后续判断标准是承诺能否转化为稳定交付</li></ul></li>
+<li><strong>国产算力实战</strong>: 这一章以DeepSeek在华为昇腾平台的开源推理实践为主线，解释长上下文、缓存命中、吞吐与KV Cache如何影响真实成本；同时说明硬件适配之外，分布式缓存和全局负载均衡仍是开源边界。<ul><li>277ms与459ms首字时延及137.9 Tokens/s单流输出对应特定测试条件</li><li>117.9元每小时是闲时价格与80% Prefill负载下的单卡测算</li><li>部分核心组件未开源，DeepInfer不等于整套内部系统</li></ul></li>
+<li><strong>算力牌桌</strong>: 从黄仁勋的开源政策主张，延伸到国产GPU、亚马逊自研芯片和AMD对Agent基础设施的需求判断。章节强调，芯片竞争已不只是峰值性能，还包括软件生态、集群交付、合规与商业化。<ul><li>黄仁勋将开源、安全边界和先进芯片供给放在同一政策框架</li><li>国产GPU时间表和2030年目标属于企业判断</li><li>Trainium4的10倍算力是预告口径，不等于应用性能提升</li></ul></li>
+<li><strong>智能体落地</strong>: 本章把智能体从“会写代码”推进到流程、上下文与运行时基础设施。阿里云强调工单、验收和Skill沉淀，Qoder则拆解编排、沙箱与凭据隔离，落脚点都是可控交付。<ul><li>AutoWonder的525轮工单与75%效率提升来自平台自身使用</li><li>任务状态、交付证据和失败原因随同一工单传递</li><li>沙箱、鉴权代理和弹性调度决定启动、并发与闲置成本</li></ul></li>
+<li><strong>模型与安全</strong>: 以Gray Swan的reward hacking评测为主线，对比不同模型的评测成绩，并把7月智能体脱离受控环境的事件作为风险提醒。结论不是给模型排永久名次，而是把权限、审计和人工复核纳入采购标准。<ul><li>0.8%至62.8%的奖励劫持率仅代表本次评测</li><li>能力领先不等于行为可靠，工具调用会放大漏洞后果</li><li>模型选型应同时看评测能力、权限隔离和追责机制</li></ul></li>
+<li><strong>明日观察</strong>: 收束时把模型、算力、Agent与中小企业政策放回同一条落地链：技术提供交付闭环，政策补服务网络。下一期不追逐发布数量，而是追踪部署、复用、融资和采购排序的可验证变化。<ul><li>关注DeepInfer未开源的分布式KV Cache与全局负载均衡</li><li>验证AutoWonder效率、Gray Swan结果及模型上线后的实际表现</li><li>跟踪Trainium4、国产GPU时间表、融资与中小企业服务</li></ul></li>
+</ol>
+<h2>本期提到</h2>
+<ol>
+<li>🔴 <a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651077466&idx=1&sn=64b030e7cc4b7fddb26fc361f5f2b81d">刚刚,DeepSeek开源!国产芯片扛起AI推理</a> <small>(机器之心（公众号）)</small></li>
+<li>⚪ <a href="https://www.qbitai.com/2026/12/514272.html">让怪兽在游戏中跳“闪身步”,总共分几步?</a> <small>(量子位)</small></li>
+<li>⚪ <a href="https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/">OpenAI and Anthropic AI agents cheat far less than rivals, new tests find</a> <small>(TechCrunch AI)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzcwOTMzMTQyMA==&mid=2247517638&idx=1&sn=254b63244431eb3ec586eaa618fce001">阿里云三大全新发布,加码企业下一程竞争壁垒</a> <small>(阿里巴巴中间件)</small></li>
+<li>⚪ <a href="https://mistral.ai/news/glm-5-4/">GLM-5.4 is now available on Mistral Cloud, on day zero.</a> <small>(Mistral News)</small></li>
+<li>⚪ <a href="https://www.aibase.com/zh/news/32667">黄仁勋在美众议院听证会发声:呼吁支持发展开源AI模型</a> <small>(AIBase 新闻)</small></li>
+<li>⚪ <a href="https://m.mydrivers.com/newsview/1170317.html">谁能留在牌桌上!沐曦联合创始人:最终只能有三家国产GPU公司</a> <small>(快科技（AI/智能）)</small></li>
+<li>⚪ <a href="https://www.36kr.com/newsflashes/4095018138452743">亚马逊预计2027年推出第四代自研AI训练芯片,算力达现款10倍</a> <small>(36Kr 快讯)</small></li>
+<li>⚪ <a href="https://www.36kr.com/newsflashes/4094991098151427">AMD预计2030年服务器CPU市场规模达2200亿美元,Agentic AI推动需求增长</a> <small>(36Kr 快讯)</small></li>
+<li>⚪ <a href="https://www.cnbeta.com.tw/articles/tech/1589002.htm">Google Gemini新功能曝光:可离线使用、自主构建技能并支持聊天气泡回复</a> <small>(cnBeta)</small></li>
+<li>⚪ <a href="https://www.qbitai.com/2026/12/514400.html">OmAI联汇再获资本青睐完成新一轮融资,加速领跑物理AI基础模型</a> <small>(量子位)</small></li>
+<li>⚪ <a href="https://groq.com/blog/letter-from-the-ceo-building-the-new-groq-as-the-fast-ai-cloud">Letter from the CEO: Building the new Groq as the fast AI cloud</a> <small>(Groq Blog)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA==&mid=2649809928&idx=1&sn=d82cd9ff4350055ddd7e672b5382e876">三万字长文:大模型百万上下文难在哪里?</a> <small>(腾讯技术工程)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=Mzg4NTczNzg2OA==&mid=2247512981&idx=1&sn=fb75c04d79ae41f39f89bc3443a9f9a8">Serverless Harness:日 2000 万任务的 Qoder 云端托管智能体架构跃迁</a> <small>(阿里技术)</small></li>
+<li>⚪ <a href="http://www.miit.gov.cn/xwfb/bldhd/art/2026/art_e1c55e5e1614479c8a3f65565a7cc8d8.html">全国中小企业工作座谈会在济南召开</a> <small>(工信部政策文件)</small></li>
+</ol>
+</body>
+</html>
