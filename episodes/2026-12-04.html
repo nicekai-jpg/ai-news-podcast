@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>今日AI看点 | 2026-12-04</title>
+  <style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.6}li{margin:12px 0}small{color:#555}</style>
+</head>
+<body>
+<h1>今日AI看点 | 2026-12-04</h1>
+<p>2026年12月04日</p>
+<p>这期不按发布数量罗列AI新闻，而是追问能力如何真正进入生产：Loop Transformer能否用小适配器加深计算并控制系统成本；ICLWorld如何检验智能体从文本或视频中迁移临时规则；企业平台怎样把工作流、上下文、评估与人工授权串成闭环。节目同时串联GLM-5.4、DeepSeek循环适配器、Loop-PP、MedGemma 2与工具治理，核心判断是：模型价值不只看参数与演示，还要看完成率、返工、验收、失败边界及真实环境中的可复现性。</p>
+<h2>本期章节</h2>
+<ol>
+<li><strong>开场：别只盯着更大的模型</strong>: 从模型上架与平台供给切入，提出本期主线：不以参数规模和演示效果作为唯一尺度，而把内部计算、上下文学习与真实交付串起来观察，并以完成率、生成长度、显存、吞吐、返工和验收作为评价线索。<ul><li>GLM-5.4上架词元所，平台供给与统一接入同步扩张。</li><li>“验真”“征信”让模型选型从口碑转向可核验。</li><li>主线从更大模型转向更深计算与可交付能力。</li></ul></li>
+<li><strong>Loop：把计算放进模型内部</strong>: 拆解冻结552B基础权重、仅训练约135MB适配器的循环方案，并用LiveCodeBench v6说明正确率、生成长度与网络层计算的变化；Loop-PP则补上跨卡调度以及显存、吞吐问题。<ul><li>两轮循环使33题正确率由75.8%升至84.8%，生成token反降26.8%。</li><li>三轮版本回落至81.8%，说明循环次数并非越高越好。</li><li>Loop-PP最高降显存32.8%，同等32卡预算最佳吞吐增12.7%。</li></ul></li>
+<li><strong>上下文：临时规则如何迁移</strong>: 转向Agent的上下文学习：ICLWorld用文本或视频呈现临时规则，在数字与物理任务中观察智能体能否理解、迁移并泛化；其结果还与机器人开放工具链形成对照。<ul><li>ICLWorld含30个环境、160个任务，并设置Replay、Resample、Relocate三级测试。</li><li>两个模型computer use成功率为82%和76%，robot use仅27%和26%。</li><li>过程分与规则校验用于区分记住示例和真正执行规则。</li></ul></li>
+<li><strong>落地：把能力接进交付链路</strong>: 把讨论从模型能力推进到企业交付链：工作流、持续上下文、评估验收与人工授权需要共同运转；开放医疗模型、空间模型和国产算力系统则提供更多验证入口。<ul><li>Learning Loop覆盖工作流、上下文、评估验收，并保留人的授权与关键决策。</li><li>近90天完成525轮工单，约八成由数字人自主完成。</li><li>MedGemma生态与训练系统扩展了医疗和算力侧的应用证据。</li></ul></li>
+<li><strong>快讯：工具、边界与基础设施</strong>: 以短讯方式补充模型进入工具后的访问边界、芯片流通审查、远程MCP连接与意识安全讨论，并带到低延迟硬件和量子纠错场景，提醒听众基础设施与治理问题同样具体。<ul><li>OpenAI模型留在Grok Build，模型使用与输出保护成为协议重点。</li><li>Megaspeed停供事件把芯片合规延伸至设备检查与整机去向。</li><li>远程MCP、意识监管与低延迟硬件扩展了工具边界讨论。</li></ul></li>
+<li><strong>收尾：从会生成到能完成任务</strong>: 收束全期：Loop、上下文学习与企业平台分别对应计算深度、规则迁移和交付闭环。节目最后把观察重点落在可复现性、机器人能力提升、企业数据透明，以及失败与边界的公开程度。<ul><li>三类进展共同指向从“会生成”到“能完成任务”。</li><li>继续追踪真实任务复现、机器人成功率和企业交付数据。</li><li>稳定学习、接受监督并通过验收，比单次发布更关键。</li></ul></li>
+</ol>
+<h2>本期提到</h2>
+<ol>
+<li>🔴 <a href="https://www.leiphone.com/category/industrynews/5CS8sYHGwUr85fgi.html">智谱GLM-5.4上架百度词元所</a> <small>(雷峰网)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652746541&idx=3&sn=50f9879d647089341b597a0fd374ac1f">成功率仅26%!从屏幕到机器人,Agent从上下文中学会新规则了吗?</a> <small>(新智元（公众号）)</small></li>
+<li>⚪ <a href="https://www.aibase.com/zh/news/32689">OpenAI 和 SpaceX 达成协议,Grok Build 可接入 GPT 模型</a> <small>(AIBase 新闻)</small></li>
+<li>⚪ <a href="https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/">Huang explains why Nvidia banned Megaspeed in June 2025</a> <small>(TechCrunch AI)</small></li>
+<li>⚪ <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/">Introducing MedGemma 2: Our most capable open model for health AI developers</a> <small>(Google Research)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724275&idx=1&sn=b0cdbf05ed31dd6178f647114e238806">DeepSeek加个「外挂」,就能变身Loop Transformer?</a> <small>(PaperWeekly)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s/1j5-DEZlG-oDxmHMlAJ2UA">LiblibAI 推出 AI 影视创作应用 LibTV桌面端</a> <small>(AI 工具集)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724314&idx=2&sn=dd6c3524f03723b5ce879079cbb5acfb">GLM-5.4引爆Loop架构之后,流水线并行瓶颈怎么破?</a> <small>(PaperWeekly)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzcwOTMzMTQyMA==&mid=2247517638&idx=1&sn=254b63244431eb3ec586eaa618fce001">阿里云三大全新发布,加码企业下一程竞争壁垒</a> <small>(阿里巴巴中间件)</small></li>
+<li>⚪ <a href="https://huggingface.co/blog/allenai/molmo3">Molmo 3: Bringing 3D understanding and grounding to an open vision-language model</a> <small>(HuggingFace Blog)</small></li>
+<li>⚪ <a href="https://code.claude.com/docs/en/changelog#2-1-335">2.1.335</a> <small>(Claude Code Changelog)</small></li>
+<li>⚪ <a href="https://www.ithome.com/1/036/222.htm">“别把 AI 当人”:微软苏莱曼称聊天机器人没有意识,只是在预测下一个词</a> <small>(IT之家 AI)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651077612&idx=1&sn=158eb3482f0e91037b23b4ca8b424492">openPangu首发昇腾950低精度训练,全面解锁国产算力潜力</a> <small>(机器之心（公众号）)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724314&idx=1&sn=1a61ee9f4e6299ad3ab0ce9400503871">Motubrain 2.0 全家桶开源,把训练机器人的模型与方法全交给社区</a> <small>(PaperWeekly)</small></li>
+<li>⚪ <a href="https://developer.nvidia.com/blog/run-low-latency-quantum-workloads-on-nvidia-groq-3-lpx/">Run Low-Latency Quantum Workloads on NVIDIA Groq 3 LPX</a> <small>(NVIDIA Developer Blog)</small></li>
+</ol>
+</body>
+</html>
