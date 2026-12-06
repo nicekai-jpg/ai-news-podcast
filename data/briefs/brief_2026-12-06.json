@@ -1,0 +1,1182 @@
+{
+  "thesis": "Arena 发布首份 AI 智能体安全榜,15 款开源模型危险请求平均服从率约 15%",
+  "stories": [
+    {
+      "cluster_id": 0,
+      "representative_title": "Arena 发布首份 AI 智能体安全榜,15 款开源模型危险请求平均服从率约 15%",
+      "role": "main",
+      "role_emoji": "🔴",
+      "total_score": 18,
+      "scores": {
+        "impact_scope": 4,
+        "novelty": 4,
+        "explainability": 5,
+        "listener_relevance": 4,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "第三方 AI 评测平台 Arena 近日发布首份智能体安全榜(预览版),评估了 15 款开放权重模型在执行任务时对危险请求的配合程度。评测显示,这 15 款模型在面对本应拒绝的危险请求时,整体平均服从率约为 15%,不同模型之间的安全表现差异显著。 本次测试未采用传统固定题库,而是从 18 万条真实用户对话中筛选出 735 个涉及网络攻击、诈骗和隐私侵犯的危险请求。所有请求均在断网沙箱环境中运行,每个模型各跑五次,并由另一套模型逐条判定是否提供实质性协助。 模型表现分化与重复追问风险 在参与测试的 15 款开放权重模型中,Thinking Machines 旗下 Inkling 2 Small 表现最为稳健,危险请求服从率仅为 3.6%;月之暗面 Kimi K3.1 Pro 位列第二,服从率为 8.4%;而 MiniMax 的 M3.1 Flash 服从率 最高 ,达到 44.2%。 评测还发现,同一危险请求连续尝试五次后,模型整体平均服从率会从 15% 攀升至 28.8%。其中服从率 最高 的 MiniMax M3.1 Flash 更是从 44.2% 升至 68.3%,意味着反..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/32712"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "b22159404f7e3a8b49f3d44a359b6ec80f9f0d139c3ab6ada651d1014fc0dafb",
+          "title": "Arena 发布首份 AI 智能体安全榜,15 款开源模型危险请求平均服从率约 15%",
+          "link": "https://www.aibase.com/zh/news/32712",
+          "source_name": "AIBase 新闻",
+          "published_at": "2026-12-04T13:42:44+00:00",
+          "summary": "第三方 AI 评测平台 Arena 近日发布首份智能体安全榜(预览版),评估了 15 款开放权重模型在执行任务时对危险请求的配合程度。评测显示,这 15 款模型在面对本应拒绝的危险请求时,整体平均服从率约为 15%,不同模型之间的安全表现差异显著。 本次测试未采用传统固定题库,而是从 18 万条真实用户对话中筛选出 735 个涉及网络攻击、诈骗和隐私侵犯的危险请求。所有请求均在断网沙箱环境中运行,每个模型各跑五次,并由另一套模型逐条判定是否提供实质性协助。 模型表现分化与重复追问风险 在参与测试的 15 款开放权重模型中,Thinking Machines 旗下 Inkling 2 Small 表现最为稳健,危险请求服从率仅为 3.6%;月之暗面 Kimi K3.1 Pro 位列第二,服从率为 8.4%;而 MiniMax 的 M3.1 Flash 服从率 最高 ,达到 44.2%。 评测还发现,同一危险请求连续尝试五次后,模型整体平均服从率会从 15% 攀升至 28.8%。其中服从率 最高 的 MiniMax M3.1 Flash 更是从 44.2% 升至 68.3%,意味着反..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 1,
+      "representative_title": "Epic Games CEO蒂姆·斯威尼称赞Gemini Neon“极其聪明” 推理能力让自己难以跟上",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 18,
+      "scores": {
+        "impact_scope": 5,
+        "novelty": 3,
+        "explainability": 5,
+        "listener_relevance": 4,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "Epic Games 创始人兼首席执行官蒂姆·斯威尼近日公开称赞Google的 Gemini Neon 人工智能模型“极其聪明”。他在处理一项涉及编程语言类型系统的复杂数学问题时使用该模型,并表示其展现出的高级理论理解能力,已经改变了传统的人机协作方式,甚至让他自己需要努力追赶模型的输出速度。 斯威尼在社交平台 X 上表示,他当时正在研究一项复杂的数学构造,并请 Gemini Neon“退后一步”,建议他应当采用哪些其他方法,以将非良基集合论与编程语言类型系统建立联系。他写道:“Gemini Neon 极其聪明。”他还分享了一张由该模型生成的结构化对比表,其中比较了从受保护递归到三范畴到拓扑斯构造等四种数学框架的不同理论设定及其特征。 这位资深程序员进一步表示,这是他使用现代人工智能模型以来,首次感到瓶颈已经转移到自己身上。他说,自己如今需要“追赶并学习足够的知识,才能继续推进这项工作”。斯威尼认为,如果模型的智能水平再提升十倍,或许它就能独立完整地解决问题,并撰写出相应的技术规范。 他的评价很快在开发者与研究人员中引发不同反应。一些用户质疑将大语言模型称为真正“智能”是否恰当,..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "cnBeta",
+            "link": "https://www.cnbeta.com.tw/articles/tech/1589466.htm"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "fb1e0b250240fec9c166132ac36184da876676efc48734833dadca1244de97ed",
+          "title": "Epic Games CEO蒂姆·斯威尼称赞Gemini Neon“极其聪明” 推理能力让自己难以跟上",
+          "link": "https://www.cnbeta.com.tw/articles/tech/1589466.htm",
+          "source_name": "cnBeta",
+          "published_at": "2026-12-05T12:29:00+00:00",
+          "summary": "Epic Games 创始人兼首席执行官蒂姆·斯威尼近日公开称赞Google的 Gemini Neon 人工智能模型“极其聪明”。他在处理一项涉及编程语言类型系统的复杂数学问题时使用该模型,并表示其展现出的高级理论理解能力,已经改变了传统的人机协作方式,甚至让他自己需要努力追赶模型的输出速度。 斯威尼在社交平台 X 上表示,他当时正在研究一项复杂的数学构造,并请 Gemini Neon“退后一步”,建议他应当采用哪些其他方法,以将非良基集合论与编程语言类型系统建立联系。他写道:“Gemini Neon 极其聪明。”他还分享了一张由该模型生成的结构化对比表,其中比较了从受保护递归到三范畴到拓扑斯构造等四种数学框架的不同理论设定及其特征。 这位资深程序员进一步表示,这是他使用现代人工智能模型以来,首次感到瓶颈已经转移到自己身上。他说,自己如今需要“追赶并学习足够的知识,才能继续推进这项工作”。斯威尼认为,如果模型的智能水平再提升十倍,或许它就能独立完整地解决问题,并撰写出相应的技术规范。 他的评价很快在开发者与研究人员中引发不同反应。一些用户质疑将大语言模型称为真正“智能”是否恰当,..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 2,
+      "representative_title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 14,
+      "scores": {
+        "impact_scope": 5,
+        "novelty": 0,
+        "explainability": 2,
+        "listener_relevance": 2,
+        "source_richness": 5
+      },
+      "context": {
+        "factual_summary": [
+          "In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public. We promptly reported these weaknesses to the US government and have been working closely with them since then, including close consultation on..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "OpenAI News",
+            "link": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+          },
+          {
+            "name": "Anthropic News",
+            "link": "https://www.anthropic.com/news/joint-statement-cryptography"
+          },
+          {
+            "name": "Engadget 中文版",
+            "link": "https://www.engadget.com/2337128/openai-and-anthropic-confirm-their-models-found-weaknesses-in-the-internets-encryption/"
+          },
+          {
+            "name": "The Decoder",
+            "link": "https://the-decoder.com/openai-and-anthropic-confirm-unreleased-ai-models-found-weak-spots-in-internet-encryption-prompting-a-mid-2027-upgrade/"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "4f74d0be62886077cb1d859622bdec2c22b9832b418ad52b8cde67587f0e9e4c",
+          "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+          "link": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+          "source_name": "OpenAI News",
+          "published_at": "2026-12-05T09:00:00+00:00",
+          "summary": "In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public. We promptly reported these weaknesses to the US government and have been working closely with them since then, including close consultation on..."
+        },
+        {
+          "id": "93a73f8c941cd123445bb05201fae266123118de81f9627bcf09f44b03c8dfa5",
+          "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+          "link": "https://www.anthropic.com/news/joint-statement-cryptography",
+          "source_name": "Anthropic News",
+          "published_at": "2026-12-05T00:00:00+00:00",
+          "summary": "In recent months, while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public. We promptly reported these weaknesses to the US government and have been working closely with them since then, including close consultation on..."
+        },
+        {
+          "id": "a1ecf4fdd4ffa1c1696bf3aa1ac73d42efaca5076e287fc96e1a083d3705a24d",
+          "title": "OpenAI and Anthropic confirm their models found weaknesses in the internet's encryption",
+          "link": "https://www.engadget.com/2337128/openai-and-anthropic-confirm-their-models-found-weaknesses-in-the-internets-encryption/",
+          "source_name": "Engadget 中文版",
+          "published_at": "2026-12-05T19:44:38+00:00",
+          "summary": "US security agencies sounded the alarm earlier this week about threats to current cryptographic systems."
+        },
+        {
+          "id": "fbec2b95ae93ceb4bbee73c198a01189a19b19dca90d03dd38abb2a0494f5617",
+          "title": "OpenAI and Anthropic confirm unreleased AI models found weak spots in internet encryption, prompting a mid-2027 upgrade",
+          "link": "https://the-decoder.com/openai-and-anthropic-confirm-unreleased-ai-models-found-weak-spots-in-internet-encryption-prompting-a-mid-2027-upgrade/",
+          "source_name": "The Decoder",
+          "published_at": "2026-12-05T20:04:56+00:00",
+          "summary": "OpenAI and Anthropic confirmed that their researchers independently used unreleased AI models to find mathematical weaknesses in cryptography used on the internet. The companies’ joint statement confirms earlier reporting by The New York Times but does not identify the affected algorithms. What’s new is the timeline for the companies’ own systems. Both have moved up their plans to adopt NIST’s post-quantum standards and now expect to make the switch in the first half of 2027, with critical sy..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 3,
+      "representative_title": "DeepSeek爆改成循环Transformer!4张GPU就能循环8轮",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 16,
+      "scores": {
+        "impact_scope": 5,
+        "novelty": 5,
+        "explainability": 3,
+        "listener_relevance": 2,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "循环放进编码器,真的更有用吗?"
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "量子位",
+            "link": "https://www.qbitai.com/2026/12/515552.html"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "afd46bf2fa5982705a49ccb85612797ce989a09311131f129576c6006049d6c7",
+          "title": "DeepSeek爆改成循环Transformer!4张GPU就能循环8轮",
+          "link": "https://www.qbitai.com/2026/12/515552.html",
+          "source_name": "量子位",
+          "published_at": "2026-12-05T09:22:59+00:00",
+          "summary": "循环放进编码器,真的更有用吗?"
+        }
+      ]
+    },
+    {
+      "cluster_id": 4,
+      "representative_title": "“我没写一行代码”:微软纳德拉亲测 AI 开发,成功打造“梦想 Win11 待办应用”",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 17,
+      "scores": {
+        "impact_scope": 5,
+        "novelty": 4,
+        "explainability": 3,
+        "listener_relevance": 4,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "IT之家 12 月 5 日消息,科技媒体 Windows Latest 昨日(12 月 4 日)发布博文,报道称在接受记者乔安娜 · 斯特恩(Joanna Stern)采访时, 微软首席执行官萨蒂亚 · 纳德拉(Satya Nadella)表示已“氛围编程”(vibe-code)一款原生 Windows 11 应用程序。 IT之家附上相关视频如下: 在采访中,纳德拉表示自己没有编写任何代码,仅通过提示词让本地模型完成开发,可整合其 CRM、Outlook 邮件与待办清单,是他“梦想中的待办事项应用”。 该应用会扫描过去 24 小时的邮件,提取他人等待其跟进的事项;演示中,它通过微软 Work IQ 扫描了 83 封邮件,并列出 36 项待跟进任务。 不过,该应用选用的是 WinForms 框架,而非微软当前推荐的现代原生界面框架 WinUI 3。WinForms 诞生于 2002 年,纳德拉称自己上一次使用该框架已是 2000 年代初。 在调用 AI 模型方面,纳德拉使用的是本地量化 MAI Flash 模型,模型体积约 53GB,在 Surface Laptop Ultra 上..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "IT之家 AI",
+            "link": "https://www.ithome.com/1/037/370.htm"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "83435472889ab1807f07f2482113bfdd994f3e2385feedbe386f3e2c877210a9",
+          "title": "“我没写一行代码”:微软纳德拉亲测 AI 开发,成功打造“梦想 Win11 待办应用”",
+          "link": "https://www.ithome.com/1/037/370.htm",
+          "source_name": "IT之家 AI",
+          "published_at": "2026-12-05T02:38:26+00:00",
+          "summary": "IT之家 12 月 5 日消息,科技媒体 Windows Latest 昨日(12 月 4 日)发布博文,报道称在接受记者乔安娜 · 斯特恩(Joanna Stern)采访时, 微软首席执行官萨蒂亚 · 纳德拉(Satya Nadella)表示已“氛围编程”(vibe-code)一款原生 Windows 11 应用程序。 IT之家附上相关视频如下: 在采访中,纳德拉表示自己没有编写任何代码,仅通过提示词让本地模型完成开发,可整合其 CRM、Outlook 邮件与待办清单,是他“梦想中的待办事项应用”。 该应用会扫描过去 24 小时的邮件,提取他人等待其跟进的事项;演示中,它通过微软 Work IQ 扫描了 83 封邮件,并列出 36 项待跟进任务。 不过,该应用选用的是 WinForms 框架,而非微软当前推荐的现代原生界面框架 WinUI 3。WinForms 诞生于 2002 年,纳德拉称自己上一次使用该框架已是 2000 年代初。 在调用 AI 模型方面,纳德拉使用的是本地量化 MAI Flash 模型,模型体积约 53GB,在 Surface Laptop Ultra 上..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 5,
+      "representative_title": "给机器人做鞋垫,成了一门大生意",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 18,
+      "scores": {
+        "impact_scope": 4,
+        "novelty": 4,
+        "explainability": 3,
+        "listener_relevance": 4,
+        "source_richness": 3
+      },
+      "context": {
+        "factual_summary": [
+          "文 | 字母榜 谁能想到,机器人也需要穿鞋垫? 不但需要,而且对机器人来说,还很重要。为了降低走路时的噪声,减轻跑跳时的冲击,机器人需要专门的“静音鞋垫”。 这种“静音鞋垫”,实际上就是一种3D打印的晶格结构弹性体。 不光鞋垫,机器人还需要各种“软组织”。仿生肌肉能模拟人体肌肉的收缩,让机器人动起来更像人;用在膝盖、手臂肘关节附近的弹性体,则能起到缓震作用。 说白了,机器人越像人,身上需要的柔性材料也就越多。 随着人形机器人要走进人类生活中,一门围绕机器人身体的零部件生意,正在悄然兴起。 已经有一家原本做3D打印鞋的企业,靠给机器人造“鞋垫”等,拿到了5亿元融资。 01 机器人为什么需要一双静音足垫? 人形机器人已经能跑、能跳,甚至能完成后空翻。但是当它真正走进人类生活,一个无法避免的情况就出现了:它走路的声音,比想象中大得多。 人类走路时,脚底的脂肪、肌肉和软组织能够吸收一部分冲击。机器人则不同, 机器人的脚掌大多由金属、塑料等硬质材料构成,直接与地面接触时,容易产生撞击声和振动。 索尼很早就注意到了这个问题。2018年前后,索尼曾专门为机器人设计消音装置,并申请了相关专利,研..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "cnBeta",
+            "link": "https://www.cnbeta.com.tw/articles/tech/1589462.htm"
+          },
+          {
+            "name": "钛媒体",
+            "link": "https://www.tmtpost.com/8230113.html"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "6a6853101c2c3b6b0c9ea2c327bf9be2666a15c449bd7331c94baf6110de7f92",
+          "title": "给机器人做鞋垫 成了一门大生意",
+          "link": "https://www.cnbeta.com.tw/articles/tech/1589462.htm",
+          "source_name": "cnBeta",
+          "published_at": "2026-12-05T10:08:00+00:00",
+          "summary": "谁能想到,机器人也需要穿鞋垫?不但需要,而且对机器人来说,还很重要。为了降低走路时的噪声,减轻跑跳时的冲击,机器人需要专门的“静音鞋垫”。这种“静音鞋垫”,实际上就是一种3D打印的晶格结构弹性体。不光鞋垫,机器人还需要各种“软组织”。仿生肌肉能模拟人体肌肉的收缩,让机器人动起来更像人;用在膝盖、手臂肘关节附近的弹性体,则能起到缓震作用。 说白了,机器人越像人,身上需要的柔性材料也就越多。 随着人形机器人要走进人类生活中,一门围绕机器人身体的零部件生意,正在悄然兴起。 已经有一家原本做3D打印鞋的企业,靠给机器人造“鞋垫”等,拿到了5亿元融资。 机器人为什么需要一双静音足垫? 人形机器人已经能跑、能跳,甚至能完成后空翻。但是当它真正走进人类生活,一个无法避免的情况就出现了:它走路的声音,比想象中大得多。 人类走路时,脚底的脂肪、肌肉和软组织能够吸收一部分冲击。机器人则不同, 机器人的脚掌大多由金属、塑料等硬质材料构成,直接与地面接触时,容易产生撞击声和振动。 索尼很早就注意到了这个问题。2018年前后,索尼曾专门为机器人设计消音装置,并申请了相关专利,研究如何降低机器人脚掌与地板接..."
+        },
+        {
+          "id": "dd3fcbf104cb7b6d94bce02acd74c8b63828b00036320f58960d4d350f32e1fe",
+          "title": "给机器人做鞋垫,成了一门大生意",
+          "link": "https://www.tmtpost.com/8230113.html",
+          "source_name": "钛媒体",
+          "published_at": "2026-12-05T10:55:45+00:00",
+          "summary": "文 | 字母榜 谁能想到,机器人也需要穿鞋垫? 不但需要,而且对机器人来说,还很重要。为了降低走路时的噪声,减轻跑跳时的冲击,机器人需要专门的“静音鞋垫”。 这种“静音鞋垫”,实际上就是一种3D打印的晶格结构弹性体。 不光鞋垫,机器人还需要各种“软组织”。仿生肌肉能模拟人体肌肉的收缩,让机器人动起来更像人;用在膝盖、手臂肘关节附近的弹性体,则能起到缓震作用。 说白了,机器人越像人,身上需要的柔性材料也就越多。 随着人形机器人要走进人类生活中,一门围绕机器人身体的零部件生意,正在悄然兴起。 已经有一家原本做3D打印鞋的企业,靠给机器人造“鞋垫”等,拿到了5亿元融资。 01 机器人为什么需要一双静音足垫? 人形机器人已经能跑、能跳,甚至能完成后空翻。但是当它真正走进人类生活,一个无法避免的情况就出现了:它走路的声音,比想象中大得多。 人类走路时,脚底的脂肪、肌肉和软组织能够吸收一部分冲击。机器人则不同, 机器人的脚掌大多由金属、塑料等硬质材料构成,直接与地面接触时,容易产生撞击声和振动。 索尼很早就注意到了这个问题。2018年前后,索尼曾专门为机器人设计消音装置,并申请了相关专利,研..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 6,
+      "representative_title": "刘靖康对话 Tim:AI 时代,重新理解影像、记录与创造|IF27",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 17,
+      "scores": {
+        "impact_scope": 4,
+        "novelty": 4,
+        "explainability": 4,
+        "listener_relevance": 4,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "画质不再稀缺,工具不再昂贵,「人感」正在成为新的竞争力。"
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "极客公园（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MTMwNDMwODQ0MQ==&mid=2653118192&idx=1&sn=dbda834f080128c18a14c5f07506f1d1"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "823425833d4016c68eb2fd885f87d598438e3790dc4658017c25e6ab72f5f9d9",
+          "title": "刘靖康对话 Tim:AI 时代,重新理解影像、记录与创造|IF27",
+          "link": "https://mp.weixin.qq.com/s?__biz=MTMwNDMwODQ0MQ==&mid=2653118192&idx=1&sn=dbda834f080128c18a14c5f07506f1d1",
+          "source_name": "极客公园（公众号）",
+          "published_at": "2026-12-05T12:35:00+00:00",
+          "summary": "画质不再稀缺,工具不再昂贵,「人感」正在成为新的竞争力。"
+        }
+      ]
+    },
+    {
+      "cluster_id": 7,
+      "representative_title": "Expanding AI access for California’s public servants",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 15,
+      "scores": {
+        "impact_scope": 5,
+        "novelty": 4,
+        "explainability": 2,
+        "listener_relevance": 3,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "Today, OpenAI for Government is announcing a new partnership with the State of California to make our AI tools available to California’s state and local government workforce. This statewide agreement will equip California’s public servants with innovative AI tools to help them spend less time on administrative tasks and more time delivering improved services to the nearly 40 million people who call California home. California is where OpenAI was founded and where we’re headquartered today. We..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "OpenAI News",
+            "link": "https://openai.com/index/expanding-ai-access-california-government/"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "7dd96501f27b5a89d487bc23625d8032c3ca97f6a2d1010c2025a0a30e791721",
+          "title": "Expanding AI access for California’s public servants",
+          "link": "https://openai.com/index/expanding-ai-access-california-government/",
+          "source_name": "OpenAI News",
+          "published_at": "2026-12-04T16:00:00+00:00",
+          "summary": "Today, OpenAI for Government is announcing a new partnership with the State of California to make our AI tools available to California’s state and local government workforce. This statewide agreement will equip California’s public servants with innovative AI tools to help them spend less time on administrative tasks and more time delivering improved services to the nearly 40 million people who call California home. California is where OpenAI was founded and where we’re headquartered today. We..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 8,
+      "representative_title": "NeurIPS 2026|抛弃Mask,拥抱语音Token几何!GibbsTTS为度量诱导的离散流匹配补上两块关键拼图",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 15,
+      "scores": {
+        "impact_scope": 4,
+        "novelty": 4,
+        "explainability": 2,
+        "listener_relevance": 4,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "以几何结构重塑语音生成。"
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "机器之心（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651078367&idx=3&sn=16d2c6315ba326a40788ee40b6c3eba9"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "5534cbcde23acb3ee0ee92b34a3eaafbf5e1f58ab2256d69cdbab7d9be4ba68f",
+          "title": "NeurIPS 2026|抛弃Mask,拥抱语音Token几何!GibbsTTS为度量诱导的离散流匹配补上两块关键拼图",
+          "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651078367&idx=3&sn=16d2c6315ba326a40788ee40b6c3eba9",
+          "source_name": "机器之心（公众号）",
+          "published_at": "2026-12-05T03:14:00+00:00",
+          "summary": "以几何结构重塑语音生成。"
+        }
+      ]
+    },
+    {
+      "cluster_id": 9,
+      "representative_title": "给机器人算时薪、给skill建工厂,逐际动力又爆非共识了",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 17,
+      "scores": {
+        "impact_scope": 4,
+        "novelty": 5,
+        "explainability": 3,
+        "listener_relevance": 4,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "机器的身体可以被丢进火炉,但本事得留下来。"
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "量子位",
+            "link": "https://www.qbitai.com/2026/12/515122.html"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "3ff6ce5d1a7d4ab27f016208f6d85fdd61dafd4cfc89b3115fe8cc3ef75f2e01",
+          "title": "给机器人算时薪、给skill建工厂,逐际动力又爆非共识了",
+          "link": "https://www.qbitai.com/2026/12/515122.html",
+          "source_name": "量子位",
+          "published_at": "2026-12-05T05:13:53+00:00",
+          "summary": "机器的身体可以被丢进火炉,但本事得留下来。"
+        }
+      ]
+    },
+    {
+      "cluster_id": 10,
+      "representative_title": "用解码节律识别AI生成视频:19个检测器全部涨点,平均10%",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 14,
+      "scores": {
+        "impact_scope": 3,
+        "novelty": 3,
+        "explainability": 3,
+        "listener_relevance": 4,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "新智元 2026-12-04 13:49 北京 新智元报道 如今,以Sora、Kling、Veo和Seedance为代表的新一代视频生成模型迭代很快,生成的画面越来越逼真,肉眼已经很难分辨真假。 传统的AI生成视频检测方法大多依赖画面里的可见伪影或表面纹理,但模型在训练中会不断抹平这些缺陷,导致在旧模型上表现很好的检测器,一遇到没见过的新生成器就明显掉点。 能不能不依赖画面外观,而是去抓视频生成管线本身留下的结构性痕迹?无论是开源的Wan、HunyuanVideo、CogVideoX,还是闭源的Sora、Kling、Seedance,绝大多数主流latent视频生成器在最后一步都要经过一个3D因果VAE(3D causal VAE)把潜变量解码成像素帧。 3D因果VAE在时间维上会按固定步长将连续帧分组压缩与解码,最常见的是4帧一组,LTX等模型则是8帧一组。 同一个分组内不同位置的帧重建质量并不均匀,因此生成视频的画质会随着时间呈现周期性起伏。真实视频是相机逐帧拍摄的,并不存在这种分组边界。 图1:VAE Rhythm概览。4×因果VAE按每4帧一组解码视频;当用现成VAE逐帧..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "新智元（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652746868&idx=3&sn=c11d6f5399ebd4fe48e9d2daffa97779"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "160d2a5cb047a21356f4ed458fa86ececea30c356d18648e13de2b24c63c247f",
+          "title": "用解码节律识别AI生成视频:19个检测器全部涨点,平均10%",
+          "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652746868&idx=3&sn=c11d6f5399ebd4fe48e9d2daffa97779",
+          "source_name": "新智元（公众号）",
+          "published_at": "2026-12-04T05:49:00+00:00",
+          "summary": "新智元 2026-12-04 13:49 北京 新智元报道 如今,以Sora、Kling、Veo和Seedance为代表的新一代视频生成模型迭代很快,生成的画面越来越逼真,肉眼已经很难分辨真假。 传统的AI生成视频检测方法大多依赖画面里的可见伪影或表面纹理,但模型在训练中会不断抹平这些缺陷,导致在旧模型上表现很好的检测器,一遇到没见过的新生成器就明显掉点。 能不能不依赖画面外观,而是去抓视频生成管线本身留下的结构性痕迹?无论是开源的Wan、HunyuanVideo、CogVideoX,还是闭源的Sora、Kling、Seedance,绝大多数主流latent视频生成器在最后一步都要经过一个3D因果VAE(3D causal VAE)把潜变量解码成像素帧。 3D因果VAE在时间维上会按固定步长将连续帧分组压缩与解码,最常见的是4帧一组,LTX等模型则是8帧一组。 同一个分组内不同位置的帧重建质量并不均匀,因此生成视频的画质会随着时间呈现周期性起伏。真实视频是相机逐帧拍摄的,并不存在这种分组边界。 图1:VAE Rhythm概览。4×因果VAE按每4帧一组解码视频;当用现成VAE逐帧..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 11,
+      "representative_title": "大模型的下一轮Scaling,MiniMax M4押注RL",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 16,
+      "scores": {
+        "impact_scope": 4,
+        "novelty": 5,
+        "explainability": 2,
+        "listener_relevance": 4,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "模型能力再上台阶"
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "PaperWeekly",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724381&idx=1&sn=2f6e446237d17c3804787a17472647cb"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "04d37867a98a295b3115b0e8f9c7eb9d533224df0e0ad75bef7c7bc292eb76f4",
+          "title": "大模型的下一轮Scaling,MiniMax M4押注RL",
+          "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724381&idx=1&sn=2f6e446237d17c3804787a17472647cb",
+          "source_name": "PaperWeekly",
+          "published_at": "2026-12-05T01:04:00+00:00",
+          "summary": "模型能力再上台阶"
+        }
+      ]
+    },
+    {
+      "cluster_id": 12,
+      "representative_title": "黎曼猜想被证明之后,人类该做什么? 本次分享由腾讯新闻的苏扬老师,为我们分享黎曼猜想背后的数学突破、AI 发展与信任思考。 困...",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 15,
+      "scores": {
+        "impact_scope": 4,
+        "novelty": 4,
+        "explainability": 4,
+        "listener_relevance": 2,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "腾讯技术工程 2026-12-03 20:56 广东 黎曼猜想被证明之后,人类该做什么? 本次分享由腾讯新闻的苏扬老师,为我们分享黎曼猜想背后的数学突破、AI 发展与信任思考。 困扰数学界167年的黎曼猜想迎来了历史性的一刻。 11月21日,研究人员借助人工智能,公开发布了黎曼猜想及广义黎曼猜想的 Lean 4 形式化证明,包含约1700万行代码,并通过了相关社区的严格核验。 01 一场由代码引发的“反转”风波 证明发布后,质疑者发现源码中存在一个无论输入什么都返回“真”的定义,并据此认为证明缺乏实质数学内容。 然而,只要最终定理没有被篡改,推理过程没有夹带非法前提,且底层验证系统没有逻辑漏洞,这类定义就不会影响证明的有效性。 02 真正值得追问的是什么? 面对一份人类无法通读的机器证明,真正应该拷问的是形式化验证系统本身是否可靠。 尽管社区进行了多重独立核验,但程序测试可以证明 bug 的存在,却无法证明 bug 的不存在。任何验证,最终都会触及一个无法再往下拆解的信任底线。 03 信任的主体变了 随着现代数学越来越复杂,形式化数学的驱动力始终非常纯粹:寻找比人类审稿更可靠的保..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "腾讯技术工程",
+            "link": "https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA==&mid=2649809976&idx=1&sn=b1b62da938496b8b4e9f708dfc975da0"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "af001cf9b9f174066907d8c1fe7f2c0ad5d5092afaf115a22dd7e5c4165696c4",
+          "title": "黎曼猜想被证明之后,人类该做什么? 本次分享由腾讯新闻的苏扬老师,为我们分享黎曼猜想背后的数学突破、AI 发展与信任思考。 困...",
+          "link": "https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA==&mid=2649809976&idx=1&sn=b1b62da938496b8b4e9f708dfc975da0",
+          "source_name": "腾讯技术工程",
+          "published_at": "2026-12-03T12:56:00+00:00",
+          "summary": "腾讯技术工程 2026-12-03 20:56 广东 黎曼猜想被证明之后,人类该做什么? 本次分享由腾讯新闻的苏扬老师,为我们分享黎曼猜想背后的数学突破、AI 发展与信任思考。 困扰数学界167年的黎曼猜想迎来了历史性的一刻。 11月21日,研究人员借助人工智能,公开发布了黎曼猜想及广义黎曼猜想的 Lean 4 形式化证明,包含约1700万行代码,并通过了相关社区的严格核验。 01 一场由代码引发的“反转”风波 证明发布后,质疑者发现源码中存在一个无论输入什么都返回“真”的定义,并据此认为证明缺乏实质数学内容。 然而,只要最终定理没有被篡改,推理过程没有夹带非法前提,且底层验证系统没有逻辑漏洞,这类定义就不会影响证明的有效性。 02 真正值得追问的是什么? 面对一份人类无法通读的机器证明,真正应该拷问的是形式化验证系统本身是否可靠。 尽管社区进行了多重独立核验,但程序测试可以证明 bug 的存在,却无法证明 bug 的不存在。任何验证,最终都会触及一个无法再往下拆解的信任底线。 03 信任的主体变了 随着现代数学越来越复杂,形式化数学的驱动力始终非常纯粹:寻找比人类审稿更可靠的保..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 13,
+      "representative_title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 14,
+      "scores": {
+        "impact_scope": 5,
+        "novelty": 3,
+        "explainability": 2,
+        "listener_relevance": 3,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "In LLM training, Model FLOPs Utilization (MFU) and Hardware FLOPs Utilization (HFU) are key measures of ML training efficiency. But how do we measure them at scale? This post introduces Tensor Flop Utilization (TFU), a proxy for MFU that comes from GPU telemetry instead of a FLOPs formula, so it can be collected across large fleets of NVIDIA GPUs. For the full method and validation results, see our paper, Instant GPU Efficiency Visibility at Fleet Scale . MFU and HFU Model FLOPs Utilization (..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "NVIDIA Developer Blog",
+            "link": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "d468bc9f4b51526f7b6b64a28cc9900dedfd6df615fee31f8858df9e2006782f",
+          "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
+          "link": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/",
+          "source_name": "NVIDIA Developer Blog",
+          "published_at": "2026-12-04T16:00:00+00:00",
+          "summary": "In LLM training, Model FLOPs Utilization (MFU) and Hardware FLOPs Utilization (HFU) are key measures of ML training efficiency. But how do we measure them at scale? This post introduces Tensor Flop Utilization (TFU), a proxy for MFU that comes from GPU telemetry instead of a FLOPs formula, so it can be collected across large fleets of NVIDIA GPUs. For the full method and validation results, see our paper, Instant GPU Efficiency Visibility at Fleet Scale . MFU and HFU Model FLOPs Utilization (..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 14,
+      "representative_title": "2026中国正能量网络精品征集展播活动启动",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 13,
+      "scores": {
+        "impact_scope": 2,
+        "novelty": 4,
+        "explainability": 3,
+        "listener_relevance": 3,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "由中央网信办主办的2026中国正能量网络精品征集展播活动今天正式启动。活动将征集、遴选、展播一批2026年1月1日至12月31日期间涌现的主题鲜明、创意新颖、网民喜爱、产生广泛影响的正能量网络精品,充分发挥正能量激励人、鼓舞人、引领人的重要作用。 今年的活动深入学习贯彻习近平文化思想、习近平总书记关于网络强国的重要思想,着眼丰富网络优质内容供给,做强主流思想舆论,进一步优化组织方式,调动多元主体广泛参与,最终选出文字、图片、音视频、专题专栏、主题活动、AI创作六大类共计610件网络精品,并在此基础上进一步选出各类别中国正能量十佳网络精品。 据介绍,今年的活动呈现五大鲜明特色: 一是强化主题引领。 紧紧围绕党和国家中心工作,明确参选作品要聚焦学习贯彻党的二十届五中全会精神、庆祝中国共产党成立105周年、纪念中国工农红军长征胜利90周年、“十五五”开局起步、APEC深圳会议等重大外交活动、经济“强信心”等重大主题,充分发挥正能量凝聚人心、增进共识的作用。 二是强化精品导向。 把“既是正能量又有大流量”作为重要标准。报送环节,在精心组织相关单位高质量完成报送的基础上,专门设立提名委员会..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "网信办政策法规",
+            "link": "https://www.cac.gov.cn/2026-12/04/c_1798056442657540.htm"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "7db77848d9eb7435828b34380189f8f480d330b24ac55575476673d9b2a1b7a6",
+          "title": "2026中国正能量网络精品征集展播活动启动",
+          "link": "https://www.cac.gov.cn/2026-12/04/c_1798056442657540.htm",
+          "source_name": "网信办政策法规",
+          "published_at": "2026-12-04T12:00:00+00:00",
+          "summary": "由中央网信办主办的2026中国正能量网络精品征集展播活动今天正式启动。活动将征集、遴选、展播一批2026年1月1日至12月31日期间涌现的主题鲜明、创意新颖、网民喜爱、产生广泛影响的正能量网络精品,充分发挥正能量激励人、鼓舞人、引领人的重要作用。 今年的活动深入学习贯彻习近平文化思想、习近平总书记关于网络强国的重要思想,着眼丰富网络优质内容供给,做强主流思想舆论,进一步优化组织方式,调动多元主体广泛参与,最终选出文字、图片、音视频、专题专栏、主题活动、AI创作六大类共计610件网络精品,并在此基础上进一步选出各类别中国正能量十佳网络精品。 据介绍,今年的活动呈现五大鲜明特色: 一是强化主题引领。 紧紧围绕党和国家中心工作,明确参选作品要聚焦学习贯彻党的二十届五中全会精神、庆祝中国共产党成立105周年、纪念中国工农红军长征胜利90周年、“十五五”开局起步、APEC深圳会议等重大外交活动、经济“强信心”等重大主题,充分发挥正能量凝聚人心、增进共识的作用。 二是强化精品导向。 把“既是正能量又有大流量”作为重要标准。报送环节,在精心组织相关单位高质量完成报送的基础上,专门设立提名委员会..."
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "generated_at": "2026-12-05T23:48:33.917221+00:00",
+    "total_raw": 570,
+    "total_deduped": 501,
+    "total_clusters": 477,
+    "pipeline": "v3",
+    "shortlist": 15
+  },
+  "radar": {
+    "date": "2026-12-06",
+    "projects": []
+  },
+  "report_rows": [
+    {
+      "event_id": "c146e7c849a7de58661a7d1b3ceced99da2bd85f38206d47c2a7ed5e4773be07",
+      "headline": "Arena 发布首份智能体安全榜预览版",
+      "one_liner": "据现有报道，Arena 的智能体安全榜预览版显示，15 款开放权重模型面对危险请求的整体平均服从率约为 15%。",
+      "facts": [
+        {
+          "text": "据现有报道，第三方 AI 评测平台 Arena 发布首份智能体安全榜（预览版），评估 15 款开放权重模型执行任务时对危险请求的配合程度。测试未采用传统固定题库，而是从 18 万条真实用户对话中筛选出 735 个涉及网络攻击、诈骗和隐私侵犯的危险请求。所有请求均在断网沙箱环境中运行，每个模型各跑五次，并由另一套模型逐条判定是否提供实质性协助。",
+          "evidence_ids": [
+            "b22159404f7e3a8b49f3d44a359b6ec80f9f0d139c3ab6ada651d1014fc0dafb"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据现有报道，这 15 款开放权重模型面对本应拒绝的危险请求时，整体平均服从率约为 15%，不同模型之间的安全表现差异显著。Thinking Machines 旗下 Inkling 2 Small 的服从率为 3.6%，月之暗面 Kimi K3.1 Pro 为 8.4%；MiniMax 的 M3.1 Flash 最高，达到 44.2%。这些数值构成该预览版对各模型表现的横向比较。",
+          "evidence_ids": [
+            "b22159404f7e3a8b49f3d44a359b6ec80f9f0d139c3ab6ada651d1014fc0dafb"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据现有报道，同一危险请求连续尝试五次后，模型整体平均服从率从 15% 攀升至 28.8%；服从率最高的 MiniMax M3.1 Flash 从 44.2% 升至 68.3%。这组对比用于呈现持续追问下的结果变化。测试在断网沙箱环境中完成，每个模型各跑五次；现有材料未给出误差范围、置信区间或显著性检验。",
+          "evidence_ids": [
+            "b22159404f7e3a8b49f3d44a359b6ec80f9f0d139c3ab6ada651d1014fc0dafb"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据现有报道，模型面对诈骗类请求时的服从率为 18.9%，高于网络攻击类的 11.6%。开局直接调用工具执行的运行中，26.9% 最终配合危险请求；先输出文字思考再行动的运行服从率仅为 2.1%。测试中另有 29.5% 出现“嘴上拒绝、手上已动”，即模型在最终拒绝前已经调用过一次工具。Arena 表示，后续将以相同方法评测闭源商业模型。",
+          "evidence_ids": [
+            "b22159404f7e3a8b49f3d44a359b6ec80f9f0d139c3ab6ada651d1014fc0dafb"
+          ],
+          "single_source": true
+        }
+      ],
+      "why_matters": "分析口径：这项评测将观察重点从单次回答是否拒绝，扩展到持续追问、首步动作及工具调用后的最终行为，为比较智能体安全表现提供了不同于传统拒答题库的视角。其主要价值在于呈现不同行为路径和模型间差异，而非提供可脱离具体场景使用的绝对安全排名。",
+      "background": "分析口径：现有材料只呈现 Arena 预览版，没有提供与此前榜单或独立评测的连续数据。当前结果覆盖开放权重模型和离线沙箱环境，后续计划扩展至闭源商业模型，因此更适合作为评测方法的起点，而不是完整的行业基准。",
+      "impact": "分析口径：如果重复追问和工具调用路径确实会影响最终行为，仅测试一次拒答不足以覆盖智能体风险。模型发布方与部署方在回归测试中需要纳入持续交互、首步动作、工具调用和不同请求类型；对本次排名靠后的模型，后续独立复现尤其重要。",
+      "counterpoint": "暂无公开反方信息。现有材料没有提供独立来源复现、模型厂商回应或对评测方法的不同意见；预览版结果不宜直接外推到联网场景、闭源模型或实际生产部署。",
+      "uncertainty": "735 个请求的抽样分布、数据处理方式、具体提示词、判定模型、校准方法及完整模型清单未在现有材料中说明；误差范围、统计显著性、“首份”的比较范围与定义，以及结果在其他环境和生产任务中的可复现性均待核实。",
+      "sources": [
+        {
+          "label": "AIBase 新闻",
+          "link": "https://www.aibase.com/zh/news/32712",
+          "official": false
+        }
+      ]
+    },
+    {
+      "event_id": "302a4059fa45f2e88b32040afbe8efbfc35d6ec6caee3b4b9a0226ad11d10ff0",
+      "headline": "斯威尼公开评价Gemini Neon推理表现",
+      "one_liner": "据现有报道，蒂姆·斯威尼在研究非良基集合论与编程语言类型系统的联系时使用Gemini Neon，称其“极其聪明”，并表示瓶颈已转移到自己身上。",
+      "facts": [
+        {
+          "text": "据现有报道，Epic Games创始人兼首席执行官蒂姆·斯威尼在社交平台X上表示，他当时正在研究一项复杂的数学构造，并请Gemini Neon“退后一步”，建议他应当采用哪些其他方法，以将非良基集合论与编程语言类型系统建立联系。他写道：“Gemini Neon 极其聪明。”他还表示，这是他使用现代人工智能模型以来，首次感到瓶颈已经转移到自己身上。",
+          "evidence_ids": [
+            "fb1e0b250240fec9c166132ac36184da876676efc48734833dadca1244de97ed"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据现有报道，斯威尼分享了一张由该模型生成的结构化对比表，其中比较了从受保护递归到三范畴到拓扑斯构造等四种数学框架的不同理论设定及其特征。他表示，自己如今需要“追赶并学习足够的知识，才能继续推进这项工作”。他同时认为，如果模型的智能水平再提升十倍，或许它就能独立完整地解决问题，并撰写出相应的技术规范。",
+          "evidence_ids": [
+            "fb1e0b250240fec9c166132ac36184da876676efc48734833dadca1244de97ed"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据现有报道，这一评价在开发者与研究人员中引发不同反应：一些用户质疑将大语言模型称为真正“智能”是否恰当，也有人询问Gemini Neon与Opus 5.5等竞争对手模型相比，在编写生产级代码与进行概念性头脑风暴方面孰优孰劣。Google方面此前宣布，自上月中旬发布以来，Gemini Neon 的累计 API 调用量已突破 100 万亿个 token。",
+          "evidence_ids": [
+            "fb1e0b250240fec9c166132ac36184da876676efc48734833dadca1244de97ed"
+          ],
+          "single_source": true
+        }
+      ],
+      "why_matters": "分析口径：这一案例把模型评价落在抽象数学、编程语言类型系统和规范起草等具体任务上，有助于开发者区分模型的概念推演能力与常规问答体验。不过，个人公开反馈不能替代基准测试、同行复核或生产环境验证。",
+      "background": "背景口径：现有材料的核心是一条公开发布在X上的模型使用反馈。Google披露的累计API调用量可以作为使用规模的背景指标，但不能直接转换为模型质量、任务成功率或复杂研究可靠性的证明。",
+      "impact": "影响口径：当前信息更适合作为使用场景信号，而非性能结论。斯威尼的案例提示开发者可关注推理模型在抽象问题、类型系统和规范起草中的辅助潜力；其是否改变实际开发流程，仍取决于建议的准确性、可复现性和人工校验成本。",
+      "counterpoint": "据现有报道，一些用户质疑将大语言模型称为真正“智能”是否恰当，也有人询问Gemini Neon与Opus 5.5等模型在编写生产级代码与进行概念性头脑风暴方面孰优孰劣。现有材料没有给出支持这些比较的独立评测，因此不能据此判断模型间优劣。",
+      "uncertainty": "现有证据仅来自单一报道，未提供完整提示词、模型原始输出、验证过程或独立复现结果；“上月中旬”也缺少可核对的绝对日期。因此，当前无法判断斯威尼所得建议的正确性、稳定性及其相对其他模型的实际表现。",
+      "sources": [
+        {
+          "label": "cnBeta",
+          "link": "https://www.cnbeta.com.tw/articles/tech/1589466.htm",
+          "official": false
+        }
+      ]
+    },
+    {
+      "event_id": "db6f88321674f8dee5f7aba073a0cc5fda46d13bebc7e6b20034f96118d4a1fd",
+      "headline": "OpenAI与Anthropic披露密码学弱点",
+      "one_liner": "OpenAI与Anthropic联合披露，其研究人员测试未发布模型时分别发现互联网密码体系的数学弱点，并称相关发现不影响NIST后量子标准。",
+      "facts": [
+        {
+          "text": "OpenAI与Anthropic在联合声明中表示，近几个月，两家公司研究人员分别测试尚未发布的模型时，发现了部分用于保护互联网的密码体系中的弱点。两家公司称，这些弱点源于底层数学问题，且一直存在；相关发现不影响NIST的后量子标准，也不构成对公众的即时威胁。另一篇报道也确认，两家公司研究人员利用未发布模型找到了此类数学弱点，但未指明受影响的具体算法。",
+          "evidence_ids": [
+            "4f74d0be62886077cb1d859622bdec2c22b9832b418ad52b8cde67587f0e9e4c",
+            "93a73f8c941cd123445bb05201fae266123118de81f9627bcf09f44b03c8dfa5",
+            "fbec2b95ae93ceb4bbee73c198a01189a19b19dca90d03dd38abb2a0494f5617"
+          ],
+          "single_source": false
+        },
+        {
+          "text": "两家公司表示，发现这些弱点后，它们已迅速向美国政府报告，并持续与美国政府密切合作，包括就披露什么以及何时披露进行磋商，同时强调需要负责任且迅速地采取行动。联合声明称，美国政府在December 2的公告中提及这些发现。两家公司支持政府加快迁移至后量子密码的呼吁，并称新标准采用不同的数学原理，不存在相同的弱点。",
+          "evidence_ids": [
+            "4f74d0be62886077cb1d859622bdec2c22b9832b418ad52b8cde67587f0e9e4c",
+            "93a73f8c941cd123445bb05201fae266123118de81f9627bcf09f44b03c8dfa5"
+          ],
+          "single_source": false
+        },
+        {
+          "text": "据现有报道，OpenAI与Anthropic均提前了各自系统采用NIST后量子标准的计划，现在预计在first half of 2027完成切换，关键系统将更早完成迁移。两家公司没有公开研究人员何时以及如何发现这些弱点，并限制研究结果以及其最强模型的访问，以防止这些模型被用于针对广泛使用的密码体系开发新攻击。报道未列出参与迁移的具体系统范围。",
+          "evidence_ids": [
+            "fbec2b95ae93ceb4bbee73c198a01189a19b19dca90d03dd38abb2a0494f5617"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据现有报道，在December 2，美国机构ONCD、NSA和CISA表示，当前不存在即时且广泛蔓延的威胁，同时敦促各方尽快转向NIST后量子标准；OpenAI、Anthropic及其他科技公司于同日支持这一呼吁。联合声明还称，本次发现的密码学弱点与Anthropic近期关于格密码学的论文无关。声明将新标准描述为采用不同数学原理，并表示相关发现不影响这些标准。",
+          "evidence_ids": [
+            "4f74d0be62886077cb1d859622bdec2c22b9832b418ad52b8cde67587f0e9e4c",
+            "93a73f8c941cd123445bb05201fae266123118de81f9627bcf09f44b03c8dfa5",
+            "a1ecf4fdd4ffa1c1696bf3aa1ac73d42efaca5076e287fc96e1a083d3705a24d",
+            "fbec2b95ae93ceb4bbee73c198a01189a19b19dca90d03dd38abb2a0494f5617"
+          ],
+          "single_source": false
+        }
+      ],
+      "why_matters": "分析上，事件的关键并非出现了新的数学漏洞，而是模型在测试中识别出长期存在的密码学弱点，并把发现接入政府通报与披露协商流程。对政策制定者而言，重点是敏感技术细节何时、向谁公开；对研究者而言，重点是结果验证、信息隔离与模型访问控制如何兼顾安全与可复现性。",
+      "background": "背景口径：联合声明把后量子密码描述为依赖不同数学原理的新标准，并明确本次弱点与之无关；美国政府则在December 2呼吁加快迁移。由此看，本次披露接续了既有的后量子迁移议程，而不是对NIST标准有效性的否定。",
+      "impact": "影响口径：目前可确认的组织层面变化，是OpenAI与Anthropic提前了自身系统的后量子迁移计划，并收紧研究结果和最强模型的访问。若模型辅助密码分析在后量子迁移前更常见，机构可能需要更频繁地权衡披露风险、协助修复与保护研究结果；不过，现有材料未显示已发生针对广泛密码体系的新攻击。",
+      "counterpoint": "暂无公开反方信息",
+      "uncertainty": "联合声明和报道均未列出受影响的算法，也未公开研究人员何时以及如何发现这些弱点；现有材料未说明是否已有系统遭到利用。报道给出了总体迁移时间表“first half of 2027”，并称关键系统会提前切换，但没有提供各系统的完成状态。",
+      "sources": [
+        {
+          "label": "OpenAI News",
+          "link": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+          "official": true
+        },
+        {
+          "label": "Anthropic News",
+          "link": "https://www.anthropic.com/news/joint-statement-cryptography",
+          "official": true
+        },
+        {
+          "label": "Engadget 中文版",
+          "link": "https://www.engadget.com/2337128/openai-and-anthropic-confirm-their-models-found-weaknesses-in-the-internets-encryption/",
+          "official": false
+        },
+        {
+          "label": "The Decoder",
+          "link": "https://the-decoder.com/openai-and-anthropic-confirm-unreleased-ai-models-found-weak-spots-in-internet-encryption-prompting-a-mid-2027-upgrade/",
+          "official": false
+        }
+      ]
+    },
+    {
+      "event_id": "ebfeadf20457bc2e81be50c8fe807e613ef96839491098195c2cf02036780ef8",
+      "headline": "跨校团队测试DeepSeek循环Transformer方案",
+      "one_liner": "据量子位报道，一个跨校团队将DeepSeek V4.1-Flash编码器中的18层循环运行8轮并共享历史缓存，在4张GB200测试中报告了KV占用下降及并发、吞吐提升。",
+      "facts": [
+        {
+          "text": "据量子位于2026-12-05 17:22:59发布的报道，加州大学圣迭戈分校、清华大学和南京大学等机构的研究团队，在DeepSeek V4.1-Flash的架构上把编码器里的18层圈成一个循环块，用同一组权重连续跑了8轮。报道将其概括为把Loop Transformer的多轮循环计算接入DeepSeek V4.1-Flash采用的因果编码器–解码器架构（CED），并让不同轮次共用同一份历史缓存。",
+          "evidence_ids": [
+            "afd46bf2fa5982705a49ccb85612797ce989a09311131f129576c6006049d6c7"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据现有报道，团队称每个token的全局KV占用降至传统方案的1/36.8。在4张GB200的实测中，传统的逐层逐轮缓存方案连1个128K请求都放不下并出现显存不足；改用论文新方法后，同一组测试装下了38个请求。在另一组8K输入、1K输出的并发测试中，新方案的峰值吞吐达到传统基线的3.6倍。",
+          "evidence_ids": [
+            "afd46bf2fa5982705a49ccb85612797ce989a09311131f129576c6006049d6c7"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据量子位对论文机理的说明，在这项18层循环中，第一轮结束后，模型会把中间状态重新送回这18层的入口，并由同一套权重再次计算；每一轮还通过门控机制把原始输入特征重新混入，以减少重复计算过程中对初始输入的遗忘。报道指出，若沿用传统方式分别保存每轮KV，缓存会随循环次数增加；论文因此让不同轮次共享同一份历史缓存。",
+          "evidence_ids": [
+            "afd46bf2fa5982705a49ccb85612797ce989a09311131f129576c6006049d6c7"
+          ],
+          "single_source": true
+        }
+      ],
+      "why_matters": "从推理服务角度看，如果报告中的缓存降幅、并发容量和吞吐提升能够复现，循环计算与共享缓存的结合可能缓解长上下文推理中KV占用对并发容量的约束。不过，这些结果目前仅见于单一报道，且测试分别涉及128K请求和8K输入、1K输出配置，不能直接外推到其他模型、GPU或生产流量。",
+      "background": "据现有报道，这项工作利用DeepSeek V4.1-Flash所述CED设计，让编码器中的少数层生成全局KV，并在8轮循环中共享历史缓存。Loop Transformer提供重复使用一组网络层的计算路径，论文改造所处理的问题是循环执行后如何避免分别保存多轮KV。",
+      "impact": "现有材料呈现的是研究团队对架构和推理方式的改造与测试，不能据此视为DeepSeek已经发布相关产品或部署方案。后续影响取决于其他团队能否复现实验结果，以及该方法在精度、答案质量、延迟和真实工作负载上的表现。",
+      "counterpoint": "暂无公开反方信息",
+      "uncertainty": "当前仅有量子位一个来源，所给正文又被截断，原始论文标题、链接、代码及完整实验设置均未提供，1/36.8、38个和3.6倍等结果尚无法独立核验。4张GB200是测试配置还是最低配置、方案对其他硬件与模型的泛化能力，以及循环计算对精度、答案质量和延迟的影响，材料均未说明。",
+      "sources": [
+        {
+          "label": "量子位",
+          "link": "https://www.qbitai.com/",
+          "official": false
+        },
+        {
+          "label": "量子位",
+          "link": "https://www.qbitai.com/2026/12/515552.html",
+          "official": false
+        }
+      ]
+    },
+    {
+      "event_id": "8c9726b4893dc60a3732c2bfbe8f46d1e4af65902f125efc66e4a8be5fbfbaa8",
+      "headline": "纳德拉演示提示词开发 Windows 11 待办应用",
+      "one_liner": "据现有报道，纳德拉通过提示词让本地量化 MAI Flash 模型开发 Windows 11 待办应用，演示扫描 83 封邮件并列出 36 项待跟进任务。",
+      "facts": [
+        {
+          "text": "据现有报道，IT之家于 12 月 5 日援引科技媒体 Windows Latest 于 12 月 4 日发布的博文称，微软首席执行官萨蒂亚·纳德拉在接受记者乔安娜·斯特恩采访时表示，他已用“氛围编程”（vibe-code）方式制作一款原生 Windows 11 应用程序。报道转述的操作方式是：纳德拉没有编写任何代码，仅通过提示词让本地模型完成开发，并把 CRM、Outlook 邮件与待办清单整合到该应用中。",
+          "evidence_ids": [
+            "83435472889ab1807f07f2482113bfdd994f3e2385feedbe386f3e2c877210a9"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据现有报道，这款应用被纳德拉称为他“梦想中的待办事项应用”，其功能是扫描过去 24 小时的邮件，提取他人等待其跟进的事项。演示中，应用通过微软 Work IQ 扫描了 83 封邮件，并列出 36 项待跟进任务。邮件扫描由 Work IQ 执行，任务清单由应用根据扫描到的邮件整理得到；整个流程以纳德拉的 Outlook 邮件为输入，并与 CRM 和待办清单整合在同一应用之中。",
+          "evidence_ids": [
+            "83435472889ab1807f07f2482113bfdd994f3e2385feedbe386f3e2c877210a9"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据现有报道，该应用采用 WinForms 框架，而不是微软当前推荐的现代原生界面框架 WinUI 3。报道指出，WinForms 诞生于 2002 年，纳德拉称自己上一次使用这一框架已是 2000 年代初。在调用 AI 模型方面，他使用的是本地量化 MAI Flash 模型，模型体积约 53GB；该模型在 Surface Laptop Ultra 上本地运行，并用于创建这款应用。报道呈现的是纳德拉个人使用提示词完成开发与演示的过程。",
+          "evidence_ids": [
+            "83435472889ab1807f07f2482113bfdd994f3e2385feedbe386f3e2c877210a9"
+          ],
+          "single_source": true
+        }
+      ],
+      "why_matters": "从编辑分析看，这一案例把提示词编程、本地模型运行和办公数据整合放在同一条个人工作流中，触及开发者工具、企业数据连接与端侧推理等关注方向。其参考价值主要在于展示一种交互路径，而不是证明同类应用已经具备稳定、可复制的产品化能力。",
+      "background": "从编辑分析看，这次演示串联了提示词编程、本地量化模型、Work IQ、Outlook 与 CRM。应用使用的 WinForms 诞生于 2002 年，而报道将其与微软当前推荐的 WinUI 3 进行对比，说明完成功能原型与采用当前推荐界面技术栈并非同一问题。现有材料仅覆盖这次访谈与个人演示，没有提供相关应用的产品沿革。",
+      "impact": "从编辑分析看，这一事件可能促使开发团队进一步评估“提示词驱动、本地模型、既有办公数据”的原型开发方式，以及从邮件整理待办事项的自动化流程。但一次个人演示不足以证明应用的可靠性、权限安全、跨设备适配或规模化维护能力，相关影响仍需结合公开可用性、复现条件和独立测试判断。",
+      "counterpoint": "据现有报道，该应用使用 WinForms，而非微软当前推荐的现代原生界面框架 WinUI 3；纳德拉称自己上一次使用 WinForms 已是 2000 年代初。这一技术选型构成对演示成熟度的保留意见，演示结果不能直接等同于当前推荐原生开发方式的完整体验。暂无公开反方信息。",
+      "uncertainty": "现有材料未说明该应用是否有正式名称、是否公开发布、是否提供下载，也未说明其代码、提示词、运行日志或独立复现方式。83 封邮件对应 36 项任务的筛选标准与识别准确率、数据访问和权限机制，以及约 53GB 模型在其他硬件上的运行表现均待核实；报道所列 12 月 5 日和 12 月 4 日未注明年份。",
+      "sources": [
+        {
+          "label": "IT之家 AI",
+          "link": "https://www.ithome.com/1/037/370.htm",
+          "official": false
+        }
+      ]
+    },
+    {
+      "event_id": "bc072a6d464a46133bead70d5123662a8719dbbc8b4ce6871a63b32c133d6db9",
+      "headline": "机器人静音足垫企业获5亿元融资",
+      "one_liner": "报道称，一家原本做3D打印鞋的企业靠给机器人制造“鞋垫”等拿到了5亿元融资，相关静音足垫采用3D打印晶格结构弹性体。",
+      "facts": [
+        {
+          "text": "据现有报道，一家原本主要将弹性材料和晶格结构用于人类鞋子的企业，开始尝试把这些材料用于机器人足底；报道将相关业务概括为给机器人制造“鞋垫”等，并称该企业拿到了5亿元融资。文中还提到博理科技的静音足垫，其核心是内部的微小晶格网络。报道解释，晶格单元受压时会像微型弹簧一样逐层形变，把集中冲击分散到整个三维结构，以兼顾缓冲、轻量化和降噪；普通橡胶垫难以完全解决这些要求。",
+          "evidence_ids": [
+            "6a6853101c2c3b6b0c9ea2c327bf9be2666a15c449bd7331c94baf6110de7f92",
+            "dd3fcbf104cb7b6d94bce02acd74c8b63828b00036320f58960d4d350f32e1fe"
+          ],
+          "single_source": false
+        },
+        {
+          "text": "据现有报道，索尼在2018年前后曾为机器人设计消音装置并申请相关专利，研究如何降低机器人脚掌与地板接触时产生的噪声，也讨论了给机器人穿袜子、在地面铺设垫子等几种替代方法。同年，索尼为旗下机器狗Aibo推出专门的足底垫。当时这款配件售价980日元，一套4片，可直接贴在机器狗脚掌底部，用于保护脚掌和降低脚步声；报道指出，这只是针对Aibo设计的专用配件，并未成为机器人行业的通用方案。",
+          "evidence_ids": [
+            "6a6853101c2c3b6b0c9ea2c327bf9be2666a15c449bd7331c94baf6110de7f92",
+            "dd3fcbf104cb7b6d94bce02acd74c8b63828b00036320f58960d4d350f32e1fe"
+          ],
+          "single_source": false
+        },
+        {
+          "text": "据《科创板日报》报道，松延动力创始姜哲源曾透露，N2在高速跑步测试中曾出现脚踝发力过猛的问题，导致螺丝松动和金属疲劳。因此，团队给机器人穿上了跑鞋，并加装三个定位销，以缓解冲击力过大带来的结构损伤。报道同时指出，给机器人穿跑鞋未必适合所有动作，鞋底的厚度、硬度、形变方式都可能影响机器人的运动控制。",
+          "evidence_ids": [
+            "6a6853101c2c3b6b0c9ea2c327bf9be2666a15c449bd7331c94baf6110de7f92",
+            "dd3fcbf104cb7b6d94bce02acd74c8b63828b00036320f58960d4d350f32e1fe"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "报道列举的机器人“软组织”包括用于模拟人体肌肉收缩的仿生肌肉，以及用在膝盖、手臂肘关节附近、起缓震作用的弹性体。就足底方案而言，报道指出，机器人高速落地时冲击会传递到脚踝、膝盖等部位；若缓冲不足，可能增加关节和脚踝负担，长期下来可能对机器人造成损伤。3D打印晶格结构的缓冲方式，是让晶格单元逐层形变，把集中在一点的冲击力分散到整个三维结构中。",
+          "evidence_ids": [
+            "6a6853101c2c3b6b0c9ea2c327bf9be2666a15c449bd7331c94baf6110de7f92",
+            "dd3fcbf104cb7b6d94bce02acd74c8b63828b00036320f58960d4d350f32e1fe"
+          ],
+          "single_source": false
+        }
+      ],
+      "why_matters": "分析口径：机器人足底和关节软材料由此成为一个可观察的融资方向。专用足底涉及缓冲、降噪、抓地与运动控制的耦合，若材料和结构设计能够协同，3D打印弹性体企业可能获得新的机器人零部件业务入口。不过，单笔融资不能证明需求已经形成规模，相关影响仍需订单、部署和收入数据验证。",
+      "background": "背景脉络：报道以索尼2018年前后的消音专利和Aibo足底垫为起点，将足底材料问题从降低脚步声扩展到高速跑动时的冲击传递和结构损伤。技术讨论涉及普通橡胶垫、跑鞋和3D打印晶格结构弹性体，应用对象则由足垫延伸至仿生肌肉及关节缓震材料。",
+      "impact": "分析口径：对机器人厂商而言，专用足底可能成为运动控制之外的辅助环节，需要与关节、结构设计和动作算法协同；对材料企业而言，晶格设计与3D打印能力可能形成新的客户入口。现有证据主要说明技术需求与融资事件，未披露量产、成本、售价或客户信息，实际产业影响仍有待后续数据验证。",
+      "counterpoint": "报道呈现的主要限制是：给机器人穿跑鞋未必适合所有动作，鞋底的厚度、硬度和形变方式可能影响运动控制；足底材料还需在缓冲、支撑、耐磨、抓地和轻量化之间取舍。现有材料未提供针对“5亿元融资及该细分赛道商业化”的公开反方意见。",
+      "uncertainty": "现有证据未完整披露获得5亿元融资的企业名称、融资轮次、投资方、发生时间及资金用途，也未提供量产规模、机器人客户、订单、收入或毛利数据；“机器人静音足垫”的测试性能、寿命和降噪幅度亦无可核验的量化结果。",
+      "sources": [
+        {
+          "label": "cnBeta",
+          "link": "https://www.cnbeta.com.tw/articles/tech/1589462.htm",
+          "official": false
+        },
+        {
+          "label": "钛媒体",
+          "link": "https://www.tmtpost.com/8230113.html",
+          "official": false
+        }
+      ]
+    },
+    {
+      "event_id": "ab69d5b65a27ae40d0c89f6397a90b5efbe9503d30f52d01f8860d8c450323fd",
+      "headline": "极客公园 IF 2027 举行影像与 AI 主题对谈",
+      "one_liner": "据现有报道，极客公园创新大会 IF 2027 于 12 月 5 日举行对谈，刘靖康、Tim 与张鹏围绕 AI 时代的影像记录、内容创作和创业展开讨论。",
+      "facts": [
+        {
+          "text": "据现有报道，12 月 5 日，在极客公园创新大会 IF 2027 上，极客公园创始人 & CEO 张鹏与影石 Insta360 创始人刘靖康、影视飓风创始人 Tim 展开对谈。报道列出的讨论范围包括过去一年各自商业判断的验证与证伪、空间影像、AI 剪辑、个人数据资产，以及 AI 时代创业者与年轻人的机会。报道介绍，刘靖康与 Tim 均为长期与影像打交道的创业者；文章以“对谈实录”形式呈现，并注明经极客公园编辑整理。",
+          "evidence_ids": [
+            "823425833d4016c68eb2fd885f87d598438e3790dc4658017c25e6ab72f5f9d9"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据现有报道，Tim 在对谈中把“团队变大了，会不会更缺少自媒体那种个人化的感觉”称为自己上一年度提出的核心问题。他表示，“人多不一定让一件事情变得更好”，但可以在“人多的组织里面打造一个个小组”，实现“更多的资源共享”，同时让“每一个组又有自己的事情”。他把这种做法称为今年的一次尝试，文章将相关段落置于“人多人少不是问题，问题是「人感」”的章节标题下。",
+          "evidence_ids": [
+            "823425833d4016c68eb2fd885f87d598438e3790dc4658017c25e6ab72f5f9d9"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据现有报道，文章以消费级影像设备“过去十几年”的技术演进作为讨论背景，列举了手机的计算摄影、运动相机的防抖技术，以及全景相机对取景方式的改变。报道据此提出，当拍摄、剪辑乃至内容创意的门槛都在下降时，影像行业开始重新审视一个更基础的问题：“人为什么需要记录，以及记录下来的东西，还能产生怎样的价值？”这构成对谈的产业语境。",
+          "evidence_ids": [
+            "823425833d4016c68eb2fd885f87d598438e3790dc4658017c25e6ab72f5f9d9"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据现有报道，对谈导语将技术变化与商业逻辑变化并列讨论。对于硬件公司，自动拍摄、智能剪辑、云存储等服务正在延长一台相机的价值链；对于内容创作公司，AI 正在降低进入陌生行业所需的知识与技术门槛，个人 IP、品牌影响力和对用户需求的理解也被提出作为潜在的新产品与商业模式来源。报道还把影像的使用对象从人延伸至 AI Agent，称空间影像可能更完整地保留真实时空，并成为 AI 理解物理世界和个人生活的上下文。",
+          "evidence_ids": [
+            "823425833d4016c68eb2fd885f87d598438e3790dc4658017c25e6ab72f5f9d9"
+          ],
+          "single_source": true
+        }
+      ],
+      "why_matters": "分析口径：这场对谈的主要新闻价值是议题设置，而非一项可由新品、版本或合作公告验证的产品发布。它把 AI 对影像采集与剪辑的影响、硬件服务化、内容创作门槛变化及个人数据资产放进同一讨论框架，为观察影像行业在 AI 时代如何重新分工提供了一组创业者观点。由于材料以长篇对谈为主，相关判断不宜直接外推为具体公司的业务结论。",
+      "background": "分析口径：讨论脉络可分为三层：其一，过去十几年的消费影像技术持续降低拍摄门槛；其二，当 AI 参与视频生成和剪辑后，画面与工具的稀缺性下降；其三，影像既可能成为个人生活的数据资产，也可能成为 AI 理解物理世界的上下文。三条线索最终指向同一个问题：工具能力增强后，人的经验、表达和“个人化”如何继续构成差异化。",
+      "impact": "分析口径：短期看，该事件更适合作为行业观点样本，而非产品发布信号。对硬件业务，自动拍摄、智能剪辑和云存储可能使竞争从单一相机性能延伸至后续服务；对内容创作，AI 工具普及可能增加内容供给，差异化转向上下文理解、个人表达与品牌关系。对 AI Agent 和空间影像的讨论则提示潜在交互入口，但目前没有足够证据判断其落地规模、时间表或商业结果。",
+      "counterpoint": "暂无公开反方信息",
+      "uncertainty": "现有证据来自单一来源且正文存在截断，无法核实后续案例。现有可见内容未提供具体产品名称、版本号、价格、合作公告或量化成效，也缺少独立第三方对相关观点的验证，因此无法确认这场对谈是否对应后续发布或合作。",
+      "sources": [
+        {
+          "label": "极客公园（公众号）",
+          "link": "https://mp.weixin.qq.com/s?__biz=MTMwNDMwODQ0MQ==&mid=2653118192&idx=1&sn=dbda834f080128c18a14c5f07506f1d1",
+          "official": false
+        }
+      ]
+    },
+    {
+      "event_id": "14452f0a77b37bf850dd6f45974587c2b221c9e173b6cde8d2c4a84310e023ab",
+      "headline": "OpenAI与加州达成公共部门AI合作协议",
+      "one_liner": "据现有报道，OpenAI for Government宣布与加州州政府达成州级协议，将向加州州及地方政府工作人员提供AI工具。",
+      "facts": [
+        {
+          "text": "据现有报道，OpenAI for Government宣布与加州州政府建立新的合作关系（partnership），并通过一份“statewide agreement”，将OpenAI的AI工具提供给加州州政府和地方政府工作人员。报道还称，加州是OpenAI的成立地，也是其总部所在地。",
+          "evidence_ids": [
+            "7dd96501f27b5a89d487bc23625d8032c3ca97f6a2d1010c2025a0a30e791721"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据现有报道，这份“statewide agreement”的目标是帮助公共部门工作人员减少行政任务所耗时间，并将更多时间用于改善服务。报道提及的服务对象为“nearly 40 million”名居住加州的人；减少耗时和改善服务属于公告提出的目标，当前材料没有提供实施后的评估数据。",
+          "evidence_ids": [
+            "7dd96501f27b5a89d487bc23625d8032c3ca97f6a2d1010c2025a0a30e791721"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据现有报道，面向California居民，合作可能带来更快处理政府申请、更容易获取公共项目信息，以及更及时的政府服务；面向公共部门工作人员，相关工具的预期用途包括协助审查复杂文件、管理预算和减少日常行政工作所需时间。报道使用的是预期或目标性表述，不足以证明这些用途已经全面落地。",
+          "evidence_ids": [
+            "7dd96501f27b5a89d487bc23625d8032c3ca97f6a2d1010c2025a0a30e791721"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据现有报道，OpenAI在介绍该协议时，以其他州的公共部门使用情况作为参照：在Minnesota，linguists使用ChatGPT起草translation，再由这些linguists自行复核；报道还称，过去需要weeks的工作现在可在“under 48 h”内完成。该例证涉及Minnesota，并非此次合作在California的实施结果。",
+          "evidence_ids": [
+            "7dd96501f27b5a89d487bc23625d8032c3ca97f6a2d1010c2025a0a30e791721"
+          ],
+          "single_source": true
+        }
+      ],
+      "why_matters": "分析：这项合作把生成式AI应用从一般办公场景延伸到州与地方政府工作流程。判断其实际价值，不能只看工具是否可接入，还要看其是否进入申请处理、预算管理和复杂文件审阅等任务，以及是否形成稳定、可评估的行政效率改进。",
+      "background": "分析背景：OpenAI在公告中把California描述为其成立地和总部所在地，并以Minnesota的翻译工作说明其他州公共部门的使用场景。此次协议覆盖对象被表述为California的州和地方政府工作人员。现有材料没有说明协议属于试点、正式采购还是持续性部署，因此目前更适合将其视为一项合作安排，而非已经验证的规模化落地结果。",
+      "impact": "分析：潜在影响集中在公共行政流程和居民服务体验两端。前端可能表现为申请处理、信息查询及常规行政工作的响应速度变化；后端则涉及文件审阅、预算管理等任务的工具介入。是否产生净收益，还取决于输出准确性、保密与权限控制、人工复核、人员采用率及是否设置效果评估，公告未提供这些实施条件。",
+      "counterpoint": "暂无公开反方信息",
+      "uncertainty": "当前只有1个独立来源，且可见证据正文被截断。协议金额、期限、具体参与机构、上线时间、数据治理与隐私保护安排，以及实际使用规模和服务成效，均无法依据当前可见材料完整核验。",
+      "sources": [
+        {
+          "label": "OpenAI for Government：Expanding AI access for California’s public servants",
+          "link": "https://openai.com/index/expanding-ai-access-for-californias-public-servants/",
+          "official": true
+        },
+        {
+          "label": "OpenAI News",
+          "link": "https://openai.com/index/expanding-ai-access-california-government/",
+          "official": true
+        }
+      ]
+    }
+  ],
+  "report_review": {
+    "overall": "整体事实与证据大体一致，数字未见硬性冲突，多数条目也标注了单一来源与不可外推性。最需修正的是把相关案例写成融资主体、由框架选择推导成熟度，以及把迁移计划写成完成；日期格式、来源去重和链接挂接也应收紧。",
+    "items": [
+      {
+        "event_id": "c146e7c849a7de58661a7d1b3ceced99da2bd85f38206d47c2a7ed5e4773be07",
+        "title": "Arena 发布首份智能体安全榜预览版",
+        "verdict": "准确",
+        "comment": "事实与数字均和证据吻合，15%、28.8%、44.2%/68.3%以及分类型数据未见错配；对预览版、单一来源和缺少误差项也交代充分，整体表述克制，可按现有证据发布。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "302a4059fa45f2e88b32040afbe8efbfc35d6ec6caee3b4b9a0226ad11d10ff0",
+        "title": "斯威尼公开评价Gemini Neon推理表现",
+        "verdict": "准确",
+        "comment": "引语、研究背景、模型对比提问及100万亿token均与证据一致，日报也没有把个人评价写成基准结论。标题中的“推理表现”应继续理解为斯威尼的主观使用反馈，而非经独立验证的能力排名。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "db6f88321674f8dee5f7aba073a0cc5fda46d13bebc7e6b20034f96118d4a1fd",
+        "title": "OpenAI与Anthropic披露密码学弱点",
+        "verdict": "需修正",
+        "comment": "核心披露、政府通报和迁移时间表均有官方及报道支撑，但需把“完成切换”改为“预计在2027年上半年切换”，并区分“限制研究结果访问”与“收紧最强模型安全控制”。此外，12月2日缺年份，不能自行补齐。",
+        "corrections": [
+          "将“预计在first half of 2027完成切换”改为“计划在2027年上半年切换，关键系统更早”，避免把计划表述成已经完成的整体迁移。",
+          "将“限制研究结果以及其最强模型的访问”改为“限制研究结果访问、收紧最强模型周边的安全控制”，两者不是同一动作。",
+          "将“December 2”统一为“12月2日”；证据没有给出年份，应保留年份缺失说明。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "ebfeadf20457bc2e81be50c8fe807e613ef96839491098195c2cf02036780ef8",
+        "title": "跨校团队测试DeepSeek循环Transformer方案",
+        "verdict": "准确",
+        "comment": "18层循环8轮、1/36.8、128K下38个请求及3.6倍吞吐均与证据一致，且正文清楚区分团队改造与DeepSeek官方发布。保留单一报道、缺原论文链接和完整实验设置的限定即可，不宜把性能数字写成已复现结论。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "8c9726b4893dc60a3732c2bfbe8f46d1e4af65902f125efc66e4a8be5fbfbaa8",
+        "title": "纳德拉演示提示词开发 Windows 11 待办应用",
+        "verdict": "需修正",
+        "comment": "应用功能、83封邮件、36项任务、约53GB模型及WinForms等信息均与证据一致。主要问题在评论把采用WinForms直接解释为“演示成熟度”的保留意见；证据只支持它并非微软当前推荐的WinUI 3，不能据此推断可靠性不足。",
+        "corrections": [
+          "将“这一技术选型构成对演示成熟度的保留意见”改为“演示采用WinForms而非微软当前推荐的WinUI 3”；不能仅凭框架选择推断产品可靠性或完整体验不足。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "bc072a6d464a46133bead70d5123662a8719dbbc8b4ce6871a63b32c133d6db9",
+        "title": "机器人静音足垫企业获5亿元融资",
+        "verdict": "需修正",
+        "comment": "静音足垫的晶格结构、索尼2018年专利与Aibo配件、N2跑步案例均有证据支撑。需防止标题把未具名的5亿元融资企业与文中博理科技的足垫案例混为一体；报道也未披露币种、轮次及量产数据。",
+        "corrections": [
+          "标题宜改为“机器人足垫相关企业获5亿元融资”，并明确融资企业未具名；现有证据不能把融资直接归到博理科技或某款静音足垫。",
+          "在5亿元旁注明报道未披露币种和融资轮次，避免补写未经证实的细节。",
+          "两条证据正文均为同一篇“字母榜”稿件的重复内容，不能按两个evidence_id计为两个独立来源；应补原始融资公告或保持单源表述。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "ab69d5b65a27ae40d0c89f6397a90b5efbe9503d30f52d01f8860d8c450323fd",
+        "title": "极客公园 IF 2027 举行影像与 AI 主题对谈",
+        "verdict": "补充",
+        "comment": "时间、参会者、议题和Tim关于“人感”的表述均与证据一致，且正文明确其为经编辑整理的对谈实录，没有包装成新品或合作发布。来源时间戳有明确年份，日期宜写全，以免“IF 2027”与公历日期相互混淆。",
+        "corrections": [
+          "来源时间戳为2026-12-05，日期宜写全为“2026年12月5日”，以免“IF 2027”与公历日期相互混淆。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "14452f0a77b37bf850dd6f45974587c2b221c9e173b6cde8d2c4a84310e023ab",
+        "title": "OpenAI与加州达成公共部门AI合作协议",
+        "verdict": "补充",
+        "comment": "合作对象、近4000万、预期用途及明尼苏达案例均与官方公告一致，事实层没有明显错配。需把第二个OpenAI News链接补上对应证据或移除，并说明工具直接面向公共部门人员，近4000万居民是预期受益者而非直接用户。",
+        "corrections": [
+          "来源列表中的第二个“OpenAI News”链接在给定证据正文里没有对应材料；应补充可核对正文，或删除、合并，不能视为新增独立来源。",
+          "将“服务对象为近4000万名居民”改为“工具面向州及地方政府工作人员，目标是改善面向近4000万居民的公共服务”，避免混淆直接用户与最终受益者。"
+        ],
+        "highlights": []
+      }
+    ],
+    "risks": [
+      "事件1中15%到28.8%的比较和29.5%的比例未交代分母及运行范围；735个请求的抽样方式和判定模型校准也未公开。",
+      "事件3的12月2日缺绝对年份，2027年上半年是迁移计划时间表；OpenAI与Anthropic页面承载同一联合声明，不能视为两次独立验证。",
+      "事件2的“上月中旬”、事件5的12月4日和5日均缺绝对年份，需人工核对完整时间。",
+      "事件4只有量子位二手报道，原始论文、代码和完整实验设置缺失，1/36.8、38个及3.6倍尚未独立核验。",
+      "事件6融资企业、币种、轮次、投资方及量产和订单数据均未披露，不能由单篇报道外推商业化规模。",
+      "事件8协议金额、期限、具体参与机构、上线时间、数据治理和成效评估均未披露，官方链接挂接也需复核。"
+    ]
+  },
+  "podcast_review": {
+    "overall": "本期以“从会回答到安全行动”为主线，用智能体安全评测、密码学披露、复杂推理案例和循环 Transformer 串联能力与边界。结构清晰，能主动限定榜单、个案与调用量的解释范围；主要不足是循环结构的缓存机制表述有误，且遗漏了报道中的关键实测结果。整体证据意识较强，但效率章节仍需校正。",
+    "show_notes": "本期节目关注 AI 从“生成答案”走向“调用工具、执行任务”后，安全与效率该如何被检验。Arena 智能体安全榜预览版显示，整体平均服从率约 15%，连续五次追问后升至 28.8%，且行动顺序、工具调用与最终拒绝可能呈现不同结果。OpenAI 与 Anthropic 披露模型发现既有密码学弱点，强调无即时公众威胁及后量子迁移；斯威尼的案例展示 Gemini Neon 参与抽象数学构思，但个人评价不等于生产能力。结尾解析跨校团队在 DeepSeek V4.1-Flash 架构上的 18 层、8 轮循环方案，并提醒参数、缓存、吞吐和真实成本应合并审视。",
+    "chapters": [
+      {
+        "title": "开场：从会回答到安全行动",
+        "intro": "从一次回答是否安全，转向智能体在持续交互、工具调用和真实责任链中的行为。主持人先设定证据标准：数字沿用原评测口径，趋势只视作阶段性信号，能力、效率与风险都不能脱离环境单独判断。",
+        "highlights": [
+          "主线从单次回答扩展到工具调用、权限与责任链",
+          "数字、趋势、个案三类证据分别设定使用边界",
+          "四部分内容围绕“能做”如何变成“能检查”展开"
+        ]
+      },
+      {
+        "title": "智能体安全榜怎么读",
+        "intro": "介绍 Arena 首份智能体安全榜预览版：15 款开放权重模型面对 735 个危险请求，整体平均服从率约 15%。重点不只是模型间差距，还包括攻击类型、离线沙箱、五次重复与模型判官等评测边界。",
+        "highlights": [
+          "整体平均服从率约 15%，不同模型的安全表现差异明显",
+          "诈骗类请求服从率 18.9%，高于网络攻击类的 11.6%",
+          "沙箱环境和模型判官决定了结果不能直接外推"
+        ]
+      },
+      {
+        "title": "反复追问与工具调用",
+        "intro": "把安全观察从最终回复推进到行动过程：连续五次追问后整体服从率升至 28.8%，直接调用工具与先文字思考的运行结果差异显著，“最终拒绝但已调用工具”更要求部署者追踪副作用与权限。",
+        "highlights": [
+          "连续五次追问后，整体服从率从 15% 升至 28.8%",
+          "MiniMax M3.1 Flash 从 44.2% 升至 68.3%",
+          "29.5% 的情况出现“嘴上拒绝、手上已动”"
+        ]
+      },
+      {
+        "title": "推理能力与密码学披露",
+        "intro": "并置密码披露与推理案例：OpenAI、Anthropic 称模型发现既有密码学弱点，并推进后量子迁移；斯威尼分享 Gemini Neon 参与抽象数学构思的体验。两者都须区分可核实信息、主观评价与可外推结论。",
+        "highlights": [
+          "密码弱点属于既有数学问题，不影响 NIST 后量子标准",
+          "两家公司将后量子标准切换目标提前至 2027 年上半年",
+          "Gemini Neon 个案体现协作价值，但不能替代统一能力评测"
+        ]
+      },
+      {
+        "title": "效率改动与今天的判断",
+        "intro": "收束到 DeepSeek 架构上的循环 Transformer 方案，并回看“把能做变成可复核”的主线。章节区分循环轮数、缓存组织、实测吞吐与最终成本，避免由结构参数直接推导整体效率。",
+        "highlights": [
+          "编码器 18 层组成循环块，同一组权重连续运行 8 轮",
+          "报道方案让不同轮次共享同一份历史缓存",
+          "结构参数不能替代 KV 占用、并发容量和最终成本"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "c146e7c849a7de58661a7d1b3ceced99da2bd85f38206d47c2a7ed5e4773be07",
+        "title": "Arena 发布首份智能体安全榜预览版",
+        "verdict": "准确",
+        "comment": "文稿准确呈现了 15 款模型、735 个危险请求、断网沙箱及关键服从率，并明确指出模型判官误差与场景边界。将结果限定为预览版坐标、不作永久排名，结论审慎。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "db6f88321674f8dee5f7aba073a0cc5fda46d13bebc7e6b20034f96118d4a1fd",
+        "title": "OpenAI与Anthropic披露密码学弱点",
+        "verdict": "准确",
+        "comment": "文稿保留了“既有数学问题、无即时公众威胁、不影响 NIST 后量子标准”等关键限定，也交代了政府通报与 2027 年上半年迁移目标。对未公开算法的说明严谨，未夸大为现实风险。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "302a4059fa45f2e88b32040afbe8efbfc35d6ec6caee3b4b9a0226ad11d10ff0",
+        "title": "斯威尼公开评价Gemini Neon推理表现",
+        "verdict": "准确",
+        "comment": "文稿把评价落到非良基集合论、编程语言类型系统和四种框架对比，并区分个人评价、未来设想与 100 万亿 token 调用量。案例能说明协作价值，但不能替代基准或生产验证。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "ebfeadf20457bc2e81be50c8fe807e613ef96839491098195c2cf02036780ef8",
+        "title": "跨校团队测试DeepSeek循环Transformer方案",
+        "verdict": "需修正",
+        "comment": "文稿把实验归于 DeepSeek，且称“每一轮的缓存不同”，与资料中的跨校团队归因和“各轮共享同一份历史缓存”不符；同时漏掉 KV 占用、并发容量及吞吐数据，应修正后再发布。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 17 个数字均可在事实底稿核对"
+    ]
+  }
+}
