@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>今日AI看点 | 2026-12-08</title>
+  <style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.6}li{margin:12px 0}small{color:#555}</style>
+</head>
+<body>
+<h1>今日AI看点 | 2026-12-08</h1>
+<p>2026年12月08日</p>
+<p>AI真正进入系统，要跨过哪些门槛？本期从模型热榜出发，依次讨论 MiniMax MFlashKV 如何以 SSD 动态加载 KV Cache、国产算力如何承接长上下文推理、Sico-GUI 如何让手机代理从成功与失败轨迹中学习，以及 MemRSI 如何让策略与记忆训练系统协同进化。节目重点不在宣称谁“更强”，而在追问成本、吞吐、稳定性和人类监督边界；相关收益均应结合测试环境与统计口径理解。</p>
+<h2>本期章节</h2>
+<ol>
+<li><strong>从模型热榜走向真实系统</strong>: 本章交代节目的分析框架：模型能力决定“能不能做”，成本与基础设施决定“能不能反复做”，真实工作流决定“用户会不会继续用”，并借此引出突破、边界与人类确认权。<ul><li>能力、成本、工作流构成三层判断框架</li><li>一次跑分不等于可持续的产品能力</li><li>行动能力越强，人类确认与停止机制越重要</li></ul></li>
+<li><strong>推理降本：把缓存搬对地方</strong>: 围绕 MFlashKV，解释稀疏注意力下 KV Cache 的冷热分层，以及 MSA2 提前选块、Decoding 动态加载与 PD 分离如何协同。重点是把 99.4% 成本降幅放回特定负载和计价口径中理解。<ul><li>MSA2 提前两层选块，为 SSD 动态加载争取时间</li><li>PD 分离架构将取数过程藏进 Decoding 流程</li><li>约 99.4% 降本仅对应官方负载与成本口径</li></ul></li>
+<li><strong>国产算力：从跑得快到有人接入</strong>: 本章把存储、芯片、推理框架、模型与服务接入串成产业链，比较单用户速度、单卡吞吐、长输入时延和商业化口径，并提醒局部硬件成绩不能直接代表所有模型维度领先。<ul><li>单用户体验与单卡并发吞吐需要分开解读</li><li>长输入场景同时考察首字延迟与持续输出速度</li><li>榜单之外还要看框架、云服务和工具的持续接入</li></ul></li>
+<li><strong>智能体进化：会操作，还要会从错误里学</strong>: 以 Sico-GUI 为案例，观察手机 GUI 代理如何把有效轨迹和错误操作转成训练材料。AndroidWorld 的提升说明闭环学习潜力，但虚拟基准、误差累积、误报完成和人工监督仍是落地边界。<ul><li>有效轨迹用于训练，错误操作被转换为新任务</li><li>2B、4B、9B 版本在 AndroidWorld 上均有提升</li><li>当前仅完成虚拟验证，实机部署仍需人工监控</li></ul></li>
+<li><strong>记忆闭环：系统也开始改写自己</strong>: MemRSI 将改进对象从单一策略扩展到策略权重与学习系统，通过三层记忆、可审计操作和 SC-GRPO 维持长期迭代。本章借此区分“记住经验”与“改进学习机制”，并审视递归自我改进的证据边界。<ul><li>State、History、Records 三层记忆各有分工</li><li>四类操作让记忆写入可追踪、可回溯</li><li>SFT 与 SC-GRPO 连接初始能力和长程修正</li></ul></li>
+</ol>
+<h2>本期提到</h2>
+<ol>
+<li>🔴 <a href="https://www.oschina.net/news/504123/minimax-mflashkv">MiniMax 开源高性能推理加速组件 MFlashKV</a> <small>(开源中国)</small></li>
+<li>⚪ <a href="https://m.mydrivers.com/newsview/1171592.html">美国制裁没挡住!7.2亿元英伟达芯片流入俄罗斯 塞进打向乌克兰无人机和导弹中</a> <small>(快科技（AI/智能）)</small></li>
+<li>⚪ <a href="https://www.aibase.com/zh/news/32758">微软开源手机操作AI「Sico-GUI」实现操作经验反哺训练</a> <small>(AIBase 新闻)</small></li>
+<li>⚪ <a href="https://www.aibase.com/zh/news/32759">半年未手写代码成常态?段永平:Claude已包揽99%编码工作</a> <small>(AIBase 新闻)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247967985&idx=2&sn=49266f42f11bc99e2963b412e2b111d4">就在周三!MEET2027就要来了!</a> <small>(量子位（公众号）)</small></li>
+<li>⚪ <a href="https://ai-bot.cn/flux-3-1-image/">黑森林推出图像生成与编辑模型 FLUX 3.1 Image</a> <small>(AI 工具集)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724427&idx=2&sn=2665b00043cb06a1ef5cd1252e6a524a">强化学习迎来新范式!MemRSI让策略与训练系统协同进化</a> <small>(PaperWeekly)</small></li>
+<li>⚪ <a href="https://hub.baai.ac.cn/view/60448">蚂蚁AI安全实验室开源“火眼金睛版Jev”:谣言视频识别率95.3%</a> <small>(智源 BAAI Hub)</small></li>
+<li>⚪ <a href="https://hub.baai.ac.cn/view/60450">Claude开发者亲授AI写作秘籍!五步告别AI味儿</a> <small>(智源 BAAI Hub)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651078752&idx=2&sn=be6b9052039e646516ba0de8bd63a45a">奥特曼最新访谈:在AI行业,想成功就别把自己搞疯</a> <small>(机器之心（公众号）)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&mid=2247624044&idx=1&sn=8618f9eed7624c569d3a68a3714efcbe">你的野心,才是 Agent 的瓶颈 |Claude Code 工程师万字长文分享</a> <small>(夕小瑶科技说)</small></li>
+<li>⚪ <a href="https://www.ifanr.com/1699315?utm_source=rss&utm_medium=rss&utm_campaign">国产大模型的天花板,不该由英伟达决定</a> <small>(爱范儿)</small></li>
+<li>⚪ <a href="https://www.minimax.cn/news/m4-60-partners-1796701325">MiniMax M4 上线后,超 60 家企业首发接入</a> <small>(MiniMax 新闻（中文站/RSSHub）)</small></li>
+<li>⚪ <a href="https://www.ithome.com/1/038/482.htm">索尼新专利曝光:PS6 有望靠 AI 实现 4K 120FPS 游戏体验</a> <small>(IT之家 AI)</small></li>
+<li>⚪ <a href="https://www.aibase.com/zh/news/32757">豆包App接入演唱会购票: 查场次、选票价、对话内下单</a> <small>(AIBase 新闻)</small></li>
+</ol>
+</body>
+</html>
