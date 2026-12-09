@@ -292,3 +292,19 @@ class TestTaxonomyNodes:
         relations = [e for e in graph.edges.values() if e.edge_type == EDGE_RELATION]
         assert len(relations) == 1
         assert relations[0].relation == "tech_context"
+
+
+class TestObjectNodes:
+    def test_real_product_node_from_lexicon(self) -> None:
+        """对象词典命中的模型/产品也变成节点，默认不传时图不变。"""
+        event = _event("e1", [("nvidia", "NVIDIA")])
+        event["representative_title"] = "NVIDIA 发布 Gemini 4 模型"
+        objects = [{"id": "gemini-4", "name": "Gemini 4", "aliases": ["Gemini 4"], "type": "model"}]
+
+        plain = build_day_graph([event], day="2026-11-29")
+        with_obj = build_day_graph([event], day="2026-11-29", object_defs=objects)
+
+        assert set(plain.nodes) == {"nvidia"}
+        assert "obj:gemini-4" in with_obj.nodes
+        assert with_obj.nodes["obj:gemini-4"].kind == "model"
+        assert "e1" in with_obj.events_of("obj:gemini-4")

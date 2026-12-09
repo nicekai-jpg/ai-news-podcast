@@ -121,6 +121,58 @@ class GraphEdge:
         )
 
 
+def _add_object_nodes(
+    graph: KnowledgeGraph,
+    event: dict[str, Any],
+    event_id: str,
+    nodes: list[tuple[str, str, str]],
+    object_defs: Iterable[dict[str, Any]],
+    *,
+    day: str,
+) -> None:
+    """把对象词典命中的真实产品/模型挂到事件上，并与主体实体连低权重关系边。"""
+    text = f"{event.get('representative_title') or ''} {event.get('summary') or ''}".lower()
+    for definition in object_defs:
+        name = str(definition.get("name") or "")
+        aliases = [name] + [str(a) for a in definition.get("aliases") or []]
+        if not any(str(a).lower() in text for a in aliases if a):
+            continue
+        object_id = f"obj:{definition.get('id') or name.lower()}"
+        graph.add_mention(
+            object_id, name, event_id, day=day, kind=str(definition.get("type") or "product")
+        )
+        for subject_id, subject_name, _ in nodes:
+            graph.add_relation(object_id, name, subject_id, subject_name, "product_of", day=day)
+
+
+def _add_taxonomy_nodes(
+    graph: KnowledgeGraph,
+    event_id: str,
+    labels: dict[str, Any],
+    *,
+    day: str,
+) -> None:
+    """实验开关：tech_stack/topics 词表节点，只连事件与低权重关系边。"""
+    for field_name in TAXONOMY_FIELDS:
+        for value in labels.get(field_name) or []:
+            name = str(value).strip()
+            if not name:
+                continue
+            tax_id = f"{TAXONOMY_PREFIX}{field_name}:{name.lower()}"
+            graph.add_mention(tax_id, name, event_id, day=day, kind="tech")
+            for subject in labels.get("subjects") or []:
+                subject_id = str(subject.get("id") or "")
+                if subject_id:
+                    graph.add_relation(
+                        tax_id,
+                        name,
+                        subject_id,
+                        str(subject.get("name") or subject_id),
+                        "tech_context",
+                        day=day,
+                    )
+
+
 @dataclass
 class KnowledgeGraph:
     """一张可以增量喂数据的图。"""
@@ -288,6 +340,7 @@ def build_day_graph(
     relations: Iterable[dict[str, Any]] = (),
     day: str,
     include_taxonomy: bool = False,
+    object_defs: Iterable[dict[str, Any]] = (),
 ) -> KnowledgeGraph:
     """把一天的事件 + 关系组装成一张增量图。
 
@@ -319,18 +372,10 @@ def build_day_graph(
             graph.add_mention(
                 node_id, name, event_id, day=day, kind=str(subject.get("type") or "company")
             )
+        if object_defs:
+            _add_object_nodes(graph, event, event_id, nodes, object_defs, day=day)
         if include_taxonomy:
-            for field in TAXONOMY_FIELDS:
-                for value in labels.get(field) or []:
-                    name = str(value).strip()
-                    if not name:
-                        continue
-                    tax_id = f"{TAXONOMY_PREFIX}{field}:{name.lower()}"
-                    graph.add_mention(tax_id, name, event_id, day=day, kind="tech")
-                    for subject_id, subject_name, _ in nodes:
-                        graph.add_relation(
-                            tax_id, name, subject_id, subject_name, "tech_context", day=day
-                        )
+            _add_taxonomy_nodes(graph, event_id, labels, day=day)
         # 同篇共现：两两连边
         for index, left in enumerate(nodes):
             for right in nodes[index + 1 :]:

@@ -57,8 +57,18 @@ TOP = 15
 DEV_DAYS = ["2026-11-19", "2026-11-20", "2026-11-21"]
 HOLDOUT_DAYS = ["2026-11-22", "2026-11-23"]
 ALL_DAYS = DEV_DAYS + HOLDOUT_DAYS
+SEVENTEEN_DAYS = sorted(
+    path.name for path in OCEAN.glob("*") if path.is_dir() and path.name >= WARMUP_START
+)
 
 # 第二轮矩阵（生产口径：关系边开；逐条动，默认=现状写死在这里）
+# 第三轮矩阵：真实产品节点（对象词典）+ 已知候选 P3
+OBJECT_MATRIX: dict[str, dict[str, Any]] = {
+    "Q0": {},  # 生产基线（关系边开）
+    "Q1": {"objects": True},  # 只加真实产品节点
+    "Q2": {"objects": True, "relation_weight": 1.0},  # 产品节点 + P3
+}
+
 PRODUCTION_MATRIX: dict[str, dict[str, Any]] = {
     "P0": {},
     "P1": {"min_cooccur": 5},
@@ -93,9 +103,20 @@ def load_events(day: str) -> list[Event]:
     return [Event.from_dict(row) for row in json.loads(path.read_text(encoding="utf-8"))]
 
 
+def _read_lines(path: Path) -> list[str]:
+    """金标超过仓库 2MB 上限，17 天那份以 gzip 落盘。"""
+    if path.name.endswith(".gz"):
+        import gzip
+
+        with gzip.open(path, "rt", encoding="utf-8") as handle:
+            return handle.readlines()
+    return path.read_text(encoding="utf-8").splitlines()
+
+
 def load_gold(path: Path) -> dict[str, bool]:
     gold: dict[str, bool] = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
+    lines = _read_lines(path)
+    for line in lines:
         row = json.loads(line)
         if row.get("worth_publishing") is not None:
             gold[str(row["event_id"])] = bool(row["worth_publishing"])
@@ -103,7 +124,11 @@ def load_gold(path: Path) -> dict[str, bool]:
 
 
 def build_day_graphs(
-    days: list[str], *, include_taxonomy: bool, include_relations: bool
+    days: list[str],
+    *,
+    include_taxonomy: bool,
+    include_relations: bool,
+    object_defs: list[dict[str, Any]] | None = None,
 ) -> dict[str, KnowledgeGraph]:
     """按天建子图（缓存），由驱动逐日合并——保证评测某天时图里没有未来数据。
 
@@ -143,6 +168,7 @@ def build_day_graphs(
             relations=relations,
             day=day,
             include_taxonomy=include_taxonomy,
+            object_defs=object_defs or (),
         )
     return result
 
@@ -192,12 +218,21 @@ def topic_mix(picked: list[str], by_id: dict[str, Event]) -> dict[str, int]:
     return dict(counts)
 
 
+def _load_object_defs(matrix: str, path: Path) -> list[dict[str, Any]]:
+    if matrix != "objects":
+        return []
+    import yaml
+
+    return list(yaml.safe_load(path.read_text(encoding="utf-8"))["objects"])
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=("dev", "holdout", "all"), default="dev")
+    ap.add_argument("--split", choices=("dev", "holdout", "all", "17day"), default="dev")
     ap.add_argument("--out", default="")
     ap.add_argument("--only", default="", help="只跑指定变体（逗号分隔），用于单天体检")
-    ap.add_argument("--matrix", choices=("ab", "production"), default="ab")
+    ap.add_argument("--matrix", choices=("ab", "production", "objects"), default="ab")
+    ap.add_argument("--objects-file", default="config/nlp/objects.yaml")
     ap.add_argument(
         "--relations",
         action="store_true",
@@ -205,22 +240,42 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = ap.parse_args(argv)
 
-    days = {"dev": DEV_DAYS, "holdout": HOLDOUT_DAYS, "all": ALL_DAYS}[args.split]
+    days = {
+        "dev": DEV_DAYS,
+        "holdout": HOLDOUT_DAYS,
+        "all": ALL_DAYS,
+        "17day": SEVENTEEN_DAYS,
+    }[args.split]
     config = RecommendConfig.load(ROOT / "config" / "recommend_v3.yaml")
     keywords = list(config.recall.ai_text_keywords)
-    golds = {
-        "MiniMax": load_gold(GOLD_DIR / "labels_j2_minimax_official.jsonl"),
-        "DeepSeek": load_gold(GOLD_DIR / "labels_j1_deepseek.jsonl"),
+    gold_files = {
+        "MiniMax": "labels_j2_minimax_official.jsonl",
+        "DeepSeek": "labels_j1_deepseek.jsonl",
     }
-    matrix = PRODUCTION_MATRIX if args.matrix == "production" else VARIANTS
+    if args.split == "17day":
+        gold_files = {"MiniMax17": "labels_17day_minimax.jsonl.gz"}
+    golds = {name: load_gold(GOLD_DIR / filename) for name, filename in gold_files.items()}
+    matrix = {
+        "ab": VARIANTS,
+        "production": PRODUCTION_MATRIX,
+        "objects": OBJECT_MATRIX,
+    }[args.matrix]
     variants = {key: matrix[key] for key in args.only.split(",")} if args.only else matrix
+    object_defs = _load_object_defs(args.matrix, ROOT / args.objects_file)
 
     events_by_day = {day: load_events(day) for day in days}
     by_id = {event.event_id: event for evs in events_by_day.values() for event in evs}
     needed_tax = {options.get("tax", False) for options in variants.values()}
+    needed_objects = {options.get("objects", False) for options in variants.values()}
     day_graphs = {
-        flag: build_day_graphs(days, include_taxonomy=flag, include_relations=args.relations)
-        for flag in sorted(needed_tax)
+        (tax_flag, obj_flag): build_day_graphs(
+            days,
+            include_taxonomy=tax_flag,
+            include_relations=args.relations,
+            object_defs=object_defs if obj_flag else None,
+        )
+        for tax_flag in sorted(needed_tax)
+        for obj_flag in sorted(needed_objects)
     }
     print(
         f"按天建图：{'/'.join(str(len(g)) for g in day_graphs.values())} 天；"
@@ -232,9 +287,9 @@ def main(argv: list[str] | None = None) -> int:
     for name, options in variants.items():
         graph = KnowledgeGraph()
         picks[name] = {}
-        tax_flag = options.get("tax", False)
-        for day in sorted(day_graphs[tax_flag]):
-            merge_day(graph, day_graphs[tax_flag][day], day=day)
+        key = (options.get("tax", False), options.get("objects", False))
+        for day in sorted(day_graphs[key]):
+            merge_day(graph, day_graphs[key][day], day=day)
             if day not in days:
                 continue
             result = recommend_with_graph(
@@ -286,10 +341,20 @@ def main(argv: list[str] | None = None) -> int:
             }
         report["variants"][name] = row
 
+    _print_table(report)
+    if args.out:
+        out = ROOT / args.out
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"\n已写 {out}")
+    return 0
+
+
+def _print_table(report: dict[str, Any]) -> None:
     print("\n变体  参数                                   P@15   P@5  正例  技术/商业/其他")
     for name, row in report["variants"].items():
         opt = row["options"]
-        j = row["judges"]["MiniMax"]
+        j = next(iter(row["judges"].values()))
         mix = row["topic_mix"]
         knobs = ",".join(f"{key}={value}" for key, value in opt.items()) or "默认"
         print(
@@ -297,16 +362,9 @@ def main(argv: list[str] | None = None) -> int:
             f"{j['positive']:>4}  {mix.get('tech', 0)}/{mix.get('business', 0)}/"
             f"{mix.get('other', 0)}"
         )
-    print("\n逐日正例（MiniMax）：")
+    print("\n逐日正例（主判分）：")
     for name, row in report["variants"].items():
-        print(f"  {name}: {list(row['judges']['MiniMax']['by_day'].values())}")
-
-    if args.out:
-        out = ROOT / args.out
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"\n已写 {out}")
-    return 0
+        print(f"  {name}: {list(next(iter(row['judges'].values()))['by_day'].values())}")
 
 
 if __name__ == "__main__":

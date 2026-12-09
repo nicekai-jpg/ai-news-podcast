@@ -338,14 +338,27 @@ def _personalized_pagerank(
     isolated = [node for node in personalization if node not in graph]
     work = graph.copy()
     work.add_nodes_from(isolated)
-    return nx.pagerank(
-        work,
-        alpha=alpha,
-        personalization=personalization,
-        max_iter=PPR_ITERATIONS,
-        tol=PPR_TOLERANCE,
-        weight="weight",
-    )
+    try:
+        return nx.pagerank(
+            work,
+            alpha=alpha,
+            personalization=personalization,
+            max_iter=PPR_ITERATIONS,
+            tol=PPR_TOLERANCE,
+            weight="weight",
+        )
+    except nx.PowerIterationFailedConvergence:
+        # 17 天累积图上 100 次不收敛（5 天图不会）；只在失败时放宽，
+        # 保证短窗口的历史评测口径不变。
+        log.warning("PPR 100 次未收敛，放宽到 1000 次 / 1e-5 重跑")
+        return nx.pagerank(
+            work,
+            alpha=alpha,
+            personalization=personalization,
+            max_iter=1000,
+            tol=1e-5,
+            weight="weight",
+        )
 
 
 def _seed_weights(seeds: list[tuple[Event, float]], index: GraphIndex) -> dict[str, float]:
