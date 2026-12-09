@@ -11,6 +11,7 @@ v3 与 v2/v1 的差别：
 from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
+from typing import ClassVar
 
 import pytest
 
@@ -411,3 +412,100 @@ class TestFreshness:
 
         assert len(result.shortlist) == 1, "48 小时的事件应保留（只是降权）"
         assert any("时效衰减" in reason for reason in result.shortlist[0].reasons)
+
+
+class TestOptimizationSwitches:
+    def test_recent_heat_drops_old_mentions(self) -> None:
+        """recent_only 只数近 3 天事件；默认口径仍数全图（旧行为不变）。"""
+        from ai_news_podcast.business.pipeline.recommend_graph_service import _entity_heat
+
+        graph = KnowledgeGraph()
+        for i in range(20):
+            graph.add_mention("oldco", "OLDCO", f"old{i}", day="2026-10-01")
+        graph.add_mention("oldco", "OLDCO", "fresh", day=DAY)
+        index = build_index(graph, as_of=DAY)
+
+        cumulative = _entity_heat(index)
+        recent = _entity_heat(index, recent_only=True)
+
+        assert cumulative["oldco"] == 21.0
+        assert recent["oldco"] == 1.0
+
+    def test_max_entity_score_not_sum(self) -> None:
+        """max_entity 只取最强实体分，不再把一堆弱实体加起来。"""
+        from ai_news_podcast.business.pipeline.recommend_graph_service import _event_scores
+
+        class _Idx:
+            recent_events: ClassVar[set[str]] = {"e1"}
+            event_entities: ClassVar[dict[str, set[str]]] = {"e1": {"a", "b", "c"}}
+
+        rank = {"a": 0.5, "b": 0.1, "c": 0.1}
+        base = _event_scores(rank, _Idx())  # type: ignore[arg-type]
+        maxed = _event_scores(rank, _Idx(), score_mode="max_entity")  # type: ignore[arg-type]
+
+        assert base["e1"] == pytest.approx(0.7 / 3**0.5)
+        assert maxed["e1"] == pytest.approx(0.5)
+
+    def test_taxonomy_seed_exclusion(self) -> None:
+        """skip_taxonomy_seeds：tax 节点不占种子名额，但仍在图里参与传播。"""
+        from ai_news_podcast.business.pipeline.recommend_graph_service import _entity_heat
+
+        graph = KnowledgeGraph()
+        for suffix, day in _recent_days():
+            graph.add_mention("tax:tech_stack:llm", "llm", f"t{suffix}", day=day)
+            graph.add_mention("nvidia", "NVIDIA", f"n{suffix}", day=day)
+        index = build_index(graph, as_of=DAY)
+
+        heat = _entity_heat(index, recent_only=True)
+        heat = {k: v for k, v in heat.items() if not k.startswith("tax:")}
+
+        assert "tax:tech_stack:llm" not in heat
+        assert "nvidia" in heat
+
+
+class TestEntityCap:
+    def test_deferred_rows_do_not_bypass_cap(self) -> None:
+        """实体配额是硬上限：宁可少输出，也不能用被挡下的候选补满。
+
+        旧实现把超额的候选存进 deferred 再补满，结果同一主实体拿到 3/5 条，
+        配额形同虚设。这里构造 6 条同主实体 + limit=5，期望只输出 2 条。
+        """
+        from ai_news_podcast.business.pipeline.recommend_graph_service import (
+            PropagationScore,
+            _cap_by_entity,
+        )
+
+        rows = [
+            PropagationScore(
+                event=_event(f"e{index}", f"同一实体的新闻 {index}"),
+                total=10.0 - index,
+                entities=["same"],
+            )
+            for index in range(6)
+        ]
+
+        picked = _cap_by_entity(rows, 5, max_per_entity=2)
+
+        assert len(picked) == 2
+        assert all(row.entities[0] == "same" for row in picked)
+
+    def test_distinct_entities_fill_limit(self) -> None:
+        """实体不同时仍应填满 limit，别把正常补位一起挡掉。"""
+        from ai_news_podcast.business.pipeline.recommend_graph_service import (
+            PropagationScore,
+            _cap_by_entity,
+        )
+
+        rows = [
+            PropagationScore(
+                event=_event(f"e{index}", f"新闻 {index}"),
+                total=10.0 - index,
+                entities=[f"entity{index}"],
+            )
+            for index in range(8)
+        ]
+
+        picked = _cap_by_entity(rows, 5, max_per_entity=2)
+
+        assert len(picked) == 5
+        assert [row.event.event_id for row in picked] == [f"e{index}" for index in range(5)]

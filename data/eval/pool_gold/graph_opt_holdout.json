@@ -1,0 +1,219 @@
+{
+ "split": "holdout",
+ "days": [
+  "2026-11-22",
+  "2026-11-23"
+ ],
+ "variants": {
+  "V0": {
+   "options": {
+    "tax": false,
+    "recent_heat": false,
+    "score_mode": "sum_sqrt"
+   },
+   "slots": 30,
+   "topic_mix": {
+    "other": 12,
+    "business": 7,
+    "tech": 11
+   },
+   "judges": {
+    "MiniMax": {
+     "p_at_15": 0.6,
+     "positive": 18,
+     "judged": 30,
+     "by_day": {
+      "2026-11-22": 9,
+      "2026-11-23": 9
+     },
+     "p_at_5": 0.5
+    },
+    "DeepSeek": {
+     "p_at_15": 0.533,
+     "positive": 16,
+     "judged": 30,
+     "by_day": {
+      "2026-11-22": 10,
+      "2026-11-23": 6
+     },
+     "p_at_5": 0.4
+    }
+   }
+  },
+  "V1": {
+   "options": {
+    "tax": true,
+    "recent_heat": false,
+    "score_mode": "sum_sqrt"
+   },
+   "slots": 30,
+   "topic_mix": {
+    "other": 6,
+    "business": 9,
+    "tech": 15
+   },
+   "judges": {
+    "MiniMax": {
+     "p_at_15": 0.667,
+     "positive": 20,
+     "judged": 30,
+     "by_day": {
+      "2026-11-22": 9,
+      "2026-11-23": 11
+     },
+     "p_at_5": 0.6
+    },
+    "DeepSeek": {
+     "p_at_15": 0.567,
+     "positive": 17,
+     "judged": 30,
+     "by_day": {
+      "2026-11-22": 8,
+      "2026-11-23": 9
+     },
+     "p_at_5": 0.5
+    }
+   }
+  },
+  "V3": {
+   "options": {
+    "tax": false,
+    "recent_heat": false,
+    "score_mode": "max_entity"
+   },
+   "slots": 30,
+   "topic_mix": {
+    "other": 11,
+    "tech": 12,
+    "business": 7
+   },
+   "judges": {
+    "MiniMax": {
+     "p_at_15": 0.567,
+     "positive": 17,
+     "judged": 30,
+     "by_day": {
+      "2026-11-22": 10,
+      "2026-11-23": 7
+     },
+     "p_at_5": 0.6
+    },
+    "DeepSeek": {
+     "p_at_15": 0.467,
+     "positive": 14,
+     "judged": 30,
+     "by_day": {
+      "2026-11-22": 10,
+      "2026-11-23": 4
+     },
+     "p_at_5": 0.5
+    }
+   }
+  },
+  "V4": {
+   "options": {
+    "tax": true,
+    "recent_heat": true,
+    "score_mode": "sum_sqrt"
+   },
+   "slots": 30,
+   "topic_mix": {
+    "other": 6,
+    "business": 10,
+    "tech": 14
+   },
+   "judges": {
+    "MiniMax": {
+     "p_at_15": 0.6,
+     "positive": 18,
+     "judged": 30,
+     "by_day": {
+      "2026-11-22": 8,
+      "2026-11-23": 10
+     },
+     "p_at_5": 0.7
+    },
+    "DeepSeek": {
+     "p_at_15": 0.5,
+     "positive": 15,
+     "judged": 30,
+     "by_day": {
+      "2026-11-22": 7,
+      "2026-11-23": 8
+     },
+     "p_at_5": 0.6
+    }
+   }
+  },
+  "V5": {
+   "options": {
+    "tax": true,
+    "recent_heat": false,
+    "score_mode": "max_entity"
+   },
+   "slots": 30,
+   "topic_mix": {
+    "tech": 22,
+    "business": 3,
+    "other": 5
+   },
+   "judges": {
+    "MiniMax": {
+     "p_at_15": 0.3,
+     "positive": 9,
+     "judged": 30,
+     "by_day": {
+      "2026-11-22": 5,
+      "2026-11-23": 4
+     },
+     "p_at_5": 0.4
+    },
+    "DeepSeek": {
+     "p_at_15": 0.233,
+     "positive": 7,
+     "judged": 30,
+     "by_day": {
+      "2026-11-22": 4,
+      "2026-11-23": 3
+     },
+     "p_at_5": 0.4
+    }
+   }
+  },
+  "V7": {
+   "options": {
+    "tax": true,
+    "recent_heat": true,
+    "score_mode": "max_entity"
+   },
+   "slots": 30,
+   "topic_mix": {
+    "tech": 22,
+    "business": 3,
+    "other": 5
+   },
+   "judges": {
+    "MiniMax": {
+     "p_at_15": 0.3,
+     "positive": 9,
+     "judged": 30,
+     "by_day": {
+      "2026-11-22": 5,
+      "2026-11-23": 4
+     },
+     "p_at_5": 0.4
+    },
+    "DeepSeek": {
+     "p_at_15": 0.233,
+     "positive": 7,
+     "judged": 30,
+     "by_day": {
+      "2026-11-22": 4,
+      "2026-11-23": 3
+     },
+     "p_at_5": 0.4
+    }
+   }
+  }
+ }
+}

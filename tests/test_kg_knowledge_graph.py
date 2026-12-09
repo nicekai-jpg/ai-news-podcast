@@ -261,3 +261,34 @@ class TestSerialization:
         edge = GraphEdge(EDGE_RELATION, "a", "b", "d1", "legal", "e1", 3)
 
         assert GraphEdge.from_dict(edge.to_dict()) == edge
+
+
+class TestTaxonomyNodes:
+    def test_include_taxonomy_adds_tech_nodes(self) -> None:
+        """实验开关：tech_stack/topics 也变成节点，默认关闭时图不变。"""
+        event = _event("e1", [("nvidia", "NVIDIA")])
+        event["labels"]["tech_stack"] = ["llm", "chip"]
+        event["labels"]["topics"] = ["technology"]
+
+        plain = build_day_graph([event], day="2026-11-29")
+        with_tax = build_day_graph([event], day="2026-11-29", include_taxonomy=True)
+
+        assert set(plain.nodes) == {"nvidia"}
+        assert {"tax:tech_stack:llm", "tax:tech_stack:chip", "tax:topics:technology"} <= set(
+            with_tax.nodes
+        )
+        assert with_tax.nodes["tax:tech_stack:llm"].kind == "tech"
+        assert "e1" in with_tax.events_of("tax:tech_stack:llm")
+
+    def test_taxonomy_nodes_not_in_cooccur(self) -> None:
+        """tax 节点只连 mention + 低权重关系边，不进共现——防止图被连成完全图。"""
+        event = _event("e1", [("nvidia", "NVIDIA")])
+        event["labels"]["tech_stack"] = ["llm"]
+
+        graph = build_day_graph([event], day="2026-11-29", include_taxonomy=True)
+
+        cooccur = [e for e in graph.edges.values() if e.edge_type == EDGE_COOCCUR]
+        assert cooccur == []
+        relations = [e for e in graph.edges.values() if e.edge_type == EDGE_RELATION]
+        assert len(relations) == 1
+        assert relations[0].relation == "tech_context"

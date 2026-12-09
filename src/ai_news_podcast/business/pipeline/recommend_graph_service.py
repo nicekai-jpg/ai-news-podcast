@@ -48,6 +48,7 @@ from ai_news_podcast.business.kg.knowledge_graph import (
     EDGE_COOCCUR,
     EDGE_MENTION,
     EDGE_RELATION,
+    TAXONOMY_PREFIX,
     KnowledgeGraph,
 )
 from ai_news_podcast.business.recommend.base import event_age_hours, has_ai_signal
@@ -210,16 +211,18 @@ def _relation_edges(graph: KnowledgeGraph) -> dict[frozenset[str], int]:
 # ---------------------------------------------------------------------------
 
 
-def _entity_heat(index: GraphIndex) -> dict[str, float]:
-    """实体在**最近几天**的提及次数，用于播种。
+def _entity_heat(index: GraphIndex, *, recent_only: bool = False) -> dict[str, float]:
+    """实体的提及次数，用于播种。
 
-    不用全图累计 mentions：NVIDIA 17 天累计 4233 次，任何时刻都霸榜，
-    种子永远是那几家公司，等于没播种。
+    默认口径（``recent_only=False``）是注释里说了但代码没做到的「全图累计事件数」，
+    保留它是为了不破坏现有评测的可比性；``recent_only=True`` 才是注释声称的
+    「最近几天提及次数」——只数窗口内事件，避免 NVIDIA 这类长期热实体永久霸榜。
     """
     heat: Counter[str] = Counter()
     for entity_id, events in index.entity_events.items():
-        if entity_id in index.recent_entities:
-            heat[entity_id] = float(len(events))
+        if entity_id not in index.recent_entities:
+            continue
+        heat[entity_id] = float(len(events & index.recent_events) if recent_only else len(events))
     return dict(heat)
 
 
@@ -351,25 +354,30 @@ def _seed_weights(seeds: list[tuple[Event, float]], index: GraphIndex) -> dict[s
 def _event_scores(
     rank: dict[str, float],
     index: GraphIndex,
+    *,
+    score_mode: str = "sum_sqrt",
 ) -> dict[str, float]:
     """实体 PPR 分 → 事件分。
 
-    **不能取最大值**：2026-12-01 实测，取 max 时 NVIDIA 的 PPR 分最高，
-    所有挂 NVIDIA 的事件拿到同一个分，前 15 条全是英伟达，等于没排序。
+    ``sum_sqrt``（现状）：实体 PPR 之和 ÷ sqrt(实体数)。求和让「跨多个实体的事件」
+    得更多分，sqrt 惩罚「挂一堆弱实体」。副作用是挂 4 个大公司的事件天然压过
+    只挂 1 个主体的技术新闻。
 
-    改为「该事件涉及实体的 PPR 和，除以 sqrt(实体数)」：
-    - 求和让「跨多个实体的事件」得到更多分（它们确实处在关系交汇处）
-    - 除以 sqrt(实体数) 惩罚「挂了一堆实体但每个都很弱」的情况
+    ``max_entity``（实验开关）：只取该事件最强实体的 PPR。让「一个主体很硬的新闻」
+    能和「挂了一堆泛泛实体的新闻」同台竞争；配合 ``include_taxonomy`` 使用，否则
+    NVIDIA 一家独大时所有挂它的事件会拿到同分（2026-12-01 实测踩过）。
     """
     rows: dict[str, float] = {}
     for event_id, entities in index.event_entities.items():
         if event_id not in index.recent_events:
             continue
         values = [rank.get(entity_id, 0.0) for entity_id in entities]
-        total = sum(values)
-        if total <= 0:
+        if not values or max(values) <= 0:
             continue
-        rows[event_id] = total / max(len(values), 1) ** 0.5
+        if score_mode == "max_entity":
+            rows[event_id] = max(values)
+        else:
+            rows[event_id] = sum(values) / max(len(values), 1) ** 0.5
     return rows
 
 
@@ -381,24 +389,23 @@ def _event_scores(
 def _cap_by_entity(
     rows: list[PropagationScore], limit: int, *, max_per_entity: int = 2
 ) -> list[PropagationScore]:
-    """配额：同一主实体最多 N 条；挡太多时按分数补满（否则 A/B 没法比）。"""
+    """配额：同一主实体最多 N 条，硬上限，不补满。
+
+    旧实现把超额候选放进 deferred 再补满，配额直接失效（同一实体 3/5 条），
+    和 ``_pick_seeds`` 里「不用 deferred 补满」的踩坑结论自相矛盾。
+    和播种一样：宁可少输出，也不塞回同主体内容。
+    """
     picked: list[PropagationScore] = []
     counts: Counter[str] = Counter()
-    deferred: list[PropagationScore] = []
     for row in rows:
         primary = row.entities[0] if row.entities else ""
         if primary and counts[primary] >= max_per_entity:
-            deferred.append(row)
             continue
         if primary:
             counts[primary] += 1
         picked.append(row)
         if len(picked) >= limit:
-            return picked
-    for row in deferred:
-        if len(picked) >= limit:
             break
-        picked.append(row)
     return picked
 
 
@@ -410,8 +417,15 @@ def recommend_with_graph(
     ai_text_keywords: tuple[str, ...] | list[str] = (),
     reference_time: datetime | None = None,
     max_per_entity: int = 2,
+    recent_heat: bool = False,
+    skip_taxonomy_seeds: bool = False,
+    score_mode: str = "sum_sqrt",
 ) -> GraphRecommendResult:
-    """Stage 3 方案 B：知识图谱传播扩散 → 15 条 shortlist。"""
+    """Stage 3 方案 B：知识图谱传播扩散 → 15 条 shortlist。
+
+    ``recent_heat`` / ``skip_taxonomy_seeds`` / ``score_mode`` 是 A/B 实验开关，
+    默认全关，生产行为不变。
+    """
     reference = reference_time or datetime.now(tz=UTC)
     eligible = [
         event for event in events if not ai_text_keywords or has_ai_signal(event, ai_text_keywords)
@@ -421,7 +435,9 @@ def recommend_with_graph(
         return GraphRecommendResult(stats={"events": float(len(events)), "eligible": 0.0})
 
     index = build_index(graph, as_of=reference.strftime("%Y-%m-%d"))
-    heat = _entity_heat(index)
+    heat = _entity_heat(index, recent_only=recent_heat)
+    if skip_taxonomy_seeds:
+        heat = {node: value for node, value in heat.items() if not node.startswith(TAXONOMY_PREFIX)}
     seeds = _pick_seeds(eligible, index, heat, reference_time=reference)
     if not seeds:
         log.info("图谱推荐：没有种子（近期无活跃实体）")
@@ -430,7 +446,7 @@ def recommend_with_graph(
     # Personalized PageRank：种子 → 实体分布 → 沿图扩散
     entity_graph = _build_entity_graph(index, _relation_edges(graph))
     rank = _personalized_pagerank(entity_graph, _seed_weights(seeds, index))
-    event_rank = _event_scores(rank, index)
+    event_rank = _event_scores(rank, index, score_mode=score_mode)
     seed_ids = {event.event_id for event, _ in seeds}
 
     scored: list[PropagationScore] = []

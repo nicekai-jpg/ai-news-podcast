@@ -278,16 +278,27 @@ def _shift_date(date_str: str, delta_days: int) -> str:
     return (base + timedelta(days=delta_days)).strftime("%Y-%m-%d")
 
 
+TAXONOMY_PREFIX = "tax:"
+TAXONOMY_FIELDS = ("tech_stack", "topics")
+
+
 def build_day_graph(
     events: Iterable[dict[str, Any]],
     *,
     relations: Iterable[dict[str, Any]] = (),
     day: str,
+    include_taxonomy: bool = False,
 ) -> KnowledgeGraph:
     """把一天的事件 + 关系组装成一张增量图。
 
     ``events`` 是 ``events.json`` 的字典行（需要有 ``event_id`` 与 ``labels.subjects``）；
     ``relations`` 是 ``entity_relations.EntityRelation.to_dict()`` 的行。
+
+    ``include_taxonomy`` 是实验开关（默认关，生产行为不变）：把受控词表的
+    ``tech_stack`` / ``topics`` 也做成节点，让技术类新闻在实体图上有传播路径。
+    节点 id 统一带 ``tax:`` 前缀，便于推荐层排除其参与播种（词表节点出现率极高，
+    当种子会霸榜）。tax 节点只与事件挂 mention 边、与主体实体挂一条低权重关系边，
+    不参与同篇共现，避免把图连成完全图。
     """
     graph = KnowledgeGraph()
     graph.days.add(day)
@@ -308,6 +319,18 @@ def build_day_graph(
             graph.add_mention(
                 node_id, name, event_id, day=day, kind=str(subject.get("type") or "company")
             )
+        if include_taxonomy:
+            for field in TAXONOMY_FIELDS:
+                for value in labels.get(field) or []:
+                    name = str(value).strip()
+                    if not name:
+                        continue
+                    tax_id = f"{TAXONOMY_PREFIX}{field}:{name.lower()}"
+                    graph.add_mention(tax_id, name, event_id, day=day, kind="tech")
+                    for subject_id, subject_name, _ in nodes:
+                        graph.add_relation(
+                            tax_id, name, subject_id, subject_name, "tech_context", day=day
+                        )
         # 同篇共现：两两连边
         for index, left in enumerate(nodes):
             for right in nodes[index + 1 :]:
