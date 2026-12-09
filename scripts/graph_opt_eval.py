@@ -61,6 +61,16 @@ SEVENTEEN_DAYS = sorted(
     path.name for path in OCEAN.glob("*") if path.is_dir() and path.name >= WARMUP_START
 )
 
+# 第四轮矩阵：建图层口径改造（生产边全开；默认=现状）
+GRAPH_FIX_MATRIX: dict[str, dict[str, Any]] = {
+    "F0": {},  # 现状
+    "F1": {"relation_min_days": 2},  # 关系边要 2 天印证
+    "F2": {"relation_min_days": 3},  # 关系边要 3 天印证
+    "F3": {"cooccur_by_days": True},  # 共现按天计数
+    "F4": {"relation_min_days": 2, "cooccur_by_days": True},
+    "F5": {"relation_min_days": 3, "cooccur_by_days": True},
+}
+
 # 第二轮矩阵（生产口径：关系边开；逐条动，默认=现状写死在这里）
 # 第三轮矩阵：真实产品节点（对象词典）+ 已知候选 P3
 OBJECT_MATRIX: dict[str, dict[str, Any]] = {
@@ -231,7 +241,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--split", choices=("dev", "holdout", "all", "17day"), default="dev")
     ap.add_argument("--out", default="")
     ap.add_argument("--only", default="", help="只跑指定变体（逗号分隔），用于单天体检")
-    ap.add_argument("--matrix", choices=("ab", "production", "objects"), default="ab")
+    ap.add_argument("--matrix", choices=("ab", "production", "objects", "graphfix"), default="ab")
     ap.add_argument("--objects-file", default="config/nlp/objects.yaml")
     ap.add_argument(
         "--relations",
@@ -259,6 +269,7 @@ def main(argv: list[str] | None = None) -> int:
         "ab": VARIANTS,
         "production": PRODUCTION_MATRIX,
         "objects": OBJECT_MATRIX,
+        "graphfix": GRAPH_FIX_MATRIX,
     }[args.matrix]
     variants = {key: matrix[key] for key in args.only.split(",")} if args.only else matrix
     object_defs = _load_object_defs(args.matrix, ROOT / args.objects_file)
@@ -306,6 +317,8 @@ def main(argv: list[str] | None = None) -> int:
                 ppr_alpha=options.get("ppr_alpha", 0.85),
                 max_seeds=options.get("max_seeds", 60),
                 max_seeds_per_entity=options.get("max_seeds_per_entity", 3),
+                relation_min_days=options.get("relation_min_days", 0),
+                cooccur_by_days=options.get("cooccur_by_days", False),
             )
             picks[name][day] = [row.event_id for row in result.shortlist]
         print(f"{name} 跑完：{len(days)} 天")

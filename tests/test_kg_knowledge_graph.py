@@ -308,3 +308,21 @@ class TestObjectNodes:
         assert "obj:gemini-4" in with_obj.nodes
         assert with_obj.nodes["obj:gemini-4"].kind == "model"
         assert "e1" in with_obj.events_of("obj:gemini-4")
+
+
+class TestEdgeDays:
+    def test_days_accumulate_across_days_not_within(self) -> None:
+        """同一天重复共现只记一天；跨天记两天。"""
+        graph = KnowledgeGraph()
+        for _ in range(5):
+            graph.add_cooccur("a", "A", "b", "B", day="2026-11-29")
+        key = next(k for k in graph.edges if k[0] == EDGE_COOCCUR)
+        assert graph.edges[key].count == 5
+        assert graph.edges[key].days == ("2026-11-29",)
+
+        graph.add_cooccur("a", "A", "b", "B", day="2026-11-30")
+        assert graph.edges[key].days == ("2026-11-29", "2026-11-30")
+
+    def test_days_roundtrip(self) -> None:
+        edge = GraphEdge(EDGE_RELATION, "a", "b", relation="partnership", days=("d1", "d2"))
+        assert GraphEdge.from_dict(edge.to_dict()) == edge

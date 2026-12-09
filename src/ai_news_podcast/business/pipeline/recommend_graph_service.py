@@ -40,6 +40,7 @@ import logging
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
+from typing import Any
 
 import networkx as nx
 
@@ -130,12 +131,57 @@ class GraphIndex:
     recent_entities: set[str]  # 最近 N 天出现过的实体
 
 
+def _index_edge(
+    edge: Any,
+    index_data: dict[str, Any],
+    *,
+    recent_day_set: set[str],
+    min_cooccur: int,
+    relation_min_days: int,
+    cooccur_by_days: bool,
+) -> None:
+    entity_edges = index_data["entity_edges"]
+    entity_events = index_data["entity_events"]
+    event_entities = index_data["event_entities"]
+    recent_events = index_data["recent_events"]
+    recent_entities = index_data["recent_entities"]
+    if edge.edge_type == EDGE_MENTION:
+        entity_events[edge.head_id].add(edge.tail_id)
+        event_entities[edge.tail_id].add(edge.head_id)
+        if edge.day in recent_day_set:
+            recent_events.add(edge.tail_id)
+            recent_entities.add(edge.head_id)
+        return
+    if edge.edge_type == EDGE_RELATION:
+        if (
+            relation_min_days
+            and len(edge.days or ()) < relation_min_days
+            and edge.count < relation_min_days
+        ):
+            return
+        if edge.relation not in NEWSWORTHY_RELATIONS:
+            return
+    elif edge.edge_type == EDGE_COOCCUR:
+        evidence = len(edge.days) if (cooccur_by_days and edge.days) else edge.count
+        if evidence < min_cooccur:
+            return
+    else:
+        return
+    entity_edges[edge.head_id].add(edge.tail_id)
+    entity_edges[edge.tail_id].add(edge.head_id)
+    if edge.day in recent_day_set:
+        recent_entities.add(edge.head_id)
+        recent_entities.add(edge.tail_id)
+
+
 def build_index(
     graph: KnowledgeGraph,
     *,
     recent_days: int = SEED_LOOKBACK_DAYS,
     as_of: str = "",
     min_cooccur: int = MIN_COOCCUR_COUNT,
+    relation_min_days: int = 0,
+    cooccur_by_days: bool = False,
 ) -> GraphIndex:
     """建三份索引 + 近期集合。只保留「截至 as_of 的最近 N 天」参与传播。
 
@@ -146,6 +192,8 @@ def build_index(
 
     正确做法：以推荐当天的日期为锚点，窗口往后倒推 N 天；
     图里晚于 as_of 的边一律不参与（那是「未来」，推荐时不可能知道）。
+
+    ``relation_min_days`` / ``cooccur_by_days`` 是实验开关，默认关，生产行为不变。
     """
     # 窗口按**日期**倒推 N 天，不是「图里有数据的最后 N 个日期」——
     # 后者在图中间断档时（如只有 11-20 和 11-26/27）会把 11-20 也当成「最近」。
@@ -168,24 +216,25 @@ def build_index(
     recent_events: set[str] = set()
     recent_entities: set[str] = set()
 
+    data = {
+        "entity_edges": entity_edges,
+        "entity_events": entity_events,
+        "event_entities": event_entities,
+        "recent_events": recent_events,
+        "recent_entities": recent_entities,
+    }
     for edge in graph.edges.values():
         # 未来日期的边不参与：推荐 11-27 时不该看到 12-02 的新闻
         if as_of and edge.day and edge.day > as_of:
             continue
-        if edge.edge_type == EDGE_MENTION:
-            entity_events[edge.head_id].add(edge.tail_id)
-            event_entities[edge.tail_id].add(edge.head_id)
-            if edge.day in recent_day_set:
-                recent_events.add(edge.tail_id)
-                recent_entities.add(edge.head_id)
-        elif edge.edge_type == EDGE_RELATION or (
-            edge.edge_type == EDGE_COOCCUR and edge.count >= min_cooccur
-        ):
-            entity_edges[edge.head_id].add(edge.tail_id)
-            entity_edges[edge.tail_id].add(edge.head_id)
-            if edge.day in recent_day_set:
-                recent_entities.add(edge.head_id)
-                recent_entities.add(edge.tail_id)
+        _index_edge(
+            edge,
+            data,
+            recent_day_set=recent_day_set,
+            min_cooccur=min_cooccur,
+            relation_min_days=relation_min_days,
+            cooccur_by_days=cooccur_by_days,
+        )
 
     return GraphIndex(
         entity_edges=dict(entity_edges),
@@ -448,6 +497,8 @@ def recommend_with_graph(
     ppr_alpha: float = PPR_ALPHA,
     max_seeds: int = MAX_SEEDS,
     max_seeds_per_entity: int = MAX_SEEDS_PER_ENTITY,
+    relation_min_days: int = 0,
+    cooccur_by_days: bool = False,
 ) -> GraphRecommendResult:
     """Stage 3 方案 B：知识图谱传播扩散 → 15 条 shortlist。
 
@@ -462,7 +513,13 @@ def recommend_with_graph(
         log.info("图谱推荐：没有通过 AI 门槛的事件")
         return GraphRecommendResult(stats={"events": float(len(events)), "eligible": 0.0})
 
-    index = build_index(graph, as_of=reference.strftime("%Y-%m-%d"), min_cooccur=min_cooccur)
+    index = build_index(
+        graph,
+        as_of=reference.strftime("%Y-%m-%d"),
+        min_cooccur=min_cooccur,
+        relation_min_days=relation_min_days,
+        cooccur_by_days=cooccur_by_days,
+    )
     heat = _entity_heat(index, recent_only=recent_heat)
     if skip_taxonomy_seeds:
         heat = {node: value for node, value in heat.items() if not node.startswith(TAXONOMY_PREFIX)}

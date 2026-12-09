@@ -78,6 +78,13 @@ class GraphNode:
         )
 
 
+def _merge_day(days: tuple[str, ...], day: str) -> tuple[str, ...]:
+    """把 day 并入记录；同一天重复加不涨天数。"""
+    if not day or day in days:
+        return days
+    return tuple(sorted((*days, day)))
+
+
 @dataclass(frozen=True)
 class GraphEdge:
     """一条边。``day`` 用于滚动保留，``count`` 用于多次印证。"""
@@ -89,6 +96,7 @@ class GraphEdge:
     relation: str = ""
     event_id: str = ""
     count: int = 1
+    days: tuple[str, ...] = ()  # 出现过哪些天；旧图为空时回退用 count
 
     @property
     def key(self) -> tuple[str, str, str, str]:
@@ -106,6 +114,8 @@ class GraphEdge:
             payload["relation"] = self.relation
         if self.event_id:
             payload["event_id"] = self.event_id
+        if self.days:
+            payload["days"] = list(self.days)
         return payload
 
     @classmethod
@@ -118,6 +128,7 @@ class GraphEdge:
             relation=str(row.get("relation") or ""),
             event_id=str(row.get("event_id") or ""),
             count=int(row.get("count") or 1),
+            days=tuple(str(day) for day in row.get("days") or ()),
         )
 
 
@@ -231,6 +242,7 @@ class KnowledgeGraph:
             day=day,
             relation=relation,
             count=(existing.count + 1) if existing else 1,
+            days=_merge_day(existing.days if existing else (), day),
         )
 
     def add_cooccur(self, a_id: str, a_name: str, b_id: str, b_name: str, *, day: str) -> None:
@@ -248,6 +260,7 @@ class KnowledgeGraph:
             tail_id=right[0],
             day=day,
             count=(existing.count + 1) if existing else 1,
+            days=_merge_day(existing.days if existing else (), day),
         )
 
     def _touch_node(self, node_id: str, name: str, day: str, kind: str = "company") -> None:

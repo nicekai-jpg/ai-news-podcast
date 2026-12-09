@@ -563,3 +563,26 @@ class TestGraphKnobs:
         )
 
         assert result.stats["seeds"] == 1.0
+
+
+class TestGraphEvidenceGates:
+    def test_relation_min_days_filters_single_day(self) -> None:
+        """单天关系边在 relation_min_days=2 时不进传播图，两天印证才进。"""
+        graph = KnowledgeGraph()
+        graph.add_relation("a", "A", "b", "B", "partnership", day="2026-11-29")
+        index = build_index(graph, as_of=DAY, relation_min_days=2)
+        assert "b" not in index.entity_edges.get("a", set())
+
+        graph.add_relation("a", "A", "b", "B", "partnership", day="2026-11-28")
+        index = build_index(graph, as_of=DAY, relation_min_days=2)
+        assert "b" in index.entity_edges["a"]
+
+    def test_cooccur_by_days_not_count(self) -> None:
+        """同一天共现 5 次不算 5 天；按天模式需要真的跨天。"""
+        graph = KnowledgeGraph()
+        for _ in range(5):
+            graph.add_cooccur("a", "A", "b", "B", day=DAY)
+        plain = build_index(graph, as_of=DAY, min_cooccur=3)
+        by_days = build_index(graph, as_of=DAY, min_cooccur=3, cooccur_by_days=True)
+        assert "b" in plain.entity_edges["a"]
+        assert "b" not in by_days.entity_edges.get("a", set())
