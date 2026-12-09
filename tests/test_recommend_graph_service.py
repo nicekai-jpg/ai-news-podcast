@@ -509,3 +509,57 @@ class TestEntityCap:
 
         assert len(picked) == 5
         assert [row.event.event_id for row in picked] == [f"e{index}" for index in range(5)]
+
+
+class TestGraphKnobs:
+    def test_min_cooccur_filters_weak_edges(self) -> None:
+        """min_cooccur 提高后，只出现 1~2 次的共现边不进实体图。"""
+        graph = KnowledgeGraph()
+        for _ in range(3):
+            graph.add_mention("a", "A", "e1", day=DAY)
+            graph.add_mention("b", "B", "e1", day=DAY)
+        for _ in range(MIN_COOCCUR_COUNT):
+            graph.add_cooccur("a", "A", "b", "B", day=DAY)
+
+        weak = build_index(graph, as_of=DAY, min_cooccur=MIN_COOCCUR_COUNT + 1)
+        strong = build_index(graph, as_of=DAY, min_cooccur=MIN_COOCCUR_COUNT)
+
+        assert "b" not in weak.entity_edges.get("a", set())
+        assert "b" in strong.entity_edges["a"]
+
+    def test_relation_weight_and_alpha_are_used(self) -> None:
+        """关系边权重与 PPR alpha 必须真正传到 networkx，不能只是装饰参数。"""
+        from ai_news_podcast.business.pipeline.recommend_graph_service import (
+            _build_entity_graph,
+            _personalized_pagerank,
+        )
+
+        graph = KnowledgeGraph()
+        for _ in range(MIN_COOCCUR_COUNT):
+            graph.add_cooccur("a", "A", "b", "B", day=DAY)
+        index = build_index(graph, as_of=DAY)
+        heavy = _build_entity_graph(index, {frozenset(("a", "b")): 3}, relation_weight=9.0)
+        plain = _build_entity_graph(index, {frozenset(("a", "b")): 3}, relation_weight=1.0)
+
+        assert heavy["a"]["b"]["weight"] == 9.0
+        assert plain["a"]["b"]["weight"] == 1.0
+        low = _personalized_pagerank(heavy, {"a": 1.0}, alpha=0.1)
+        high = _personalized_pagerank(heavy, {"a": 1.0}, alpha=0.5)
+        assert low != high
+
+    def test_seed_limits(self) -> None:
+        """max_seeds / max_per_entity 限制种子数量与单一实体的贡献。"""
+        graph = KnowledgeGraph()
+        for suffix, day in _recent_days():
+            graph.add_mention("nvidia", "NVIDIA", f"bg{suffix}", day=day)
+        events = []
+        for index in range(10):
+            event_id = f"n{index}"
+            graph.add_mention("nvidia", "NVIDIA", event_id, day=DAY)
+            events.append(_event(event_id, f"NVIDIA 新闻 {index}", subjects=("nvidia",)))
+
+        result = recommend_with_graph(
+            events, graph, reference_time=NOW, max_seeds=2, max_seeds_per_entity=1
+        )
+
+        assert result.stats["seeds"] == 1.0

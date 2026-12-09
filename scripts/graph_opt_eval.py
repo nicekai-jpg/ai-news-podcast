@@ -58,6 +58,18 @@ DEV_DAYS = ["2026-11-19", "2026-11-20", "2026-11-21"]
 HOLDOUT_DAYS = ["2026-11-22", "2026-11-23"]
 ALL_DAYS = DEV_DAYS + HOLDOUT_DAYS
 
+# 第二轮矩阵（生产口径：关系边开；逐条动，默认=现状写死在这里）
+PRODUCTION_MATRIX: dict[str, dict[str, Any]] = {
+    "P0": {},
+    "P1": {"min_cooccur": 5},
+    "P2": {"min_cooccur": 8},
+    "P3": {"relation_weight": 1.0},
+    "P4": {"relation_weight": 6.0},
+    "P5": {"ppr_alpha": 0.60},
+    "P6": {"ppr_alpha": 0.95},
+    "P7": {"max_seeds": 30, "max_seeds_per_entity": 2},
+}
+
 VARIANTS: dict[str, dict[str, Any]] = {
     "V0": {"tax": False, "recent_heat": False, "score_mode": "sum_sqrt"},
     "V1": {"tax": True, "recent_heat": False, "score_mode": "sum_sqrt"},
@@ -90,14 +102,45 @@ def load_gold(path: Path) -> dict[str, bool]:
     return gold
 
 
-def build_day_graphs(days: list[str], *, include_taxonomy: bool) -> dict[str, KnowledgeGraph]:
-    """按天建子图（缓存），由驱动逐日合并——保证评测某天时图里没有未来数据。"""
+def build_day_graphs(
+    days: list[str], *, include_taxonomy: bool, include_relations: bool
+) -> dict[str, KnowledgeGraph]:
+    """按天建子图（缓存），由驱动逐日合并——保证评测某天时图里没有未来数据。
+
+    ``include_relations`` 打开时和生产 v3_runner_service 同口径：从当天 items.json
+    抽高置信关系，作为实体间的关系边。之前所有 A/B 实验都没带这一步。
+    """
     result: dict[str, KnowledgeGraph] = {}
+    lex = parser = None
+    if include_relations:
+        from ai_news_podcast.business.kg.entity_relations import (
+            extract_relations,
+            load_company_parser,
+        )
+        from ai_news_podcast.business.kg.lexicon import KGlexicon
+
+        lex = KGlexicon.load(ROOT / "config" / "nlp")
+        parser = load_company_parser(lex)
+        if parser is None:
+            raise SystemExit("关系抽取解析器不可用，无法按生产口径建图")
     for day in sorted(path.name for path in OCEAN.glob("*") if path.is_dir()):
         if day < WARMUP_START or day > days[-1]:
             continue
+        relations: list[dict[str, Any]] = []
+        if include_relations and parser is not None:
+            cache = GOLD_DIR / f"relations_{day}.json"
+            if cache.is_file():
+                relations = json.loads(cache.read_text(encoding="utf-8"))
+            else:
+                items = json.loads((OCEAN / day / "items.json").read_text(encoding="utf-8"))
+                items = [row for row in items if not str(row.get("dup_of") or "")]
+                extracted = extract_relations(items, lexicon=lex, parser=parser)
+                relations = [row.to_dict() for row in extracted.relations]
+                cache.write_text(json.dumps(relations, ensure_ascii=False), encoding="utf-8")
+            print(f"  {day} 关系 {len(relations)} 条", flush=True)
         result[day] = build_day_graph(
             [event.to_dict() for event in load_events(day)],
+            relations=relations,
             day=day,
             include_taxonomy=include_taxonomy,
         )
@@ -154,6 +197,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--split", choices=("dev", "holdout", "all"), default="dev")
     ap.add_argument("--out", default="")
     ap.add_argument("--only", default="", help="只跑指定变体（逗号分隔），用于单天体检")
+    ap.add_argument("--matrix", choices=("ab", "production"), default="ab")
+    ap.add_argument(
+        "--relations",
+        action="store_true",
+        help="按生产口径从 items.json 抽关系边（旧实验没带，结果不可直接比）",
+    )
     args = ap.parse_args(argv)
 
     days = {"dev": DEV_DAYS, "holdout": HOLDOUT_DAYS, "all": ALL_DAYS}[args.split]
@@ -163,22 +212,29 @@ def main(argv: list[str] | None = None) -> int:
         "MiniMax": load_gold(GOLD_DIR / "labels_j2_minimax_official.jsonl"),
         "DeepSeek": load_gold(GOLD_DIR / "labels_j1_deepseek.jsonl"),
     }
-    variants = {key: VARIANTS[key] for key in args.only.split(",")} if args.only else VARIANTS
+    matrix = PRODUCTION_MATRIX if args.matrix == "production" else VARIANTS
+    variants = {key: matrix[key] for key in args.only.split(",")} if args.only else matrix
 
     events_by_day = {day: load_events(day) for day in days}
     by_id = {event.event_id: event for evs in events_by_day.values() for event in evs}
+    needed_tax = {options.get("tax", False) for options in variants.values()}
     day_graphs = {
-        False: build_day_graphs(days, include_taxonomy=False),
-        True: build_day_graphs(days, include_taxonomy=True),
+        flag: build_day_graphs(days, include_taxonomy=flag, include_relations=args.relations)
+        for flag in sorted(needed_tax)
     }
-    print(f"按天建图：普通 {len(day_graphs[False])} 天 / 含词表 {len(day_graphs[True])} 天")
+    print(
+        f"按天建图：{'/'.join(str(len(g)) for g in day_graphs.values())} 天；"
+        f"关系边={'开' if args.relations else '关'}",
+        flush=True,
+    )
 
     picks: dict[str, dict[str, list[str]]] = {}
     for name, options in variants.items():
         graph = KnowledgeGraph()
         picks[name] = {}
-        for day in sorted(day_graphs[options["tax"]]):
-            merge_day(graph, day_graphs[options["tax"]][day], day=day)
+        tax_flag = options.get("tax", False)
+        for day in sorted(day_graphs[tax_flag]):
+            merge_day(graph, day_graphs[tax_flag][day], day=day)
             if day not in days:
                 continue
             result = recommend_with_graph(
@@ -187,14 +243,25 @@ def main(argv: list[str] | None = None) -> int:
                 limit=TOP,
                 ai_text_keywords=tuple(keywords),
                 reference_time=reference_time_for_day(day),
-                recent_heat=options["recent_heat"],
-                skip_taxonomy_seeds=options["tax"],
-                score_mode=options["score_mode"],
+                recent_heat=options.get("recent_heat", False),
+                skip_taxonomy_seeds=options.get("tax", False),
+                score_mode=options.get("score_mode", "sum_sqrt"),
+                min_cooccur=options.get("min_cooccur", 3),
+                relation_weight=options.get("relation_weight", 3.0),
+                ppr_alpha=options.get("ppr_alpha", 0.85),
+                max_seeds=options.get("max_seeds", 60),
+                max_seeds_per_entity=options.get("max_seeds_per_entity", 3),
             )
             picks[name][day] = [row.event_id for row in result.shortlist]
         print(f"{name} 跑完：{len(days)} 天")
 
-    report: dict[str, Any] = {"split": args.split, "days": days, "variants": {}}
+    report: dict[str, Any] = {
+        "split": args.split,
+        "days": days,
+        "with_relations": args.relations,
+        "matrix": args.matrix,
+        "variants": {},
+    }
     for name, per_day in picks.items():
         flat = [event_id for day in days for event_id in per_day[day]]
         row: dict[str, Any] = {
@@ -219,16 +286,16 @@ def main(argv: list[str] | None = None) -> int:
             }
         report["variants"][name] = row
 
-    header = f"{'变体':<4} {'技术节点':<8} {'近期热度':<8} {'打分':<10} {'P@15':>6} {'P@5':>6} {'正例':>5} {'技术/商业/其他':>14}"
-    print("\n" + header)
+    print("\n变体  参数                                   P@15   P@5  正例  技术/商业/其他")
     for name, row in report["variants"].items():
         opt = row["options"]
         j = row["judges"]["MiniMax"]
         mix = row["topic_mix"]
+        knobs = ",".join(f"{key}={value}" for key, value in opt.items()) or "默认"
         print(
-            f"{name:<4} {opt['tax']!s:<8} {opt['recent_heat']!s:<8} "
-            f"{opt['score_mode']:<10} {j['p_at_15']:>6} {j['p_at_5']:>6} "
-            f"{j['positive']:>5} {mix.get('tech', 0)}/{mix.get('business', 0)}/{mix.get('other', 0):>6}"
+            f"{name:<4} {knobs:<38} {j['p_at_15']:>5} {j['p_at_5']:>5} "
+            f"{j['positive']:>4}  {mix.get('tech', 0)}/{mix.get('business', 0)}/"
+            f"{mix.get('other', 0)}"
         )
     print("\n逐日正例（MiniMax）：")
     for name, row in report["variants"].items():

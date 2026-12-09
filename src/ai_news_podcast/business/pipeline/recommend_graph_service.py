@@ -135,6 +135,7 @@ def build_index(
     *,
     recent_days: int = SEED_LOOKBACK_DAYS,
     as_of: str = "",
+    min_cooccur: int = MIN_COOCCUR_COUNT,
 ) -> GraphIndex:
     """建三份索引 + 近期集合。只保留「截至 as_of 的最近 N 天」参与传播。
 
@@ -178,7 +179,7 @@ def build_index(
                 recent_events.add(edge.tail_id)
                 recent_entities.add(edge.head_id)
         elif edge.edge_type == EDGE_RELATION or (
-            edge.edge_type == EDGE_COOCCUR and edge.count >= MIN_COOCCUR_COUNT
+            edge.edge_type == EDGE_COOCCUR and edge.count >= min_cooccur
         ):
             entity_edges[edge.head_id].add(edge.tail_id)
             entity_edges[edge.tail_id].add(edge.head_id)
@@ -248,6 +249,8 @@ def _pick_seeds(
     heat: dict[str, float],
     *,
     reference_time: datetime,
+    max_seeds: int = MAX_SEEDS,
+    max_per_entity: int = MAX_SEEDS_PER_ENTITY,
 ) -> list[tuple[Event, float]]:
     """播种：实体近期热度 × 事件新鲜度，取前 ``MAX_SEEDS``。
 
@@ -275,12 +278,12 @@ def _pick_seeds(
     for event, score in rows:
         entities = index.event_entities.get(event.event_id, set())
         primary = max(entities, key=lambda node_id: heat.get(node_id, 0.0))
-        if per_entity[primary] >= MAX_SEEDS_PER_ENTITY:
+        if per_entity[primary] >= max_per_entity:
             deferred.append((event, score))
             continue
         per_entity[primary] += 1
         picked.append((event, score))
-        if len(picked) >= MAX_SEEDS:
+        if len(picked) >= max_seeds:
             return picked
     # **不用 deferred 补满**：补满会让限流形同虚设（2026-12-01 踩过——
     # 10 条新闻全挂同一家时，限流选出 3 个、补满又塞回 7 个，等于没限）。
@@ -294,7 +297,12 @@ def _pick_seeds(
 # ---------------------------------------------------------------------------
 
 
-def _build_entity_graph(index: GraphIndex, relations: dict[frozenset[str], int]) -> nx.Graph:
+def _build_entity_graph(
+    index: GraphIndex,
+    relations: dict[frozenset[str], int],
+    *,
+    relation_weight: float = RELATION_WEIGHT,
+) -> nx.Graph:
     """实体图（networkx）：关系边权重高，共现边权重 1。
 
     权重越高，随机游走越容易沿这类边扩散——语义关系（合作/诉讼/收购）
@@ -305,13 +313,15 @@ def _build_entity_graph(index: GraphIndex, relations: dict[frozenset[str], int])
     for entity_id, neighbors in index.entity_edges.items():
         for neighbor in neighbors:
             has_relation = relations.get(frozenset((entity_id, neighbor)), 0) >= 2
-            graph.add_edge(entity_id, neighbor, weight=RELATION_WEIGHT if has_relation else 1.0)
+            graph.add_edge(entity_id, neighbor, weight=relation_weight if has_relation else 1.0)
     return graph
 
 
 def _personalized_pagerank(
     graph: nx.Graph,
     seed_weights: dict[str, float],
+    *,
+    alpha: float = PPR_ALPHA,
 ) -> dict[str, float]:
     """Personalized PageRank，直接用 ``networkx.pagerank``。
 
@@ -330,7 +340,7 @@ def _personalized_pagerank(
     work.add_nodes_from(isolated)
     return nx.pagerank(
         work,
-        alpha=PPR_ALPHA,
+        alpha=alpha,
         personalization=personalization,
         max_iter=PPR_ITERATIONS,
         tol=PPR_TOLERANCE,
@@ -420,6 +430,11 @@ def recommend_with_graph(
     recent_heat: bool = False,
     skip_taxonomy_seeds: bool = False,
     score_mode: str = "sum_sqrt",
+    min_cooccur: int = MIN_COOCCUR_COUNT,
+    relation_weight: float = RELATION_WEIGHT,
+    ppr_alpha: float = PPR_ALPHA,
+    max_seeds: int = MAX_SEEDS,
+    max_seeds_per_entity: int = MAX_SEEDS_PER_ENTITY,
 ) -> GraphRecommendResult:
     """Stage 3 方案 B：知识图谱传播扩散 → 15 条 shortlist。
 
@@ -434,18 +449,27 @@ def recommend_with_graph(
         log.info("图谱推荐：没有通过 AI 门槛的事件")
         return GraphRecommendResult(stats={"events": float(len(events)), "eligible": 0.0})
 
-    index = build_index(graph, as_of=reference.strftime("%Y-%m-%d"))
+    index = build_index(graph, as_of=reference.strftime("%Y-%m-%d"), min_cooccur=min_cooccur)
     heat = _entity_heat(index, recent_only=recent_heat)
     if skip_taxonomy_seeds:
         heat = {node: value for node, value in heat.items() if not node.startswith(TAXONOMY_PREFIX)}
-    seeds = _pick_seeds(eligible, index, heat, reference_time=reference)
+    seeds = _pick_seeds(
+        eligible,
+        index,
+        heat,
+        reference_time=reference,
+        max_seeds=max_seeds,
+        max_per_entity=max_seeds_per_entity,
+    )
     if not seeds:
         log.info("图谱推荐：没有种子（近期无活跃实体）")
         return GraphRecommendResult(stats={"events": float(len(events)), "seeds": 0.0})
 
     # Personalized PageRank：种子 → 实体分布 → 沿图扩散
-    entity_graph = _build_entity_graph(index, _relation_edges(graph))
-    rank = _personalized_pagerank(entity_graph, _seed_weights(seeds, index))
+    entity_graph = _build_entity_graph(
+        index, _relation_edges(graph), relation_weight=relation_weight
+    )
+    rank = _personalized_pagerank(entity_graph, _seed_weights(seeds, index), alpha=ppr_alpha)
     event_rank = _event_scores(rank, index, score_mode=score_mode)
     seed_ids = {event.event_id for event, _ in seeds}
 
