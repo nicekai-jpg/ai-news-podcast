@@ -1,0 +1,648 @@
+{
+  "episode_id": "2026-12-10",
+  "chunks": [
+    {
+      "id": 1,
+      "host": "A",
+      "text": "今天这期值得听，因为AI正在从“会回答”走向“能行动、要负责、也要算账”，几条看似分散的新闻刚好把这条主线拼了出来。",
+      "start": 1.0,
+      "duration": 12.0,
+      "audios": {
+        "lively": "chunk_001_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 2,
+      "host": "B",
+      "text": "尤其有意思的是，技术进展并不只发生在模型榜单上：谁有身份、谁承担风险、谁为算力和能力买单，已经变成绕不开的日常问题。",
+      "start": 13.449,
+      "duration": 10.04,
+      "audios": {
+        "professional": "chunk_002_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      },
+      "chapter": "开场"
+    },
+    {
+      "id": 3,
+      "host": "A",
+      "text": "那咱们不按发布顺序念新闻，按这些真实问题走一轮。",
+      "start": 23.986,
+      "duration": 5.0,
+      "audios": {
+        "lively": "chunk_003_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 4,
+      "host": "A",
+      "text": "先说最值得盯的WAG。Anthropic于12月9日发布博文，宣布联合OpenAI、Okta等机构制定“工作负载授权授予”标准，基于OAuth的开放标准已提交互联网工程任务组，并进入草案阶段。",
+      "start": 29.439,
+      "duration": 16.55,
+      "audios": {
+        "lively": "chunk_004_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "身份先行"
+    },
+    {
+      "id": 5,
+      "host": "B",
+      "text": "这事有意思的地方，是竞争对手愿意一起解决一个很基础、也很棘手的问题：智能体替人调用系统时，到底怎么证明“我是谁”，又只拿到该拿的权限？",
+      "start": 46.394,
+      "duration": 10.52,
+      "audios": {
+        "professional": "chunk_005_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 6,
+      "host": "A",
+      "text": "过去很多流程默认请求背后有真人操作；真让多个智能体一起干活，就容易共用同一个API密钥或服务账号。系统分不清调用来源，权限还可能超配，停用一个智能体时甚至要连带更换所有密钥。",
+      "start": 57.347,
+      "duration": 17.83,
+      "audios": {
+        "lively": "chunk_006_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 7,
+      "host": "B",
+      "text": "WAG的路径像给每个智能体发一张临时工牌。智能体平台签发短期凭证，再把凭证交给目标系统的授权服务器；服务器确认来源可信，才发放访问token。整个过程不使用共享密钥。",
+      "start": 75.642,
+      "duration": 16.23,
+      "audios": {
+        "professional": "chunk_007_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 8,
+      "host": "A",
+      "text": "所以它的价值不只是“能撤销”，而是把身份追溯和权限控制放进了流程本身。一个智能体的权限被撤销，不会影响其他部署；这对企业并行使用很多智能体尤其重要。",
+      "start": 92.334,
+      "duration": 13.52,
+      "audios": {
+        "lively": "chunk_008_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 9,
+      "host": "B",
+      "text": "我赞成把它看成基础设施补丁，而不是某个模型的功能开关。不过现在仍是草案，接下来更值得看的是生态是否愿意接入、企业怎么改授权链，而不是急着宣布问题已经解决。",
+      "start": 106.305,
+      "duration": 13.64,
+      "audios": {
+        "professional": "chunk_009_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 10,
+      "host": "A",
+      "text": "对，而且OAuth在这里更像底座，WAG补的是“工作负载怎么获得授权”。如果只讲成多发一张工牌，会错过它真正要解决的责任边界问题。",
+      "start": 120.445,
+      "duration": 12.32,
+      "audios": {
+        "lively": "chunk_010_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 11,
+      "host": "A",
+      "text": "另一个故事更贴近车主。12月8日，国内首个智能网联新能源汽车商业保险在北京试点上线，首批覆盖八家车企的372款L2级家用汽车产品，包括北汽、理想、小米、赛力斯、蔚来、吉利、一汽和小鹏。",
+      "start": 133.203,
+      "duration": 18.47,
+      "audios": {
+        "lively": "chunk_011_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "智驾责任"
+    },
+    {
+      "id": 12,
+      "host": "B",
+      "text": "北汽的部分L3级车辆，以及卓越远方在北京高级别自动驾驶示范区运营的L4级车辆也进入试点；人保、平安、太平洋保险等15家保险公司参与。这个安排把部分分散的智驾保障，试着放进更统一的商业保险体系。",
+      "start": 152.134,
+      "duration": 18.19,
+      "audios": {
+        "professional": "chunk_012_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 13,
+      "host": "A",
+      "text": "但“智驾险”不等于开启辅助驾驶后出了事就自动有人赔。符合保险合同约定的辅助驾驶事故，过去也可能通过普通新能源汽车商业保险获得赔偿；这次的意义是围绕新技术带来的特殊风险完善保障，实际赔偿范围仍以正式保险合同为准。",
+      "start": 170.769,
+      "duration": 20.19,
+      "audios": {
+        "lively": "chunk_013_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 14,
+      "host": "B",
+      "text": "还有一块值得盯，叫付费软硬件升级损失保障。以前卖车时把智能驾驶当高配理由，事故后驾驶员却常常仍要承担责任；宣传能力、实际能力和法律责任之间的落差，正是这份试点试图用保险语言重新划线的地方。",
+      "start": 191.433,
+      "duration": 17.59,
+      "audios": {
+        "professional": "chunk_014_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 15,
+      "host": "A",
+      "text": "我更关心保险怎么定价。过去主要看车辆价格、维修成本和驾驶历史；当汽车参与越来越多决策后，系统稳定性的差异、一次OTA升级改变驾驶能力后风险是否变化，都可能需要进入评估。",
+      "start": 209.45,
+      "duration": 15.67,
+      "audios": {
+        "lively": "chunk_015_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 16,
+      "host": "B",
+      "text": "那就等于保险公司不只研究什么样的人容易出事，还得研究什么样的算法容易出事。车企到底是多了一份产品，还是多了一种持续成本？消费者会不会又多付一笔费用？这些答案都在合同和后续定价里。",
+      "start": 225.584,
+      "duration": 14.91,
+      "audios": {
+        "professional": "chunk_016_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 17,
+      "host": "A",
+      "text": "所以试点不是结论，却把责任问题摆到了台面上。智驾能力成为商品以后，保险至少应该让消费者看得见保障边界，也应该让车企感受到与能力相匹配的成本。",
+      "start": 240.911,
+      "duration": 15.92,
+      "audios": {
+        "lively": "chunk_017_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 18,
+      "host": "A",
+      "text": "说到成本，微软CEO纳德拉在12月6日的博客里提出了一个很实用的判断：企业投入AI前，先回答这项任务到底值得投入多少智能。",
+      "start": 257.267,
+      "duration": 10.4,
+      "audios": {
+        "lively": "chunk_018_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "算力与选择"
+    },
+    {
+      "id": 19,
+      "host": "B",
+      "text": "他把AI进步分成两条路，一条是继续构建智能，也就是提升模型能力；另一条是利用智能去构建，关注以尽可能低的成本获得可验证的业务成果。别只顾着“造超跑”，还得看“油费”划不划算。",
+      "start": 268.084,
+      "duration": 16.11,
+      "audios": {
+        "professional": "chunk_019_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 20,
+      "host": "A",
+      "text": "对，路由、分类这类范围明确的任务，可以用决策模型，响应只需几毫秒，成本也远低于前沿大模型。纳德拉借鉴了乔治·斯蒂格勒1961年的信息经济学：再搜一次，只有预期收益高于成本才值得。",
+      "start": 284.69,
+      "duration": 18.55,
+      "audios": {
+        "lively": "chunk_020_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 21,
+      "host": "B",
+      "text": "这和WAG其实连得上。身份和权限解决“能不能做”，成本与结果解决“值不值得做”。AI进入企业后，真正成熟的架构不会让每个请求都奔着最强模型去，而是按任务选合适的智能。",
+      "start": 303.652,
+      "duration": 15.99,
+      "audios": {
+        "professional": "chunk_021_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 22,
+      "host": "A",
+      "text": "台积电创始人张忠谋在HBR IdeaCast受访时认为AI不是泡沫，但需要人类控制；亚利桑那州工厂的单位生产成本约为台湾工厂的两倍，三年前差距甚至更大，而核心运营仍留在台湾。",
+      "start": 320.121,
+      "duration": 16.91,
+      "audios": {
+        "lively": "chunk_022_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 23,
+      "host": "B",
+      "text": "部署侧还有Tinker Serving开放公测：定制模型从训练到生产API可在一个地方闭环，不用导出权重或管理部署，无需等待名单，沿用现有API key；公测推理价格与常规Tinker采样相同，官方称不会用提示词或输出训练，并设定至少99.9%的可用性目标。",
+      "start": 337.463,
+      "duration": 21.11,
+      "audios": {
+        "professional": "chunk_023_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 24,
+      "host": "A",
+      "text": "算力账还不只是钱。报道援引12月9日发表于《美国国家科学院院刊》的研究，MIT与Carbon Mapper利用美国宇航局TEMPO卫星数据，从太空测量数据中心配套燃气电厂的空气污染。",
+      "start": 359.041,
+      "duration": 17.03,
+      "audios": {
+        "lively": "chunk_024_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 25,
+      "host": "B",
+      "text": "焦点是孟菲斯的Colossus 2。报道说，SpaceXSI为尽快供电部署69台拖车式便携燃气涡轮机，其中55台未配备排放控制设备；烟柱在八个月内扩散到居民区，并越过州界影响社区和学校。",
+      "start": 376.561,
+      "duration": 17.03,
+      "audios": {
+        "professional": "chunk_025_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 26,
+      "host": "A",
+      "text": "研究估算，2026年2月以后，氮氧化物排放量平均约为每小时870公斤；到8月升至约每小时1,250公斤，约为41台永久涡轮机许可上限的19倍。",
+      "start": 394.068,
+      "duration": 14.36,
+      "audios": {
+        "lively": "chunk_026_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 27,
+      "host": "B",
+      "text": "SpaceXSI表示已接入田纳西河谷管理局电网，并向有现代排放控制装置的永久涡轮机过渡；临时涡轮机仍提供多少电力并不明确。算力扩张的外部成本，不能被机房外的社区忽略。",
+      "start": 408.846,
+      "duration": 15.51,
+      "audios": {
+        "professional": "chunk_027_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 28,
+      "host": "A",
+      "text": "Anthropic在12月10日上线Explore测试页，已登陆网页端和桌面端，含Mac应用。用户可浏览别人用Claude做的工具，生成私有副本，再按自己的需求改写，少从零重复开发。",
+      "start": 424.795,
+      "duration": 16.55,
+      "audios": {
+        "lively": "chunk_028_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "工具快讯"
+    },
+    {
+      "id": 29,
+      "host": "B",
+      "text": "团队版和企业版有专属页面，管理员可置顶常用工具；公开页展示员工和受邀创作者的精选作品，无需登录即可浏览，改成自己的版本则需要Claude账户。团队版默认开启，企业版需所有者手动启用，公开页暂未向欧盟和英国开放。",
+      "start": 441.757,
+      "duration": 18.99,
+      "audios": {
+        "professional": "chunk_029_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 30,
+      "host": "B",
+      "text": "腾讯混元3D发布Hy3D PolyGen 3.0，旗舰版和Hy3D PolyGen 3.0 flash同步上线。它从概念图或高模出发，最快15秒生成原生四边面中低模，可直接进入引擎。",
+      "start": 461.24,
+      "duration": 15.75,
+      "audios": {
+        "professional": "chunk_030_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 31,
+      "host": "A",
+      "text": "几何空间精度提升至4K，面数上限提升至6万面，还能自动组件拆分。它已进入LAP、Miora、WorkRally、TokenHub和ADP，生成即可用的价值就在缩短资产生产链。",
+      "start": 477.399,
+      "duration": 15.07,
+      "audios": {
+        "lively": "chunk_031_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 32,
+      "host": "B",
+      "text": "AI视频的价格也被拉低。秘塔自主部署的MiniMax H3服务，大客户生成768p视频每秒低至0.01元，480p为0.007元/秒；文章里的15秒2K示例只花了2毛。",
+      "start": 492.956,
+      "duration": 14.11,
+      "audios": {
+        "professional": "chunk_032_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 33,
+      "host": "A",
+      "text": "这个数字会改变短视频素材的试错节奏，但要分清示例分辨率和服务档位。低价之外，还要看质量是否稳定、计费方式是否透明，不能把“便宜”直接等同于适合长期生产。",
+      "start": 507.508,
+      "duration": 14.12,
+      "audios": {
+        "lively": "chunk_033_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 34,
+      "host": "B",
+      "text": "科学侧更有趣。多伦多大学天体物理学博士生Nolan Koblischke给Claude Fable 5.2找太阳系第九大行星；没找到第九大行星，却在不到5小时内从公开望远镜历史数据里找出一颗新的矮行星候选体。",
+      "start": 522.088,
+      "duration": 16.59,
+      "audios": {
+        "professional": "chunk_034_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 35,
+      "host": "A",
+      "text": "这不是模型凭空看见星星。提示词附上了MIT团队研究中的“移位叠加”算法：先去除背景星光，再按运动轨迹平移并叠加大量图像，把原本分散的微弱信号叠出来。候选体也不是已经确认的新天体。",
+      "start": 539.149,
+      "duration": 18.67,
+      "audios": {
+        "lively": "chunk_035_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 36,
+      "host": "B",
+      "text": "OmAI联汇的VLX-Decide把生成答案改成直接决策，面向无人机、机器人行动选择和AI Agent工具调用；它给候选方案打分并直接输出最优项，不必先逐Token写一段文字。",
+      "start": 558.231,
+      "duration": 13.91,
+      "audios": {
+        "professional": "chunk_036_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 37,
+      "host": "A",
+      "text": "官方测试设置下，单道决策题端到端延迟中位数从2000 ms以上降到97 ms。这个例子说明，Agent在现实里卡住你的不一定是“不会想”，也可能是一段本可省掉的文字往返。",
+      "start": 572.586,
+      "duration": 17.43,
+      "audios": {
+        "lively": "chunk_037_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 38,
+      "host": "B",
+      "text": "年度观察方面，MEET2027发布“2026人工智能年度榜单”，覆盖领航企业、潜力创业公司、杰出产品、杰出解决方案和创业新锐五类，评选从9月启动。",
+      "start": 590.471,
+      "duration": 13.12,
+      "audios": {
+        "professional": "chunk_038_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 39,
+      "host": "A",
+      "text": "同一份盘点里，据中国信通院，今年6月国内日均Token消耗量已达约500万亿；据IDC，今年上半年中国人形机器人出货量超过1.9万台，占全球市场近八成。数字背后的方向，是AI从数字任务走向物理场景。",
+      "start": 604.031,
+      "duration": 20.55,
+      "audios": {
+        "lively": "chunk_039_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 40,
+      "host": "B",
+      "text": "基础设施层面，工业和信息化部12月8日在成都召开新一代通信网建设推进会，提出建设超高速骨干网络、推进卫星互联网与地面网络融合、推进6G研发和标准制定，并让网络架构向支持AI应用演进。",
+      "start": 625.059,
+      "duration": 18.79,
+      "audios": {
+        "professional": "chunk_040_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 41,
+      "host": "A",
+      "text": "同一份部署思路还提到网络安全韧性，以及新一代通信网与水网、新型电网、算力网、地下管网、物流网的协同规划。AI要继续用起来，底座不能只加带宽。",
+      "start": 644.33,
+      "duration": 13.96,
+      "audios": {
+        "lively": "chunk_041_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 42,
+      "host": "B",
+      "text": "生物信息这边，NVIDIA介绍Parabricks和DeepSAP，用GPU加速工具处理参考基因组偏置和RNA剪接接点检测，目标是减少变异漏判或误判，这类改进会直接影响精准医疗的数据质量。",
+      "start": 658.716,
+      "duration": 16.51,
+      "audios": {
+        "professional": "chunk_042_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 43,
+      "host": "A",
+      "text": "这里有个共同点：AI工具越深入专业流程，越不能只看演示速度，还要看它是否尊重原有研究规范、能否被复核。",
+      "start": 675.696,
+      "duration": 10.0,
+      "audios": {
+        "lively": "chunk_043_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 44,
+      "host": "B",
+      "text": "马斯克则把AI和机器人未来的收入愿景从“全民高收入”改成“全民巨额收入”，并预计五到十年内实现。他也承认，制造机器人依赖实体供应链，推进速度无法与软件相比。",
+      "start": 686.157,
+      "duration": 12.88,
+      "audios": {
+        "professional": "chunk_044_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 45,
+      "host": "A",
+      "text": "这个愿景可以听，但真正能验证它的仍是供应链和具体产品进展。软件演示能快速更新，机器人却要经过实体生产，两者不能拿同一套节奏衡量。",
+      "start": 699.493,
+      "duration": 12.68,
+      "audios": {
+        "lively": "chunk_045_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 46,
+      "host": "A",
+      "text": "把这些新闻串起来，今天的共同点很清楚：AI要进入真实世界，身份、权限、责任、成本和环境约束一个都绕不开。模型会不会做已经不够，还要知道它以谁的身份做、出了问题谁承担、收益能不能覆盖账单。",
+      "start": 712.639,
+      "duration": 19.75,
+      "audios": {
+        "lively": "chunk_046_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "明日看点"
+    },
+    {
+      "id": 47,
+      "host": "B",
+      "text": "还有工具侧的信号：Explore让成熟工具更容易复用，PolyGen把3D资产流程压缩，视频价格下探，天文学案例展示专业方法与模型结合，VLX-Decide则把决策从文字生成推向直接选择。热闹之外，行业正在补工程和规则。",
+      "start": 732.822,
+      "duration": 19.79,
+      "audios": {
+        "professional": "chunk_047_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 48,
+      "host": "A",
+      "text": "明天的看点，我们就盯三件事：WAG草案会有哪些生态讨论，智驾险正式合同如何写清保障和责任边界，企业会不会从“调用最强模型”转向按任务计算智能投入。它们目前都不是答案，却是很好的观察窗口。",
+      "start": 753.019,
+      "duration": 19.35,
+      "audios": {
+        "lively": "chunk_048_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 49,
+      "host": "B",
+      "text": "今天先到这里。明天见。",
+      "start": 772.839,
+      "duration": 1.68,
+      "audios": {
+        "professional": "chunk_049_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    }
+  ]
+}
