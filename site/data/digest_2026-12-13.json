@@ -1,0 +1,847 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "date_label": "2026年12月13日",
+  "issue": {
+    "number": null,
+    "label": null,
+    "source": "unavailable"
+  },
+  "availability": {
+    "podcast": true,
+    "transcript": true,
+    "playlist": true,
+    "report": true,
+    "sources": true,
+    "radar": false
+  },
+  "podcast": {
+    "title": "今日AI看点 | 2026-12-13",
+    "subtitle": "京东这个Personal Agent,已经进化到替我尽孝了",
+    "mp3_url": "https://nicekai-jpg.github.io/ai-news-podcast/episodes/2026-12-13.mp3",
+    "duration_seconds": 725.983,
+    "duration_label": "12:06",
+    "speech_seconds": 705.08,
+    "segment_count": 45,
+    "hosts": [
+      {
+        "key": "A",
+        "name": "林夏",
+        "gender": "female",
+        "variants": [
+          {
+            "id": "lively",
+            "label": "青春女声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "professional",
+            "label": "亲切女声",
+            "available": false,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "B",
+        "name": "陈默",
+        "gender": "male",
+        "variants": [
+          {
+            "id": "professional",
+            "label": "专业男声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "lively",
+            "label": "活力男声",
+            "available": false,
+            "default": false
+          }
+        ]
+      }
+    ],
+    "transcript": {
+      "format": "playlist",
+      "segment_count": 45,
+      "segments_url": "episodes/2026-12-13/playlist.json",
+      "text_url": "episodes/2026-12-13.txt"
+    }
+  },
+  "lead": {
+    "text": "本期把AI竞争从“模型会不会回答”推进到“能否持续把事办完”。JoyAI展示跨应用任务编排；浏览器Gemini与长任务运行层讨论技能生成、权限确认和断点恢复；PMM、SEEK与MIM关注证据保存和经验复用。镜头随后转向Roobot与工业AI，讨论物理执行、真实数据和运维闭环。最后以新模型、本地迷你工作站与云算力租赁审视能力成本，并落到安全、治理和商业尺度。",
+    "source": "podcast_review",
+    "source_file": "data/editorial/2026-12-13/daily_report_2026-12-13.md"
+  },
+  "metrics": [
+    {
+      "key": "deduped_items",
+      "label": "今日入库",
+      "value": 492,
+      "unit": "条",
+      "source": "brief.metadata.total_deduped"
+    },
+    {
+      "key": "main_stories",
+      "label": "核心研判",
+      "value": 1,
+      "unit": "条",
+      "source": "brief.stories[role=main]"
+    },
+    {
+      "key": "podcast_segments",
+      "label": "双人对谈",
+      "value": 45,
+      "unit": "段",
+      "source": "playlist.chunks"
+    },
+    {
+      "key": "media_outlets",
+      "label": "覆盖媒体",
+      "value": 12,
+      "unit": "家",
+      "source": "brief.stories[].items[0].source_name"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "代理开始办事",
+      "start": 17.679,
+      "label": "00:18",
+      "source": "script"
+    },
+    {
+      "title": "记忆不是摘要",
+      "start": 152.393,
+      "label": "02:32",
+      "source": "script"
+    },
+    {
+      "title": "机器人进现场",
+      "start": 313.192,
+      "label": "05:13",
+      "source": "script"
+    },
+    {
+      "title": "算力要算回报",
+      "start": 433.827,
+      "label": "07:14",
+      "source": "script"
+    },
+    {
+      "title": "收眼看明日",
+      "start": 610.741,
+      "label": "10:11",
+      "source": "script"
+    }
+  ],
+  "report": {
+    "title": "深度日报 2026-12-13",
+    "lead": "量子位在2026-12-12 10:40:24发布的文章称，京东的JoyAI App“刚刚开启公测”。报道介绍，该应用连接京东零售、物流、外卖、健康、酒旅、家政等服务，并可对接飞书、微信、邮件、滴滴打车、途牛等外部平台。报道将其概括为可跨平台办事、打电话沟通、持续推进任务，并在交互中理解用户偏好的Personal Agent产品。",
+    "deep_dives": [
+      {
+        "heading": "1、京东 JoyAI App 开启公测，接入多平台服务",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "量子位在2026-12-12 10:40:24发布的文章称，京东的JoyAI App“刚刚开启公测”。报道介绍，该应用连接京东零售、物流、外卖、健康、酒旅、家政等服务，并可对接飞书、微信、邮件、滴滴打车、途牛等外部平台。报道将其概括为可跨平台办事、打电话沟通、持续推进任务，并在交互中理解用户偏好的Personal Agent产品。\n据量子位作者的体验叙述，她把北京来访行程相关的往返车票、酒店和景区门票等事项交给Agent处理；Agent完成了交通、酒店和景点安排，并在12306上预订往返车票。报道描述的关键体验是，在这套行程任务中，作者没有切换App，交通、酒店、景点及车票安排均由同一入口推进。报道把这一过程作为“长线程复杂任务”的一次体验示例。\n同一体验中，作者让该Agent打电话预订餐厅，Agent随后整理出通话纪要；作者称自己没有开口。她另外让Agent购买一次性床上用品，商品隔天送达，而且没有打开京东软件。报道据此展示了该产品在电话交互、通话纪要整理和京东商品履约三个环节中的操作方式，但这些结果对应的是作者的一次具体体验。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：文章将JoyAI放在Personal Agent产品脉络中，强调这一类产品的关注点正从信息交付转向个体事务交付，并将其与Meta Muse、OpenAI Dots、Google Gemini Spark、阿里千问Go和字节小豆等产品并列讨论。所给证据没有展开这些产品的能力边界，不宜据此进行性能或成熟度比较。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：消费端潜在变化是生活服务入口由菜单式操作转向任务式委托；开发者与企业端则可能关注工具调用、授权、状态跟踪和异常处理能否形成可复用机制。若涉及订票、订餐和健康等场景，稳定性、费用透明度、隐私保护以及失败后的回退机制将影响用户是否长期使用。现有材料没有量化数据，现阶段更适合将其视为公测观察，而非成熟度结论。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "智源 BAAI Hub",
+            "link": "https://hub.baai.ac.cn/view/60625",
+            "official": true
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/516677.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "2、Hyprlabs公开展示Roobot配送机器人",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，周四在旧金山渡轮大厦顶层的一场活动中，现场观众在机器人把沙拉送到一名女性桌边后鼓掌。此次活动是Hyprlabs公开展示Roobot；报道介绍，Roobot来自由Zoox前CEO兼联合创始人Tim Kentley-Klay创办的初创公司。报道称，送沙拉不只是现场表演，而是用于展示机器人的配送用途。\n据现有报道，Hyprlabs在“past four years”里开发Roobot。这台机器人配有尺寸夸张、有时颜色鲜艳的轮胎，设计用途是从餐厅把食物送到客户住宅或办公室。报道将Roobot置于配送机器人竞争类别中，列出的参与者包括Serve Robotics、Starship和DoorDash；创始人Tim Kentley-Klay希望其独特设计能与现有产品形成区分。\n据现有报道，Roobot被强调的一项卖点是收费方式，而非硬件本身。报道写道：“Hyprlabs says it won’t charge a delivery fee — customers who get food delivered by Roobot won’t have to pay the company a cent.” 同一报道的可见文本还称，餐厅支付固定“10%”平台费，而客户支付“precisely zero”；这些均属于Hyprlabs对外陈述。"
+          },
+          {
+            "label": "背景",
+            "text": "从现有报道看，Tim Kentley-Klay曾任Zoox CEO并参与创立Zoox，Hyprlabs则把Roobot放在餐厅至住宅或办公室的配送场景中。报道列出的同类参与者包括Serve Robotics、Starship和DoorDash，因此该项目进入的是已有企业参与的竞争领域，而非完全空白的场景。"
+          },
+          {
+            "label": "影响",
+            "text": "潜在影响主要体现在商业模型和配送机器人竞争两个层面。若客户配送费为零的模式获得餐厅接受，Roobot可能通过价格结构形成差异，并增加平台与餐厅、配送系统之间的接口需求；若餐厅不愿承担平台费或订单密度不足，模式推广会受到限制。现有报道没有提供上线规模或合作商户数据，无法量化实际影响。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "TechCrunch AI",
+            "link": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "3、PMM开源，以读取时程序检索长视频",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，来自上海交通大学、香港科技大学（广州）、特伦托大学、电子科技大学与重庆大学的研究者提出程序化多模态记忆框架 PMM（Programmatic Multimodal Memory）。该框架不构建知识图谱或向量库，而是仅写入一次不做合并的多尺度时序记忆，并使其与原视频帧对齐；读取时，由训练好的主模型在持久化 Python REPL 中编写代码，进行多轮筛选和跨天比对，仅在字幕不足时按需回看原始帧。\n据现有报道，PMM-9B 仅 9B 参数，在五大个人记忆与长视频基准上的平均准确率为 72.70%，较零样本提升 12.1 个百分点，并超过全部开源模型与智能体基线。报道给出的对照中，PMM-9B 的均分高于 GPT-5 的 69.78% 和 Gemini 2.5 Pro 的 66.48%；在周级 EgoLifeQA 上领先二者近 20 个百分点。相关论文题为《Programmatic Multimodal Memory: Learning to Read Long Videos with Code》，报道同时列出 arXiv 论文地址、项目主页和 GitHub 代码仓库。\n据现有报道，研究者在 EgoLifeQA 的 484 道带证据标注题目上开展受控实验。对未合并的 30 秒字幕做单轮检索，准确率为 45.7%，略高于采用写时合并记忆的 WorldMM 的 43.2%；再回看对应原帧还能提升 5.1 个百分点。不过，单轮检索 Top-10 召回率仅为 38.4%，扩至 Top-50 后为 61.0%，视觉开销增至 5 倍，且仍漏掉近四成证据。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：长视频系统通常需要在有限上下文与持续录制数据之间做取舍。现有方案在写入时合并压缩，可能在问题出现前丢失细粒度证据；固定向量库的单轮静态检索也可能难以覆盖跨天线索。PMM 保留未合并记录，再通过读取时程序完成筛选与比对，实质上把部分成本从写入阶段移到查询阶段。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：若论文结果可被独立复现，公开的 PMM 代码与基准可能降低研究和复现门槛，并为智能眼镜等连续录制场景的原型提供参考。现阶段更适合将其视为研究框架，而非已经验证的通用产品能力；实际影响将取决于独立评测、跨设备与跨任务泛化，以及公开组件能否完整支持复现。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有报道同时披露了方法边界：在 EgoLifeQA 的受控实验中，单轮检索 Top-50 召回率为 61.0%，视觉开销增至 5 倍，仍漏掉近四成证据。这说明不预先压缩并不等于读取成本或召回完整性问题已经解决。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "论文《Programmatic Multimodal Memory: Learning to Read Long Videos with Code》（报道所列）",
+            "link": "https://arxiv.org/abs/2611.41408",
+            "official": true
+          },
+          {
+            "label": "PMM 项目主页（报道所列）",
+            "link": "https://shadow-weave.github.io/PMM",
+            "official": true
+          },
+          {
+            "label": "PMM 代码仓库（报道所列）",
+            "link": "https://github.com/Shadow-Weave/PMM",
+            "official": true
+          },
+          {
+            "label": "机器之心（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080178&idx=3&sn=a8d163224582fdd03323d0b28ffe38bb",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "4、惠普推出Z2 Mini G3a迷你工作站",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据快科技2026年12月13日报道，惠普宣布推出Z2 Mini G3a迷你工作站，整体尺寸为8.55 x 16.8 x 20cm，容积为2.87L，内置300W电源适配器，最高92%能效，并支持有源PFC。报道还称，设备采用网状风罩进气，智能感应技术可根据系统负载预判过热风险并启动风扇，同时使用相变冷却技术优化热传导；用户可通过BIOS切换性能模式、静音模式或机架模式。\n据现有报道，Z2 Mini G3a最高可选搭载Ryzen AI Max+ PRO 495处理器。该处理器基于Zen 5架构，配备16核心32线程，最高加速频率为5.2GHz，总缓存容量80MB；核显为Radeon 8065S，基于RDNA 3.5架构，共有40组CU，并配备55TOPS的NPU。报道将设备所采用的平台描述为AMD代号“Gorgon Halo”的高性能平台。\n据快科技报道，Z2 Mini G3a提供128/192GB的LPDDR5X内存，速率8533/8000MT/s；配备双M.2 2280插槽，均为PCIe 4.0 x4通道。机身配备双mini DP 2.1和双雷电4接口，可实现四显示输出，并支持Wi-Fi 7和蓝牙6.0，带有2.5G网口等。报道披露的双存储插槽、四显示输出以及网络配置，构成了这台设备的主要扩展与连接规格。"
+          },
+          {
+            "label": "背景",
+            "text": "现有材料仅覆盖本次新品发布，未提供Z2 Mini G3a的前代产品、售价、上市时间或与竞品的参数对比。报道将设备与AMD“Gorgon Halo”平台关联，并强调迷你工作站、本地AI和大容量内存等方向，因此目前更适合将其视为一次产品与规格发布，而非已有销量或市场表现的产品进展。"
+          },
+          {
+            "label": "影响",
+            "text": "潜在影响主要取决于产品能否以可接受的成本进入企业采购、创作工作站和边缘AI部署。若大容量内存与本地AI能力在实际软件中能被有效利用，2.87L形态可能提高部署灵活性；若量产机的能效、散热或兼容性不及预期，紧凑规格带来的实际收益也可能受到限制。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "快科技（AI/智能）",
+            "link": "https://m.mydrivers.com/newsview/1172907.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "5、SEEK尝试复用机器人执行经验",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，南洋理工大学、微软研究院和新加坡国立大学的研究者提出SEEK（Self-Evolution through Execution Knowledge）。该方法不更换模型，也不修改模型参数，不需要示范数据，而是尝试保留机器人历次执行中获得的能力，并在后续任务中复用。现有材料将其描述为一种通过执行经验实现持续改进的机器人控制方法。\n据现有报道，在RoboDojo的34个非Open类任务上，GPT-6.2 Astra直接控制时的成功率为40.7%；SEEK使用同一个GPT-6.2 Astra，每个任务尝试五次后，在未见过场景中的成功率达到75.0%，模型调用减少77.6%。报道同时给出了arXiv论文、项目主页和代码仓库链接，但相关结果目前仅见于这一来源。\n据现有报道，在让GPT-6.2 Astra直接控制机器人下井字棋的测试中，研究涉及10个场景，每个场景各下一局，每局模型调用次数为107到126次。报道认为，这些调用没有因任务此前已经执行过而减少；该数字来自同一篇报道，这项结果被用来说明直接控制流程未表现出跨尝试复用执行知识的迹象。\n据现有报道，SEEK的真机示例包含“把四个方块拼成2×2的正方形”任务：GPT-6 Astra直接控制机械臂时，两次尝试都夹着最后一块向下放置，均留下缝隙；SEEK使用同一个模型，在下一次尝试中改为合拢夹爪，把方块推入空位，缝隙消失。该案例用于展示不同尝试之间的动作调整。"
+          },
+          {
+            "label": "背景",
+            "text": "背景口径：所给报道将问题概括为，通用大模型能在单次任务中调整动作，但任务结束后，执行经验不会自动保留；井字棋案例中每局仍需107到126次模型调用。SEEK试图在模型外部积累并调用执行知识，区别于通过更换模型提升机器人任务能力。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：短期看，该工作可能促使机器人控制研究更多评估跨尝试记忆、模型调用量和未见场景表现，而不仅是单次任务成功率。中长期影响仍取决于独立复现、跨任务与跨平台测试，以及在真实业务流程中的稳定性；这些尚不能由当前材料确认。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有材料未提供对SEEK有效性、评测设计或相关结论提出质疑的公开意见。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "SEEK论文（arXiv）",
+            "link": "https://arxiv.org/abs/2611.33915",
+            "official": true
+          },
+          {
+            "label": "SEEK项目主页",
+            "link": "https://zeyangguan.github.io/SEEK-Agentic-Robot-Manipulation/",
+            "official": true
+          },
+          {
+            "label": "SEEK代码仓库",
+            "link": "https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation",
+            "official": true
+          },
+          {
+            "label": "PaperWeekly",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724516&idx=2&sn=e3e8c056be3d716fafd436904eb2e4ce",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "6、第六镜科技讨论工业AI产线闭环路径",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据量子位对MEET2027智能未来大会演讲的整理报道，第六镜科技创始人兼CEO刘闯提出，工业AI能否成为好用的生产工具，要看它能不能及时进行产线的调整，从而改变生产结果。报道将其概括为，工业检测机器人不能只告知当前产品缺陷，工业AI还需要具备即时推演并调整产线的能力，才能影响后续生产结果。\n据现有报道，自2018年深入工业制造领域以来，第六镜科技已服务包括中石油、河钢集团、太钢集团等在内的200多家工业企业，其技术探索也逐步从工业视觉检测深入工艺决策与闭环控制。报道所述应用方向覆盖质量检测、根因分析、工艺推演与产线调优等环节，并提到通过工厂级协同智能与统一的工业操作系统探索连续产线的全局最优解。\n据现有报道，刘闯从三个层面说明工业AI路径：质量控制层面，通过工业世界模型将一线工艺专家经验沉淀为智能体能力，实现从质量检测到根因分析、工艺推演与产线调优；安全生产层面，通过智能体理解动态风险、驱动整改并持续追踪结果；生产优化层面，从全部合格的工况中对齐能耗与节拍数据，挖掘温度调优与降本增效空间。\n据现有报道，量子位文章把以下企业动作列为AI进入高端制造核心环节的行业背景：今年1月，西门子与英伟达宣布联手构建工业AI操作系统；河钢集团于1月发布钢铁行业全域大模型“威赛博2.0”，中国宝武于4月上线AI智慧高炉。量子位文章标注的发布时间为2026-12-11 14:35，署名信息为编辑部整理自MEET2027量子位｜公众号QbitAI。"
+          },
+          {
+            "label": "背景",
+            "text": "编辑分析：演讲将质量控制、安全生产和生产优化列为三个应用层面，反映工业AI讨论正在从视觉检测扩展到工艺决策与控制。统一工业操作系统、专家经验和连续产线协同等概念进入同一框架，提示落地难点可能涉及控制方法、数据治理和跨系统协同，而不只是模型精度。"
+          },
+          {
+            "label": "影响",
+            "text": "编辑分析：若闭环调整能稳定改变生产结果，工业AI项目的价值衡量会更接近实际工艺指标，而非仅看检出率或演示效果。对供应商而言，可能需要更强的工业知识建模、系统集成和持续验证能力；对制造企业而言，则需要建立可追溯的调整记录与责任机制。现阶段没有公开数据支持影响规模判断。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247969454&idx=2&sn=bb7847fc19816fc2067f99079a9777f9",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      }
+    ],
+    "frontier": [],
+    "raw_paragraphs": [],
+    "toc": [
+      {
+        "level": 3,
+        "text": "1、京东 JoyAI App 开启公测，接入多平台服务"
+      },
+      {
+        "level": 3,
+        "text": "2、Hyprlabs公开展示Roobot配送机器人"
+      },
+      {
+        "level": 3,
+        "text": "3、PMM开源，以读取时程序检索长视频"
+      },
+      {
+        "level": 3,
+        "text": "4、惠普推出Z2 Mini G3a迷你工作站"
+      },
+      {
+        "level": 3,
+        "text": "5、SEEK尝试复用机器人执行经验"
+      },
+      {
+        "level": 3,
+        "text": "6、第六镜科技讨论工业AI产线闭环路径"
+      }
+    ],
+    "char_count": 5336,
+    "reading_minutes": 13,
+    "editor_verdict": "整体事实与数字大多可回溯到证据，表述总体克制。最需处理来源独立性与标注：事件1两条证据实为同稿转载，多条内容仍依赖单一报道；另有一处病句、惠普规格缺官方材料、事件6主体误标NVIDIA。建议显著区分厂商口径、记者体验和已独立验证结果，避免把个案写成成熟度结论。\n\n【需修正】京东 JoyAI App 开启公测，接入多平台服务：行程、电话、购物三组体验及服务清单均与正文吻合，且已注明是个案，叙事克制。主要问题是来源治理：公众号与网页稿不是两条独立报道，BAAI Hub应标为聚合转载而非官方来源。\n\n【准确】Hyprlabs公开展示Roobot配送机器人：公开演示、餐厅配送场景及“客户零配送费、餐厅支付10%平台费”均与报道一致，且正文明确归因于Hyprlabs，未把公司主张写成既成事实。报道未涉及上线规模，保留这一限制是必要的。\n\n【准确】PMM开源，以读取时程序检索长视频：72.70%、12.1个百分点、45.7%/43.2%及Top-50召回率61.0%等数字均与证据一致；同时披露5倍视觉开销和近四成漏检，边界交代较完整。性能领先仍应维持“报道所称”，待原论文和独立复现确认。\n\n【准确】惠普推出Z2 Mini G3a迷你工作站：尺寸、2.87L容量、处理器、内存速率、接口及55TOPS NPU等规格均逐项吻合证据，未见数字冲突。当前仅据快科技转述，缺少惠普/AMD官方材料，价格、上市和实测仍应留待核实。\n\n【需修正】SEEK尝试复用机器人执行经验：方法定义及40.7%、75.0%、77.6%和107—126次调用均与证据一致，且区分了真机案例中的GPT-6 Astra与实验中的GPT-6.2 Astra。需修正一处病句，并把PaperWeekly从官方来源降为媒体报道。\n\n【需修正】第六镜科技讨论工业AI产线闭环路径：刘闯关于“调整产线并改变生产结果”的判断、三层路径、200多家企业及行业背景均能对应正文，事实与观点区分清楚。真正需修的是主体标签：NVIDIA只在背景合作中出现，事件主体应为第六镜科技。",
+    "source_file": "data/editorial/2026-12-13/report.json"
+  },
+  "report_review": {
+    "overall": "整体事实与数字大多可回溯到证据，表述总体克制。最需处理来源独立性与标注：事件1两条证据实为同稿转载，多条内容仍依赖单一报道；另有一处病句、惠普规格缺官方材料、事件6主体误标NVIDIA。建议显著区分厂商口径、记者体验和已独立验证结果，避免把个案写成成熟度结论。",
+    "items": [
+      {
+        "event_id": "dadb63a21c215b45308c14545e5da71a9823ac2fc99437aa9955a59cff750de5",
+        "title": "京东 JoyAI App 开启公测，接入多平台服务",
+        "verdict": "需修正",
+        "comment": "行程、电话、购物三组体验及服务清单均与正文吻合，且已注明是个案，叙事克制。主要问题是来源治理：公众号与网页稿不是两条独立报道，BAAI Hub应标为聚合转载而非官方来源。",
+        "corrections": [
+          "将“智源 BAAI Hub”的 official 改为 false；其内容与量子位稿同源，独立来源数应按1处理。",
+          "背景中的“字节小豆”改为报道原文的“豆包小豆”。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "48cea6b78c9e359a35328ac52f422902057b3edf9e7173ca35e2ab3978350408",
+        "title": "Hyprlabs公开展示Roobot配送机器人",
+        "verdict": "准确",
+        "comment": "公开演示、餐厅配送场景及“客户零配送费、餐厅支付10%平台费”均与报道一致，且正文明确归因于Hyprlabs，未把公司主张写成既成事实。报道未涉及上线规模，保留这一限制是必要的。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "c16b7568a7004deebf36f601d6b4660da1ac2f3032db7dca36250643f868c4f4",
+        "title": "PMM开源，以读取时程序检索长视频",
+        "verdict": "准确",
+        "comment": "72.70%、12.1个百分点、45.7%/43.2%及Top-50召回率61.0%等数字均与证据一致；同时披露5倍视觉开销和近四成漏检，边界交代较完整。性能领先仍应维持“报道所称”，待原论文和独立复现确认。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "7f72a5fba7c981cfa700b23b1c3709e7de321e42b2d88daddc254303dbbc88fb",
+        "title": "惠普推出Z2 Mini G3a迷你工作站",
+        "verdict": "准确",
+        "comment": "尺寸、2.87L容量、处理器、内存速率、接口及55TOPS NPU等规格均逐项吻合证据，未见数字冲突。当前仅据快科技转述，缺少惠普/AMD官方材料，价格、上市和实测仍应留待核实。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "6fdbd5c351f43fb258f9584338cc0e923da9e5b4019c1eaecfe0a6d25625ed30",
+        "title": "SEEK尝试复用机器人执行经验",
+        "verdict": "需修正",
+        "comment": "方法定义及40.7%、75.0%、77.6%和107—126次调用均与证据一致，且区分了真机案例中的GPT-6 Astra与实验中的GPT-6.2 Astra。需修正一处病句，并把PaperWeekly从官方来源降为媒体报道。",
+        "corrections": [
+          "将one_liner改为：“SEEK在RoboDojo的34个非Open类任务中，使用同一个GPT-6.2 Astra，在每个任务尝试五次后，未见过场景中的成功率从40.7%提高至75.0%，模型调用减少77.6%。”",
+          "将PaperWeekly的 official 改为 false；它是报道渠道，并非研究团队官方来源。",
+          "可补充说明“五次尝试后”的具体统计口径与样本量需以论文原文为准。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "2e7a5883783abf7f12ca61f0e20a485bd0faf001d86f62a9fbfbbf1c76dc6682",
+        "title": "第六镜科技讨论工业AI产线闭环路径",
+        "verdict": "需修正",
+        "comment": "刘闯关于“调整产线并改变生产结果”的判断、三层路径、200多家企业及行业背景均能对应正文，事实与观点区分清楚。真正需修的是主体标签：NVIDIA只在背景合作中出现，事件主体应为第六镜科技。",
+        "corrections": [
+          "将事件主体标注由“NVIDIA”改为“第六镜科技”；证据仅在背景中提到西门子与NVIDIA合作，未显示其参与本演讲或相关项目。",
+          "可在counterpoint中补充证据已指出的落地约束，如高维非线性强耦合变量、动态风险闭环及长期数据验证难度；高铁重轨案例细节待正文补全。"
+        ],
+        "highlights": []
+      }
+    ],
+    "risks": [
+      "事件1的同稿双链接不应计作两个独立来源，BAAI Hub的官方标记也需纠正；公测范围、收费、授权与隐私机制仍未说明。",
+      "事件3与5的性能数字及评测设置仅由单一媒体转述，原论文、代码可复现范围和统计口径仍需人工核验。",
+      "事件2的零配送费与10%平台费是Hyprlabs的对外口径，缺少部署规模、履约成本和实际执行数据。",
+      "事件4的硬件规格缺少惠普或AMD官方材料，价格、上市时间及不同配置限制尚未确认。",
+      "事件6主体误标NVIDIA，且证据正文被截断；“200多家工业企业”等公司口径及案例成效不宜据此量化。"
+    ]
+  },
+  "podcast_review": {
+    "overall": "结构以“能办事—能记住—能落地—算回报”递进，主线清楚，权限、恢复、运维与成本也形成闭环。对应参考材料的六组事件表述基本准确，且多处交代证据边界；不足是后半章信息过密、来源标注偏少，GPT-6.3 Astra、英伟达租赁等内容还需补充出处核验。",
+    "show_notes": "本期把AI竞争从“模型会不会回答”推进到“能否持续把事办完”。JoyAI展示跨应用任务编排；浏览器Gemini与长任务运行层讨论技能生成、权限确认和断点恢复；PMM、SEEK与MIM关注证据保存和经验复用。镜头随后转向Roobot与工业AI，讨论物理执行、真实数据和运维闭环。最后以新模型、本地迷你工作站与云算力租赁审视能力成本，并落到安全、治理和商业尺度。",
+    "chapters": [
+      {
+        "title": "代理开始办事",
+        "intro": "从生活服务到浏览器技能，Agent开始跨应用组织工具、持续推进任务。真正的门槛不只是完成一次，而是长链路中的上下文、授权与失败恢复，敏感操作仍需清晰刹车。",
+        "highlights": [
+          "JoyAI把车票、酒店、门票与电话订餐纳入同一任务链",
+          "Chrome的Gemini技能支持导入导出、扫描与敏感操作确认",
+          "Durable Runtime把断线后的进度恢复列为长任务底座"
+        ]
+      },
+      {
+        "title": "记忆不是摘要",
+        "intro": "这一章讨论Agent为何需要记忆，以及记忆应保存什么。PMM延后摘要以保留原证据，SEEK把机器人尝试转化为可复用经验，MIM则展示前沿推理能力分层开放的选择。",
+        "highlights": [
+          "PMM用读取时程序检索替代预合并，权衡准确率与视觉开销",
+          "SEEK在相同模型下复用执行经验，提升未见场景成功率",
+          "MIM以受限开放方式发布研究成果与验证材料"
+        ]
+      },
+      {
+        "title": "机器人进现场",
+        "intro": "Agent走出屏幕后，交付标准从回答质量变成物理后果。Roobot展示配送形态与收费方式，酷哇与第六镜则分别指向机器人动作可靠性和工业产线闭环。",
+        "highlights": [
+          "Roobot由餐厅支付10%平台费，客户免配送费的可持续性待验证",
+          "物理智能需要真实数据、反事实样本与安全执行机制",
+          "工业AI从缺陷检测延伸到根因分析、工艺调优和结果验证"
+        ]
+      },
+      {
+        "title": "算力要算回报",
+        "intro": "能力之外还要核算交付回报：模型每完成一项任务花多少钱，本地设备能否承载工作流，云厂商又该如何配置重资产。文末再补一层网络安全治理。",
+        "highlights": [
+          "Agent编码成绩与单任务成本并列，模型竞争转向投入产出",
+          "Z2 Mini G3a以2.87L机身整合本地AI算力与高内存",
+          "云算力租赁调整会影响资产持有、折旧与收入确认"
+        ]
+      },
+      {
+        "title": "收眼看明日",
+        "intro": "收尾把本期线索重新扣回现实使用：JoyAI看权限与跨平台边界，PMM、MIM等待更多复现，机器人与工业Agent接受持续运维检验，租赁政策则等待关键规模数据。",
+        "highlights": [
+          "观察JoyAI公测中的授权提示与任务跨平台边界",
+          "关注PMM代码、基准及MIM材料的学界复核",
+          "以客户规模和租赁占比判断云算力商业模式影响"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "dadb63a21c215b45308c14545e5da71a9823ac2fc99437aa9955a59cff750de5",
+        "title": "京东 JoyAI App 开启公测，接入多平台服务",
+        "verdict": "准确",
+        "comment": "行程、电话订餐和次日送达均与参考材料一致，且没有把作者单次体验外推为规模化能力。后续仍应核对公测范围、授权机制与履约稳定性。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "c16b7568a7004deebf36f601d6b4660da1ac2f3032db7dca36250643f868c4f4",
+        "title": "PMM开源，以读取时程序检索长视频",
+        "verdict": "准确",
+        "comment": "不建知识图谱或向量库、读取时用持久化Python REPL检索，以及72.70%等数据均吻合。文稿同时交代Top-10召回偏低和视觉开销，保留了方法代价。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "7f72a5fba7c981cfa700b23b1c3709e7de321e42b2d88daddc254303dbbc88fb",
+        "title": "SEEK尝试复用机器人执行经验",
+        "verdict": "准确",
+        "comment": "模型、任务数、40.7%与75.0%成功率及77.6%调用降幅均一致。将提升归因于执行经验复用是合理概括，但结果仍需独立复现。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "48cea6b78c9e359a35328ac52f422902057b3edf9e7173ca35e2ab3978350408",
+        "title": "Hyprlabs公开展示Roobot配送机器人",
+        "verdict": "准确",
+        "comment": "创办背景、四年开发周期、外形与“餐厅付10%、客户免配送费”均对应参考材料。后者只是公司口径，文中也未给出订单密度和履约成本，尚不能判断商业可持续性。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "2e7a5883783abf7f12ca61f0e20a485bd0faf001d86f62a9fbfbbf1c76dc6682",
+        "title": "第六镜科技讨论工业AI产线闭环路径",
+        "verdict": "准确",
+        "comment": "“检测不是终点，产线调整与结果改变才是价值”的表述与演讲内容一致，并延伸到根因分析和工艺调优。相关收益仍需实际项目数据佐证。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "7f72a5fba7c981cfa700b23b1c3709e7de321e42b2d88daddc254303dbbc88fb",
+        "title": "惠普推出Z2 Mini G3a迷你工作站",
+        "verdict": "准确",
+        "comment": "2.87L体积、处理器与显卡规格、192GB内存及接口配置均与参考材料一致。强调本地部署价值属于合理分析，售价与散热等落地条件仍待观察。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 46 个数字均可在事实底稿核对"
+    ]
+  },
+  "sources": {
+    "total_all": 15,
+    "total_main": 1,
+    "shown": 15,
+    "role_filter": "all",
+    "groups": [
+      {
+        "publisher": "科技媒体",
+        "group": "科技媒体",
+        "count": 14
+      },
+      {
+        "publisher": "OpenAI",
+        "group": "OpenAI",
+        "count": 1
+      }
+    ],
+    "items": [
+      {
+        "rank": 1,
+        "role": "main",
+        "role_label": "核心信源",
+        "publisher": "智源 BAAI Hub",
+        "group": "科技媒体",
+        "source_name": "智源 BAAI Hub",
+        "category": "",
+        "title": "京东这个Personal Agent,已经进化到替我尽孝了",
+        "summary": "梦瑶 发自 凹非寺 量子位 | 公众号 QbitAI 如果要给今年的AI圈评一个年度热门定语,咱Personal高低得有个提名!! (开玩笑啦.jpg) 讲真,其实自打 Personal Agent 概念火了以后,我一直没啥体感,到底啥样的产品算是好的个人Agent。 直到前几天生活给了我一记重拳,让我意识到现在市面上一些牛的产品,已经进化到能替我 尽孝 了。。。 本来年底写稿忙到飞起的我,突然接到母亲大人发来的北京到访预告,我:??? 买往返车票、订酒店、抢景区门票....",
+        "link": "https://hub.baai.ac.cn/view/60625",
+        "published_at": "2026-12-13T03:40:00+00:00"
+      },
+      {
+        "rank": 2,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "TechCrunch AI",
+        "group": "科技媒体",
+        "source_name": "TechCrunch AI",
+        "category": "",
+        "title": "Zoox co-founder’s newest project is a shape-shifting delivery robot",
+        "summary": "Hyprlabs, the company co-founded by Tim Kentley-Klay, says it's committed to a business model that eliminates delivery fees for customers.",
+        "link": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
+        "published_at": "2026-12-12T00:11:21+00:00"
+      },
+      {
+        "rank": 3,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "机器之心（公众号）",
+        "group": "科技媒体",
+        "source_name": "机器之心（公众号）",
+        "category": "",
+        "title": "不建图谱、不用向量库,9B开源模型写代码读懂一周长视频",
+        "summary": "程序化多模态记忆 PMM 开源:把记忆决策留到读取时,五大长视频与个人记忆基准全面开源登顶",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080178&idx=3&sn=a8d163224582fdd03323d0b28ffe38bb",
+        "published_at": "2026-12-12T04:17:00+00:00"
+      },
+      {
+        "rank": 4,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "快科技（AI/智能）",
+        "group": "科技媒体",
+        "source_name": "快科技（AI/智能）",
+        "category": "",
+        "title": "惠普发布Z2 Mini G3a工作站:可选锐龙AI MAX+ PRO 495、最高192GB内存",
+        "summary": "快科技12月13日消息, 惠普宣布推出Z2 Mini G3a迷你工作站,该产品搭载AMD代号“Gorgon Halo”的高性能平台,将高核心数处理器、大容量统一内存和本地AI计算能力整合在一起。 Z2 Mini G3a整体尺寸为8.55 x 16.8 x 20cm,仅2.87L,内置300W电源适配器,最高92%能效,支持有源PFC。其采用网状风罩高效进气,可有效减少静态空气压力,增强进气性能。 智能感应技术可根据系统负载预判过热风险,并启动风扇防止过热;利用相变冷却技术优化",
+        "link": "https://m.mydrivers.com/newsview/1172907.html",
+        "published_at": "2026-12-13T02:28:00+00:00"
+      },
+      {
+        "rank": 5,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "通用大模型之外,机器人还需“养成”物理直觉丨酷哇科技MEET2027",
+        "summary": "机器人必须及时应对变化",
+        "link": "https://www.qbitai.com/2026/12/516713.html",
+        "published_at": "2026-12-12T04:21:43+00:00"
+      },
+      {
+        "rank": 6,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "OpenAI News",
+        "group": "OpenAI",
+        "source_name": "OpenAI News",
+        "category": "",
+        "title": "Introducing GPT‐6.3 Astra",
+        "summary": "Expanding what you can build with AI. Try GPT‐6.3 Astra (opens in a new window) Software and hardware engineering Visual and audio intelligence Professional work Persistent mode Safety and alignment Pricing and availability We’re introducin",
+        "link": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "published_at": "2026-12-11T19:00:00+00:00"
+      },
+      {
+        "rank": 7,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "PaperWeekly",
+        "group": "科技媒体",
+        "source_name": "PaperWeekly",
+        "category": "",
+        "title": "机器人也能熟能生巧了!南洋理工、微软联合团队提出SEEK",
+        "summary": "不换模型,成功率接近翻倍",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724516&idx=2&sn=e3e8c056be3d716fafd436904eb2e4ce",
+        "published_at": "2026-12-11T14:12:00+00:00"
+      },
+      {
+        "rank": 8,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位（公众号）",
+        "group": "科技媒体",
+        "source_name": "量子位（公众号）",
+        "category": "",
+        "title": "工业AI好不好用,关键看能不能改变生产结果|第六镜科技刘闯@MEET2027",
+        "summary": "从一条高铁重轨产线,看高端制造为什么需要AI。",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247969454&idx=2&sn=bb7847fc19816fc2067f99079a9777f9",
+        "published_at": "2026-12-11T06:35:00+00:00"
+      },
+      {
+        "rank": 9,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AIBase 新闻",
+        "group": "科技媒体",
+        "source_name": "AIBase 新闻",
+        "category": "",
+        "title": "桌面版 Chrome 的 Gemini 升级!支持参考文件与智能自动技能",
+        "summary": "谷歌宣布为桌面版 Chrome 浏览器中的 Gemini AI 推出三项能力更新,并已于当天开始分批推送。此次升级围绕文件上下文、技能创建与自动调用展开,进一步提升浏览器内的日常处理效率。 支持参考文件与自然语言建技能 用户在与 Gemini 对话时现在可以附加参考文件,使模型能够结合更具体的材料进行回应和处理。同时,技能创建方式也迎来调整,用户只需用自然语言说明需求,Gemini 便会自动生成对应的 AI skill,并在创建过程中就细节与用户交互确认。 生成后的技能支持以",
+        "link": "https://www.aibase.com/zh/news/32853",
+        "published_at": "2026-12-11T14:16:20+00:00"
+      },
+      {
+        "rank": 10,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "MiniMax还有高手!内部模型MIM,今起向科研机构分级开放",
+        "summary": "“部分前沿研究能力超出预期”",
+        "link": "https://www.qbitai.com/2026/12/516558.html",
+        "published_at": "2026-12-11T10:59:39+00:00"
+      },
+      {
+        "rank": 11,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "LangChain Blog",
+        "group": "科技媒体",
+        "source_name": "LangChain Blog",
+        "category": "",
+        "title": "What It Actually Takes to Build on the Second Frontier of Intelligence",
+        "summary": "Last week, Satya Nadella wrote about the two frontiers of intelligence . The first is about building intelligence. The second is about building with intelligence: “what we can achieve with it and at what cost.” We spend pretty much all our ",
+        "link": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+        "published_at": "2026-12-12T18:30:00+00:00"
+      },
+      {
+        "rank": 12,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "阿里巴巴中间件",
+        "group": "科技媒体",
+        "source_name": "阿里巴巴中间件",
+        "category": "",
+        "title": "Durable Runtime:正在成为新的 Agent 运行基础设施",
+        "summary": "预告:9月底开源的阿里云智能体工程书,将于近期升级到V2,围绕持续承担任务目标的 Persistent Age",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzcwOTMzMTQyMA==&mid=2247517773&idx=1&sn=98d62eac32cef4a9f1e012805c945a4d",
+        "published_at": "2026-12-11T11:57:00+00:00"
+      },
+      {
+        "rank": 13,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AIBase 新闻",
+        "group": "科技媒体",
+        "source_name": "AIBase 新闻",
+        "category": "",
+        "title": "AI服务器只租不卖还要查岗?英伟达拟改租赁模式防转卖",
+        "summary": "英伟达CEO黄仁勋近日提出调整AI硬件业务模式,计划对部分区域云服务商从直接销售改为设备租赁,由英伟达保留设备所有权。美国大型科技巨头暂不受此次调整影响,相关具体客户规模与租赁业务占比也尚未公布。 保留所有权与严密追踪流向 在租赁模式下,英伟达向客户交付完整计算系统却保留全程所有权,云服务商未经许可不得转售设备。黄仁勋表示此举旨在强化AI基础设施供应链全流程管理,缓解Megaspeed设备转运等潜在担忧。 英伟达将通过定期现场检查、要求披露最终用户,以及部署Fleet Int",
+        "link": "https://www.aibase.com/zh/news/32859",
+        "published_at": "2026-12-11T17:34:52+00:00"
+      },
+      {
+        "rank": 14,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "PaperWeekly",
+        "group": "科技媒体",
+        "source_name": "PaperWeekly",
+        "category": "",
+        "title": "论文要出圈,Poster先出片?NeurIPS漫展又来了",
+        "summary": "学术圈也有谷子了",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724516&idx=1&sn=a88be827e130fd9f82269882dfa7ee5c",
+        "published_at": "2026-12-11T14:12:00+00:00"
+      },
+      {
+        "rank": 15,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "网信办政策法规",
+        "group": "科技媒体",
+        "source_name": "网信办政策法规",
+        "category": "",
+        "title": "第三届网络安全创新论坛开幕",
+        "summary": "12月9日,以“筑基·智治·发展——人工智能时代的网络安全创新与发展”为主题的第三届网络安全创新论坛在湖北省武汉市开幕。中央网信办副主任、国家网信办副主任王京涛,武汉市委副书记、市人民政府市长熊征宇出席会议并致辞。 王京涛在致辞中表示,“十五五”是网络强国建设夯实基础、全面发力的关键时期。要深入贯彻习近平总书记重要讲话重要指示精神,聚焦全面推进人工智能驱动的国家网络安全体系和能力现代化,筑牢智能时代国家网络安全屏障。坚持智能驱动,整合全国网络安全各防御要素和力量,筑牢国家网络",
+        "link": "https://www.cac.gov.cn/2026-12/10/c_1798660091608346.htm",
+        "published_at": "2026-12-10T12:00:00+00:00"
+      }
+    ],
+    "warnings": []
+  },
+  "radar": {
+    "available": false,
+    "status": "unavailable",
+    "rules": {
+      "min_stars": 500,
+      "created_window_days": 30,
+      "recent_push_days": 21,
+      "repeat_window_days": 30,
+      "probe_limit": 12,
+      "pick_count": 1,
+      "runner_up_count": 2
+    },
+    "pick": null,
+    "runner_ups": [],
+    "yesterday": null,
+    "candidates": {
+      "total": 0,
+      "excluded_recent": 0,
+      "fresh": null,
+      "semantics": "unknown",
+      "detail_available": false,
+      "preview": null
+    },
+    "message": "该日期暂无项目雷达"
+  },
+  "quality": {
+    "mode": "normal",
+    "chars": 4219,
+    "turns": 45,
+    "host_a_chars": 1894,
+    "host_b_chars": 2010,
+    "host_char_ratio": 0.485,
+    "chapters": 5
+  },
+  "meta": {
+    "generated_from": {
+      "brief": "data/briefs/brief_2026-12-13.json",
+      "report": "data/editorial/2026-12-13/daily_report_2026-12-13.md",
+      "radar": "data/gh_radar/radar_2026-12-13.json",
+      "playlist": "site/episodes/2026-12-13/playlist.json",
+      "episodes": "data/episodes.json"
+    },
+    "warnings": [
+      "radar_candidate_detail_unavailable"
+    ]
+  }
+}
