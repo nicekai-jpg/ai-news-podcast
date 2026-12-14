@@ -31,7 +31,7 @@ import logging
 from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass, field
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -78,6 +78,31 @@ class GraphNode:
         )
 
 
+def _earliest(left: str, right: str) -> str:
+    values = [value for value in (left, right) if value]
+    return min(values) if values else ""
+
+
+_MAX_EDGE_ITEMS = 5
+
+
+def _merge_items(items: tuple[str, ...], item_id: str) -> tuple[str, ...]:
+    """证据条目 id 保序去重，只留最近 5 个——一条边不该无限长。"""
+    if not item_id:
+        return items
+    merged: list[str] = []
+    for value in (*items, item_id):
+        if value and value not in merged:
+            merged.append(value)
+    return tuple(merged[-_MAX_EDGE_ITEMS:])
+
+
+def _merge_confidence(old: str, new: str) -> str:
+    if "high" in (old, new):
+        return "high"
+    return old or new
+
+
 def _merge_day(days: tuple[str, ...], day: str) -> tuple[str, ...]:
     """把 day 并入记录；同一天重复加不涨天数。"""
     if not day or day in days:
@@ -97,6 +122,11 @@ class GraphEdge:
     event_id: str = ""
     count: int = 1
     days: tuple[str, ...] = ()  # 出现过哪些天；旧图为空时回退用 count
+    items: tuple[str, ...] = ()  # 证据条目 id（最多 5 个）
+    evidence: str = ""  # 第一条证据片段，用来回答「凭什么」
+    confidence: str = ""  # high / medium（关系边）
+    first_seen: str = ""  # 最早一条证据的报道时间
+    last_seen: str = ""  # 最近一次出现的日期
 
     @property
     def key(self) -> tuple[str, str, str, str]:
@@ -116,6 +146,16 @@ class GraphEdge:
             payload["event_id"] = self.event_id
         if self.days:
             payload["days"] = list(self.days)
+        if self.items:
+            payload["items"] = list(self.items)
+        if self.evidence:
+            payload["evidence"] = self.evidence
+        if self.confidence:
+            payload["confidence"] = self.confidence
+        if self.first_seen:
+            payload["first_seen"] = self.first_seen
+        if self.last_seen:
+            payload["last_seen"] = self.last_seen
         return payload
 
     @classmethod
@@ -129,6 +169,11 @@ class GraphEdge:
             event_id=str(row.get("event_id") or ""),
             count=int(row.get("count") or 1),
             days=tuple(str(day) for day in row.get("days") or ()),
+            items=tuple(str(item) for item in row.get("items") or ()),
+            evidence=str(row.get("evidence") or ""),
+            confidence=str(row.get("confidence") or ""),
+            first_seen=str(row.get("first_seen") or ""),
+            last_seen=str(row.get("last_seen") or ""),
         )
 
 
@@ -227,6 +272,10 @@ class KnowledgeGraph:
         relation: str,
         *,
         day: str,
+        item_id: str = "",
+        evidence: str = "",
+        confidence: str = "",
+        published_at: str = "",
     ) -> None:
         """实体 ⇄ 实体：一条有语义的关系边。多次提及会累加 count（用于印证）。"""
         if not head_id or not tail_id or head_id == tail_id:
@@ -243,6 +292,11 @@ class KnowledgeGraph:
             relation=relation,
             count=(existing.count + 1) if existing else 1,
             days=_merge_day(existing.days if existing else (), day),
+            items=_merge_items(existing.items if existing else (), item_id),
+            evidence=(existing.evidence if existing and existing.evidence else evidence),
+            confidence=_merge_confidence(existing.confidence if existing else "", confidence),
+            first_seen=_earliest(existing.first_seen if existing else "", published_at or day),
+            last_seen=max(existing.last_seen if existing else "", day),
         )
 
     def add_cooccur(self, a_id: str, a_name: str, b_id: str, b_name: str, *, day: str) -> None:
@@ -302,6 +356,24 @@ class KnowledgeGraph:
             for edge in self.edges.values()
             if edge.edge_type == EDGE_MENTION and edge.head_id == node_id
         ]
+
+    def edges_for_entity(
+        self,
+        node_id: str,
+        *,
+        edge_types: tuple[str, ...] = (EDGE_RELATION,),
+        since: str = "",
+    ) -> list[GraphEdge]:
+        """某个实体相关的边，按 first_seen 升序。自环与无 id 直接略过。"""
+        rows = [
+            edge
+            for edge in self.edges.values()
+            if edge.edge_type in edge_types
+            and node_id in (edge.head_id, edge.tail_id)
+            and (not since or (edge.first_seen or edge.last_seen or edge.day) >= since)
+        ]
+        rows.sort(key=lambda edge: (edge.first_seen or edge.day or "", edge.head_id, edge.tail_id))
+        return rows
 
     def confirmed_relations(self, min_count: int = 2) -> list[GraphEdge]:
         """被多次印证的关系边（方向 2：发现关联）。"""
@@ -404,6 +476,10 @@ def build_day_graph(
             str(tail.get("name") or ""),
             str(row.get("relation") or ""),
             day=day,
+            item_id=str(row.get("item_id") or ""),
+            evidence=str(row.get("evidence") or ""),
+            confidence=str(row.get("confidence") or ""),
+            published_at=str(row.get("published_at") or ""),
         )
     return graph
 
@@ -413,6 +489,22 @@ def build_day_graph(
 
 def graph_dir(data_dir: str | Path) -> Path:
     return Path(data_dir) / "graph"
+
+
+def edge_status(edge: GraphEdge, *, today: str, max_age_days: int = 7) -> str:
+    """活跃 / 沉寂。只按「最近一次出现」算，**不推断真值失效**。
+
+    没有函数依赖约束（一个公司可以同时有多个合作方），所以「新关系出现」不能自动
+    判旧关系失效；这里只回答「这条边最近还见得到吗」。
+    """
+    last = (edge.last_seen or edge.day or "")[:10]
+    if not last or not today:
+        return "unknown"
+    try:
+        delta = (date.fromisoformat(today[:10]) - date.fromisoformat(last)).days
+    except ValueError:
+        return "unknown"
+    return "active" if delta <= max_age_days else "dormant"
 
 
 def load_graph(data_dir: str | Path) -> KnowledgeGraph:

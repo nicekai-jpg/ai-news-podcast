@@ -140,6 +140,7 @@ class LabeledItem:
     """条目级标注结果 + 聚类所需实体键/关键词。"""
 
     labels: Labels
+    title: str = ""
     entity_keys: frozenset[str] = frozenset()
     keywords: tuple[str, ...] = ()
 
@@ -575,6 +576,8 @@ def _build_subjects(
             "type": entity.type,
             "weight": round(float(entity.weight), 3),
             "confidence": round(confidence, 3),
+            # 别名留到事件层做「是否标题主体」判断：正文提及与标题主体要分开
+            "aliases": list(entity.aliases),
         }
         for entity, confidence in entities
     ]
@@ -725,6 +728,7 @@ def label_text(
     top_k = int(cfg_get(config, "preprocess.keyword_top_k", 15))
     return LabeledItem(
         labels=labels,
+        title=title,
         entity_keys=entity_keys,
         keywords=tuple(keywords(f"{title} {summary}", top_k=top_k)),
     )
@@ -757,7 +761,23 @@ def _merge_ordered(values_per_item: list[list[str]]) -> list[str]:
     return sorted(counts, key=lambda value: (-counts[value], first_seen[value]))
 
 
-def _merge_subjects(labels_list: list[Labels]) -> list[dict[str, Any]]:
+def _subject_names(subject: dict[str, Any]) -> list[str]:
+    names = [str(subject.get("name") or "")]
+    names.extend(str(alias) for alias in (subject.get("aliases") or []))
+    return [name for name in names if name]
+
+
+def _is_primary(subject: dict[str, Any], titles: list[str]) -> bool:
+    """主语是否出现在事件任一标题里（别名也算）——「标题主体」比正文提及可靠。"""
+    lowered = [title.lower() for title in titles if title]
+    if not lowered:
+        return False
+    return any(name.lower() in title for name in _subject_names(subject) for title in lowered)
+
+
+def _merge_subjects(
+    labels_list: list[Labels], titles: list[str] | None = None
+) -> list[dict[str, Any]]:
     merged: dict[str, dict[str, Any]] = {}
     counts: dict[str, int] = {}
     for labels in labels_list:
@@ -769,6 +789,8 @@ def _merge_subjects(labels_list: list[Labels]) -> list[dict[str, Any]]:
             current = merged.get(subject_id)
             if current is None or float(subject.get("weight", 0)) > float(current.get("weight", 0)):
                 merged[subject_id] = dict(subject)
+    for row in merged.values():
+        row["primary"] = _is_primary(row, titles or [])
     result = list(merged.values())
     result.sort(key=lambda row: (-float(row.get("weight", 0)), -counts[str(row["id"])], row["id"]))
     return result
@@ -876,8 +898,9 @@ def merge_labels(
     confidence = _merged_confidence(labels_list, cfg)
     confidence["evidence_tier"] = float(cfg_get(cfg, "labels.confidence.evidence_tier", 0.9))
     semantic = _merge_semantic_labels(labels_list)
+    titles = [str(item.title or "") for item in labeled_items]
     return Labels(
-        subjects=_merge_subjects(labels_list),
+        subjects=_merge_subjects(labels_list, titles),
         object_type=_merge_ordered([labels.object_type for labels in labels_list]),
         actions=actions,
         primary_action=_merge_primary(labels_list, "primary_action", actions),

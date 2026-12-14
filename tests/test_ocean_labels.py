@@ -311,3 +311,37 @@ class TestTopicLexiconPrecision:
         ):
             term = next(t for t in lexicon.topics if t.id == term_id)
             assert term.name != bare, f"{term_id} 的 name 不能是裸词「{bare}」"
+
+
+class TestPrimarySubject:
+    """`primary`：主语是不是事件标题里的主体；正文提及不算。"""
+
+    def test_title_subject_is_primary(self) -> None:
+        merged = merge_labels(
+            [_label("OpenAI 发布 GPT-5 模型")], evidence_tier="weak", config=ocean_config()
+        )
+        openai = next(s for s in merged.subjects if s["id"] == "openai")
+        assert openai["primary"] is True
+
+    def test_body_only_mention_is_not_primary(self) -> None:
+        from ai_news_podcast.business.ocean.labels import _is_primary
+
+        subject = {"name": "OpenAI", "aliases": ["OpenAI", "开放人工智能"]}
+        assert _is_primary(subject, ["英伟达发布新一代加速卡"]) is False
+        assert _is_primary(subject, ["OpenAI 发布 GPT-5"]) is True
+        assert _is_primary(subject, []) is False
+
+    def test_alias_in_title_counts(self) -> None:
+        merged = merge_labels(
+            [_label("谷歌发布新模型")], evidence_tier="weak", config=ocean_config()
+        )
+        google = next((s for s in merged.subjects if s["id"] == "google"), None)
+        assert google is not None
+        assert google["primary"] is True
+
+    def test_union_keeps_primary_from_any_member(self) -> None:
+        first = _label("OpenAI 发布新模型")
+        second = _label("英伟达发布新卡", full_text="英伟达新卡。OpenAI 是客户。")
+        merged = merge_labels([first, second], evidence_tier="weak", config=ocean_config())
+        openai = next(s for s in merged.subjects if s["id"] == "openai")
+        assert openai["primary"] is True

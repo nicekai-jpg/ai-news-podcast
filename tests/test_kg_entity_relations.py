@@ -83,8 +83,8 @@ class TestRelationsInClause:
         parse = _parse(
             clause,
             [
-                (i * 10, i * 10 + 5, eid, name)
-                for i, (eid, name) in enumerate(zip(ids, names, strict=True))
+                (clause.index(name), clause.index(name) + len(name), eid, name)
+                for eid, name in zip(ids, names, strict=True)
             ],
         )
 
@@ -173,3 +173,89 @@ class TestRelationWords:
         """每个关系词映射出的规范关系，都要在 DIRECTED 里定义方向。"""
         missing = {rel for rel in RELATION_WORDS.values() if rel not in DIRECTED}
         assert not missing, f"未定义方向的关系：{missing}"
+
+
+class TestRelationDistance:
+    """关系词离实体太远时不算边——「同一句里各说各的」是主要噪声源。"""
+
+    def test_far_apart_entities_make_no_edge(self, lexicon) -> None:
+        filler = "，" + "无关内容" * 8
+        clause = "甲公司宣布合作" + filler + "乙公司"
+        spans = [
+            (clause.index("甲公司"), clause.index("甲公司") + 3, "co1", "甲公司"),
+            (clause.index("乙公司"), clause.index("乙公司") + 3, "co2", "乙公司"),
+        ]
+        parse = _parse(clause, spans)
+
+        rows = rel_mod.relations_in_clause(clause, parse, company={"co1", "co2"}, item_id="i1")
+
+        assert rows == []
+
+    def test_close_entities_still_make_edge(self, lexicon) -> None:
+        clause = "甲公司与乙公司达成合作"
+        spans = [
+            (clause.index("甲公司"), clause.index("甲公司") + 3, "co1", "甲公司"),
+            (clause.index("乙公司"), clause.index("乙公司") + 3, "co2", "乙公司"),
+        ]
+        parse = _parse(clause, spans)
+
+        rows = rel_mod.relations_in_clause(clause, parse, company={"co1", "co2"}, item_id="i1")
+
+        assert len(rows) == 1
+        assert rows[0].head_id == "co1"
+        assert rows[0].tail_id == "co2"
+
+
+class TestBareList:
+    """并列列举不连有向边：「腾讯、红杉…等投资方参与」不等于「腾讯投资红杉」。"""
+
+    def test_coordinated_list_makes_no_directed_edge(self, lexicon) -> None:
+        clause = "腾讯、红杉中国和蓝驰创投等现有投资方也参与了这一轮"
+        spans = [
+            (clause.index("腾讯"), clause.index("腾讯") + 2, "tencent", "腾讯"),
+            (clause.index("红杉中国"), clause.index("红杉中国") + 4, "sequoia", "红杉中国"),
+        ]
+        parse = _parse(clause, spans)
+
+        rows = rel_mod.relations_in_clause(
+            clause, parse, company={"tencent", "sequoia"}, item_id="i1"
+        )
+
+        assert rows == []
+
+    def test_verb_between_entities_still_makes_edge(self, lexicon) -> None:
+        clause = "腾讯投资了红杉中国"
+        spans = [
+            (clause.index("腾讯"), clause.index("腾讯") + 2, "tencent", "腾讯"),
+            (clause.index("红杉中国"), clause.index("红杉中国") + 4, "sequoia", "红杉中国"),
+        ]
+        parse = _parse(clause, spans)
+
+        rows = rel_mod.relations_in_clause(
+            clause, parse, company={"tencent", "sequoia"}, item_id="i1"
+        )
+
+        assert len(rows) == 1
+        assert rows[0].tail_id == "sequoia"
+
+
+class TestPartialNameList:
+    """别名只匹配到名称前缀时（「红杉」⊂「红杉中国」），并列列举仍要拦住。"""
+
+    def test_partial_alias_still_detected_as_list(self, lexicon) -> None:
+        clause = "该公司首轮融资的投资方包括高榕创投、红杉中国、腾讯以及上海未来产业基金。"
+        spans = [
+            (clause.index("红杉"), clause.index("红杉") + 2, "sequoia", "红杉"),
+            (clause.index("腾讯"), clause.index("腾讯") + 2, "tencent", "腾讯"),
+        ]
+        parse = _parse(clause, spans)
+
+        rows = rel_mod.relations_in_clause(
+            clause,
+            parse,
+            company={"sequoia", "tencent"},
+            item_id="i1",
+            names={"sequoia": "红杉中国", "tencent": "腾讯"},
+        )
+
+        assert rows == []

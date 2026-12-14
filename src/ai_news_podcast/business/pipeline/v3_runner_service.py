@@ -456,6 +456,42 @@ def _run_kg_stage(
         return stats
 
 
+def _run_frames_stage(
+    *,
+    events: list[Event],
+    ocean_dir: Path,
+    shortlist: list[Any],
+    data_root: Path,
+    date_str: str,
+    config_root: Path,
+    llm_for: Any,
+) -> dict[str, Any]:
+    """Stage 2.6：只对 shortlist 事件跑 LLM 框架抽取；失败只告警。"""
+    settings = _load_kg_settings(config_root).get("llm_frames") or {}
+    if not isinstance(settings, dict) or not settings.get("enabled", False):
+        logger.info("Stage 2.6 框架层：配置关闭，跳过")
+        return {"enabled": False}
+    try:
+        from ai_news_podcast.business.kg.frame_stage import run_frames_stage
+
+        items = json.loads((ocean_dir / "items.json").read_text(encoding="utf-8"))
+        stats = run_frames_stage(
+            events=events,
+            items=items,
+            event_ids=[str(entry.event_id) for entry in shortlist],
+            generate=llm_for("stage2"),
+            date_str=date_str,
+            data_root=data_root,
+            limit=int(settings.get("limit", 15)),
+            samples=int(settings.get("samples", 2)),
+            workers=int(settings.get("workers", 4)),
+        )
+    except Exception:
+        logger.warning("Stage 2.6 框架层失败，跳过（不影响主链）", exc_info=True)
+        return {"enabled": True, "ok": False}
+    return stats
+
+
 def _load_pricing(config_root: Path) -> dict[str, Any]:
     path = config_root / "pipeline_v3.yaml"
     if not path.is_file():
@@ -980,6 +1016,16 @@ def run_v3_pipeline(
         [entry.to_dict() for entry in shortlist],
     )
     logger.info("Stage 3 完成：shortlist=%s", len(shortlist))
+
+    _run_frames_stage(
+        events=events,
+        ocean_dir=ocean_dir,
+        shortlist=shortlist,
+        data_root=data_root,
+        date_str=date_str,
+        config_root=config_root,
+        llm_for=_llm_for,
+    )
 
     editorial = _run_editorial_stages(
         shortlist=shortlist,

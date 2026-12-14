@@ -69,6 +69,7 @@ def build_commentary_prompt(
     evidence_ids: Sequence[str] | None = None,
     evidence_snippets: Mapping[str, str] | None = None,
     verified_facts: Sequence[str] | None = None,
+    timeline: Sequence[str] | None = None,
 ) -> str:
     """为单条入选事件构建日报正文 prompt。
 
@@ -132,10 +133,22 @@ def build_commentary_prompt(
             f"{lines}"
         )
 
+    timeline_block = ""
+    if timeline:
+        lines = "\n".join(f"- {item}" for item in timeline)
+        timeline_block = (
+            "## 跨期线索（来自关系图，单篇文章看不到）\n"
+            "以下是同一主体近期**关系出现过**的记录，用来判断「这件事是不是新的」：\n"
+            "1. 不是新的事实来源，不得据此单独写事实；\n"
+            "2. 可用于背景/脉络，或提示「此前已有报道」；\n"
+            "3. 与证据正文冲突时，以证据正文为准。\n"
+            f"{lines}\n"
+        )
+
     return f"""你是「今日AI看点」的资深科技新闻编辑，负责为 S4 写一条**日报正文**。
 日报会用于 02 深度日报/页面，S5 会在其基础上做日报点评，因此客观性优先于文采。
 
-## 客观性铁律（违反即作废）
+{timeline_block}## 客观性铁律（违反即作废）
 1. **事实必须有出处**：facts 里每条事实都必须带 evidence_ids，且只能从「可引用证据 ID」里选；
    找不到出处的信息一律不写事实，可以放进 uncertainty。
 2. **数字逐字引用**：版本号、金额、百分比、日期、参数量必须与资料完全一致，禁止四舍五入、

@@ -210,6 +210,15 @@ def grade(  # noqa: C901, PLR0911, PLR0912
         return "C", ["relation_none"]
     if _is_generic_subject(candidate):
         return "C", ["subject_generic"]
+    # 词表外主语必须出现在标题里：B 档最大的噪声是 that / 人员 / 开发者 这种「不是实体」的主语
+    subject_text = candidate.subject.text.strip()
+    if (
+        not candidate.subject.entity_id
+        and title
+        and subject_text
+        and subject_text.lower() not in title.lower()
+    ):
+        return "C", ["subject_off_title"]
     object_value = candidate.slots.get("object")
     if object_value is None and candidate.relation != "personnel":
         return "C", ["empty_object"]

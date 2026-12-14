@@ -21,6 +21,7 @@ script_material_n: 0
 #   - 注入的事实多为证据正文已含的重复信息，实测 S4 的 facts 条数从 4 降到 3。
 # 打开前先确认 A 档覆盖率：`uv run python scripts/kg_facts.py report --days 1`。
 inject_verified_facts: false
+inject_timeline: false
 
 # 注入哪些档位的事实卡：默认只取 A（严格档，精度约 80%）。
 # 写 [A, A2] 会连「主语继承」的中间档一起注入——A2 数量约是 A 的 8 倍，

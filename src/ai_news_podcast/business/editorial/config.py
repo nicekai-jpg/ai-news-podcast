@@ -61,6 +61,8 @@ class EditorialConfig:
     # 默认关闭：实测 A 档只覆盖 1.5% 的事件，且多为正文已含的冗余信息，
     # 注入后 facts 条数反而下降（见 docs/kg_triple_benchmark_method.md §7）。
     inject_verified_facts: bool = False
+    # 是否把「跨期线索」（关系图里的边）注入 S4 prompt；默认关闭。
+    inject_timeline: bool = False
     # 注入哪些档位：默认只取严格的 A；写 ("A", "A2") 可连带主语继承的中间档。
     fact_grades: tuple[str, ...] = ("A",)
     banned_words: tuple[str, ...] = DEFAULT_BANNED_WORDS
@@ -145,6 +147,7 @@ _KNOWN_KEYS: frozenset[str] = frozenset(
         "min_fact_chars",
         "max_fact_chars",
         "inject_verified_facts",
+        "inject_timeline",
         "fact_grades",
         "banned_words",
         "hosts",
@@ -196,6 +199,7 @@ def config_from_mapping(data: dict[str, Any] | None = None) -> EditorialConfig:
         fact_min_chars=_pick_int(flat, "fact_min_chars", _pick_int(flat, "min_fact_chars", 150)),
         fact_max_chars=_pick_int(flat, "fact_max_chars", _pick_int(flat, "max_fact_chars", 300)),
         inject_verified_facts=_pick_bool(flat, "inject_verified_facts", False),
+        inject_timeline=_pick_bool(flat, "inject_timeline", False),
         fact_grades=_pick_grades(flat, ("A",)),
         banned_words=_pick_banned_words(flat),
     )

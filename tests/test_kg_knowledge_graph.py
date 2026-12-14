@@ -13,6 +13,7 @@ from ai_news_podcast.business.kg.knowledge_graph import (
     KnowledgeGraph,
     build_day_graph,
     edge_stats,
+    edge_status,
     load_graph,
     merge_day_graph,
     save_graph,
@@ -29,12 +30,25 @@ def _event(event_id: str, subjects: list[tuple[str, str]], *, day: str = "") -> 
     }
 
 
-def _relation(head: str, rel: str, tail: str, head_name: str = "", tail_name: str = "") -> dict:
+def _relation(
+    head: str,
+    rel: str,
+    tail: str,
+    head_name: str = "",
+    tail_name: str = "",
+    *,
+    item_id: str = "",
+    evidence: str = "",
+    published_at: str = "",
+) -> dict:
     return {
         "head": {"id": head, "name": head_name or head},
         "tail": {"id": tail, "name": tail_name or tail},
         "relation": rel,
         "confidence": "high",
+        "item_id": item_id,
+        "evidence": evidence,
+        "published_at": published_at,
     }
 
 
@@ -326,3 +340,149 @@ class TestEdgeDays:
     def test_days_roundtrip(self) -> None:
         edge = GraphEdge(EDGE_RELATION, "a", "b", relation="partnership", days=("d1", "d2"))
         assert GraphEdge.from_dict(edge.to_dict()) == edge
+
+
+class TestEdgeProvenance:
+    """关系边要能回答「凭什么」：来源条目 + 引文 + 档位。"""
+
+    def test_relation_edge_keeps_item_and_evidence(self) -> None:
+        events = [_event("e1", [("arm", "Arm"), ("qualcomm", "Qualcomm")])]
+        relations = [
+            _relation(
+                "arm",
+                "legal",
+                "qualcomm",
+                "Arm",
+                "Qualcomm",
+                item_id="i1",
+                evidence="Arm 起诉 Qualcomm",
+            )
+        ]
+        graph = build_day_graph(events, relations=relations, day="2026-11-29")
+        edge = next(e for e in graph.edges.values() if e.edge_type == EDGE_RELATION)
+        assert edge.items == ("i1",)
+        assert edge.evidence == "Arm 起诉 Qualcomm"
+        assert edge.confidence == "high"
+
+    def test_items_accumulate_and_cap_at_five(self) -> None:
+        events = [_event("e1", [("arm", "Arm"), ("qualcomm", "Qualcomm")])]
+        graph = build_day_graph(events, relations=[], day="2026-11-29")
+        for index in range(7):
+            graph.add_relation(
+                "arm", "Arm", "qualcomm", "Qualcomm", "legal", day="2026-11-29", item_id=f"i{index}"
+            )
+        edge = next(e for e in graph.edges.values() if e.edge_type == EDGE_RELATION)
+        assert edge.count == 7
+        assert edge.items == ("i2", "i3", "i4", "i5", "i6")
+
+    def test_old_edge_row_without_provenance_still_loads(self) -> None:
+        edge = GraphEdge.from_dict(
+            {"type": "relation", "head": "arm", "tail": "qualcomm", "relation": "legal"}
+        )
+        assert edge.items == ()
+        assert edge.evidence == ""
+        assert edge.confidence == ""
+
+
+class TestEdgeTime:
+    """边要能回答「什么时候开始的」——first_seen 取最早一条证据的报道时间。"""
+
+    def test_first_seen_is_earliest_evidence(self) -> None:
+        events = [_event("e1", [("arm", "Arm"), ("qualcomm", "Qualcomm")])]
+        relations = [
+            _relation(
+                "arm",
+                "legal",
+                "qualcomm",
+                item_id="i1",
+                evidence="Arm 起诉 Qualcomm",
+                published_at="2026-11-25T09:00:00+00:00",
+            )
+        ]
+        graph = build_day_graph(events, relations=relations, day="2026-11-25")
+        edge = next(e for e in graph.edges.values() if e.edge_type == EDGE_RELATION)
+        assert edge.first_seen == "2026-11-25T09:00:00+00:00"
+        assert edge.last_seen == "2026-11-25"
+
+    def test_later_evidence_keeps_earliest_first_seen(self) -> None:
+        events = [_event("e1", [("arm", "Arm"), ("qualcomm", "Qualcomm")])]
+        graph = build_day_graph(events, relations=[], day="2026-11-25")
+        graph.add_relation(
+            "arm",
+            "Arm",
+            "qualcomm",
+            "Qualcomm",
+            "legal",
+            day="2026-11-26",
+            item_id="i2",
+            published_at="2026-11-20T08:00:00+00:00",
+        )
+        edge = next(e for e in graph.edges.values() if e.edge_type == EDGE_RELATION)
+        assert edge.first_seen == "2026-11-20T08:00:00+00:00"
+        assert edge.last_seen == "2026-11-26"
+
+
+class TestEdgesForEntity:
+    def _graph(self) -> KnowledgeGraph:
+        graph = KnowledgeGraph()
+        graph.add_relation(
+            "arm",
+            "Arm",
+            "qualcomm",
+            "Qualcomm",
+            "legal",
+            day="2026-11-25",
+            item_id="i1",
+            evidence="Arm 起诉 Qualcomm",
+            published_at="2026-11-20T10:00:00+00:00",
+        )
+        graph.add_relation(
+            "nvidia",
+            "NVIDIA",
+            "tsmc",
+            "TSMC",
+            "supply",
+            day="2026-11-24",
+            item_id="i2",
+            evidence="英伟达与台积电",
+            published_at="2026-11-24T08:00:00+00:00",
+        )
+        return graph
+
+    def test_returns_only_edges_touching_entity(self) -> None:
+        rows = self._graph().edges_for_entity("arm")
+        assert len(rows) == 1
+        assert rows[0].tail_id == "qualcomm"
+
+    def test_since_filters_old_edges(self) -> None:
+        rows = self._graph().edges_for_entity("arm", since="2026-11-21")
+        assert rows == []
+
+    def test_sorted_by_first_seen(self) -> None:
+        graph = self._graph()
+        ids = [
+            edge.head_id
+            for edge in graph.edges_for_entity("nvidia") + graph.edges_for_entity("arm")
+        ]
+        assert ids == ["nvidia", "arm"]
+
+
+class TestEdgeStatus:
+    def _edge(self, last_seen: str) -> GraphEdge:
+        return GraphEdge(
+            edge_type=EDGE_RELATION,
+            head_id="a",
+            tail_id="b",
+            relation="legal",
+            first_seen="2026-11-20T00:00:00+00:00",
+            last_seen=last_seen,
+        )
+
+    def test_recent_edge_is_active(self) -> None:
+        assert edge_status(self._edge("2026-12-08"), today="2026-12-10") == "active"
+
+    def test_old_edge_is_dormant(self) -> None:
+        assert edge_status(self._edge("2026-11-25"), today="2026-12-10") == "dormant"
+
+    def test_missing_last_seen_is_unknown(self) -> None:
+        assert edge_status(self._edge(""), today="2026-12-10") == "unknown"

@@ -348,6 +348,7 @@ def build_commentaries(
     item_sources: Mapping[str, Mapping[str, Any]] | None = None,
     config_path: str | Path = DEFAULT_CONFIG_PATH,
     verified_by_item: Mapping[str, list[str]] | None = None,
+    timeline_by_event: Mapping[str, list[str]] | None = None,
 ) -> list[Commentary]:
     """为精排 shortlist 的前 ``report_top_n`` 条事件生成日报正文。
 
@@ -388,6 +389,9 @@ def build_commentaries(
                 verified_facts_for_event(event.item_ids, verified_by_item)
                 if verified_by_item and config.inject_verified_facts
                 else None
+            ),
+            timeline=(
+                (timeline_by_event or {}).get(event.event_id) if config.inject_timeline else None
             ),
         )
         try:
