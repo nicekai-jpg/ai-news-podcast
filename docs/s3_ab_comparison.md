@@ -647,3 +647,13 @@ DeepSeek 判分下的同一对比。
 **以后若还要碰这块**，先做一件事：翻 10 期日报，把事实错误逐条归类，再决定补什么。
 
 设计与过程记录归档在 [s2_plan_b.md](archive/s2_plan_b.md)、[kg_llm_frames.md](archive/kg_llm_frames.md)。
+
+**落库**：`5e87b834`（代码、配置、测试、文档、主语金标、frames 实验产物）。
+
+**3050 上的遗留（未清，随时可撤）**：
+
+- `~/cosyvoice_venv`（Python 3.11.9 + torch 2.3.1+cu121，约 2.5 GB）、`~/.local/bin/uv`
+- 软链 `/data/models/CosyVoice2-0.5B -> tts-cosyvoice2`
+- 2026-12-11 产物：`data/raw/raw-2026-12-11.json.gz`、`data/ocean/2026-12-11`、
+  `data/editorial/2026-12-11`、`site/episodes/2026-12-11.txt/.mp3`
+- s3-eval 工作区：`src.bak-20261214`、`relations_old/`（旧关系缓存备份）
