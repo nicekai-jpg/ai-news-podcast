@@ -1,0 +1,622 @@
+{
+  "episode_id": "2026-12-16",
+  "chunks": [
+    {
+      "id": 1,
+      "host": "A",
+      "text": "今天值得听，因为AI视频、代码治理和芯片路线同时露出新信号：效果能不能稳定、团队能不能信任、底层能不能持续供给，决定了模型离真实使用还有多远。",
+      "start": 1.0,
+      "duration": 13.32,
+      "audios": {
+        "lively": "chunk_001_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 2,
+      "host": "B",
+      "text": "今天不只是看产品名单变长，而是看几条变化同时发生：长视频强调连续叙事，代码智能体开始删代码，模型训练把软硬件协同推到台前。",
+      "start": 14.769,
+      "duration": 12.2,
+      "audios": {
+        "professional": "chunk_002_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      },
+      "chapter": "开场"
+    },
+    {
+      "id": 3,
+      "host": "A",
+      "text": "那我们就沿着效果、可靠性和基础设施来聊，不按发布会顺序念功能。",
+      "start": 27.466,
+      "duration": 6.04,
+      "audios": {
+        "lively": "chunk_003_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 4,
+      "host": "B",
+      "text": "还要先提醒一句，Preview、正式版和Beta不是同一种证据，后面得把口径分开。",
+      "start": 33.959,
+      "duration": 5.72,
+      "audios": {
+        "professional": "chunk_004_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 5,
+      "host": "A",
+      "text": "快手先亮出Kling 4.5 Preview。底稿写得很清楚：新模型正式上线，主打大幅度动态、细腻情绪表演、45秒视频直出和风格化，连动作、剧情、镜头调度全由AI自行完成都摆上了台面。",
+      "start": 40.084,
+      "duration": 16.71,
+      "audios": {
+        "lively": "chunk_005_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "视频模型交锋"
+    },
+    {
+      "id": 6,
+      "host": "B",
+      "text": "这比单帧好看更重要。人只给简单提示词，模型却要维持人物、重力和空间关系，还要让镜头跟得上，像不像一个能连续工作的摄影棚。",
+      "start": 57.227,
+      "duration": 10.52,
+      "audios": {
+        "professional": "chunk_006_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 7,
+      "host": "A",
+      "text": "量子位的实测就挑了硬菜：两名特工在高速行驶的列车顶部打斗，同时穿过峡谷、隧道和暴雨；还有重力不断反转的建筑群，以及多组细腻的情绪表演。",
+      "start": 68.212,
+      "duration": 12.36,
+      "audios": {
+        "lively": "chunk_007_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 8,
+      "host": "B",
+      "text": "但得留个冷静判断：它目前仍是Preview，4.5正式版还在路上。底稿提到，距离Kling 4.0视频模型和Kling Image 4.0发布，满打满算也才过去两个月，升级速度确实快，稳定边界还得看正式版。",
+      "start": 81.034,
+      "duration": 15.51,
+      "audios": {
+        "professional": "chunk_008_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 9,
+      "host": "A",
+      "text": "爱诗科技的PixVerse V7把长镜头叙事推得更远。它在Artificial Analysis的视频生成榜以文生视频1209分冲到全球第一，图生视频1186分并列榜首；此前的“Kung Fu Santa Preview”，正是它。",
+      "start": 96.995,
+      "duration": 19.71,
+      "audios": {
+        "lively": "chunk_009_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 10,
+      "host": "B",
+      "text": "这组成绩来自匿名盲测，没有品牌滤镜。V7的示例一口气从1996年的绿皮火车穿到2026年的高铁，再穿到2056年的太空电梯，原生1080P、60秒一次直出，全程没有后期拼接。",
+      "start": 117.205,
+      "duration": 16.31,
+      "audios": {
+        "professional": "chunk_010_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 11,
+      "host": "A",
+      "text": "PixVerse V7还首次开放60秒连续音视频生成，不过目前仍在Beta测试中。它和Kling的侧重点并不完全一样：一个强调大幅度动态与情绪，一个把故事连续性和音视频一起往前推。",
+      "start": 133.953,
+      "duration": 18.07,
+      "audios": {
+        "lively": "chunk_011_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 12,
+      "host": "B",
+      "text": "长度只是门票，中间不穿帮才难。AI影视、动画漫剧、商业广告TVC、电商广告、知识科普和AI+实拍融合都可能是落点，但演示覆盖这些场景，不等于已经替掉完整制作流程。",
+      "start": 152.484,
+      "duration": 16.07,
+      "audios": {
+        "professional": "chunk_012_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 13,
+      "host": "A",
+      "text": "所以我会盯两个问题：长镜头里角色和场景能不能始终一致，复杂动作能不能听指挥。单条时长越长，叙事价值越高，可控性不够时也越像一段昂贵的随机播放。",
+      "start": 168.999,
+      "duration": 12.88,
+      "audios": {
+        "lively": "chunk_013_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 14,
+      "host": "A",
+      "text": "接着看一个反常识的案例。别人都在用AI写代码，腾讯技术工程却在持续做代码治理，报道把成果概括为用AI删掉了30万行代码。",
+      "start": 182.353,
+      "duration": 11.92,
+      "audios": {
+        "lively": "chunk_014_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "代码智能体"
+    },
+    {
+      "id": 15,
+      "host": "B",
+      "text": "腾讯广告技术团队不是让模型自由发挥，而是把治理做成持续运行的Agent流程：定时扫描，用统一评分衡量工程状态，再按人工沉淀的规则找出可下线代码。",
+      "start": 194.7,
+      "duration": 13.12,
+      "audios": {
+        "professional": "chunk_015_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 16,
+      "host": "A",
+      "text": "找到之后，团队把问题拆成小需求交给Agent修改，再由评审智能体按规则逐行核验后合入。人负责定规则，Agent在规则内决定改什么，每次下线都能追溯到规则和证据。",
+      "start": 208.284,
+      "duration": 17.08,
+      "audios": {
+        "lively": "chunk_016_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 17,
+      "host": "B",
+      "text": "2026年5月至10月的数字很有说服力：全部代码下线比例29.75%，架构健康度从53.5分升到69.1分，微服务数量从25降到16，对外接口从483降到291。",
+      "start": 225.781,
+      "duration": 16.03,
+      "audios": {
+        "professional": "chunk_017_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 18,
+      "host": "A",
+      "text": "循环依赖也由56个降到10个，源码中无引用的函数从1,094个降到161个。下线口径是.go、.proto、.sh三类文件的净删除行数，删除减新增；零流量接口则是近180天无调用。",
+      "start": 242.247,
+      "duration": 19.19,
+      "audios": {
+        "lively": "chunk_018_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 19,
+      "host": "B",
+      "text": "报告也留了边界：动态死代码只完成试点，重复函数和相似结构体目前只完成扫描。这不是一次“大扫除”就结束，而是给代码熵增装上持续治理机制。",
+      "start": 261.854,
+      "duration": 11.52,
+      "audios": {
+        "professional": "chunk_019_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 20,
+      "host": "A",
+      "text": "另一个案例来自印度电商平台Meesho。它用GPT-6.1 Sol和Codex SDK做了mReview，在开发者还在改代码时检查风险，而且会读变更周围的代码，不只看改动的几行。",
+      "start": 273.87,
+      "duration": 15.59,
+      "audios": {
+        "lively": "chunk_020_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 21,
+      "host": "B",
+      "text": "Meesho衡量开发者是否信任工具，看的不是评论数量，而是评论最终被解决的比例。AI代码审查如果只会制造噪音，团队很快会忽略它；评论能被处理，才算真正嵌进流程。",
+      "start": 289.872,
+      "duration": 13.04,
+      "audios": {
+        "professional": "chunk_021_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 22,
+      "host": "A",
+      "text": "快科技的一篇报道把问题推得更远：美国再次收紧AI芯片出口后，硅谷投资人GavinSBaker开始反思，强硬封锁可能让美国从稳赢AI竞争变成落败。",
+      "start": 303.391,
+      "duration": 12.68,
+      "audios": {
+        "lively": "chunk_022_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "芯片路线之争"
+    },
+    {
+      "id": 23,
+      "host": "B",
+      "text": "他援引了DeepSeek发布V4.1 Flash-1214的官方公告，称它比1017版大幅提升，部分性能接近GPT-6.2 Sol、Opus 5.5和Fable 5.1等美国前沿级AI。",
+      "start": 316.503,
+      "duration": 14.31,
+      "audios": {
+        "professional": "chunk_023_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 24,
+      "host": "A",
+      "text": "更关键的是，训练和推理不再完全依赖NVIDIA，这次发布明确是在NVIDIA及昇腾950上联合训练。DeepSeek还用自己的大模型写代码，继续优化昇腾平台的性能。",
+      "start": 331.281,
+      "duration": 15.63,
+      "audios": {
+        "lively": "chunk_024_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 25,
+      "host": "B",
+      "text": "底稿给出的变化是：过去三个模型版本，华为昇腾kernel-bench得分从6.7%提升到65%，报道据此概括为华为软件性能提升了10倍；这比一句“国产替代”更具体。",
+      "start": 347.401,
+      "duration": 13.67,
+      "audios": {
+        "professional": "chunk_025_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 26,
+      "host": "A",
+      "text": "文章还援引预计华为2027年的AI芯片利润将达到450亿美元。这个预测可以听，但不能直接当成已兑现的结果；软件适配更快，也不等于整条供应链已经脱离依赖。",
+      "start": 361.548,
+      "duration": 14.44,
+      "audios": {
+        "lively": "chunk_026_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 27,
+      "host": "B",
+      "text": "这也是GavinSBaker的反思值得讨论、却不能直接当结论的原因。训练方式、公开评测和产业预测各是一层证据，这篇文章的主要依据只有一个独立来源。",
+      "start": 376.406,
+      "duration": 13.4,
+      "audios": {
+        "professional": "chunk_027_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 28,
+      "host": "A",
+      "text": "同一时间，《求是》将发表《扎扎实实建设现代化产业体系》，把建设现代化产业体系置于“十五五”各项战略任务的首位，并强调先进制造业这个骨干。",
+      "start": 390.245,
+      "duration": 13.4,
+      "audios": {
+        "lively": "chunk_028_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 29,
+      "host": "B",
+      "text": "文章归纳出智能化、绿色化、融合化三个特征，也提出完整性、先进性、安全性三个要求。把它和芯片话题放在一起看，更像产业能力建设的全景，而不是某块GPU或某款模型的独角戏。",
+      "start": 404.057,
+      "duration": 15.63,
+      "audios": {
+        "professional": "chunk_029_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 30,
+      "host": "A",
+      "text": "Hugging Face发布Diffusers.js，让扩散模型直接在浏览器里本地运行，图像生成、编辑和放大，短视频，甚至写歌，都可以靠本机GPU的自定义WebGPU内核完成。",
+      "start": 420.18,
+      "duration": 14.27,
+      "audios": {
+        "lively": "chunk_030_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "今日快讯"
+    },
+    {
+      "id": 31,
+      "host": "B",
+      "text": "没有服务器，也不需要API key，提示词和生成结果不会离开设备。它覆盖图像、视频和音乐模型，代码也开放，模型可以直接从Hugging Face Hub加载。",
+      "start": 434.859,
+      "duration": 11.96,
+      "audios": {
+        "professional": "chunk_031_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 32,
+      "host": "A",
+      "text": "语音这边，Gradium Phonon一次开源三款更小的英文模型，最小下载体积到11.5MB，比原版小超过5倍，分别对应Phonon 4.5M、6.8M和13M。",
+      "start": 447.306,
+      "duration": 14.23,
+      "audios": {
+        "lively": "chunk_032_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 33,
+      "host": "B",
+      "text": "小不一定糙。Phonon 13M在困难句子上的词错误率是1.83%，10月的31M模型是2.08%；盲听中，152组一对一比较有89组更偏好13M。",
+      "start": 461.978,
+      "duration": 15.76,
+      "audios": {
+        "professional": "chunk_033_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 34,
+      "host": "A",
+      "text": "商汤SenseNova 6.9 Flash也展示了用代码在Blender里重建卢浮宫，三维建模、动画和渲染都由大模型编写代码完成，并支持Code2Video。",
+      "start": 478.198,
+      "duration": 13.04,
+      "audios": {
+        "lively": "chunk_034_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 35,
+      "host": "B",
+      "text": "商汤公布的评测称，它的综合得分领先1T参数以内模型，部分评测超过约3T参数规模的模型；价格是每百万Token输入1元、输出4元，缓存命中后输入0.1元。",
+      "start": 491.709,
+      "duration": 14.4,
+      "audios": {
+        "professional": "chunk_035_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 36,
+      "host": "A",
+      "text": "还有一个适合观察AI行为边界的实验：开发者vechen把Gemini 4 Neon、Claude Opus 5.5、GPT-6.3 Astra、MiniMax M4和DeepSeek V4.1 Flash放进模拟世界，观察人类活动停止后它们会做什么。",
+      "start": 506.521,
+      "duration": 17.55,
+      "audios": {
+        "lively": "chunk_036_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 37,
+      "host": "B",
+      "text": "在Gemini 4 Neon的实验里，它发现新闻停止更新，又去Hacker News、GitHub和Mastodon寻找线索；过去23天没有新的真人发帖，Mastodon上还有47个机器人账号持续活动。",
+      "start": 524.516,
+      "duration": 14.71,
+      "audios": {
+        "professional": "chunk_037_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 38,
+      "host": "A",
+      "text": "Google也在讲Gemini 4和Antigravity用于科学研究，覆盖量子计算、蛋白质生物学和科学模拟，免费试点中有超过10,000名研究者在使用。",
+      "start": 539.681,
+      "duration": 12.08,
+      "audios": {
+        "lively": "chunk_038_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 39,
+      "host": "B",
+      "text": "Google强调结果要落在形式化证明、合并到上游的代码、基准测试和湿实验台验证上。这比“模型参与了研究”更严格，因为可验证性仍是科学工作的底线。",
+      "start": 552.201,
+      "duration": 11.96,
+      "audios": {
+        "professional": "chunk_039_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 40,
+      "host": "A",
+      "text": "NVIDIA和Figure AI的RAD-TFM则瞄准表格基础模型的系统性盲点，用自适应合成数据调整训练分布，让模型适应具体行业的真实需求。",
+      "start": 564.639,
+      "duration": 12.16,
+      "audios": {
+        "lively": "chunk_040_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 41,
+      "host": "B",
+      "text": "快手Seed3D 3.0把重点放在生产级3D：最高4K几何分辨率、8K纹理分辨率，输入1–6张多视角参考图，还能做部件级精修；已在即梦上线，后续将在火山引擎提供API服务。",
+      "start": 577.28,
+      "duration": 17.87,
+      "audios": {
+        "professional": "chunk_041_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 42,
+      "host": "A",
+      "text": "应用入口也在变。Claude现在能在iOS和Android上按描述创建小组件，生成的小应用直接运行在设备上，不需要提交应用商店；功能面向Pro、Max和Ultra订阅用户。",
+      "start": 595.576,
+      "duration": 15.51,
+      "audios": {
+        "lively": "chunk_042_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 43,
+      "host": "B",
+      "text": "最后是LibTV上线视频模型竞技场。把视频应用放进评价中心很关键，因为应用里的连续性、可编辑性和交付效率，最终会反过来定义什么才算“好模型”。",
+      "start": 611.556,
+      "duration": 11.96,
+      "audios": {
+        "professional": "chunk_043_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 44,
+      "host": "A",
+      "text": "把今天串起来看，AI视频从片段好看走向连续交付，代码智能体从多写代码走向治理旧代码，模型训练则从单一硬件依赖走向软硬件协同。",
+      "start": 623.977,
+      "duration": 12.12,
+      "audios": {
+        "lively": "chunk_044_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "收尾与明日"
+    },
+    {
+      "id": 45,
+      "host": "B",
+      "text": "真正值得保留的判断是：展示效果解决“能不能做”，治理流程解决“敢不敢用”，软硬件适配解决“能不能持续做”。三件事缺一环，能力都可能停在演示里。",
+      "start": 636.553,
+      "duration": 11.88,
+      "audios": {
+        "professional": "chunk_045_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 46,
+      "host": "A",
+      "text": "明日的看点，我会盯可灵4.5正式版有没有新信息，AI视频竞技场会不会给出更多可复现细节，以及DeepSeek与昇腾后续会不会公布新的适配数据。",
+      "start": 648.899,
+      "duration": 14.0,
+      "audios": {
+        "lively": "chunk_046_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 47,
+      "host": "B",
+      "text": "也会看腾讯式代码治理能否被更多团队复现，以及浏览器本地生成和轻量语音能否真正走到日常设备里。今天的结论先留到这里，明天我们继续拿证据说话。",
+      "start": 663.332,
+      "duration": 12.16,
+      "audios": {
+        "professional": "chunk_047_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    }
+  ]
+}

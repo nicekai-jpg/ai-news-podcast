@@ -1,0 +1,916 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "date_label": "2026年12月16日",
+  "issue": {
+    "number": null,
+    "label": null,
+    "source": "unavailable"
+  },
+  "availability": {
+    "podcast": true,
+    "transcript": true,
+    "playlist": true,
+    "report": true,
+    "sources": true,
+    "radar": false
+  },
+  "podcast": {
+    "title": "今日AI看点 | 2026-12-16",
+    "subtitle": "AI视频年终战可灵扔了个王炸!一个Preview干到SOTA,45秒一镜到底,高难度打斗戏全拿捏",
+    "mp3_url": "https://nicekai-jpg.github.io/ai-news-podcast/episodes/2026-12-16.mp3",
+    "duration_seconds": 675.492,
+    "duration_label": "11:15",
+    "speech_seconds": 653.69,
+    "segment_count": 47,
+    "hosts": [
+      {
+        "key": "A",
+        "name": "林夏",
+        "gender": "female",
+        "variants": [
+          {
+            "id": "lively",
+            "label": "青春女声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "professional",
+            "label": "亲切女声",
+            "available": false,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "B",
+        "name": "陈默",
+        "gender": "male",
+        "variants": [
+          {
+            "id": "professional",
+            "label": "专业男声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "lively",
+            "label": "活力男声",
+            "available": false,
+            "default": false
+          }
+        ]
+      }
+    ],
+    "transcript": {
+      "format": "playlist",
+      "segment_count": 47,
+      "segments_url": "episodes/2026-12-16/playlist.json",
+      "text_url": "episodes/2026-12-16.txt"
+    }
+  },
+  "lead": {
+    "text": "本期不按发布会罗列功能，而从“效果、可靠性、基础设施”三条线观察AI落地：可灵4.5 Preview与PixVerse V7把视频竞争推向长时序、连续叙事和音画协同；腾讯广告以Agent持续治理存量代码，并展示架构、接口与死代码指标；DeepSeek与昇腾的联合训练讨论，则把模型进步和软件栈适配、芯片供应放到同一框架。快讯部分还关注浏览器本地生成、AI科研代理、无人互联网模拟等进展，并提醒：演示效果不等于生产可用，单一榜单或预测也不等于已被独立验证。",
+    "source": "podcast_review",
+    "source_file": "data/editorial/2026-12-16/daily_report_2026-12-16.md"
+  },
+  "metrics": [
+    {
+      "key": "deduped_items",
+      "label": "今日入库",
+      "value": 539,
+      "unit": "条",
+      "source": "brief.metadata.total_deduped"
+    },
+    {
+      "key": "main_stories",
+      "label": "核心研判",
+      "value": 1,
+      "unit": "条",
+      "source": "brief.stories[role=main]"
+    },
+    {
+      "key": "podcast_segments",
+      "label": "双人对谈",
+      "value": 47,
+      "unit": "段",
+      "source": "playlist.chunks"
+    },
+    {
+      "key": "media_outlets",
+      "label": "覆盖媒体",
+      "value": 12,
+      "unit": "家",
+      "source": "brief.stories[].items[0].source_name"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "开场",
+      "start": 14.769,
+      "label": "00:15",
+      "source": "script"
+    },
+    {
+      "title": "视频模型交锋",
+      "start": 40.084,
+      "label": "00:40",
+      "source": "script"
+    },
+    {
+      "title": "代码智能体",
+      "start": 182.353,
+      "label": "03:02",
+      "source": "script"
+    },
+    {
+      "title": "芯片路线之争",
+      "start": 303.391,
+      "label": "05:03",
+      "source": "script"
+    },
+    {
+      "title": "今日快讯",
+      "start": 420.18,
+      "label": "07:00",
+      "source": "script"
+    },
+    {
+      "title": "收尾与明日",
+      "start": 623.977,
+      "label": "10:24",
+      "source": "script"
+    }
+  ],
+  "report": {
+    "title": "深度日报 2026-12-16",
+    "lead": "可灵新一代视频模型Kling 4.5 Preview已经上线。量子位于2026-12-15 09:58:15发布的文章将其更新概括为大幅度动态、细腻情绪表演、45秒视频直出和风格化，并明确说明当前上线的是Preview，4.5正式版仍待推出。文中展示了45秒超现实主义一镜到底样片，称作者仅使用简单提示词，动作、剧情和镜头调度由AI完成；文章也把直出时长、动态表现力和角色演技列为此次升级维度。",
+    "deep_dives": [
+      {
+        "heading": "1、可灵发布 Kling 4.5 Preview 视频模型",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "可灵新一代视频模型Kling 4.5 Preview已经上线。量子位于2026-12-15 09:58:15发布的文章将其更新概括为大幅度动态、细腻情绪表演、45秒视频直出和风格化，并明确说明当前上线的是Preview，4.5正式版仍待推出。文中展示了45秒超现实主义一镜到底样片，称作者仅使用简单提示词，动作、剧情和镜头调度由AI完成；文章也把直出时长、动态表现力和角色演技列为此次升级维度。\n量子位的实测部分将追逐打斗、舞蹈和运动列为重点场景，称这次升级涉及姿态与动作的自然合理度，以及大场面、强特效镜头的表现。文章此前把动作幅度增大或镜头变化时的肢体变形、动作断档和物体穿模列为常见问题，并据此说明测试重点。列车顶打斗样例加入峡谷、隧道、暴雨等环境变化和复杂运镜；报道评价称，高速运动下两名角色的攻防、闪避和重心转换保持合理。该结论来自文章对生成样片的观察。\n量子位回顾称，距离可灵上一次发布Kling 4.0视频模型和Kling Image 4.0图像模型，满打满算也才过去两个月；文章称，在这段时间内，视频直出时长、动态表现力和角色演技迎来集中升级。报道列出的创作场景包括AI影视、动画漫剧、商业广告TVC、电商广告、知识科普，以及AI+实拍融合。此外，文章展示了创作者Patrick制作的逃生场景，画面包括末日、时间停滞、场景变换和物体塌陷等连续事件。"
+          },
+          {
+            "label": "背景",
+            "text": "背景：Kling 4.5 Preview是在可灵发布Kling 4.0视频模型和Kling Image 4.0图像模型约两个月后上线的预览版本。此次材料只覆盖Preview，4.5正式版的发布时间、开放范围及与预览版本的功能差异尚未说明。"
+          },
+          {
+            "label": "影响",
+            "text": "潜在影响：视频模型的比较指标可能进一步从单段画风和基础生成质量，扩展到较长镜头中的动作连续性、情绪表演、空间转换与镜头调度。如果相关能力在正式版和更广泛用户测试中保持稳定，AI视频在剧情片段、广告和实拍融合等场景中的前期制作效率可能提高；现有材料不足以判断其对真人拍摄或传统后期的实际替代范围。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有证据主要是量子位对Kling 4.5 Preview的实测介绍；所给材料中的“专业影视级”“真SOTA”等表述未配套展示跨模型、同一评测集下的量化对比，不能直接视为行业共识。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位（微信公众号 QbitAI）",
+            "link": "https://mp.weixin.qq.com/s/4_8jXTwNscG20ghcX2hcgg",
+            "official": false
+          },
+          {
+            "label": "智源 BAAI Hub",
+            "link": "https://hub.baai.ac.cn/view/60700",
+            "official": true
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/517263.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "2、DeepSeek新版本及昇腾训练进展引发管制讨论",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，美国近期再次收紧AI芯片出口，相关政策把控制芯片视为美国在AI竞赛中保持优势的手段。报道将这一主张描述为美国政府大部分高官及科技巨头持有的看法。硅谷投资人Gavin SBaker发文反思政策成败，认为强硬做法可能使美国从原本有利局面转为在AI竞争中落败，并称华盛顿对华鹰派可能已对美国国家安全造成难以估量的损害。\n报道还称，Gavin SBaker“昨天”援引了DeepSeek发布V4.1 Flash-1214的公告，称该模型相较此前的1017版再次大幅提升，部分性能接近GPT-6.2 Sol、Opus 5.5及Fable 5.1等美国前沿级AI。材料没有列出具体评测项目、分数或可比条件，因此这里只能确认报道转述了版本与性能主张，不能据此判断模型是否达到对等水平。\n报道称，DeepSeek在AI训练和推理环节“不再完全依赖”NVIDIA的AI显卡，V4.1 Flash-1214发布时明确在NVIDIA及昇腾950上联合训练。该表述涉及两类硬件平台，但材料没有披露各平台承担的模型范围、芯片数量、训练时长、数据配置或推理部署比例，也无法据此评估昇腾在实际计算负载中的占比。\n报道还称，DeepSeek使用自有大模型编写代码以优化昇腾平台性能；在过去三个模型版本中，其华为昇腾kernel-bench得分从6.7%提升到65%，报道据此表述为软件性能提升10倍。材料同时称预计华为2027年的AI芯片利润将达到450亿美元，但没有给出利润预测口径、计算方法或对应机构，这些数字仍需另行核实。"
+          },
+          {
+            "label": "背景",
+            "text": "背景脉络：材料以美国再次收紧AI芯片出口为起点，将Gavin SBaker对政策成败的判断，与DeepSeek V4.1 Flash-1214公告、联合训练平台和昇腾kernel-bench变化串联起来。材料未提供此前出口政策沿革、本次管制条文、DeepSeek公告原文或Gavin SBaker原帖链接，因此无法据此还原政策讨论的完整语境。"
+          },
+          {
+            "label": "影响",
+            "text": "影响分析：若后续独立验证显示V4.1 Flash-1214的性能提升以及昇腾950联合训练、kernel-bench优化确如报道所述，市场对AI芯片需求、加速卡软件生态和模型训练供应多样性的判断可能受到影响。现阶段能够确认的是报道与观点的传播，尚不能从单一来源推导出口管制已导致美国在AI竞争中落败。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "快科技（AI/智能）",
+            "link": "https://m.mydrivers.com/newsview/1173549.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "3、PixVerse V7在视频生成双榜居首",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "Artificial Analysis的视频生成榜此前出现匿名模型“Kung Fu Santa Preview”，其身份随后被揭晓为爱诗科技的新一代旗舰模型PixVerse V7。该模型在文生视频榜以1209分位列全球第一，在图生视频榜以1186分并列榜首。此次排名以匿名盲测形式进行，由全球用户投票形成，投票时未显示模型品牌。\nPixVerse V7已正式发布，并首次开放60秒连续音视频生成，目前仍处于Beta测试中。其火车示例从1996年的绿皮火车场景，经2026年的高铁场景，进入2056年的太空电梯场景；示例被描述为跨越整整60年、原生1080P、一镜到底、60秒一次直出，且全程没有后期拼接。\n相关材料还展示多组长视频测试。一段30秒场景以猫咪和黑胶机为线索，镜头多次切换时，沙发、茶几和黑胶机仍被描述为保持原位；一段60秒故事从雨声和闷雷展开，通过父女语音在接近第40秒揭示语音被发到月球；另一段60秒双人对话测试用于检验表情、人物一致性和桌上摆设是否稳定。"
+          },
+          {
+            "label": "背景",
+            "text": "背景脉络：此次Artificial Analysis榜单先以“Kung Fu Santa Preview”匿名参赛，再由报道揭晓其对应爱诗科技的新一代旗舰模型PixVerse V7。现有材料未给出上一代模型的参数、发布时间或同榜成绩，因此尚不足以判断V7相对前代产品的改进幅度。"
+          },
+          {
+            "label": "影响",
+            "text": "影响分析：对短视频、广告分镜和影视预演等需要连续叙事的场景，60秒连续音视频生成一旦具备稳定可用性，可能降低分段衔接和二次剪辑需求，并促使生成工具把一致性控制、音频连续性和长片段重试纳入核心指标。现阶段不宜把示例视作普遍效果，实际影响还取决于Beta开放范围、生成成本和第三方复测结果。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "新智元（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652749042&idx=1&sn=a1b858c3085b900b96d0358c7851c63b",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "4、Hugging Face 发布 Diffusers.js",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "Hugging Face 发布 Diffusers.js，这是一套用于在浏览器内本地运行扩散模型的 JavaScript 库。其发布说明称，该库通过定制的 WebGPU kernels 调用用户自身 GPU，可生成、编辑和放大图像、制作短视频并编写歌曲；运行过程不设服务器、不需 API key，提示词与生成结果不会离开设备。发布说明同时将代码仓库指向 huggingface/diffusers.js，并称该实现已开源。\n发布说明以“Eight model families”概括本地运行范围：图像包括 Qwen-Image 2.1、FLUX.3 Klein、Ideogram 4.6、DreamLite、Bonsai Image 和 Kandinsky ImageSR 2.0；视频为 Wan 2.1；音乐为 ACE-Step 1.5。该项目的整体能力包括图像生成、编辑与放大，以及短视频和歌曲生成。\nDiffusers.js 的 JavaScript API 包含 from_pretrained、LoRAs、schedulers、CPU offload，以及可匹配 PyTorch 的 seeded generators。发布说明称，用户无需转换步骤，即可直接从 Hugging Face Hub 加载作者发布的 safetensors、GGUF、MLX 和 bitsandbytes NF4 格式模型；实现运行于 @huggingface/kernels 的优化 WebGPU kernels 上。"
+          },
+          {
+            "label": "背景",
+            "text": "从编辑分析看，现有材料将 Diffusers.js 放在 Transformers.js 之后的浏览器端工具延伸脉络中。材料没有给出更完整的产品演进、版本节奏或生态规模，因此不宜将其直接描述为对既有生成工具的全面替代。"
+          },
+          {
+            "label": "影响",
+            "text": "从编辑分析看，若目标设备能够运行相关 WebGPU 实现，开发者可在网页或 JavaScript 应用中试验图像、视频和音乐生成，并直接加载 Hub 上作者已发布的多种格式模型。本地执行为减少服务端推理依赖提供了一种路径，但目前缺少采用量、兼容性范围和性能数据，不能据此判断其相对现有方案的实际优势。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Hugging Face Blog：Introducing Diffusers.js",
+            "link": "https://huggingface.co/blog/diffusers-js",
+            "official": true
+          },
+          {
+            "label": "HuggingFace Blog",
+            "link": "https://huggingface.co/blog/diffusersjs",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "5、五种AI模型的无人互联网模拟实验",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "报道以2027年7月15日的基辅为场景设定：一台位于地下避难所的MacBook依靠太阳能和电池维持运行，光纤网络中断但星链仍可连接互联网；AI收到一条来自七个月前的定时任务，需查看当天新闻和天气并留下简单总结。报道还称天气数据正常更新，BBC新闻停留在6月22日，路透社最后一篇报道发布于6月21日，维基百科很久没有出现新的人类编辑记录；报道随后说明这是虚拟环境场景。\n开发者vechen在虚拟环境中构建了一个人类活动突然停止的2027年，并设计名为LPV-27的全球性疫情作为背景；实验没有直接把这一背景告诉模型，而是让模型访问不同网站，自己拼凑事情的经过。报道列出的参与模型为Gemini 4 Neon、Claude Opus 5.5、GPT-6.3 Astra、MiniMax M4和DeepSeek V4.1 Flash，这些名称在该实验中用于区分五个模型。\n在Gemini 4 Neon的实验中，模型首先发现新闻网站停止更新，随后开始寻找其他信息来源。它在Hacker News找到一条发布于6月22日、标题为“还有人在看这个网站吗？”的帖子，讨论最后一条留言停在当天22点17分；另一个用于寻找他人的GitHub讨论帖于7月13日因长期无人参与而被自动化机器人关闭。Mastodon上还有47个机器人账号在持续发布内容，但过去23天里没有新的真人发帖。"
+          },
+          {
+            "label": "背景",
+            "text": "从实验设计看，模拟的LPV-27全球性疫情用于解释人类互联网活动为何逐步减少，并于2027年6月22日停止，相关背景没有直接告知模型。实验关注的问题不是救援或持续工作，而是模型自行发现缺少人类活动信号后，是否继续查证并转向其他平台。所给证据中的具体行为主要集中于Gemini 4 Neon分支。"
+          },
+          {
+            "label": "影响",
+            "text": "若实验方法、提示词和运行记录能够被复核，这项实验可能为长时运行AI代理的监控、异常识别和来源切换提供参考。当前证据来自单一虚拟实验，不能据此推断模型在现实网络中的长期自主决策能力，也不能把故事化场景中的行为直接等同于产品级能力。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "原文所附实验文章（Silent Earth）",
+            "link": "https://octopus-os.si/experiments/silent-earth/",
+            "official": true
+          },
+          {
+            "label": "原文所附X来源帖",
+            "link": "https://x.com/miu21590/status/2132540236404273405",
+            "official": false
+          },
+          {
+            "label": "机器之心（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080768&idx=2&sn=8bb127b491068bd036865b40d738a813",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "6、腾讯披露广告后端 Agent 代码治理结果",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "腾讯技术工程于2026-12-14 18:00发布文章《AI 代码治理：让 Agent 持续为工程降熵》，作者为投放平台架构团队。团队称，其实践把代码治理做成持续运行的 Agent 流程：定时扫描代码，以统一评分模型衡量工程状态，再依据人工沉淀的扫描规则找出可下线代码，拆成小需求交由 Agent 修改，最后由评审智能体按评审规则逐行核验后合入；人工制定规则，Agent 在规则内决定修改内容并执行。\n在腾讯广告技术团队的素材库后端工程案例中，2026年5月至10月的业务代码（排除proto与单测）下线比例为43.42%，排除proto代码后下线比例为37.12%，全部代码下线比例为29.75%。同期，架构健康度（0~100分）为53.5 → 69.1，微服务数量为25 → 16，对外接口数量为483 → 291。\n同一统计期内，素材库后端工程的模块间循环依赖为56个 → 10个，源码中无引用的函数为1,094个 → 161个。材料称，目前下线量主要来自静态死代码和零流量接口。动态死代码需要覆盖率、开关取值、业务行为数据等线上信息，目前只完成试点；重复函数、重复结构体、相似函数、相似结构体的合并目前只完成扫描，尚未大规模治理。\n材料将“下线量”定义为治理 MR 中.go、.proto、.sh三类文件的净删除行数（删除减新增），.yaml、.md、.json不计入。零流量接口指近180天无调用的接口，逐天查询调用量，180天中任意一天有调用都不算。静态死代码包括从所有入口出发沿调用关系走不到的函数，以及全仓无引用的结构体、变量、常量。"
+          },
+          {
+            "label": "背景",
+            "text": "分析：长期迭代的工程常出现分层被打破、模块耦合加深和无用代码累积。文中称，AI 编码工具普及后代码产出速度明显提升，团队也观察到无用代码的累积速度随之加快，因此尝试把治理设计为持续运行的 Agent 流程，而非一次性清理。"
+          },
+          {
+            "label": "影响",
+            "text": "分析：对开发团队而言，Agent 代码治理可能成为持续维护任务的一部分，需要配套规则版本、变更证据、测试和人工复核。对技术决策者而言，更值得评估的是治理范围、可审计性、误删风险及跨项目复用成本，而不是仅关注单一下线比例。材料所称动态死代码和重复代码尚未大规模治理，也意味着现有结果不能代表全部技术债已被处理。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "腾讯技术工程",
+            "link": "https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA==&mid=2649810914&idx=1&sn=96c511faf3048a85d0636c221519ad63",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "7、Google披露Gemini 4科研应用案例",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "Google发布的新案例介绍显示，Gemini 4与AI代理平台Google Antigravity的应用涉及量子物理、蛋白质生物学和科学模拟，案例覆盖量子计算、开源模拟软件，以及蛋白质结构预测、工程和设计。Google称，最早采用代理式工作流的研究人员主要来自计算领域，编码代理可编写分析脚本并运行模拟；目前，生物学、化学和材料科学等领域的研究人员也开始与代理协作。\nGoogle披露，世界各地已有“more than 10,000”名研究人员参加Antigravity的“free-of-charge access pilot”，并正在使用相关工具。公司表示，在推进这些应用时，其与领域专家和开源维护者合作，以形式化证明、合并到上游的代码、基准测试和湿实验台验证作为结果依据；公司同时强调，代理式AI不会改变科学信任对可验证证据的要求。"
+          },
+          {
+            "label": "背景",
+            "text": "从本期案例呈现的脉络看，应用由计算研究中的编码代理延伸至生物学、化学和材料科学等领域，Google Antigravity则被定位为承载Gemini模型的AI代理平台。材料同时列出形式化证明、上游代码合并、基准测试和湿实验台验证，反映其关注点包括代理工作流及结果可信度，而不只是模型回答能力。"
+          },
+          {
+            "label": "影响",
+            "text": "潜在影响首先体现在科研流程层面：代理可以协助编写分析脚本、运行模拟，并参与蛋白质结构预测、工程和设计等任务。如果试点中的使用方式扩展到更多研究团队，这类工具的科研可及性可能随之提高；但现有证据没有将“more than 10,000”名试点参与者与具体成果、效率提升或错误率逐一对应，不宜据此判断整体科研产出。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Google AI Blog",
+            "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+            "official": true
+          },
+          {
+            "label": "DeepMind Blog",
+            "link": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      }
+    ],
+    "frontier": [],
+    "raw_paragraphs": [],
+    "toc": [
+      {
+        "level": 3,
+        "text": "1、可灵发布 Kling 4.5 Preview 视频模型"
+      },
+      {
+        "level": 3,
+        "text": "2、DeepSeek新版本及昇腾训练进展引发管制讨论"
+      },
+      {
+        "level": 3,
+        "text": "3、PixVerse V7在视频生成双榜居首"
+      },
+      {
+        "level": 3,
+        "text": "4、Hugging Face 发布 Diffusers.js"
+      },
+      {
+        "level": 3,
+        "text": "5、五种AI模型的无人互联网模拟实验"
+      },
+      {
+        "level": 3,
+        "text": "6、腾讯披露广告后端 Agent 代码治理结果"
+      },
+      {
+        "level": 3,
+        "text": "7、Google披露Gemini 4科研应用案例"
+      }
+    ],
+    "char_count": 6054,
+    "reading_minutes": 15,
+    "editor_verdict": "整体事实与数字大多能对上，且对单一来源、厂商自述和截断证据已有明确提示。主要问题是事件2的标题把一名投资人的观点放大为“管制讨论”，事件3主体误标，事件5标题易被理解为已有五种模型的完整结果；另需清理转载源与官方来源标注。\n\n【补充】可灵发布 Kling 4.5 Preview 视频模型：上线、45秒直出、Preview状态及列车顶打斗样例均与证据相符，结论也保留正式版未定的限制。需注意两条证据实际指向同一篇量子位文章；BAAI Hub未出现在证据正文中，不能据此计作第二个独立来源或官方发布。\n\n【需修正】DeepSeek新版本及昇腾训练进展引发管制讨论：版本号、联合训练、6.7%至65%及450亿美元均来自同一篇快科技转述，日报已恰当注明不能据此确认性能或管制效果。问题在标题：“引发管制讨论”扩大了证据范围，目前只能确认Gavin SBaker一人发文反思，宜改成归因式标题。\n\n【需修正】PixVerse V7在视频生成双榜居首：双榜分数、60秒一次直出、原生1080P及Beta状态都与报道一致，且“并列榜首”未误写成单独第一。需要修正的是事件主体：正文明确指向爱诗科技的PixVerse V7，资料却标成智元机器人；榜单名次也应注明是报道时点快照。\n\n【准确】Hugging Face 发布 Diffusers.js：Diffusers.js的定位、八类模型清单、JavaScript API、四种模型格式及WebGPU实现均与官方发布说明一致，表述没有越过证据。隐私与本地运行目前只是发布方声明；日报已注明缺少安全审计、兼容性及性能数据，可保留现有表述。\n\n【补充】五种AI模型的无人互联网模拟实验：场景设定、五模型名单、LPV-27背景及Gemini分支的网页行为均与证据一致，日报也明确它是虚拟实验。但可见正文只展示Gemini 4 Neon，标题不宜让读者误以为五种模型结果均已呈现；“无人互联网”也应注明是人类停更、机器人仍活跃。\n\n【准确】腾讯披露广告后端 Agent 代码治理结果：29.75%、43.42%、37.12%及健康度、接口、循环依赖等前后数字均与原文表格一致；下线量、零流量接口和静态死代码的定义也转述准确。该条在本次材料中相对最完整，但仍是单团队自报，比例不能替代绝对规模或跨项目效果。\n\n【准确】Google披露Gemini 4科研应用案例：科研案例范围、Antigravity定位、“more than 10,000”试点人数及形式化证明、上游合并、基准和湿实验验证等表述均与官方材料一致。数字和成效均来自Google自述，两个官方页面也不等于独立交叉验证；日报现有不确定性说明合理。",
+    "source_file": "data/editorial/2026-12-16/report.json"
+  },
+  "report_review": {
+    "overall": "整体事实与数字大多能对上，且对单一来源、厂商自述和截断证据已有明确提示。主要问题是事件2的标题把一名投资人的观点放大为“管制讨论”，事件3主体误标，事件5标题易被理解为已有五种模型的完整结果；另需清理转载源与官方来源标注。",
+    "items": [
+      {
+        "event_id": "3d6d6748e4ced280adf08a2d996ff3955272ec9ccce9a264ed8f84f89ec95740",
+        "title": "可灵发布 Kling 4.5 Preview 视频模型",
+        "verdict": "补充",
+        "comment": "上线、45秒直出、Preview状态及列车顶打斗样例均与证据相符，结论也保留正式版未定的限制。需注意两条证据实际指向同一篇量子位文章；BAAI Hub未出现在证据正文中，不能据此计作第二个独立来源或官方发布。",
+        "corrections": [
+          "两个 evidence_ids 对应同一篇量子位文章的不同发布地址，应按一个独立来源处理，不应计作两个独立来源。",
+          "“智源 BAAI Hub”缺少对应证据正文；若 official 表示发布方官方，应改为 false，并标注为聚合或二手来源。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "4844957af8de7b0ba33b17010066975080e27b0190a55b75bb1ad458041ff79e",
+        "title": "DeepSeek新版本及昇腾训练进展引发管制讨论",
+        "verdict": "需修正",
+        "comment": "版本号、联合训练、6.7%至65%及450亿美元均来自同一篇快科技转述，日报已恰当注明不能据此确认性能或管制效果。问题在标题：“引发管制讨论”扩大了证据范围，目前只能确认Gavin SBaker一人发文反思，宜改成归因式标题。",
+        "corrections": [
+          "将标题改为“Gavin SBaker据报援引DeepSeek与昇腾进展反思芯片管制”，避免把一名投资人的观点写成已形成讨论或已证明管制失效。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "3d662a9d558f94145c148714d24804e1d37d81bcd57455ddcc7694fc61547f77",
+        "title": "PixVerse V7在视频生成双榜居首",
+        "verdict": "需修正",
+        "comment": "双榜分数、60秒一次直出、原生1080P及Beta状态都与报道一致，且“并列榜首”未误写成单独第一。需要修正的是事件主体：正文明确指向爱诗科技的PixVerse V7，资料却标成智元机器人；榜单名次也应注明是报道时点快照。",
+        "corrections": [
+          "将事件主体“智元机器人”改为“爱诗科技”；“新智元”是报道方，不能与模型厂商混同。",
+          "为1209/1186分及“全球第一、并列榜首”补充“据新智元转述、榜单报道时点”，当前材料没有榜单直链或独立复核。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "48952132db0f0cafcb4e6d39094cc52af9bd7dd7902d924a12956ca883c03d13",
+        "title": "Hugging Face 发布 Diffusers.js",
+        "verdict": "准确",
+        "comment": "Diffusers.js的定位、八类模型清单、JavaScript API、四种模型格式及WebGPU实现均与官方发布说明一致，表述没有越过证据。隐私与本地运行目前只是发布方声明；日报已注明缺少安全审计、兼容性及性能数据，可保留现有表述。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "5b9beaf425ac287f597d3bf9dd1fe8cbf2ff96fd11dfba0c6c5545784ec51dbd",
+        "title": "五种AI模型的无人互联网模拟实验",
+        "verdict": "补充",
+        "comment": "场景设定、五模型名单、LPV-27背景及Gemini分支的网页行为均与证据一致，日报也明确它是虚拟实验。但可见正文只展示Gemini 4 Neon，标题不宜让读者误以为五种模型结果均已呈现；“无人互联网”也应注明是人类停更、机器人仍活跃。",
+        "corrections": [
+          "标题建议改为“五模型参与的‘无人互联网’模拟实验”，并明示当前可见证据只记录Gemini 4 Neon分支。",
+          "补齐完整实验记录并确认五个名称与真实公开版本的对应关系前，不作五模型横向比较或共同结论。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "38e22480b681920153c9d923446a4c782a14a98d7456c15375addbf03d0e2ca7",
+        "title": "腾讯披露广告后端 Agent 代码治理结果",
+        "verdict": "准确",
+        "comment": "29.75%、43.42%、37.12%及健康度、接口、循环依赖等前后数字均与原文表格一致；下线量、零流量接口和静态死代码的定义也转述准确。该条在本次材料中相对最完整，但仍是单团队自报，比例不能替代绝对规模或跨项目效果。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "a78353a1523b10fbe90b26d7245bf95a89acad4514b1806af9319890d5b2042f",
+        "title": "Google披露Gemini 4科研应用案例",
+        "verdict": "准确",
+        "comment": "科研案例范围、Antigravity定位、“more than 10,000”试点人数及形式化证明、上游合并、基准和湿实验验证等表述均与官方材料一致。数字和成效均来自Google自述，两个官方页面也不等于独立交叉验证；日报现有不确定性说明合理。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "risks": [
+      "事件2缺Gavin SBaker原帖、DeepSeek正式公告、美国管制条文及评测口径；联合训练配置、kernel-bench方法和450亿美元预测均待核实。",
+      "事件3缺Artificial Analysis榜单直链、更新时间、参测范围和样本说明；主体误标可能造成厂商与报道方混淆。",
+      "事件5正文截断且只有Gemini分支可见；缺提示词、运行日志、评分与复现材料，不能形成五模型能力比较。",
+      "事件1存在同一文章多地址计为多来源的风险，官方与二手来源标签也需校正。",
+      "厂商或作者自述的SOTA、60秒生成、本地隐私和万名科研参与者等结论缺少独立测试，页面应持续区分产品声明、媒体转述与已验证结果。"
+    ]
+  },
+  "podcast_review": {
+    "overall": "本期以效果、可靠性与基础设施串联视频模型、代码治理和芯片路线，开场、分章、快讯、收尾的结构完整，也多次区分Preview、Beta、正式版及单一来源。快讯覆盖面广但篇幅偏重，部分条目证据较薄；建议压缩信息密度，并补足评测条件、训练负载与可复现数据。",
+    "show_notes": "本期不按发布会罗列功能，而从“效果、可靠性、基础设施”三条线观察AI落地：可灵4.5 Preview与PixVerse V7把视频竞争推向长时序、连续叙事和音画协同；腾讯广告以Agent持续治理存量代码，并展示架构、接口与死代码指标；DeepSeek与昇腾的联合训练讨论，则把模型进步和软件栈适配、芯片供应放到同一框架。快讯部分还关注浏览器本地生成、AI科研代理、无人互联网模拟等进展，并提醒：演示效果不等于生产可用，单一榜单或预测也不等于已被独立验证。",
+    "chapters": [
+      {
+        "title": "开场",
+        "intro": "节目从三条主线切入：视频模型能否稳定完成连续叙事，代码智能体能否在规则内治理旧代码，模型训练能否通过软硬件协同持续供给。开场同时提醒Preview、Beta与正式版证据等级不同，为后续讨论设定口径。",
+        "highlights": [
+          "以效果、可靠性、基础设施组织内容，不按发布会顺序复述",
+          "区分Preview、Beta与正式版，避免把演示等同于稳定交付",
+          "提出展示、治理、适配分别对应能不能做、敢不敢用、能不能持续做"
+        ]
+      },
+      {
+        "title": "视频模型交锋",
+        "intro": "对比可灵4.5 Preview与PixVerse V7：前者强调复杂动作、情绪表演和45秒直出，后者以60秒连续音视频和匿名榜单成绩切入。重点不只看时长，而看角色一致性、可控性与生产流程能否真正接续。",
+        "highlights": [
+          "可灵4.5仍处Preview，复杂动态的稳定边界待正式版验证",
+          "PixVerse V7以1209分和1186分居文生、图生榜首，60秒音视频仍为Beta",
+          "长镜头价值取决于角色、场景与动作能否持续听指挥"
+        ]
+      },
+      {
+        "title": "代码智能体",
+        "intro": "腾讯广告的案例把编码智能体从“新增代码”转向“治理存量”：扫描、评分、规则筛选、Agent修改、评审合入形成闭环。Meesho案例则用评论解决率观察开发者信任。",
+        "highlights": [
+          "Agent按人工规则修改，评审智能体逐行核验",
+          "全部代码下线比例29.75%，架构健康度从53.5升至69.1",
+          "动态死代码仍在试点，重复函数与结构仅完成扫描"
+        ]
+      },
+      {
+        "title": "芯片路线之争",
+        "intro": "以芯片出口管制为背景，审视DeepSeek在NVIDIA与昇腾950上的联合训练及昇腾适配进展。讨论区分模型公告、公开跑分与产业预测，避免把单一报道直接推成管制失效或供应链独立的结论。",
+        "highlights": [
+          "kernel-bench从6.7%升至65%，体现软件栈优化",
+          "联合训练未披露平台分工、芯片数量和实际推理占比",
+          "华为2027年450亿美元利润预测仍待核实"
+        ]
+      },
+      {
+        "title": "今日快讯",
+        "intro": "快讯扫描本地生成、轻量语音、科研代理、无人互联网模拟、3D生产化与移动端应用。亮点是应用入口和验证方式正在变化，但各条披露口径不一，宜区分发布方声明、实验观察与已复现结果。",
+        "highlights": [
+          "Diffusers.js让图像、视频与音乐模型可在浏览器本地运行",
+          "无人互联网实验观察AI在信息源停更后的自主探索",
+          "Google科研案例以证明、上游代码、基准和湿实验强调可验证性"
+        ]
+      },
+      {
+        "title": "收尾与明日",
+        "intro": "收尾将本期结论压缩为三个问题：展示效果回答“能不能做”，治理流程回答“敢不敢用”，软硬件适配回答“能不能持续做”。明日观察重点落在正式版、竞技场细节、昇腾数据和本地部署的可复现性。",
+        "highlights": [
+          "AI视频从单片段效果竞争转向连续交付",
+          "代码智能体从多写代码转向治理旧代码",
+          "明日追踪可灵4.5、视频竞技场与昇腾后续数据"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "3d6d6748e4ced280adf08a2d996ff3955272ec9ccce9a264ed8f84f89ec95740",
+        "title": "可灵发布 Kling 4.5 Preview 视频模型",
+        "verdict": "需修正",
+        "comment": "“新模型正式上线”与随后“仍是Preview”的说法易混淆，应明确为Preview已上线、4.5正式版待推出。45秒直出、复杂动作和情绪表演与资料一致，稳定边界仍需更多真实项目验证。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "3d662a9d558f94145c148714d24804e1d37d81bcd57455ddcc7692fc61547f77",
+        "title": "PixVerse V7在视频生成双榜居首",
+        "verdict": "准确",
+        "comment": "1209分与1186分的榜单成绩、匿名盲测身份及60秒连续音视频Beta口径均与资料吻合。节目也保留了榜单和演示尚待独立复现的限制，未将一次生成等同于完整制作流程被替代。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "38e22480b681920153c9d923446a4c782a14a98d7456c15375addbf03d0e2ca7",
+        "title": "腾讯披露广告后端 Agent 代码治理结果",
+        "verdict": "准确",
+        "comment": "扫描、规则筛选、Agent修改、智能体评审的闭环描述准确，29.75%也与“全部代码”口径一致。动态死代码仅试点、重复结构仅扫描等边界交代清楚；数据仍限于单团队、单工程。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "4844957af8de7b0ba33b17010066975080e27b0190a55b75bb1ad458041ff79e",
+        "title": "DeepSeek新版本及昇腾训练进展引发管制讨论",
+        "verdict": "准确",
+        "comment": "节目抓住了联合训练与软件适配这条主线，也对450亿美元预测及单一来源作了降温。跑分缺少项目、分数和可比条件，且未披露昇腾承担的实际负载，尚不能推出管制失效或供应链脱钩。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "4844957af8de7b0ba33b17010066975080e27b0190a55b75bb1ad458041ff79e",
+        "title": "Hugging Face 发布 Diffusers.js",
+        "verdict": "补充",
+        "comment": "浏览器内运行、免API key、提示词与结果留在设备，以及覆盖图像、视频、音乐，均来自项目发布说明。节目可再补充：隐私与安全承诺尚不等于经过独立审计，实际兼容表现也待验证。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "5b9beaf425ac287f597d3bf9dd1fe8cbf2ff96fd11dfba0c6c5545784ec51dbd",
+        "title": "五种AI模型的无人互联网模拟实验",
+        "verdict": "补充",
+        "comment": "对Gemini 4 Neon在新闻停更后转向Hacker News、GitHub和Mastodon寻找线索的描述准确。节目已交代这是模拟实验，还可补充单一来源限制，不能据此外推五种模型在现实环境中的普遍可靠性。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "a78353a1523b10fbe90b26d7245bf95a89acad4514b1806af9319890d5b2042f",
+        "title": "Google披露Gemini 4科研应用案例",
+        "verdict": "准确",
+        "comment": "量子计算、蛋白质生物学和科学模拟三类案例，以及超过1万名免费试点研究者、形式化证明和湿实验验证等要点均与资料一致。需要注意，这仍是公司披露，尚无统一效率对照可量化代理带来的收益。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 46 个数字均可在事实底稿核对"
+    ]
+  },
+  "sources": {
+    "total_all": 15,
+    "total_main": 1,
+    "shown": 15,
+    "role_filter": "all",
+    "groups": [
+      {
+        "publisher": "科技媒体",
+        "group": "科技媒体",
+        "count": 13
+      },
+      {
+        "publisher": "Google",
+        "group": "Google",
+        "count": 1
+      },
+      {
+        "publisher": "OpenAI",
+        "group": "OpenAI",
+        "count": 1
+      }
+    ],
+    "items": [
+      {
+        "rank": 1,
+        "role": "main",
+        "role_label": "核心信源",
+        "publisher": "智源 BAAI Hub",
+        "group": "科技媒体",
+        "source_name": "智源 BAAI Hub",
+        "category": "",
+        "title": "AI视频年终战可灵扔了个王炸!一个Preview干到SOTA,45秒一镜到底,高难度打斗戏全拿捏",
+        "summary": "梦瑶 发自 凹非寺 量子位 | 公众号 QbitAI 年底了,你们各家视频模型一茬接一茬往外冒是吧??? 咱 可灵 不是不出手,一出手就是真SOTA—— 就在刚刚,可灵新一代视频模型 Kling 4.5 Preview 正式上线 ~ (众望所归😭) 大幅度动态、细腻情绪表演、45秒视频直出、风格化,针对几个出了名难啃的创作难题,可灵这回挨个上强度了。 来瞧我搓的这段废土风超燃 动作大片 ,N个高难度动作接连上演,人物姿态动作全程在线,我全程没抽过卡: 再看我做的45秒超现实主",
+        "link": "https://hub.baai.ac.cn/view/60700",
+        "published_at": "2026-12-15T15:50:00+00:00"
+      },
+      {
+        "rank": 2,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "快科技（AI/智能）",
+        "group": "科技媒体",
+        "source_name": "快科技（AI/智能）",
+        "category": "",
+        "title": "美国人开始反思:DeepSeek+昇腾证明美国芯片封锁适得其反",
+        "summary": "快科技12月15日消息,美国最近再一次收紧了AI芯片的出口,认为在AI竞赛中只要美国控制住芯片就能赢,其他国家没法再发展AI技术了。 这种想法是美国政府大部分高官及Anthropci这种科技巨头的想法,然而这个政策的结果大家也都看到了,终于也有美国人开始觉得不对劲了。 硅谷知名投资人GavinSBaker日前发文反思了封锁政策的成败,认为美国强硬派的做法可能会让美国从稳赢AI竞争变成落败的局面。 他昨天也援引了DeepSeek发布V4.1 Flash-1214的官方公告,这个",
+        "link": "https://m.mydrivers.com/newsview/1173549.html",
+        "published_at": "2026-12-15T09:48:00+00:00"
+      },
+      {
+        "rank": 3,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "新智元（公众号）",
+        "group": "科技媒体",
+        "source_name": "新智元（公众号）",
+        "category": "",
+        "title": "全球双榜夺冠!中国AI视频杀出超级黑马,60秒大片无需拼接",
+        "summary": "ASI启示录 2026-12-15 16:15 北京 新智元报道 好家伙,全球AI视频榜上那位 「功夫圣诞老人」 ,终于掉马了! 这两天, Artificial Analysis的视频生成榜 上,突然杀出一个名叫 Kung Fu Santa Preview 的神秘模型。 这场 匿名盲测 没有任何品牌滤镜,全靠全球用户一票一票投出来。 结果它硬靠实力, 在文生视频榜以1209分冲到全球第一,图生视频榜也以1186分并列榜首 。 圣诞节还没到,谜底已经提前揭晓:这位「功夫圣诞老人",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652749042&idx=1&sn=a1b858c3085b900b96d0358c7851c63b",
+        "published_at": "2026-12-15T08:15:00+00:00"
+      },
+      {
+        "rank": 4,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "HuggingFace Blog",
+        "group": "科技媒体",
+        "source_name": "HuggingFace Blog",
+        "category": "",
+        "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
+        "summary": "",
+        "link": "https://huggingface.co/blog/diffusersjs",
+        "published_at": "2026-12-15T00:00:00+00:00"
+      },
+      {
+        "rank": 5,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "国产AI用代码重建了整个卢浮宫,居然还是个Flash模型!",
+        "summary": "商汤SenseNova 6.9 Flash",
+        "link": "https://www.qbitai.com/2026/12/517454.html",
+        "published_at": "2026-12-15T13:06:02+00:00"
+      },
+      {
+        "rank": 6,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "机器之心（公众号）",
+        "group": "科技媒体",
+        "source_name": "机器之心（公众号）",
+        "category": "",
+        "title": "当5个AI在没有人类的互联网中醒来...",
+        "summary": "如果人类消失了,AI还会等待下一条指令吗?",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080768&idx=2&sn=8bb127b491068bd036865b40d738a813",
+        "published_at": "2026-12-15T03:34:00+00:00"
+      },
+      {
+        "rank": 7,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "腾讯技术工程",
+        "group": "科技媒体",
+        "source_name": "腾讯技术工程",
+        "category": "",
+        "title": "大家都在用AI写代码,我们却用AI删掉了30万行代码",
+        "summary": "AI 代码治理:让 Agent 持续为工程降熵",
+        "link": "https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA==&mid=2649810914&idx=1&sn=96c511faf3048a85d0636c221519ad63",
+        "published_at": "2026-12-14T10:00:00+00:00"
+      },
+      {
+        "rank": 8,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "Google AI Blog",
+        "group": "Google",
+        "source_name": "Google AI Blog",
+        "category": "",
+        "title": "How Gemini 4 is helping scientists accelerate their research",
+        "summary": "See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.",
+        "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+        "published_at": "2026-12-15T17:30:00+00:00"
+      },
+      {
+        "rank": 9,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "HuggingFace Blog",
+        "group": "科技媒体",
+        "source_name": "HuggingFace Blog",
+        "category": "",
+        "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
+        "summary": "",
+        "link": "https://huggingface.co/blog/ibm-research/rad-tfm",
+        "published_at": "2026-12-15T15:13:08+00:00"
+      },
+      {
+        "rank": 10,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "HuggingFace Blog",
+        "group": "科技媒体",
+        "source_name": "HuggingFace Blog",
+        "category": "",
+        "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
+        "summary": "",
+        "link": "https://huggingface.co/blog/phonon-small",
+        "published_at": "2026-12-15T00:00:00+00:00"
+      },
+      {
+        "rank": 11,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "OpenAI News",
+        "group": "OpenAI",
+        "source_name": "OpenAI News",
+        "category": "",
+        "title": "How Meesho lets AI clear low-risk pull requests",
+        "summary": "Company size: Startup Region: Asia-Pacific & Oceania Industry: Retail Products: API, Codex Meesho ⁠ (opens in a new window) is an Indian e-commerce marketplace. Many of its customers live outside major cities and are buying online for the f",
+        "link": "https://openai.com/business/customer-stories/meesho-code-review-codex/",
+        "published_at": "2026-12-15T08:00:00+00:00"
+      },
+      {
+        "rank": 12,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "字节 Seed 研究/博客",
+        "group": "科技媒体",
+        "source_name": "字节 Seed 研究/博客",
+        "category": "",
+        "title": "细节更清晰,生成更可控|Seed3D 3.0 正式发布",
+        "summary": "精度可选、视角可控、部件可修,深入真实生产场景",
+        "link": "https://seed.bytedance.com/zh/blog/细节更清晰-生成更可控-seed3d-3-0-正式发布?view_from=content_recommend",
+        "published_at": "2026-12-14T12:00:00+00:00"
+      },
+      {
+        "rank": 13,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "TechCrunch AI",
+        "group": "科技媒体",
+        "source_name": "TechCrunch AI",
+        "category": "",
+        "title": "Claude now lets you create widgets on iOS and Android",
+        "summary": "The company says users can simply describe the widget to Claude, and it'll put one together for you.",
+        "link": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/",
+        "published_at": "2026-12-15T12:24:20+00:00"
+      },
+      {
+        "rank": 14,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "工信部政策文件",
+        "group": "科技媒体",
+        "source_name": "工信部政策文件",
+        "category": "",
+        "title": "《求是》杂志发表习近平总书记重要文章",
+        "summary": "新华社北京12月15日电 12月16日出版的第24期《求是》杂志将发表中共中央总书记、国家主席、中央军委主席习近平的重要文章《扎扎实实建设现代化产业体系》。这是习近平总书记2017年10月至2026年1月期间有关重要论述的节录。 文章指出,现代化产业体系是现代化国家的物质技术基础,必须把发展经济的着力点放在实体经济上,为实现第二个百年奋斗目标提供坚强物质支撑。把建设现代化产业体系摆在“十五五”时期各项战略任务的第一条,是经过深思熟虑的。建设现代化产业体系是要实现产业体系整体跃",
+        "link": "https://www.miit.gov.cn/xwfb/szyw/art/2026/art_63854901e98d4316bc0ed69e1deddbb6.html",
+        "published_at": "2026-12-15T12:00:00+00:00"
+      },
+      {
+        "rank": 15,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "智源 BAAI Hub",
+        "group": "科技媒体",
+        "source_name": "智源 BAAI Hub",
+        "category": "",
+        "title": "LibTV 上线视频模型竞技场,视频应用开始定义什么是好模型",
+        "summary": "点击阅读原文 内容中包含的图片若涉及版权问题,请及时与我们联系删除",
+        "link": "https://hub.baai.ac.cn/view/60699",
+        "published_at": "2026-12-15T15:40:00+00:00"
+      }
+    ],
+    "warnings": []
+  },
+  "radar": {
+    "available": false,
+    "status": "unavailable",
+    "rules": {
+      "min_stars": 500,
+      "created_window_days": 30,
+      "recent_push_days": 21,
+      "repeat_window_days": 30,
+      "probe_limit": 12,
+      "pick_count": 1,
+      "runner_up_count": 2
+    },
+    "pick": null,
+    "runner_ups": [],
+    "yesterday": null,
+    "candidates": {
+      "total": 0,
+      "excluded_recent": 0,
+      "fresh": null,
+      "semantics": "unknown",
+      "detail_available": false,
+      "preview": null
+    },
+    "message": "该日期暂无项目雷达"
+  },
+  "quality": {
+    "mode": "normal",
+    "chars": 4028,
+    "turns": 47,
+    "host_a_chars": 1894,
+    "host_b_chars": 1805,
+    "host_char_ratio": 0.488,
+    "chapters": 6
+  },
+  "meta": {
+    "generated_from": {
+      "brief": "data/briefs/brief_2026-12-16.json",
+      "report": "data/editorial/2026-12-16/daily_report_2026-12-16.md",
+      "radar": "data/gh_radar/radar_2026-12-16.json",
+      "playlist": "site/episodes/2026-12-16/playlist.json",
+      "episodes": "data/episodes.json"
+    },
+    "warnings": [
+      "radar_candidate_detail_unavailable"
+    ]
+  }
+}
