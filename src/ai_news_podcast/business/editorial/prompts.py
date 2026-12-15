@@ -91,8 +91,7 @@ def build_commentary_prompt(
         "\n".join(snippets) if snippets else "（无逐条证据正文，仅以事件标题/摘要为事实来源）"
     )
     single_source_hint = (
-        "是（本事件目前只有 1 个独立来源，事实必须标注 single_source=true 并使用"
-        "「据现有报道」等措辞）"
+        "是（本事件目前只有 1 个独立来源，事实必须标注 single_source=true）"
         if event.independent_sources <= 1
         else "否"
     )
@@ -153,7 +152,7 @@ def build_commentary_prompt(
    找不到出处的信息一律不写事实，可以放进 uncertainty。
 2. **数字逐字引用**：版本号、金额、百分比、日期、参数量必须与资料完全一致，禁止四舍五入、
    换算单位、合并两个数字或自行推断。
-3. **单一来源标记**：单一来源的事实 single_source=true，正文用「据现有报道」「据 X 报道」措辞。
+3. **单一来源标记**：单一来源的事实 single_source=true。只有单一来源**且属于重大事项**（人事、融资、收购、诉讼、事故、监管）时，正文才写「据现有报道」；普通发布、开源、研究、更新直接陈述，不要每条都加前缀。
 4. **事实与观点分栏**：facts 只写可核验事实；why_matters / background / impact 属于分析，
    不得伪装成事实，也不要出现「官方确认」等无出处的断言。
 5. **不偏袒**：有反方或不同观点必须写进 counterpoint；没有公开反方信息就写
