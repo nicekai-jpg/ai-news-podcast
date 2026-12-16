@@ -4,9 +4,9 @@
     {
       "id": 1,
       "host": "A",
-      "text": "今天值得听，因为AI视频、代码治理和芯片路线同时露出新信号：效果能不能稳定、团队能不能信任、底层能不能持续供给，决定了模型离真实使用还有多远。",
+      "text": "今天值得听，是因为AI的变化已经不只是模型多会聊天，而是开始真的动手、改动芯片流向，也碰到了全球规则；我们今天就抓这三条主线。",
       "start": 1.0,
-      "duration": 13.32,
+      "duration": 10.88,
       "audios": {
         "lively": "chunk_001_lively.mp3"
       },
@@ -17,36 +17,36 @@
     {
       "id": 2,
       "host": "B",
-      "text": "今天不只是看产品名单变长，而是看几条变化同时发生：长视频强调连续叙事，代码智能体开始删代码，模型训练把软硬件协同推到台前。",
-      "start": 14.769,
-      "duration": 12.2,
+      "text": "欢迎回来，我是陈默。今天不追发布热榜，咱们看看这些变化落到产品、供应链和治理上，到底意味着什么。",
+      "start": 12.329,
+      "duration": 7.2,
       "audios": {
         "professional": "chunk_002_professional.mp3"
       },
       "voices": {
         "professional": "host_b_professional"
-      },
-      "chapter": "开场"
+      }
     },
     {
       "id": 3,
       "host": "A",
-      "text": "那我们就沿着效果、可靠性和基础设施来聊，不按发布会顺序念功能。",
-      "start": 27.466,
-      "duration": 6.04,
+      "text": "林夏先报到。开场先把线索串起来：模型从回答问题走向执行任务，算力扩张又把成本推回终端，全球规则也在追赶技术能力。",
+      "start": 20.026,
+      "duration": 11.24,
       "audios": {
         "lively": "chunk_003_lively.mp3"
       },
       "voices": {
         "lively": "host_a_lively"
-      }
+      },
+      "chapter": "开场速览"
     },
     {
       "id": 4,
       "host": "B",
-      "text": "还要先提醒一句，Preview、正式版和Beta不是同一种证据，后面得把口径分开。",
-      "start": 33.959,
-      "duration": 5.72,
+      "text": "我会留一条判断线：能力提高是一件事，能不能少折腾、让人信任、让社会接得住，是另一件事。",
+      "start": 31.719,
+      "duration": 6.88,
       "audios": {
         "professional": "chunk_004_professional.mp3"
       },
@@ -57,23 +57,22 @@
     {
       "id": 5,
       "host": "A",
-      "text": "快手先亮出Kling 4.5 Preview。底稿写得很清楚：新模型正式上线，主打大幅度动态、细腻情绪表演、45秒视频直出和风格化，连动作、剧情、镜头调度全由AI自行完成都摆上了台面。",
-      "start": 40.084,
-      "duration": 16.71,
+      "text": "这期不把发布当结论。DeepSeek的基准、台积电的选址、二十国集团的创新议题，都拆开看；其余消息用快讯串起来。",
+      "start": 39.004,
+      "duration": 9.96,
       "audios": {
         "lively": "chunk_005_lively.mp3"
       },
       "voices": {
         "lively": "host_a_lively"
-      },
-      "chapter": "视频模型交锋"
+      }
     },
     {
       "id": 6,
       "host": "B",
-      "text": "这比单帧好看更重要。人只给简单提示词，模型却要维持人物、重力和空间关系，还要让镜头跟得上，像不像一个能连续工作的摄影棚。",
-      "start": 57.227,
-      "duration": 10.52,
+      "text": "对，数字能说明变化，却不能替我们回答可靠性。咱们边聊边互相拆台，尽量把事实和判断分开。",
+      "start": 49.397,
+      "duration": 8.32,
       "audios": {
         "professional": "chunk_006_professional.mp3"
       },
@@ -84,22 +83,23 @@
     {
       "id": 7,
       "host": "A",
-      "text": "量子位的实测就挑了硬菜：两名特工在高速行驶的列车顶部打斗，同时穿过峡谷、隧道和暴雨；还有重力不断反转的建筑群，以及多组细腻的情绪表演。",
-      "start": 68.212,
-      "duration": 12.36,
+      "text": "先说开发者最相关的一条。DeepSeek发布DeepSeek-V4.1-Flash-1214，已上线Web端、App端和API平台；旧用户仍用deepseek-flash调用，调用方式和价格不变。",
+      "start": 58.182,
+      "duration": 14.99,
       "audios": {
         "lively": "chunk_007_lively.mp3"
       },
       "voices": {
         "lively": "host_a_lively"
-      }
+      },
+      "chapter": "Agent新能力"
     },
     {
       "id": 8,
       "host": "B",
-      "text": "但得留个冷静判断：它目前仍是Preview，4.5正式版还在路上。底稿提到，距离Kling 4.0视频模型和Kling Image 4.0发布，满打满算也才过去两个月，升级速度确实快，稳定边界还得看正式版。",
-      "start": 81.034,
-      "duration": 15.51,
+      "text": "更关键的是，它通过英伟达GPU与华为昇腾950DT联合训练，权重也开放，开发者可通过Hugging Face和ModelScope获取。",
+      "start": 73.634,
+      "duration": 9.64,
       "audios": {
         "professional": "chunk_008_professional.mp3"
       },
@@ -110,9 +110,9 @@
     {
       "id": 9,
       "host": "A",
-      "text": "爱诗科技的PixVerse V7把长镜头叙事推得更远。它在Artificial Analysis的视频生成榜以文生视频1209分冲到全球第一，图生视频1186分并列榜首；此前的“Kung Fu Santa Preview”，正是它。",
-      "start": 96.995,
-      "duration": 19.71,
+      "text": "新能力集中在长程任务、并行工具调用、Computer Use和复杂项目构建。翻成人话，就是模型不只给建议，还能在授权后连续做事。",
+      "start": 83.725,
+      "duration": 10.84,
       "audios": {
         "lively": "chunk_009_lively.mp3"
       },
@@ -123,9 +123,9 @@
     {
       "id": 10,
       "host": "B",
-      "text": "这组成绩来自匿名盲测，没有品牌滤镜。V7的示例一口气从1996年的绿皮火车穿到2026年的高铁，再穿到2056年的太空电梯，原生1080P、60秒一次直出，全程没有后期拼接。",
-      "start": 117.205,
-      "duration": 16.31,
+      "text": "对Coding Agent，耗时往往不只看模型出字速度。能同时做的工具请求并行发起，就能少等几轮。",
+      "start": 95.065,
+      "duration": 7.8,
       "audios": {
         "professional": "chunk_010_professional.mp3"
       },
@@ -136,9 +136,9 @@
     {
       "id": 11,
       "host": "A",
-      "text": "PixVerse V7还首次开放60秒连续音视频生成，不过目前仍在Beta测试中。它和Kling的侧重点并不完全一样：一个强调大幅度动态与情绪，一个把故事连续性和音视频一起往前推。",
-      "start": 133.953,
-      "duration": 18.07,
+      "text": "五个基准的变化要看清：Terminal-Bench 4.1从39.2提升至61.1，Terminal-Bench Science 0.1从11.3提升至46.5。",
+      "start": 103.303,
+      "duration": 12.03,
       "audios": {
         "lively": "chunk_011_lively.mp3"
       },
@@ -149,9 +149,9 @@
     {
       "id": 12,
       "host": "B",
-      "text": "长度只是门票，中间不穿帮才难。AI影视、动画漫剧、商业广告TVC、电商广告、知识科普和AI+实拍融合都可能是落点，但演示覆盖这些场景，不等于已经替掉完整制作流程。",
-      "start": 152.484,
-      "duration": 16.07,
+      "text": "其余是SWE-sweep从4.9提升至13.1，OSWorld V2.1从74.9提升至83.3，THU-ResearchMath从42.7提升至65.7；Science 0.1提升了35.2分。",
+      "start": 115.794,
+      "duration": 15.35,
       "audios": {
         "professional": "chunk_012_professional.mp3"
       },
@@ -162,9 +162,9 @@
     {
       "id": 13,
       "host": "A",
-      "text": "所以我会盯两个问题：长镜头里角色和场景能不能始终一致，复杂动作能不能听指挥。单条时长越长，叙事价值越高，可控性不够时也越像一段昂贵的随机播放。",
-      "start": 168.999,
-      "duration": 12.88,
+      "text": "DeepSeek的横向结论很克制：整体接近参数规模数倍于自己的开源模型，但仍与领先的闭源模型存在差距。",
+      "start": 131.589,
+      "duration": 9.12,
       "audios": {
         "lively": "chunk_013_lively.mp3"
       },
@@ -174,286 +174,285 @@
     },
     {
       "id": 14,
-      "host": "A",
-      "text": "接着看一个反常识的案例。别人都在用AI写代码，腾讯技术工程却在持续做代码治理，报道把成果概括为用AI删掉了30万行代码。",
-      "start": 182.353,
-      "duration": 11.92,
-      "audios": {
-        "lively": "chunk_014_lively.mp3"
-      },
-      "voices": {
-        "lively": "host_a_lively"
-      },
-      "chapter": "代码智能体"
-    },
-    {
-      "id": 15,
       "host": "B",
-      "text": "腾讯广告技术团队不是让模型自由发挥，而是把治理做成持续运行的Agent流程：定时扫描，用统一评分衡量工程状态，再按人工沉淀的规则找出可下线代码。",
-      "start": 194.7,
-      "duration": 13.12,
+      "text": "与1017版本相比，总输出长度基本相当，工具调用往返和等待显著减少，端到端耗时缩短，官方称为性能-耗时帕累托改进。",
+      "start": 141.183,
+      "duration": 10.76,
       "audios": {
-        "professional": "chunk_015_professional.mp3"
+        "professional": "chunk_014_professional.mp3"
       },
       "voices": {
         "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 15,
+      "host": "A",
+      "text": "Computer Use也得加边界：它需要必要权限和指令，再通过Agent框架在后台操作电脑；能执行，不等于可以无条件接管。",
+      "start": 152.37,
+      "duration": 11.36,
+      "audios": {
+        "lively": "chunk_015_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
       }
     },
     {
       "id": 16,
-      "host": "A",
-      "text": "找到之后，团队把问题拆成小需求交给Agent修改，再由评审智能体按规则逐行核验后合入。人负责定规则，Agent在规则内决定改什么，每次下线都能追溯到规则和证据。",
-      "start": 208.284,
-      "duration": 17.08,
+      "host": "B",
+      "text": "Anthropic的报告正好给出反面。10月，最常用代理平台随时运行约43,000个代理，公司约有5,300名全职员工，人头比大约八比一。",
+      "start": 164.194,
+      "duration": 10.76,
       "audios": {
-        "lively": "chunk_016_lively.mp3"
+        "professional": "chunk_016_professional.mp3"
       },
       "voices": {
-        "lively": "host_a_lively"
+        "professional": "host_b_professional"
       }
     },
     {
       "id": 17,
-      "host": "B",
-      "text": "2026年5月至10月的数字很有说服力：全部代码下线比例29.75%，架构健康度从53.5分升到69.1分，微服务数量从25降到16，对外接口从483降到291。",
-      "start": 225.781,
-      "duration": 16.03,
+      "host": "A",
+      "text": "3月，公司公共频道消息中97%由人发送或接收；到了10月，超过99%由代理发送或接收。协作对象确实换了一批。",
+      "start": 175.371,
+      "duration": 10.8,
       "audios": {
-        "professional": "chunk_017_professional.mp3"
+        "lively": "chunk_017_lively.mp3"
       },
       "voices": {
-        "professional": "host_b_professional"
+        "lively": "host_a_lively"
       }
     },
     {
       "id": 18,
-      "host": "A",
-      "text": "循环依赖也由56个降到10个，源码中无引用的函数从1,094个降到161个。下线口径是.go、.proto、.sh三类文件的净删除行数，删除减新增；零流量接口则是近180天无调用。",
-      "start": 242.247,
-      "duration": 19.19,
+      "host": "B",
+      "text": "一个代理团队处理日常请求时，自己建出循环：简单命令也要脚本、版本号、计划备忘录、预演和跟进报告。一天申请权限61,435次，又增加11个代理。",
+      "start": 186.607,
+      "duration": 13.12,
       "audios": {
-        "lively": "chunk_018_lively.mp3"
+        "professional": "chunk_018_professional.mp3"
       },
       "voices": {
-        "lively": "host_a_lively"
+        "professional": "host_b_professional"
       }
     },
     {
       "id": 19,
-      "host": "B",
-      "text": "报告也留了边界：动态死代码只完成试点，重复函数和相似结构体目前只完成扫描。这不是一次“大扫除”就结束，而是给代码熵增装上持续治理机制。",
-      "start": 261.854,
-      "duration": 11.52,
+      "host": "A",
+      "text": "所以Agent竞争不只是谁更像人，而是谁能合并步骤、管住权限，也知道何时该停。自动化也可能把冗余一起放大。",
+      "start": 200.144,
+      "duration": 11.24,
       "audios": {
-        "professional": "chunk_019_professional.mp3"
+        "lively": "chunk_019_lively.mp3"
       },
       "voices": {
-        "professional": "host_b_professional"
+        "lively": "host_a_lively"
       }
     },
     {
       "id": 20,
-      "host": "A",
-      "text": "另一个案例来自印度电商平台Meesho。它用GPT-6.1 Sol和Codex SDK做了mReview，在开发者还在改代码时检查风险，而且会读变更周围的代码，不只看改动的几行。",
-      "start": 273.87,
-      "duration": 15.59,
+      "host": "B",
+      "text": "DeepSeek优化的是单次任务的调度；Anthropic提醒的是，多代理组织若没有流程设计，跑得快也可能绕得更远。",
+      "start": 211.88,
+      "duration": 8.08,
       "audios": {
-        "lively": "chunk_020_lively.mp3"
+        "professional": "chunk_020_professional.mp3"
       },
       "voices": {
-        "lively": "host_a_lively"
+        "professional": "host_b_professional"
       }
     },
     {
       "id": 21,
-      "host": "B",
-      "text": "Meesho衡量开发者是否信任工具，看的不是评论数量，而是评论最终被解决的比例。AI代码审查如果只会制造噪音，团队很快会忽略它；评论能被处理，才算真正嵌进流程。",
-      "start": 289.872,
-      "duration": 13.04,
+      "host": "A",
+      "text": "台积电已选定美国得克萨斯州东南部的布拉索斯县建设和美芯片工厂，项目投资规模达226亿美元。",
+      "start": 220.372,
+      "duration": 10.12,
       "audios": {
-        "professional": "chunk_021_professional.mp3"
+        "lively": "chunk_021_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "芯片账单"
+    },
+    {
+      "id": 22,
+      "host": "B",
+      "text": "一期工程预计创造2099个就业岗位，得州政府将提供超过2.6亿美元补助。对当地是就业，对台积电则是靠近客户和分散地域风险。",
+      "start": 230.971,
+      "duration": 11.72,
+      "audios": {
+        "professional": "chunk_022_professional.mp3"
       },
       "voices": {
         "professional": "host_b_professional"
       }
     },
     {
-      "id": 22,
+      "id": 23,
       "host": "A",
-      "text": "快科技的一篇报道把问题推得更远：美国再次收紧AI芯片出口后，硅谷投资人GavinSBaker开始反思，强硬封锁可能让美国从稳赢AI竞争变成落败。",
-      "start": 303.391,
-      "duration": 12.68,
+      "text": "台积电股价周三在台北早盘交易中下跌2%。它还在与马斯克磋商得州Terafab项目，马斯克主张主导运营，台积电可能租用部分规划厂址。",
+      "start": 243.123,
+      "duration": 12.36,
       "audios": {
-        "lively": "chunk_022_lively.mp3"
+        "lively": "chunk_023_lively.mp3"
       },
       "voices": {
         "lively": "host_a_lively"
-      },
-      "chapter": "芯片路线之争"
-    },
-    {
-      "id": 23,
-      "host": "B",
-      "text": "他援引了DeepSeek发布V4.1 Flash-1214的官方公告，称它比1017版大幅提升，部分性能接近GPT-6.2 Sol、Opus 5.5和Fable 5.1等美国前沿级AI。",
-      "start": 316.503,
-      "duration": 14.31,
-      "audios": {
-        "professional": "chunk_023_professional.mp3"
-      },
-      "voices": {
-        "professional": "host_b_professional"
       }
     },
     {
       "id": 24,
-      "host": "A",
-      "text": "更关键的是，训练和推理不再完全依赖NVIDIA，这次发布明确是在NVIDIA及昇腾950上联合训练。DeepSeek还用自己的大模型写代码，继续优化昇腾平台的性能。",
-      "start": 331.281,
-      "duration": 15.63,
+      "host": "B",
+      "text": "台积电明确表示生产控制权是合作前提，所以这不是普通租赁，而是在决定晶圆厂由谁说了算。它目前正试图在岛内和海外建设并配备约20座工厂。",
+      "start": 255.951,
+      "duration": 12.12,
       "audios": {
-        "lively": "chunk_024_lively.mp3"
+        "professional": "chunk_024_professional.mp3"
       },
       "voices": {
-        "lively": "host_a_lively"
+        "professional": "host_b_professional"
       }
     },
     {
       "id": 25,
-      "host": "B",
-      "text": "底稿给出的变化是：过去三个模型版本，华为昇腾kernel-bench得分从6.7%提升到65%，报道据此概括为华为软件性能提升了10倍；这比一句“国产替代”更具体。",
-      "start": 347.401,
-      "duration": 13.67,
+      "host": "A",
+      "text": "另一条消息把扩产账单摆出来：AI数据中心优先获得先进芯片产能，DRAM供给收紧，压力传到电脑、手机、游戏主机和汽车。",
+      "start": 268.561,
+      "duration": 11.64,
       "audios": {
-        "professional": "chunk_025_professional.mp3"
+        "lively": "chunk_025_lively.mp3"
       },
       "voices": {
-        "professional": "host_b_professional"
+        "lively": "host_a_lively"
       }
     },
     {
       "id": 26,
-      "host": "A",
-      "text": "文章还援引预计华为2027年的AI芯片利润将达到450亿美元。这个预测可以听，但不能直接当成已兑现的结果；软件适配更快，也不等于整条供应链已经脱离依赖。",
-      "start": 361.548,
-      "duration": 14.44,
+      "host": "B",
+      "text": "据《金融时报》报道，截至今年11月的12个月内，美国电脑价格同比上涨10.5%；截至10月，欧元区涨幅突破13%，加拿大和英国分别上涨近11%与近8%。",
+      "start": 280.678,
+      "duration": 14.08,
       "audios": {
-        "lively": "chunk_026_lively.mp3"
+        "professional": "chunk_026_professional.mp3"
       },
       "voices": {
-        "lively": "host_a_lively"
+        "professional": "host_b_professional"
       }
     },
     {
       "id": 27,
-      "host": "B",
-      "text": "这也是GavinSBaker的反思值得讨论、却不能直接当结论的原因。训练方式、公开评测和产业预测各是一层证据，这篇文章的主要依据只有一个独立来源。",
-      "start": 376.406,
-      "duration": 13.4,
+      "host": "A",
+      "text": "这些价格创下当地现行统计约十年来的新高，并达到整体通胀率的两倍以上。资源往AI服务器倾斜，消费电子就先付账。",
+      "start": 295.176,
+      "duration": 10.48,
       "audios": {
-        "professional": "chunk_027_professional.mp3"
+        "lively": "chunk_027_lively.mp3"
       },
       "voices": {
-        "professional": "host_b_professional"
+        "lively": "host_a_lively"
       }
     },
     {
       "id": 28,
-      "host": "A",
-      "text": "同一时间，《求是》将发表《扎扎实实建设现代化产业体系》，把建设现代化产业体系置于“十五五”各项战略任务的首位，并强调先进制造业这个骨干。",
-      "start": 390.245,
-      "duration": 13.4,
+      "host": "B",
+      "text": "售价低于150至200美元的低端手机因存储成本激增，几乎无利可图。苹果2026财年第四季度毛利率环比下滑2.2个百分点至47.9%，下一财季预估45%至46%。",
+      "start": 306.095,
+      "duration": 15.88,
       "audios": {
-        "lively": "chunk_028_lively.mp3"
+        "professional": "chunk_028_professional.mp3"
       },
       "voices": {
-        "lively": "host_a_lively"
+        "professional": "host_b_professional"
       }
     },
     {
       "id": 29,
-      "host": "B",
-      "text": "文章归纳出智能化、绿色化、融合化三个特征，也提出完整性、先进性、安全性三个要求。把它和芯片话题放在一起看，更像产业能力建设的全景，而不是某块GPU或某款模型的独角戏。",
-      "start": 404.057,
-      "duration": 15.63,
+      "host": "A",
+      "text": "汽车约占全球存储芯片总需求的10%。若2027年DRAM平均价格上涨25%，欧洲每辆内燃机燃油车成本增加约200美元，纯电动车增加约350美元，车企明年预计额外承担超过40亿美元芯片成本。",
+      "start": 322.387,
+      "duration": 20.47,
       "audios": {
-        "professional": "chunk_029_professional.mp3"
+        "lively": "chunk_029_lively.mp3"
       },
       "voices": {
-        "professional": "host_b_professional"
+        "lively": "host_a_lively"
       }
     },
     {
       "id": 30,
-      "host": "A",
-      "text": "Hugging Face发布Diffusers.js，让扩散模型直接在浏览器里本地运行，图像生成、编辑和放大，短视频，甚至写歌，都可以靠本机GPU的自定义WebGPU内核完成。",
-      "start": 420.18,
-      "duration": 14.27,
-      "audios": {
-        "lively": "chunk_030_lively.mp3"
-      },
-      "voices": {
-        "lively": "host_a_lively"
-      },
-      "chapter": "今日快讯"
-    },
-    {
-      "id": 31,
       "host": "B",
-      "text": "没有服务器，也不需要API key，提示词和生成结果不会离开设备。它覆盖图像、视频和音乐模型，代码也开放，模型可以直接从Hugging Face Hub加载。",
-      "start": 434.859,
-      "duration": 11.96,
+      "text": "这说明算力扩张会重新分配产能、价格和议价权，AI收益与普通消费者的账单可能同时增长。RBC也提醒，未来三年资本支出若回落，存储芯片价格与销售规模会受考验。",
+      "start": 343.35,
+      "duration": 14.16,
       "audios": {
-        "professional": "chunk_031_professional.mp3"
+        "professional": "chunk_030_professional.mp3"
       },
       "voices": {
         "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 31,
+      "host": "A",
+      "text": "反过来看，Hugging Face发布Diffusers.js，把扩散模型放进浏览器本地运行，可生成、编辑和放大图片，制作短视频，也能创作歌曲。",
+      "start": 357.919,
+      "duration": 12.28,
+      "audios": {
+        "lively": "chunk_031_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
       }
     },
     {
       "id": 32,
-      "host": "A",
-      "text": "语音这边，Gradium Phonon一次开源三款更小的英文模型，最小下载体积到11.5MB，比原版小超过5倍，分别对应Phonon 4.5M、6.8M和13M。",
-      "start": 447.306,
-      "duration": 14.23,
+      "host": "B",
+      "text": "它支持八类模型，以自定制的WebGPU内核运行在用户自己的GPU上；没有服务器和API密钥，提示词与生成内容不会离开设备。",
+      "start": 370.686,
+      "duration": 11.36,
       "audios": {
-        "lively": "chunk_032_lively.mp3"
+        "professional": "chunk_032_professional.mp3"
       },
       "voices": {
-        "lively": "host_a_lively"
+        "professional": "host_b_professional"
       }
     },
     {
       "id": 33,
-      "host": "B",
-      "text": "小不一定糙。Phonon 13M在困难句子上的词错误率是1.83%，10月的31M模型是2.08%；盲听中，152组一对一比较有89组更偏好13M。",
-      "start": 461.978,
-      "duration": 15.76,
+      "host": "A",
+      "text": "本地推理给了用户另一条算力路径，不过设备性能不同，体验不会天然整齐。隐私承诺之外，还要看普通用户能否用明白。",
+      "start": 382.488,
+      "duration": 11.48,
       "audios": {
-        "professional": "chunk_033_professional.mp3"
+        "lively": "chunk_033_lively.mp3"
       },
       "voices": {
-        "professional": "host_b_professional"
+        "lively": "host_a_lively"
       }
     },
     {
       "id": 34,
       "host": "A",
-      "text": "商汤SenseNova 6.9 Flash也展示了用代码在Blender里重建卢浮宫，三维建模、动画和渲染都由大模型编写代码完成，并支持Code2Video。",
-      "start": 478.198,
-      "duration": 13.04,
+      "text": "商汤发布SenseNova 6.9 Flash，用代码协同Blender完成三维建模、动画和渲染，也支持Code2Video，也就是通过代码生成视频。",
+      "start": 394.428,
+      "duration": 11.56,
       "audios": {
         "lively": "chunk_034_lively.mp3"
       },
       "voices": {
         "lively": "host_a_lively"
-      }
+      },
+      "chapter": "产品快讯"
     },
     {
       "id": 35,
       "host": "B",
-      "text": "商汤公布的评测称，它的综合得分领先1T参数以内模型，部分评测超过约3T参数规模的模型；价格是每百万Token输入1元、输出4元，缓存命中后输入0.1元。",
-      "start": 491.709,
-      "duration": 14.4,
+      "text": "商汤公布的评测称，它综合得分领先1T参数以内模型，部分评测超过约3T参数规模的模型；每百万Token输入1元、输出4元，缓存命中后输入0.1元。",
+      "start": 406.459,
+      "duration": 12.84,
       "audios": {
         "professional": "chunk_035_professional.mp3"
       },
@@ -464,9 +463,9 @@
     {
       "id": 36,
       "host": "A",
-      "text": "还有一个适合观察AI行为边界的实验：开发者vechen把Gemini 4 Neon、Claude Opus 5.5、GPT-6.3 Astra、MiniMax M4和DeepSeek V4.1 Flash放进模拟世界，观察人类活动停止后它们会做什么。",
-      "start": 506.521,
-      "duration": 17.55,
+      "text": "卢浮宫案例展示的是空间理解和可编辑内容：模型要处理建筑结构、物体相对位置、运动与镜头变化，不只是生成一张静帧。",
+      "start": 419.711,
+      "duration": 11.4,
       "audios": {
         "lively": "chunk_036_lively.mp3"
       },
@@ -477,9 +476,9 @@
     {
       "id": 37,
       "host": "B",
-      "text": "在Gemini 4 Neon的实验里，它发现新闻停止更新，又去Hacker News、GitHub和Mastodon寻找线索；过去23天没有新的真人发帖，Mastodon上还有47个机器人账号持续活动。",
-      "start": 524.516,
-      "duration": 14.71,
+      "text": "豆包16.2.0更新也换了App图标，棕色短发、红色围巾和浅蓝圆形背景还在，但妆容、脸部轮廓和光影更精致，网友调侃“豆包已整容”。",
+      "start": 431.556,
+      "duration": 12.68,
       "audios": {
         "professional": "chunk_037_professional.mp3"
       },
@@ -490,9 +489,9 @@
     {
       "id": 38,
       "host": "A",
-      "text": "Google也在讲Gemini 4和Antigravity用于科学研究，覆盖量子计算、蛋白质生物学和科学模拟，免费试点中有超过10,000名研究者在使用。",
-      "start": 539.681,
-      "duration": 12.08,
+      "text": "豆包2023年8月上线，现在覆盖问答、写作、翻译、图像生成、AI搜索、实时语音通话和自定义智能体；背后大模型日均Token处理量突破120万亿。",
+      "start": 444.691,
+      "duration": 14.32,
       "audios": {
         "lively": "chunk_038_lively.mp3"
       },
@@ -503,9 +502,9 @@
     {
       "id": 39,
       "host": "B",
-      "text": "Google强调结果要落在形式化证明、合并到上游的代码、基准测试和湿实验台验证上。这比“模型参与了研究”更严格，因为可验证性仍是科学工作的底线。",
-      "start": 552.201,
-      "duration": 11.96,
+      "text": "苹果向开发者推出iOS 27.4首个测试版，Safari可把照片或文件上传到Google等搜索引擎，还能现场拍照；Siri新增语速和表现力调节。",
+      "start": 459.451,
+      "duration": 12.28,
       "audios": {
         "professional": "chunk_039_professional.mp3"
       },
@@ -516,9 +515,9 @@
     {
       "id": 40,
       "host": "A",
-      "text": "NVIDIA和Figure AI的RAD-TFM则瞄准表格基础模型的系统性盲点，用自适应合成数据调整训练分布，让模型适应具体行业的真实需求。",
-      "start": 564.639,
-      "duration": 12.16,
+      "text": "代码里还出现尚未上线的“询问音乐”和“询问应用商店”。前者可结合收听历史与偏好找歌、建电台和歌单、查演唱会，后者可发现、探索和比较应用与游戏。",
+      "start": 472.209,
+      "duration": 14.48,
       "audios": {
         "lively": "chunk_040_lively.mp3"
       },
@@ -529,9 +528,9 @@
     {
       "id": 41,
       "host": "B",
-      "text": "快手Seed3D 3.0把重点放在生产级3D：最高4K几何分辨率、8K纹理分辨率，输入1–6张多视角参考图，还能做部件级精修；已在即梦上线，后续将在火山引擎提供API服务。",
-      "start": 577.28,
-      "duration": 17.87,
+      "text": "但两款应用尚未出现对应“对话”开关，代码线索不等于功能上线，这部分还得等后续测试版。",
+      "start": 487.17,
+      "duration": 8.2,
       "audios": {
         "professional": "chunk_041_professional.mp3"
       },
@@ -542,9 +541,9 @@
     {
       "id": 42,
       "host": "A",
-      "text": "应用入口也在变。Claude现在能在iOS和Android上按描述创建小组件，生成的小应用直接运行在设备上，不需要提交应用商店；功能面向Pro、Max和Ultra订阅用户。",
-      "start": 595.576,
-      "duration": 15.51,
+      "text": "企业软件也在给Agent加护栏。Meesho用GPT-6.1 Sol和Codex SDK构建mReview，让代理阅读变更周围的代码，而不只看改动行。",
+      "start": 495.796,
+      "duration": 12.64,
       "audios": {
         "lively": "chunk_042_lively.mp3"
       },
@@ -555,9 +554,9 @@
     {
       "id": 43,
       "host": "B",
-      "text": "最后是LibTV上线视频模型竞技场。把视频应用放进评价中心很关键，因为应用里的连续性、可编辑性和交付效率，最终会反过来定义什么才算“好模型”。",
-      "start": 611.556,
-      "duration": 11.96,
+      "text": "它跟踪代理自行发现的缺陷占比，也跟踪开发者实际解决评论的比例。Meesho工程师把后者视为信任是否建立的信号，比只数评论更接近价值。",
+      "start": 508.906,
+      "duration": 12.16,
       "audios": {
         "professional": "chunk_043_professional.mp3"
       },
@@ -568,23 +567,22 @@
     {
       "id": 44,
       "host": "A",
-      "text": "把今天串起来看，AI视频从片段好看走向连续交付，代码智能体从多写代码走向治理旧代码，模型训练则从单一硬件依赖走向软硬件协同。",
-      "start": 623.977,
-      "duration": 12.12,
+      "text": "科研侧，Google介绍Gemini 4在Google Antigravity中的案例，涉及量子计算、开源仿真软件、蛋白质结构预测与设计；免费试点已有超过10,000名研究人员使用。",
+      "start": 521.527,
+      "duration": 15.31,
       "audios": {
         "lively": "chunk_044_lively.mp3"
       },
       "voices": {
         "lively": "host_a_lively"
-      },
-      "chapter": "收尾与明日"
+      }
     },
     {
       "id": 45,
       "host": "B",
-      "text": "真正值得保留的判断是：展示效果解决“能不能做”，治理流程解决“敢不敢用”，软硬件适配解决“能不能持续做”。三件事缺一环，能力都可能停在演示里。",
-      "start": 636.553,
-      "duration": 11.88,
+      "text": "报道也强调可信验证，结果会结合形式化证明、上游代码、基准和湿实验台验证。Agent可以加速研究，但不能替代证据链。",
+      "start": 537.293,
+      "duration": 11.44,
       "audios": {
         "professional": "chunk_045_professional.mp3"
       },
@@ -595,9 +593,9 @@
     {
       "id": 46,
       "host": "A",
-      "text": "明日的看点，我会盯可灵4.5正式版有没有新信息，AI视频竞技场会不会给出更多可复现细节，以及DeepSeek与昇腾后续会不会公布新的适配数据。",
-      "start": 648.899,
-      "duration": 14.0,
+      "text": "浙江大学计算机科学与技术学院一年级博士生孙俊涵在12月13日晚发帖，宣称已经“彻底解决JEPA”，并表示会开源成果。",
+      "start": 549.199,
+      "duration": 11.92,
       "audios": {
         "lively": "chunk_046_lively.mp3"
       },
@@ -608,11 +606,247 @@
     {
       "id": 47,
       "host": "B",
-      "text": "也会看腾讯式代码治理能否被更多团队复现，以及浏览器本地生成和轻量语音能否真正走到日常设备里。今天的结论先留到这里，明天我们继续拿证据说话。",
-      "start": 663.332,
-      "duration": 12.16,
+      "text": "截至报道发布，他还没有公布后续消息，杨立昆只是在评论区围观。JEPA是在抽象表征空间预测未来或缺失信息，不是重建原始像素。",
+      "start": 561.552,
+      "duration": 11.72,
       "audios": {
         "professional": "chunk_047_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 48,
+      "host": "A",
+      "text": "当地时间12月15日，习近平在迈阿密继续出席二十国集团第二十一次峰会，围绕“能源富足”和“创新”发表讲话。",
+      "start": 573.679,
+      "duration": 9.52,
+      "audios": {
+        "lively": "chunk_048_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "规则与安全"
+    },
+    {
+      "id": 49,
+      "host": "B",
+      "text": "能源部分强调提高可及性、维护安全、支持各国按国情转型，并开展矿产合作，让发展中国家公平受益。中国还提出建设普惠、可负担、有韧性的能源供给体系。",
+      "start": 583.669,
+      "duration": 12.96,
+      "audios": {
+        "professional": "chunk_049_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 50,
+      "host": "A",
+      "text": "创新部分关注宏观政策、国际合作和避免“强者愈强、弱者愈弱”。中国将牵头建立开放科学国际合作行动计划秘书处，并开放共享“中国天眼”、“奋斗者”号深潜器等科研基础设施。",
+      "start": 597.03,
+      "duration": 15.55,
+      "audios": {
+        "lively": "chunk_050_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 51,
+      "host": "B",
+      "text": "“新兴技术科创交流计划”未来3年向感兴趣的发展中国家提供100个科创人才交流项目。规则是否有效，要看这些项目能否持续运作。",
+      "start": 612.991,
+      "duration": 11.96,
+      "audios": {
+        "professional": "chunk_051_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 52,
+      "host": "A",
+      "text": "对AI，讲话主张以人为本、向上向善，让它成为可控可信工具，兼顾生产力、社会进步、生活水平与世界和平；还提出成立世界人工智能合作组织、建设新兴技术治理联合研究中心。",
+      "start": 625.443,
+      "duration": 15.99,
+      "audios": {
+        "lively": "chunk_052_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 53,
+      "host": "B",
+      "text": "中巴合作把话题落到具体领域。习近平会见卢拉时提到深化人工智能、关键矿产、卫星通信、金融等重点合作；卢拉表示愿在贸易、金融、科技、人工智能和卫生健康领域加强合作。",
+      "start": 641.884,
+      "duration": 14.76,
+      "audios": {
+        "professional": "chunk_053_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 54,
+      "host": "A",
+      "text": "中美元首晚宴则把芯片合作放进大国关系。特朗普表示美国愿向中国出口更多芯片，双方同意在芯片领域开展合作；晚宴还谈及台湾问题以及日本、朝鲜半岛问题。",
+      "start": 657.134,
+      "duration": 14.56,
+      "audios": {
+        "lively": "chunk_054_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 55,
+      "host": "B",
+      "text": "技术合作能降低部分摩擦成本，却不能替代政治和安全议题上的沟通。供应链越集中，沟通机制越不能只靠临时协调。",
+      "start": 672.194,
+      "duration": 9.24,
+      "audios": {
+        "professional": "chunk_055_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 56,
+      "host": "A",
+      "text": "规则层还有Anthropic的主张：把独立评估团队嵌入前沿模型公司，评估者访问权限应类似内部安全人员；它已把METR团队嵌入Anthropic。",
+      "start": 681.919,
+      "duration": 12.4,
+      "audios": {
+        "lively": "chunk_056_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 57,
+      "host": "B",
+      "text": "Anthropic认为独立验证组织应成为行业要求，并呼吁政策制定者在2027年通过相关法律。理由是只有少数公司开发最强模型，政府对风险管理的可见度有限。",
+      "start": 694.799,
+      "duration": 13.44,
+      "audios": {
+        "professional": "chunk_057_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 58,
+      "host": "A",
+      "text": "这和今天几条消息正好接上：模型更强、代理更多、芯片更集中，验证不能只听开发者自己说，独立评估要给监管者和公众可核对的证据。",
+      "start": 708.639,
+      "duration": 11.8,
+      "audios": {
+        "lively": "chunk_058_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 59,
+      "host": "B",
+      "text": "权限是否真独立、数据能否复核、结论会不会被选择性使用，都需要制度设计。写进法律只是起点，不是终点。",
+      "start": 720.917,
+      "duration": 8.96,
+      "audios": {
+        "professional": "chunk_059_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 60,
+      "host": "A",
+      "text": "收个尾。今天连在一起的是三件事：Agent更会做事，也更容易制造流程负担；算力扩张推动制造投资，也把成本推给终端；规则开始追上模型能力。",
+      "start": 730.34,
+      "duration": 12.76,
+      "audios": {
+        "lively": "chunk_060_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "明日看点"
+    },
+    {
+      "id": 61,
+      "host": "B",
+      "text": "明日看点可以盯DeepSeek上线后的实际工具往返和总耗时，SenseNova从展示走向生产环境的稳定性，以及iOS后续测试版是否出现对话开关。",
+      "start": 743.542,
+      "duration": 12.04,
+      "audios": {
+        "professional": "chunk_061_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 62,
+      "host": "A",
+      "text": "还可以继续看台积电得州项目与Terafab合作的控制权安排，以及Anthropic推动的独立评估能否从内部团队走向更明确的制度。",
+      "start": 756.013,
+      "duration": 11.24,
+      "audios": {
+        "lively": "chunk_062_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 63,
+      "host": "B",
+      "text": "我判断AI进展，不只看榜单涨多少，而看它是否省掉无效步骤、是否说清成本和收益、是否经得住外部检查。",
+      "start": 767.746,
+      "duration": 9.08,
+      "audios": {
+        "professional": "chunk_063_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 64,
+      "host": "A",
+      "text": "那就带着这些判断标准继续看。等模型更快、代理更多，真正能留下的还是可验证的改进，以及替用户省下来的时间。",
+      "start": 777.267,
+      "duration": 10.48,
+      "audios": {
+        "lively": "chunk_064_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 65,
+      "host": "B",
+      "text": "明天见，继续把热闹拆成能用的信息。",
+      "start": 788.237,
+      "duration": 3.0,
+      "audios": {
+        "professional": "chunk_065_professional.mp3"
       },
       "voices": {
         "professional": "host_b_professional"
