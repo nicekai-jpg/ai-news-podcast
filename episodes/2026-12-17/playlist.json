@@ -1,0 +1,570 @@
+{
+  "episode_id": "2026-12-17",
+  "chunks": [
+    {
+      "id": 1,
+      "host": "A",
+      "text": "今天这期只聊一件事：AI正在从写内容、做视频，跨到做数学、组织工作流和重塑芯片供应链；之所以值得听，是因为能力边界一旦变化，机会和麻烦会同时落地。",
+      "start": 1.0,
+      "duration": 13.92,
+      "audios": {
+        "lively": "chunk_001_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 2,
+      "host": "B",
+      "text": "咱们不把新闻念成产品清单。我想抓住几个连接点：模型会不会真正参与研究，Agent能不能从助手变成基础设施，芯片公司又怎样把供应链搬回家。",
+      "start": 15.369,
+      "duration": 12.04,
+      "audios": {
+        "professional": "chunk_002_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      },
+      "chapter": "能力跨出屏幕"
+    },
+    {
+      "id": 3,
+      "host": "A",
+      "text": "这期的主线不是“谁的模型更强”，而是AI离开聊天框之后，如何被验证、托管和供给。你会看到数学、职场、影视、安全和芯片几条线，再落到明天的观察点。",
+      "start": 27.906,
+      "duration": 13.4,
+      "audios": {
+        "lively": "chunk_003_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 4,
+      "host": "B",
+      "text": "对，尤其数学那条值得慢一点讲。因为它把“AI会不会推理”这种空问题，换成了有没有证明、证明能否检查、工作能不能连续推进。",
+      "start": 41.759,
+      "duration": 8.88,
+      "audios": {
+        "professional": "chunk_004_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 5,
+      "host": "A",
+      "text": "从最值得展开的数学新闻说起。OpenAI尚未发布的前沿模型，给悬赏100万美元的“加强版费马大定理”写出了两份证明；这名字像科幻片名，背后却是数论界33年无解的Beal猜想。",
+      "start": 51.044,
+      "duration": 16.71,
+      "audios": {
+        "lively": "chunk_005_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "数学新标尺"
+    },
+    {
+      "id": 6,
+      "host": "B",
+      "text": "时间点也很巧。当地时间12月14日，OpenAI公布这项研究。一份证明是45页论文，另一份用数学证明助手Lean写成，两种证法不同，其中Lean版本还能让计算机逐步核查。",
+      "start": 68.187,
+      "duration": 14.71,
+      "audios": {
+        "professional": "chunk_006_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 7,
+      "host": "A",
+      "text": "我一开始把“45页”和“6行代码”放在一起，觉得挺反直觉。后来才发现，6行不是把45页硬压成几行，而是从Beal猜想推出费马大定理时，最后那层推导特别短。",
+      "start": 83.362,
+      "duration": 15.28,
+      "audios": {
+        "lively": "chunk_007_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 8,
+      "host": "B",
+      "text": "费马大定理说的是，像3²加4²等于5²这样的三个平方，换成三个相同的立方后，不再有正整数解。Beal猜想则把条件放宽：三个指数都大于2，但可以各选各的，所以2⁸加4⁴等于8³能成立。",
+      "start": 99.104,
+      "duration": 19.87,
+      "audios": {
+        "professional": "chunk_008_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 9,
+      "host": "A",
+      "text": "关键在“共同的质因数”。如果2、4、8换成三个没有共同质因数的底数，等式还成立，就会成为反例。模型要做的是证明这种反例不可能出现，而不是只多试几个数字。",
+      "start": 119.425,
+      "duration": 14.56,
+      "audios": {
+        "lively": "chunk_009_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 10,
+      "host": "B",
+      "text": "它先卡住规模：当至少有两个指数大于3时，数一大起来，反例所需的下限会超过它能拿到的上限。等号右边达到2⁵⁷时，这个矛盾就成立；此前计算已经确认2⁵⁷以内没有反例。",
+      "start": 134.485,
+      "duration": 16.03,
+      "audios": {
+        "professional": "chunk_010_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 11,
+      "host": "A",
+      "text": "剩下的情况更刁钻，至少有两个指数是3，模型又把第三个指数压到最多38，而从3到38的可能性已由前人排除。听起来像流水线收口，其实每一步都在把无限问题切成有限区间。",
+      "start": 150.953,
+      "duration": 16.27,
+      "audios": {
+        "lively": "chunk_011_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 12,
+      "host": "B",
+      "text": "方法还有连续性。三周前，这个模型为研究矩阵乘法效率发展出张量的几何方法，这次又用改造后的“算术张量几何”压低上限；论文参考文献第31、32、33条署名都是OpenAI，像是在引用自己的研究谱系。",
+      "start": 167.684,
+      "duration": 16.51,
+      "audios": {
+        "professional": "chunk_012_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 13,
+      "host": "A",
+      "text": "所以我不会把它只讲成“AI答题很厉害”。一份自然语言证明和一份可机检证明放在一起，至少展示了两种验证路径；至于它们在学术共同体里会受到怎样的检验，现在更该保留判断。",
+      "start": 184.639,
+      "duration": 14.87,
+      "audios": {
+        "lively": "chunk_013_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 14,
+      "host": "B",
+      "text": "同意。新闻里最值得保留的不是一个响亮结论，而是问题提出、机器推进证明、工具检查步骤这套组合。数学研究开始有连续工作的迹象，这比一次灵光乍现更值得观察。",
+      "start": 199.983,
+      "duration": 13.32,
+      "audios": {
+        "professional": "chunk_014_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 15,
+      "host": "A",
+      "text": "顺着“机器持续工作”往下，Anthropic的内部报告更像一场职场形态预告。报告覆盖过去8个月：到2026年10月，最常用的Agent平台同时运行约43000个Agent，而员工约5300人。",
+      "start": 213.73,
+      "duration": 17.75,
+      "audios": {
+        "lively": "chunk_015_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "Agent进入公司"
+    },
+    {
+      "id": 16,
+      "host": "B",
+      "text": "从2025年底以来，Agent工作时长增长约500倍。研究团队里，员工同时调度的Agent峰值中位数从3月的3个升到10月的10个，使用量最高的10%员工已经能同时运行50个以上。",
+      "start": 231.944,
+      "duration": 16.35,
+      "audios": {
+        "professional": "chunk_016_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 17,
+      "host": "A",
+      "text": "这就有意思了。3月只有约1%的Agent处在至少10个成员的团队里，七个月后这个比例升到72%，有些团队甚至超过100个。一个人不再带一个助手，更像带一组会互相分工的同事。",
+      "start": 248.711,
+      "duration": 15.39,
+      "audios": {
+        "lively": "chunk_017_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 18,
+      "host": "B",
+      "text": "内部交流也变了。3月，97%的公开消息至少有一方是人类；到了10月，99.3%的消息至少有一方是Agent，而人类之间的公开消息数量基本没变，Agent参与的消息才是增长主力。",
+      "start": 264.537,
+      "duration": 14.71,
+      "audios": {
+        "professional": "chunk_018_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 19,
+      "host": "A",
+      "text": "那效率账怎么算？报告里的对比实验给了个反直觉的答案：100个Agent组成的团队，在相同任务水平下，Token消耗只比10个Agent团队多14%，完成速度快了约10倍。",
+      "start": 279.664,
+      "duration": 15.07,
+      "audios": {
+        "lively": "chunk_019_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 20,
+      "host": "B",
+      "text": "还有真实项目：多达150个Agent组成的团队，两周内把Claude核心用户体验速度提升了3倍。不过我会把“Agent数量”跟“产出质量”分开看，快并不自动等于省心，更不等于责任有人承担。",
+      "start": 295.23,
+      "duration": 13.63,
+      "audios": {
+        "professional": "chunk_020_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 21,
+      "host": "A",
+      "text": "这也解释了为什么云厂商开始下场。火山引擎在采访里提到，有一家企业一天要调用200多万个Agent；到这种量级，调度、状态、运行环境和安全治理，不可能还靠每个团队手工搭。",
+      "start": 309.272,
+      "duration": 18.35,
+      "audios": {
+        "lively": "chunk_021_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 22,
+      "host": "B",
+      "text": "火山Managed Agents把模型适配、任务调度、状态管理、运行环境及安全治理做成全托管的AaaS，再给企业一套统一Agent API。底层模型升级时平台负责适配，API不必跟着反复改，这正是托管层的价值。",
+      "start": 328.101,
+      "duration": 18.75,
+      "audios": {
+        "professional": "chunk_022_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 23,
+      "host": "A",
+      "text": "它9月公测，目前付费用户超过1万，累计运行上千万个Session。火山还援引Gartner预测：2027年全球AI Agent和助手支出将达约650亿美元，同比增长124%。数字很大，但真正的问题是企业能否算清回报。",
+      "start": 347.283,
+      "duration": 21.31,
+      "audios": {
+        "lively": "chunk_023_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 24,
+      "host": "A",
+      "text": "看完Agent的“胃口”，再看硬件账单。苹果和美光宣布扩大长期合作，未来数年相关投资总额约85亿美元，重点是在美国本土制造内存芯片，核心是给苹果蜂窝调制解调器开发专门的内存解决方案。",
+      "start": 369.061,
+      "duration": 19.79,
+      "audios": {
+        "lively": "chunk_024_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "芯片供应链转向"
+    },
+    {
+      "id": 25,
+      "host": "B",
+      "text": "工艺采用美光1-alpha技术，这也是LPDDR5X内存首次在美国本土投产。不过量产不会马上来，预计2028年才启动，交易条款延伸到2030年以后；美光还会投入超过10亿美元扩建弗吉尼亚州马纳萨斯工厂。",
+      "start": 389.341,
+      "duration": 17.55,
+      "audios": {
+        "professional": "chunk_025_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 26,
+      "host": "A",
+      "text": "目前这类内存用于2026年的iPhone产品线，未来将服务蜂窝调制解调器。算上美光在当地总投资超过35亿美元、支持3100多个就业岗位，这笔交易也被纳入苹果此前公布的6000亿美元美国投资承诺。",
+      "start": 407.368,
+      "duration": 19.35,
+      "audios": {
+        "lively": "chunk_026_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 27,
+      "host": "B",
+      "text": "听着是供应链本地化，背后其实还有内存供应紧张和产能爬坡很慢的问题。苹果曾把美光高达80%的毛利率称作“哄抬价格”的证据，美光则反驳，行业低迷时苹果等公司挤压供应商，正是短缺的根源。",
+      "start": 427.136,
+      "duration": 17.19,
+      "audios": {
+        "professional": "chunk_027_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 28,
+      "host": "A",
+      "text": "英伟达这边像一场公开压测。特朗普在G20峰会闭幕发布会上称黄仁勋的芯片研发比任何竞争对手领先10年，要让他继续创造5万亿美元价值，还透露英伟达将研发两款新芯片，让Blackwell“看起来过时”。",
+      "start": 444.765,
+      "duration": 19.47,
+      "audios": {
+        "lively": "chunk_028_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 29,
+      "host": "B",
+      "text": "但同一场合，特朗普也表示英伟达损害了经济、将看看事态如何发展。捧场与敲打同时出现，说明芯片已经不只是公司产品，而是股市、政策和地缘供应链共同关注的节点。",
+      "start": 464.647,
+      "duration": 12.0,
+      "audios": {
+        "professional": "chunk_029_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 30,
+      "host": "A",
+      "text": "SpaceX则选了另一条路：据报道，它正与博通开发AI芯片以降低对英伟达的依赖，计划最早在2028年年中生产，但设计也可能到2029年才完成并进入制造阶段。英伟达仍是参照系，合作方也在推进替代方案。",
+      "start": 477.14,
+      "duration": 19.39,
+      "audios": {
+        "lively": "chunk_030_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 31,
+      "host": "A",
+      "text": "快讯从视频模型开始。字节推出Seedance 2.6，相对2.5重点升级高动态表现、画面美感和指令遵循；内部以2.5为基准的六项Elo横向评测中，六个维度都有提升，旗舰版支持720P、1080P和原生4K，Flash版支持720P与1080P。",
+      "start": 496.939,
+      "duration": 21.95,
+      "audios": {
+        "lively": "chunk_031_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "产品快讯"
+    },
+    {
+      "id": 32,
+      "host": "B",
+      "text": "阿里这边，HappyWan 12月8日上线，一次可生成45秒视频，最多支持70个多模态参考素材和时间戳精准编辑；随后上线的HappyWan 4K支持原生UHD、DCI、4:4:4色度采样、10-bit色深和HDR，影像模型正往专业后期流程靠。",
+      "start": 519.376,
+      "duration": 19.95,
+      "audios": {
+        "professional": "chunk_032_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 33,
+      "host": "A",
+      "text": "安全方面，清华大学与哈尔滨工业大学（深圳）合作的CHILLGuard用生成器出难题、分类器闯关，按国标设计5大类、31小类风险体系，训练样本405,007条、评测样本51,745条；8B版F1达到89.77，比Qwen3Guard-8B-Strict提升15.92%，1.7B版也高于全部对比基线。",
+      "start": 539.768,
+      "duration": 25.79,
+      "audios": {
+        "lively": "chunk_033_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 34,
+      "host": "B",
+      "text": "这项研究已被Findings of EMNLP 2026接收，代码、模型和数据都开源。关键并非模型越大越会审，而是把中文里的谐音、拼音、emoji、典故和反讽重新纳入风险体系，再做协同训练。",
+      "start": 566.018,
+      "duration": 15.27,
+      "audios": {
+        "professional": "chunk_034_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 35,
+      "host": "A",
+      "text": "资本层面也有一个带问号的信号：据报道，OpenAI部分高管讨论最早在2027年2月底公开IPO申请文件，为可能于明年春季上市做准备，但方案和时间都有变数，OpenAI发言人明确表示不评论传闻或猜测。",
+      "start": 581.759,
+      "duration": 19.19,
+      "audios": {
+        "lively": "chunk_035_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 36,
+      "host": "B",
+      "text": "网络安全这边，Google推出Gemini Titanium，并给Fairwind Program增加Fairwind Beacon层级，面向关键基础设施防御和专门安全测试；它配了更严格的准入条件和保障措施，开放给符合标准的运营方、盟国政府及获授权的红队和安全研究机构。",
+      "start": 601.361,
+      "duration": 19.23,
+      "audios": {
+        "professional": "chunk_036_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 37,
+      "host": "A",
+      "text": "终端侧，华为云与任意门、元汐发布多场景交互AI硬件方案，首款产品是“元力星星”。其中智果AgentArts兼容LangGraph等框架，开放6000多个智能体资产；方案披露端到端启动耗时低于200毫秒，并支持7×24小时运行。",
+      "start": 621.036,
+      "duration": 21.19,
+      "audios": {
+        "lively": "chunk_037_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 38,
+      "host": "B",
+      "text": "开发工具里有个实用项目：Live Compact已开源，支持Codex、Claude Code和Antigravity，不改本地配置，也不额外调用大模型。在6轮真实大文件源码审计中，它把总输入Token砍掉30.7%，末轮窗口压掉43.8%，6道回忆题全对，本地处理延迟平均4.65毫秒。",
+      "start": 642.681,
+      "duration": 23.03,
+      "audios": {
+        "professional": "chunk_038_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 39,
+      "host": "A",
+      "text": "多模态还有Qwen-SVG，它用纯代码统一视觉、语言和音频：路径与渐变负责形态和光影，变换代码负责运动，文本与路径负责排版，音频则用余弦系数和低幅噪声经JavaScript解码。另一件大事是迈阿密举行的二十国集团领导人峰会，议题集中在“能源富足”和“创新”。",
+      "start": 666.151,
+      "duration": 23.87,
+      "audios": {
+        "lively": "chunk_039_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 40,
+      "host": "B",
+      "text": "习近平在迈阿密出席二十国集团领导人峰会时提出提高能源可及性、维护能源安全、稳步推进能源转型，并加强矿产合作；中方还将在未来3年向感兴趣的发展中国家提供100个科创人才交流项目，并发起成立世界人工智能合作组织、建设“新兴技术治理联合研究中心”。",
+      "start": 690.499,
+      "duration": 24.91,
+      "audios": {
+        "professional": "chunk_040_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 41,
+      "host": "A",
+      "text": "今天的共同线索不是“AI又学会了什么”，而是AI开始进入可验证、可托管、可供养的系统。数学里要证明能被核查，工作流里要管理大量Agent，芯片则要跨过多年才能兑现。",
+      "start": 715.89,
+      "duration": 15.31,
+      "audios": {
+        "lively": "chunk_041_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "明日看点"
+    },
+    {
+      "id": 42,
+      "host": "B",
+      "text": "明天的看点，我会继续盯住OpenAI的IPO讨论是否出现正式文件，也会看Agent托管会不会从平台能力变成企业预算，以及芯片扩产、SpaceX与博通合作和OpenAI那款未发布模型会不会释放新进展。",
+      "start": 731.626,
+      "duration": 16.59,
+      "audios": {
+        "professional": "chunk_042_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 43,
+      "host": "A",
+      "text": "目前这些计划都有时间表，也有明确的未定之处。我们会区分已公布事实、媒体报道和仍在讨论的设想，只把真正新增的信息留到下一次。也欢迎你把想追问的模型、Agent或芯片发来，明天见。",
+      "start": 748.686,
+      "duration": 18.47,
+      "audios": {
+        "lively": "chunk_043_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    }
+  ]
+}
