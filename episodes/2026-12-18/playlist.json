@@ -1,0 +1,465 @@
+{
+  "episode_id": "2026-12-18",
+  "chunks": [
+    {
+      "id": 1,
+      "host": "A",
+      "text": "早上好，今天这组消息值得听，因为AI正从聊天框走进桌面、图像工作流、实验室和设备网络，真正的问题不再是“它会不会”，而是面对真实权限、长时间运行和平台规则，它还能不能可靠工作。",
+      "start": 1.0,
+      "duration": 16.23,
+      "audios": {
+        "lively": "chunk_001_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 2,
+      "host": "B",
+      "text": "我更愿意把它看成三道压力测试：微信为什么把智能体踢下线，图像模型怎样从一张图变成可编辑流程，世界模型走上一小时后还记得多少。主线聊透，其余走快讯。",
+      "start": 17.679,
+      "duration": 12.6,
+      "audios": {
+        "professional": "chunk_002_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 3,
+      "host": "A",
+      "text": "这三条看似分属产品、图像和研究，其实都在过同一关：演示顺利，不等于进入已有工作流后还能守住边界。差别在哪？",
+      "start": 30.776,
+      "duration": 10.52,
+      "audios": {
+        "lively": "chunk_003_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "智能体走出聊天框"
+    },
+    {
+      "id": 4,
+      "host": "B",
+      "text": "差别就在权限、上下文、可编辑性和持续运行。榜单上的一次成功，替代不了真实系统里的长期稳定性。",
+      "start": 41.749,
+      "duration": 9.0,
+      "audios": {
+        "professional": "chunk_004_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 5,
+      "host": "A",
+      "text": "OpenAI在2026年12月14日发布Skydive，这是Mac版ChatGPT的新交互界面，可用语音或文字让AI直接操作桌面，支持点击、打字和跨应用切换，官方称响应速度最高达旧版的26倍。两天后，微博网友反馈微信会被强制退出账号。",
+      "start": 51.154,
+      "duration": 22.91,
+      "audios": {
+        "lively": "chunk_005_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "桌面入口的边界"
+    },
+    {
+      "id": 6,
+      "host": "B",
+      "text": "问题来了，为什么窗口一出现就退出？网友给出的条件很具体：微信窗口出现在屏幕中，侧边窗口不算，系统检测到电脑操作就会让微信登出；窗口不出现时，操作还能继续。网友还提到Skydive看不到微信页面，操作后可能触发风控。我更愿意把它看成敏感应用拒绝被看见和操作。",
+      "start": 74.497,
+      "duration": 22.03,
+      "audios": {
+        "professional": "chunk_006_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 7,
+      "host": "A",
+      "text": "Claude的Quick Write给出了另一种边界。Anthropic在桌面端Claude应用推出测试版语音输入，覆盖Mac、Windows和Linux的多数应用或网页；按住快捷键才触发，AI自动清理文本，另一组快捷键可写回复或编辑高亮内容。",
+      "start": 96.992,
+      "duration": 18.99,
+      "audios": {
+        "lively": "chunk_007_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 8,
+      "host": "B",
+      "text": "它不截屏，读取未选中文本前要征求许可，不支持终端和密码输入框；音频不存储，但语音请求和清理后的文本会保存。全套餐语音输入从23种语言增至60种，语音模式从15种增至50种。",
+      "start": 116.444,
+      "duration": 17.35,
+      "audios": {
+        "professional": "chunk_008_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 9,
+      "host": "A",
+      "text": "桌面办公也在接上这条链。Claude for Outlook已在所有付费方案正式可用，与Excel、PowerPoint和Word并列；它能整理未读邮件、起草回复，Word的修订集中展示并可展开侧栏查看，PowerPoint则改进按公司模板搭建演示文稿的能力。",
+      "start": 134.245,
+      "duration": 21.43,
+      "audios": {
+        "lively": "chunk_009_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 10,
+      "host": "B",
+      "text": "可工作流越深，退出机制越不能当成小插曲。百度公告显示，2026年12月31日0时起停止提供文心智能体平台服务，智能体、插件、工作流和知识库都无法继续使用，用户需备份资料，有收益的还要尽快提现。",
+      "start": 156.175,
+      "duration": 18.11,
+      "audios": {
+        "professional": "chunk_010_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 11,
+      "host": "A",
+      "text": "腾讯混元在12月17日发布Hy Image3.5，定位是面向专业工作流的高性价比生图模型。它支持文生图、图生图，单次最多上传5张参考图，多种尺寸比例输出，最高2K分辨率，并能基于历史上下文连续创作和编辑。",
+      "start": 174.723,
+      "duration": 19.71,
+      "audios": {
+        "lively": "chunk_011_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "长时与图像能力"
+    },
+    {
+      "id": 12,
+      "host": "B",
+      "text": "腾讯内部盲测给出的数字是：正式版较Hy Image3.5 preview综合能力提升超过30%；在数百名设计师的GSB盲测里，中文文生图效果提升20%，中文图生图提升27%，多轮生成一致性提升近50%。不过，这仍然是内部评测。",
+      "start": 194.894,
+      "duration": 20.11,
+      "audios": {
+        "professional": "chunk_012_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 13,
+      "host": "A",
+      "text": "新增能力里，透明图生成可直出带Alpha通道的透明背景素材，也能抠图、分割图层；组图生成一次输出风格统一、主体一致的一组画面；视觉指代让对象更好对应到指令。目标从“出一张图”变成了“交付可编辑内容”。",
+      "start": 215.449,
+      "duration": 19.31,
+      "audios": {
+        "lively": "chunk_013_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 14,
+      "host": "B",
+      "text": "这些数字能不能直接当行业结论？我会谨慎一点。价格倒是很具体：腾讯云API中，正式版的2K图像为0.20元/张，只对输出图片收费。腾讯内部评测称它在同类模型中定价最低，但与GPT-Image-2.6仍有差距，所以能力、成本和差距最好分开看。",
+      "start": 235.233,
+      "duration": 19.79,
+      "audios": {
+        "professional": "chunk_014_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 15,
+      "host": "A",
+      "text": "另一边，美团LongCat团队与复旦大学推出WBench-Long，首次把交互式世界模型评测拉长到1小时。它包含120个场景、840段第一人称导航会话、17个开源权重模型，每段从1到60分钟，用同一脚本检验空间记忆和控制。",
+      "start": 255.45,
+      "duration": 22.31,
+      "audios": {
+        "lively": "chunk_015_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 16,
+      "host": "B",
+      "text": "结果很说明问题：17个模型里有8个在官方默认配置下，连续生成上限只有150—512秒；能跑满1小时的模型，也普遍出现后段漂移和重访塌缩。续航淘汰了一批模型，排名还会随时长翻转。",
+      "start": 278.224,
+      "duration": 16.23,
+      "audios": {
+        "professional": "chunk_016_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 17,
+      "host": "A",
+      "text": "画面更直观。同一个码头跑到第59分钟，Alaya-EVOKE还在港口，WorldCrafter保留地面结构但整体偏蓝，Matrix-Game 3.5整屏泛红，LingBot-World 2.0 14B只剩深蓝背景和几只箱子。短时都还行，长时却各走各路。",
+      "start": 294.871,
+      "duration": 20.63,
+      "audios": {
+        "lively": "chunk_017_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 18,
+      "host": "B",
+      "text": "这正好和Hy Image3.5的多轮一致性对照：一个是在创作链路里尽量不漂，一个是在持续生成的世界里维持可返回、可操控的空间。测试窗口一拉长，模型会更真实地暴露，排行榜也得按时间尺度重读。",
+      "start": 315.937,
+      "duration": 15.91,
+      "audios": {
+        "professional": "chunk_018_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 19,
+      "host": "A",
+      "text": "MiniMax重做了稀疏注意力。论文《MiniMax Sparse Attention 2》披露，MSA2用于M4全部68个注意力层，M4总参数量达2.74万亿，团队连固态硬盘一次读取多少字节都纳入架构考虑。",
+      "start": 332.264,
+      "duration": 18.39,
+      "audios": {
+        "lively": "chunk_019_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "算力标准与科研"
+    },
+    {
+      "id": 20,
+      "host": "B",
+      "text": "相比上一代MSA，MSA2在FP8预填充和解码阶段的稀疏注意力算子有效吞吐分别达到4.48倍和8倍；每层每个token的主分支KV Cache缩至M3的1/4，索引键缓存和打分所需的矩阵乘法计算量也降至压缩前的1/4。",
+      "start": 351.15,
+      "duration": 20.83,
+      "audios": {
+        "professional": "chunk_020_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 21,
+      "host": "A",
+      "text": "两代方案都是双分支：索引分支筛KV块，主分支做精确注意力。面对百万token上下文，每个Query头的预算仍是2048个token，但块从128个token缩到16个，可选块数从16个增到128个。这比单纯讨论参数大小更接近长上下文的实际瓶颈。",
+      "start": 372.392,
+      "duration": 24.23,
+      "audios": {
+        "lively": "chunk_021_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 22,
+      "host": "B",
+      "text": "说完软件里的效率，再看设备之间的接口。Anthropic、HHMI Janelia Research Campus与Arm合作推进Model Hardware Standard，也就是MHS。这个与模型无关的标准，让智能体能寻找、协调不同厂商的设备并发送命令，还可用自然语言生成描述设备能力与限制的参考文件。",
+      "start": 397.101,
+      "duration": 23.07,
+      "audios": {
+        "professional": "chunk_022_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 23,
+      "host": "A",
+      "text": "Arm贡献的Device Connect可指定哪些智能体能连接、能发哪些命令，安全限制由设备端执行。AWS正把它放进Strands Agents工具包，Infineon用于芯片，Universal Robots用于机器人控制系统；MHS仍在研究预览，计划开源并在2027年上半年披露更多细节。",
+      "start": 420.603,
+      "duration": 23.43,
+      "audios": {
+        "lively": "chunk_023_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 24,
+      "host": "B",
+      "text": "模型侧还有一条快讯。Mistral预览了Mistral 5家族，Nano和Flash与NVIDIA、Nemotron Coalition合作开发。官方称Nano以95B参数、7B激活参数接近前沿模型能力，可放在单个NVIDIA Hopper GPU上运行或通过API使用；Flash是422B参数、24B激活参数，还对标DeepSeek、GLM和Qwen的最新模型。Nano在网络防御和漏洞修补测试中的表现及对恶意任务的高拒绝率，也都来自官方口径。",
+      "start": 444.501,
+      "duration": 35.98,
+      "audios": {
+        "professional": "chunk_024_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 25,
+      "host": "A",
+      "text": "科研端也在把AI放进实验流程。中科先进技术温州研究院的流水线由11个机器人箱、上百个功能模块、超1500个零部件组成，在配方语言模型指挥下完成材料合成、器件加工和原位检测；项目6个月完成了5万多个钙钛矿太阳能电池器件的制备与测试。",
+      "start": 480.971,
+      "duration": 21.95,
+      "audios": {
+        "lively": "chunk_025_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 26,
+      "host": "B",
+      "text": "崖州湾国家实验室等机构的“丰登·基因科学家”发现并验证数十个农作物基因的新功能，中国科学院“磐石100”覆盖八大学科并用于粒子物理、太阳活动预测，“星河启智”则进入校内师生的日常研究工作。AI正从辅助写作走向参与验证。",
+      "start": 503.398,
+      "duration": 20.67,
+      "audios": {
+        "professional": "chunk_026_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 27,
+      "host": "A",
+      "text": "阿里技术关于递归自我改进的文章也很现实：模型权重固定时，能持续改进的载体是模型外围的工程系统，把规则、验证脚本、评测工具和实验台账沉淀到下一轮。",
+      "start": 524.486,
+      "duration": 14.68,
+      "audios": {
+        "lively": "chunk_027_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 28,
+      "host": "B",
+      "text": "我理解这也是标题里“可规模化的Verifier是核心”的意思。不是让模型自己宣布进步，而是让结果能被可靠裁定，循环才可能形成分支试探、并发验证、证伪回退和主干合流。没有可信裁判，自我迭代很容易变成自我肯定。",
+      "start": 539.605,
+      "duration": 17.95,
+      "audios": {
+        "professional": "chunk_028_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 29,
+      "host": "A",
+      "text": "快讯里，Pocket称已卖出超过600,000台设备，接近6月公布数量的5倍；这款信用卡大小的设备可磁吸在手机背面，在超过25个国家销售。公司年化运行收入为$200 million，今年早些时候是$100 million，软件占收入的30% to 40%，并准备推出工作自动化智能体。",
+      "start": 557.967,
+      "duration": 26.19,
+      "audios": {
+        "lively": "chunk_029_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "快讯与明日看点"
+    },
+    {
+      "id": 30,
+      "host": "B",
+      "text": "Google Finance已全球上线iOS版，继今年早些时候的Android版之后。它提供实时市场数据、突发新闻、自定义观察列表和互动图表，手机与网页可同步投资组合，也展示资产配置、集中度风险和每日变动，AI洞察会附相关网页链接。",
+      "start": 584.65,
+      "duration": 20.27,
+      "audios": {
+        "professional": "chunk_030_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 31,
+      "host": "A",
+      "text": "Figure AI提醒企业别只盯自动化率。假设客服流程做到80%自动化，剩下20%是缺件、错收费或退款争议之类的复杂订单，人工处理仍可能占大量时间。更有用的指标，是看例外任务消耗多少人工，以及哪些环节还能自动化。",
+      "start": 605.329,
+      "duration": 20.15,
+      "audios": {
+        "lively": "chunk_031_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 32,
+      "host": "B",
+      "text": "OpenAI的全球选举报告谈到政治中立回答、可追溯的AI媒体、主动发现和阻断滥用，以及给防御者提供工具。报告还称，“ChatGPT added roughly a billion weekly active users since voters went to the polls two years ago.”增长也会带来治理压力。",
+      "start": 625.966,
+      "duration": 20.62,
+      "audios": {
+        "professional": "chunk_032_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 33,
+      "host": "A",
+      "text": "把这些消息放在一起，共同问题不是AI有没有新按钮，而是它进入工作流后，权限、迁移、时长和成本由谁负责。能不能被使用是一层，能不能持续被信任，又是另一层。",
+      "start": 647.028,
+      "duration": 15.36,
+      "audios": {
+        "lively": "chunk_033_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 34,
+      "host": "B",
+      "text": "明日看点，我建议关注Hy Image3.5在腾讯内部盲测之外的独立体验，也看看WBench-Long之后有没有更长时段的复现。至于MHS，可以留意开源前对设备权限和安全限制的细化披露。重点不是等一场发布会，而是看承诺能否被外部验证。",
+      "start": 662.848,
+      "duration": 18.75,
+      "audios": {
+        "professional": "chunk_034_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 35,
+      "host": "A",
+      "text": "那今天就聊到这里：真正值得带走的，不是一个模型榜单，而是一套更谨慎的判断方法——看长任务怎么测，看工作流怎么接，看出问题后怎么退出。明天我们继续从真实使用里找答案。",
+      "start": 682.069,
+      "duration": 14.95,
+      "audios": {
+        "lively": "chunk_035_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    }
+  ]
+}

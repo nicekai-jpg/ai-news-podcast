@@ -1,0 +1,872 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "date_label": "2026年12月18日",
+  "issue": {
+    "number": null,
+    "label": null,
+    "source": "unavailable"
+  },
+  "availability": {
+    "podcast": true,
+    "transcript": true,
+    "playlist": true,
+    "report": true,
+    "sources": true,
+    "radar": false
+  },
+  "podcast": {
+    "title": "今日AI看点 | 2026-12-18",
+    "subtitle": "微信拒绝与 OpenAI Skydive 共存,若观测到就强制退出登录",
+    "mp3_url": "https://nicekai-jpg.github.io/ai-news-podcast/episodes/2026-12-18.mp3",
+    "duration_seconds": 697.019,
+    "duration_label": "11:37",
+    "speech_seconds": 680.64,
+    "segment_count": 35,
+    "hosts": [
+      {
+        "key": "A",
+        "name": "林夏",
+        "gender": "female",
+        "variants": [
+          {
+            "id": "lively",
+            "label": "青春女声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "professional",
+            "label": "亲切女声",
+            "available": false,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "B",
+        "name": "陈默",
+        "gender": "male",
+        "variants": [
+          {
+            "id": "professional",
+            "label": "专业男声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "lively",
+            "label": "活力男声",
+            "available": false,
+            "default": false
+          }
+        ]
+      }
+    ],
+    "transcript": {
+      "format": "playlist",
+      "segment_count": 35,
+      "segments_url": "episodes/2026-12-18/playlist.json",
+      "text_url": "episodes/2026-12-18.txt"
+    }
+  },
+  "lead": {
+    "text": "AI正从聊天框进入桌面应用、图像生产线、实验室与设备网络。本期从三个压力测试切入：微信为何在桌面代理操作时强制登出，Hy Image3.5如何把单张出图变成透明、组图和连续编辑工作流，以及交互式世界模型连续运行一小时后还能否记住空间。节目还讨论Claude Quick Write的权限边界、百度智能体平台停服、MiniMax稀疏注意力、Model Hardware Standard和AI科研流水线，最后落到一个判断原则：别只看演示与榜单，要看长任务如何测、工作流如何接、失败后如何退出，并对厂商结论等待外部验证。",
+    "source": "podcast_review",
+    "source_file": "data/editorial/2026-12-18/daily_report_2026-12-18.md"
+  },
+  "metrics": [
+    {
+      "key": "deduped_items",
+      "label": "今日入库",
+      "value": 631,
+      "unit": "条",
+      "source": "brief.metadata.total_deduped"
+    },
+    {
+      "key": "main_stories",
+      "label": "核心研判",
+      "value": 1,
+      "unit": "条",
+      "source": "brief.stories[role=main]"
+    },
+    {
+      "key": "podcast_segments",
+      "label": "双人对谈",
+      "value": 35,
+      "unit": "段",
+      "source": "playlist.chunks"
+    },
+    {
+      "key": "media_outlets",
+      "label": "覆盖媒体",
+      "value": 15,
+      "unit": "家",
+      "source": "brief.stories[].items[0].source_name"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "智能体走出聊天框",
+      "start": 30.776,
+      "label": "00:31",
+      "source": "script"
+    },
+    {
+      "title": "桌面入口的边界",
+      "start": 51.154,
+      "label": "00:51",
+      "source": "script"
+    },
+    {
+      "title": "长时与图像能力",
+      "start": 174.723,
+      "label": "02:55",
+      "source": "script"
+    },
+    {
+      "title": "算力标准与科研",
+      "start": 332.264,
+      "label": "05:32",
+      "source": "script"
+    },
+    {
+      "title": "快讯与明日看点",
+      "start": 557.967,
+      "label": "09:18",
+      "source": "script"
+    }
+  ],
+  "report": {
+    "title": "深度日报 2026-12-18",
+    "lead": "OpenAI 于 2026 年 12 月 14 日发布 Mac 版 ChatGPT 新交互界面 Skydive。按发布信息，Skydive 可通过语音或文字指令让 AI 直接操作电脑桌面，执行点击、打字和跨应用切换；官方称响应速度最高达旧版的 26 倍。Skydive 发布两天后，社交平台上开始出现其与微信交互时导致账号退出的使用反馈。",
+    "deep_dives": [
+      {
+        "heading": "1、用户称 Skydive 操作微信时会触发强制登出",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "OpenAI 于 2026 年 12 月 14 日发布 Mac 版 ChatGPT 新交互界面 Skydive。按发布信息，Skydive 可通过语音或文字指令让 AI 直接操作电脑桌面，执行点击、打字和跨应用切换；官方称响应速度最高达旧版的 26 倍。Skydive 发布两天后，社交平台上开始出现其与微信交互时导致账号退出的使用反馈。\n据微博多名网友反馈，在体验 OpenAI 的电脑交互功能 Skydive 时，微信会出现兼容性问题并被强制退出账号。报道转述的用户观察称，Skydive 无法看到微信页面，操作微信后还曾触发风控，导致微信自动退出；相关说法来自实际体验者，而非微信或 OpenAI 在所给材料中发布的故障说明。\n用户反馈还给出了一个具体触发条件：如果微信窗口没有出现在屏幕上，电脑操作功能可以继续使用；一旦微信窗口出现在屏幕中（侧边的不算），系统检测到电脑操作后，微信便会登出账号。IT之家 12 月 17 日报道援引微博网友截图说明这一现象，现有材料未提供可重复触发该行为的完整操作步骤。"
+          },
+          {
+            "label": "背景",
+            "text": "背景：Skydive 于 2026 年 12 月 14 日发布，定位为 Mac 版 ChatGPT 的新交互界面；两天后，社交平台出现其操作微信时导致强制登出的反馈。现有材料未提供更早的兼容性测试记录，因此无法判断这是发布初期问题还是特定环境下的稳定现象。"
+          },
+          {
+            "label": "影响",
+            "text": "影响：如果该现象能够广泛复现，微信内的桌面代理工作流可能被强制中断。对于依赖桌面自动化的企业和创作者场景，使用前需要验证窗口状态、页面可见性和会话稳定性；鉴于当前材料主要来自用户反馈，不宜将问题扩大为微信全量产品故障。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "开源中国",
+            "link": "https://www.oschina.net/news/504363",
+            "official": false
+          },
+          {
+            "label": "IT之家 AI",
+            "link": "https://www.ithome.com/1/043/221.htm",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "2、腾讯混元发布Hy Image3.5图像生成模型",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "腾讯混元正式发布混元图像3.5（Hy Image3.5），并将其定位为可嵌入专业工作流、支持精准编辑的图像生成模型。资料显示，该模型支持文生图与图生图，单次最多可上传5张图作为参考，可输出多种尺寸比例、最高2K分辨率，并新增透明生成、组图生成、视觉指代三项能力，同时支持基于历史上下文的连续创作与编辑。\n腾讯混元披露的内部评测数据显示，腾讯组织数百名设计师参与的GSB盲测中，Hy Image3.5正式版较上一代Hy Image3.5 preview综合能力提升超过30%；其中中文文生图效果提升20%、中文图生图提升27%、多轮生成一致性提升近50%。腾讯据此将模型整体效果描述为处于国内第一梯队。\n腾讯公布的价格为，Hy Image3.5正式版的2K图像在腾讯云API中为0.20元/张，且仅针对输出图片收费。该模型已上线腾讯AI助手元宝、办公智能体工作台WorkBuddy、创意影视游戏智能体工作台Miora等原生AI应用；API能力同步上线腾讯云TokenHub、腾讯云媒体处理MPS及云点播VOD，企业与开发者可通过腾讯云API调用。"
+          },
+          {
+            "label": "背景",
+            "text": "分析：此次正式版以Hy Image3.5 preview为直接比较基线，发布口径从单次成图扩展到可编辑、可进入工作流的连续创作。模型同时进入元宝等原生应用与腾讯云API，腾讯的发布路径覆盖应用调用和企业接入两个层面。"
+          },
+          {
+            "label": "影响",
+            "text": "分析：若其多轮一致性、透明生成和API覆盖能力在真实项目中保持稳定，Hy Image3.5的竞争重点可能从单张图质量转向可编辑产出、任务连续性和工作流集成；但内部测试增益能否转化为稳定的生产效率，仍需外部案例与第三方评测验证。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。腾讯内部盲测给出的限定是，Hy Image3.5与GPT-Image-2.6仍存在差距；相关排名和性能增益均来自内部评测，不能直接外推为所有真实工作流中的领先程度。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位：腾讯混元发布Hy Image3.5，支撑精准可控的专业创作工作流",
+            "link": "https://www.qbitai.com",
+            "official": false
+          },
+          {
+            "label": "腾讯混元：Hy Image3.5官方发布",
+            "link": "https://hunyuan.tencent.com/",
+            "official": true
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/517675.html",
+            "official": false
+          },
+          {
+            "label": "AI 工具集",
+            "link": "https://mp.weixin.qq.com/s/-QoneSVOidO5HAzHU0A8yg",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "3、美团与复旦发布WBench-Long基准",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "美团 LongCat 团队与复旦大学联合发布 WBench-Long。基准首次把交互式世界模型的连续评测时长推进至 1 小时，共设置 120 个场景和 840 段第一人称导航会话，每段时长为 1 到 60 分钟，并让 17 个开源权重模型接受长时导航与场景保持测试。评测维度覆盖持续生成、空间记忆、重访一致性和交互控制，观察窗口由此从短时画面质量延伸到长时间运行后的地点识别与场景连续性。\n在官方默认配置下，17 个模型中有 8 个的连续生成上限仅为 150—512 秒。材料显示，能够生成满 1 小时的模型也会在后段出现漂移或重访塌缩，模型排名还会随时长变化而翻转。WBench-Long 分别记录连续生成上限、后段场景稳定性和重访一致性；榜单结果显示，同一模型在几分钟和 1 小时条件下的位置会随评测时长变化。\nWBench-Long 的码头对照让 6 个模型从同一码头出发，并接收完全相同的连续一小时指令。第 0 分钟，6 个画面几乎一致；到第 59 分钟，Alaya-EVOKE 仍停留在港口场景，WorldCrafter 仍保持码头地面结构但整体色调偏蓝，Matrix-Game 3.5 画面整体泛红，LingBot-World 2.0 14B 则仅余深蓝色背景中几只箱子的轮廓。两份材料呈现了同一组时点对照。\n高山场景的对照显示，ABot-World-0 自第 1 分钟起近景持续模糊，DreamX-World 自第 10 分钟起画面近乎全黑，Echo-WM 全程保持可辨认的碎石山地，WorldCrafter 中途漂移为水面与乱石，至第 60 分钟又恢复为相似的山景。另一段客厅回访测试中，模型离开 39 分钟后再转回原来的视角；WorldCrafter 和 AlayaWorld 回到原来那间客厅，Alaya-EVOKE 和 Echo-WM 虽也生成客厅，但已不是出发时那一间。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：现有视频生成和世界模型评测通常围绕短时画质、指令遵循、物理合理性或交互一致性展开；WBench-Long 通过延长连续运行时间，并加入离开后返回同一地点的测试，观察模型能否维持统一场景。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：该基准可能推动模型团队将长时稳定性、空间记忆和重访一致性作为独立优化目标，也可能使研究者与使用者不再仅凭短片质量评价世界模型。现有结果主要支持评测维度上的比较，不足以直接判断某个模型在实际产品中的综合优劣。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有材料同时指出，不同模型的操控方式、移动步幅和可连续生成时长并不一致，横向比较需要处理这些差异；所给证据也未包含独立复现或完整消融结果。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AI 工具集",
+            "link": "https://mp.weixin.qq.com/s/tQUxDkvpgbMitSpTnfBZhw",
+            "official": false
+          },
+          {
+            "label": "美团技术团队",
+            "link": "https://mp.weixin.qq.com/s?__biz=MjM5NjQ5MTI5OA==&mid=2651783860&idx=1&sn=015c16330bc1a19fafa36e8174b0a46c",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "4、Mistral 5 Nano、Flash 处于预览阶段",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "Mistral 在发布材料中宣布预览 Mistral 5 系列模型，列出 Mistral 5 Nano 和 Mistral 5 Flash 两款模型。材料把这两款产品称为开放模型，并表示它们由 Mistral 与 NVIDIA、Nemotron Coalition 紧密合作开发。材料使用了“迄今发布的最佳开放模型”这一最高级表述，也称 Nano 的“每美元智能”高于当日任何开放模型；这些比较属于发布方主张，材料未提供独立机构对该结论的确认。\nMistral 5 Nano 的参数量为95B（7B active）。发布材料称，其规模为平均前沿模型的 about 1/10th，并称该模型可在单块 NVIDIA Hopper GPU 上运行，或通过 Mistral API 使用。材料还表示，Nano 在智能体网络安全防御与漏洞修补测试中表现突出，并对恶意任务呈现“行业最高拒绝率”。上述安全表现与能力描述均为 Mistral 在发布材料中的陈述。\nMistral 5 Flash 的参数量为422B（24B active）。发布材料称，它能够匹配 DeepSeek、GLM 和 Qwen 的最新模型，同时以显著更小的模型规模实现这一结果。材料随后把这一比较用于讨论欧洲、美国与中国在开放前沿模型领域的相对位置，但现有证据正文在该句之后被截断，未完整呈现相关评测内容，因此这里只保留其明确披露的参数规模与厂商比较结论。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：发布材料回顾称，“Three years ago”推出的 Mistral 7B 证明了小型模型也能具备较高能力，并把 Nano 称为其继承者。此次发布同时采用总参数量与激活参数量描述 Nano 和 Flash，显示产品定位不仅按模型总规模区分，也关注实际推理时启用的规模。不过，材料未完整披露两款模型的技术文档与评测细节。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：短期影响更可能体现为开发者测试和生态适配，而非已经形成稳定采购或规模化部署。Flash 对 DeepSeek、GLM、Qwen 最新模型的性能对标，以及 Nano 的网络安全与拒绝率主张，可能成为后续独立评测和采购评估的重点。由于本次仅为 preview，正式可用性、许可证边界、服务价格和跨硬件表现仍会决定实际采用速度。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Mistral News",
+            "link": "https://mistral.ai/news/mistral-5/",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "5、Pocket称销量超过600,000台并筹备智能体",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "Y Combinator 支持的硬件初创公司 Pocket 称，其设备累计销量已超过 600,000 台。其产品是一枚信用卡大小的圆盘，可通过磁吸方式贴在手机背面，并在超过 25 个国家销售。报道将这一销量披露置于 AI 会议设备市场竞争中，并提及 Nothing 和 Amazon 等公司正在推出能够听取对话和会议、转写内容、提取要点并启动工作流的设备。\nPocket 选择把产品维持在单一形态：其设备采用信用卡大小的圆盘设计，磁吸于手机背面，而报道提到的 Plaud 等竞品则提供别针、卡片和耳机等不同外形。报道还称，公司正筹备推出用于工作流程自动化的智能体。CEO Akshay Narisetti 对 TechCrunch 表示，创办公司的初衷是捕捉线下对话中的 AI 上下文，因为当时缺少便于完成这一任务的界面；他认为行业一度偏离了把上下文接入线上流程这一目标。\nPocket 在几个月前推出了团队方案，目前已有超过 1,000 个团队使用其软件。报道还称，公司当前的 annualized, run-rate revenue 为 $200 million，高于今年早些时候的 $100 million，软件收入占公司收入的 30% to 40%。报道使用的是 annualized, run-rate revenue 表述，并未将其写成某一会计年度已经确认的营业收入。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：报道把 Pocket 放在 AI 会议记录设备市场竞争中，Nothing 和 Amazon 等公司被作为竞争厂商提及。Plaud 等厂商采用多种设备形态，Pocket 则选择单一圆盘形态，并把侧重点放在利用 AI 将线下对话上下文连接到线上工作流。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：短期内，设备销量和团队方案使用量为 Pocket 提供了收入与用户反馈基础；中期竞争取决于软件能否稳定地把采集到的信息接入实际任务，而不只是提供另一种录音设备形态。由于智能体尚无公开时间表，现阶段更适合将其视为产品方向，而非已经形成市场影响的已发布能力。"
+          },
+          {
+            "label": "反方",
+            "text": "不同产品路线：报道称 Plaud 等竞品提供别针、卡片和耳机等形态，Pocket 则坚持单一形态，将重点放在 AI 工作流自动化。现有材料没有提供两种路线在销量、价格或用户满意度方面的可比数据。暂无公开反方信息。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "TechCrunch AI",
+            "link": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "6、我国推进人工智能赋能科学研究",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "在中科先进技术温州研究院，材料智能制造实验流水线由11个机器人箱、上百个功能模块、超1500个零部件组成。在“配方语言模型”指挥下，该流水线可在无水无氧或者真空条件下完成全自动材料合成、器件加工、原位检测全流程。该项目由香港理工大学、北京大学等多家全国重点实验室共同推进，6个月完成了5万多个钙钛矿太阳能电池器件的制备与测试。\n面向不同科研领域的人工智能模型正在加速涌现。崖州湾国家实验室等机构研发的“丰登·基因科学家”模型发现并验证了数十个农作物基因的新功能；中国科学院“磐石100”模型体系覆盖八大学科，已成功应用于粒子物理、太阳活动预测等领域；科研单位与高校共建的“星河启智”科学智能开放平台，正持续融入校内师生日常研究工作。\n按照“十五五”规划纲要部署，各地各部门正探索人工智能驱动的新型科研范式和技术研发模式，并打通从数据到模型、从实验到科研成果、产业应用的闭环。北京实施“科学智能范式革新行动”等“九大行动”；上海提出实施科学智能“百团百项”工程，力争在2年内支持不少于100个团队、100个项目；广东发布行动方案，支持工业企业加强“行业模型+专用模型+智能体”的渗透应用。多地还布局智算中心、科学数据库和开源社区，推动形成“中央—地方—园区”三级联动的科学智能发展格局。"
+          },
+          {
+            "label": "背景",
+            "text": "此次披露呈现的背景，是按照“十五五”规划纲要部署，探索人工智能驱动的新型科研范式和技术研发模式。技术路线包括将模型接入材料合成等实验流程，以及建设面向基因、粒子物理、太阳活动预测等任务的专用模型和开放平台；地方层面则通过专项行动、科研团队项目和基础设施布局推进。"
+          },
+          {
+            "label": "影响",
+            "text": "从编辑分析看，若实验流水线与科研模型后续开放验证，其影响可能从单点实验扩展至科研流程服务，并推动地方形成模型、算力、数据和应用场景的协同布局。对研究者而言，潜在价值主要体现在实验自动化和学科专用工具；对产业而言，行业模型进入企业场景可能扩大应用范围。不过，当前披露以项目进度和部署计划为主，尚不足以判断商业化规模、跨领域可迁移性或对传统科研流程的长期替代程度。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "网信办政策法规",
+            "link": "https://www.cac.gov.cn/2026-12/16/c_1799174146903705.htm",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "7、Anthropic测试桌面端语音输入Quick Write",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "Anthropic近日在桌面端Claude应用中推出测试版语音输入功能Quick Write。用户可在Mac、Windows和Linux的多数应用或网页中通过快捷键直接语音输入，并由AI自动清理文本；另一组快捷键可用于撰写回复或编辑高亮内容。资料明确列出上述三类桌面操作系统，并将Quick Write描述为可跨多数应用或网页使用的测试版功能。此次桌面端发布与语音生态扩展同步进行。\nQuick Write仅在用户按住快捷键时触发，不进行截屏；读取未选中文本前需要征求许可。资料称该功能不存储音频，但会保存语音请求与清理后的文本。终端及密码输入框被明确列为不支持项。用户仍可在Mac、Windows和Linux的多数应用或网页中通过快捷键直接语音输入，并由AI自动清理文本。除上述边界外，材料未列出其他数据处理规则。\n在套餐覆盖方面，测试版Quick Write目前适用于免费版、专业版、高级版与旗舰版，暂不含团队版和企业版。桌面端能力覆盖Mac、Windows和Linux的多数应用或网页，用户可通过快捷键发起语音输入并由AI自动清理文本，也可使用另一组快捷键撰写回复或编辑高亮内容。团队版和企业版未被列入此次测试范围，证据对可参与测试与暂不覆盖的套餐作了明确区分。\n此次更新还扩大了语音生态：全套餐语音输入语言数量从23种增至60种，语音模式语言数量从15种增至50种。移动端方面，iOS与Android的Pro、Max、Ultra用户可测试双人共用手机时的对话朗读；在语音模式下，Pro、Max、Ultra及Team用户可在通话中让Claude处理演示文稿、文档或电子表格，并支持Apple Watch与CarPlay语音控制。"
+          },
+          {
+            "label": "背景",
+            "text": "背景分析：证据材料将此次更新置于Anthropic扩展语音交互的连续脉络中，列出2025年5月31日引入ElevenLabs语音技术、2026年7月24日语音模式覆盖主力机型，以及本周早些时候Claude Code网页与桌面端对话模式测试版上线等节点。从产品演进角度看，Quick Write将语音输入从Claude应用内的交互延伸至多数桌面应用或网页；这是基于现有材料作出的产品脉络判断。"
+          },
+          {
+            "label": "影响",
+            "text": "影响：若后续扩大套餐与平台覆盖，桌面端语音输入可能成为Claude跨应用调用的一种常用方式，语言数量提升也可能方便更多非英语用户参与测试。另一方面，团队版和企业版暂未覆盖，且语音请求与清理后的文本会被保存，企业部署仍可能受到合规审查、权限配置及高敏信息处理要求的约束。这些可能影响与约束均为编辑分析，不代表Anthropic已公布后续路线图。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有材料只有一个独立来源，未附用户反馈、第三方安全评估、企业合规意见或针对语音数据保存机制的独立质疑，因此不能据此判断实际接受度或风险水平。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/32970",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "8、百度文心智能体平台将于2026年12月31日停服",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，百度发布的公告称，文心智能体平台将在 2026 年 12 月 31 日 0 点起停止提供服务和功能访问。届时，用户此前创建的智能体、插件、工作流和知识库等都将无法继续使用；无论内容由创建者还是其他用户使用，均会受到停服影响。停服范围不仅包括智能体创建入口，也覆盖既有智能体、插件、工作流和知识库的访问。\n据现有报道，同一份材料转述的公告提醒，有需要保留的内容应尽早备份智能体、插件、工作流、知识库，以及提示词和相关素材；依赖该平台处理业务或提供服务的开发者，应在停服前检查现有项目、保存资料并安排后续服务切换。对于在平台存有收益的用户，公告建议尽快前往百度交易平台提现，但现有材料没有说明具体的提现截止日期。"
+          },
+          {
+            "label": "背景",
+            "text": "从产品脉络看，文心智能体平台覆盖了从智能体创建、知识库配置、插件与工作流搭建，到公开发布和供他人使用的链路。此次停服因此不只是入口变化，还涉及存量内容与服务连续性；这是基于公告影响范围作出的背景判断。"
+          },
+          {
+            "label": "影响",
+            "text": "潜在影响集中在三个方面：依赖既有智能体或工作流的服务需要切换或重建；需要保留配置、资料与素材的用户需要安排导出；平台内存在收益的用户需要关注提现处理。上述影响是依据停服范围与公告建议作出的编辑判断，实际受影响程度仍取决于用户依赖程度及平台后续执行安排。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "文心智能体平台停服公告转引页",
+            "link": "https://ourl.co/156147",
+            "official": false
+          },
+          {
+            "label": "蓝点网",
+            "link": "https://www.landian.news/archives/156147.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      }
+    ],
+    "frontier": [],
+    "raw_paragraphs": [],
+    "toc": [
+      {
+        "level": 3,
+        "text": "1、用户称 Skydive 操作微信时会触发强制登出"
+      },
+      {
+        "level": 3,
+        "text": "2、腾讯混元发布Hy Image3.5图像生成模型"
+      },
+      {
+        "level": 3,
+        "text": "3、美团与复旦发布WBench-Long基准"
+      },
+      {
+        "level": 3,
+        "text": "4、Mistral 5 Nano、Flash 处于预览阶段"
+      },
+      {
+        "level": 3,
+        "text": "5、Pocket称销量超过600,000台并筹备智能体"
+      },
+      {
+        "level": 3,
+        "text": "6、我国推进人工智能赋能科学研究"
+      },
+      {
+        "level": 3,
+        "text": "7、Anthropic测试桌面端语音输入Quick Write"
+      },
+      {
+        "level": 3,
+        "text": "8、百度文心智能体平台将于2026年12月31日停服"
+      }
+    ],
+    "char_count": 7039,
+    "reading_minutes": 18,
+    "editor_verdict": null,
+    "source_file": "data/editorial/2026-12-18/report.json"
+  },
+  "report_review": {
+    "overall": "",
+    "items": [],
+    "risks": []
+  },
+  "podcast_review": {
+    "overall": "本期以“真实工作流中的可靠性”为主线，串联桌面智能体、图像生成、世界模型、稀疏注意力、设备标准与科研自动化，结构完整且有统一判断框架。对厂商数据的来源属性交代较充分，但少数比较性结论和个别因果表述仍应收紧；快讯较密，可适当压缩以突出主线。",
+    "show_notes": "AI正从聊天框进入桌面应用、图像生产线、实验室与设备网络。本期从三个压力测试切入：微信为何在桌面代理操作时强制登出，Hy Image3.5如何把单张出图变成透明、组图和连续编辑工作流，以及交互式世界模型连续运行一小时后还能否记住空间。节目还讨论Claude Quick Write的权限边界、百度智能体平台停服、MiniMax稀疏注意力、Model Hardware Standard和AI科研流水线，最后落到一个判断原则：别只看演示与榜单，要看长任务如何测、工作流如何接、失败后如何退出，并对厂商结论等待外部验证。",
+    "chapters": [
+      {
+        "title": "智能体走出聊天框",
+        "intro": "产品、图像与研究消息看似分散，实则都在检验同一件事：AI离开受控演示后，进入已有流程还能否守住权限、上下文与运行边界。本章先建立“可靠工作流”这一评价框架。",
+        "highlights": [
+          "桌面代理的第三方应用兼容与账号会话安全",
+          "图像连续编辑中的上下文保持与可编辑性",
+          "长时世界模型对空间记忆与运行稳定性的检验"
+        ]
+      },
+      {
+        "title": "桌面入口的边界",
+        "intro": "从Skydive触发微信强制登出的用户反馈切入，对照Claude Quick Write的跨应用调用与数据边界，并延伸到办公工作流和百度平台停服，说明桌面入口的关键不只在能力，还在权限、迁移与退出机制。",
+        "highlights": [
+          "Skydive与微信强制登出反馈及其触发条件",
+          "Quick Write的快捷键、许可与数据留存规则",
+          "办公应用接入和百度智能体平台停服影响"
+        ]
+      },
+      {
+        "title": "长时与图像能力",
+        "intro": "本章把图像创作与交互式世界模型放在一起观察：前者关注多轮编辑能否保持主体与风格一致，后者检验模型运行一小时后是否仍能维持空间、记忆与操控，并用同一码头画面呈现长时漂移。",
+        "highlights": [
+          "Hy Image3.5透明图、组图、视觉指代与连续创作",
+          "0.20元/张的API定价与内部GSB盲测口径",
+          "WBench-Long一小时评测、生成上限与排名变化"
+        ]
+      },
+      {
+        "title": "算力标准与科研",
+        "intro": "效率与接口决定AI能否扩展：MiniMax以稀疏注意力降低长上下文计算和缓存压力，MHS尝试统一跨厂商设备连接，科研流水线则把模型接入材料实验。讨论最终落到可规模化的Verifier，以及让自我改进接受可信裁定。",
+        "highlights": [
+          "MSA2的稀疏注意力吞吐与KV Cache压缩口径",
+          "MHS的设备权限、安全执行与开源计划",
+          "材料实验流水线及“验证器驱动”的自我改进"
+        ]
+      },
+      {
+        "title": "快讯与明日看点",
+        "intro": "最后一章用Pocket、Google Finance等快讯补充商业化与产品信号，并以客服自动化指标和选举治理报告提醒增长背后的责任。收尾给出后续观察清单：独立体验、长时复现与权限披露。",
+        "highlights": [
+          "Pocket硬件销量、年化运行率收入与软件占比",
+          "客服自动化应关注例外任务的人工成本",
+          "明日看点：外部盲测、更长复现和MHS权限细节"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "6f5448548226609d033ec89012af9c5d33648f211ed60a2908fde192c723e6e1",
+        "title": "用户称 Skydive 操作微信时会触发强制登出",
+        "verdict": "准确",
+        "comment": "发布时间、能力描述与26倍性能均对应发布信息；微信强制登出及触发条件明确归于网友反馈，也说明未见微信或OpenAI正式故障说明，不能据此认定产品存在已确认缺陷。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "ba413aa5faba0f4c68c7dfb8930f248b59bba75a95cd96c56df730abc82c8553",
+        "title": "腾讯混元发布Hy Image3.5图像生成模型",
+        "verdict": "需修正",
+        "comment": "分辨率、参考图上限、三项新增能力、0.20元/张及内部盲测增幅均有依据；但“同类模型定价最低”和“与GPT-Image-2.6仍有差距”不在所给资料中，且应明确是厂商口径，不能直接外推为行业结论。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "b51e806dd2e34b948dacb1b0ce5974be3635904a5b1205bae6bd8261dc1ffc07",
+        "title": "美团与复旦发布WBench-Long基准",
+        "verdict": "准确",
+        "comment": "场景数、会话数、17个模型、150—512秒生成上限以及一小时后的漂移和重访塌缩均与资料一致。把短时榜单改按时间尺度重读，是本章最有价值的提醒。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "c78444b995ddf17c9a60d32e1afc3acab24ba2f478b61f3224b6073ebda82270",
+        "title": "Mistral 5 Nano、Flash 处于预览阶段",
+        "verdict": "准确",
+        "comment": "参数规模、预览状态及合作方均有资料支持，文稿也明确把能力、安全和竞品比较归为厂商自述。关键边界是：这些结果尚不能替代第三方复现。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "f37833c414ef3fbf8af9f5b675805181596a53613a5ef22a8dc450e6b8e23398",
+        "title": "Pocket称销量超过600,000台并筹备智能体",
+        "verdict": "需修正",
+        "comment": "累计销量和25个国家的数据有依据，但“年化运行收入”应明确为annualized run-rate revenue，并非会计年度已确认收入；“接近6月公布数量的5倍”也不在所给资料中，需删除或补充出处。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "1f09b2d19957787a4349ea8a7c3527343c55232f54ee30230009d61cd29d14ec",
+        "title": "我国推进人工智能赋能科学研究",
+        "verdict": "补充",
+        "comment": "流水线构成、6个月完成5万余器件制备测试及三类科研模型案例与资料一致。现阶段材料未给出跨实验室复现和统一效率提升数据，因此可讲“进入实验流程”，不宜直接推导为科研结果已被普遍验证。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "bf0c674d794fce2d93efd4f399bf15f0daef052e15c0827c5734b52d4af32d45",
+        "title": "Anthropic测试桌面端语音输入Quick Write",
+        "verdict": "补充",
+        "comment": "跨系统、快捷键、自动清理、不截屏、读取需许可及语音请求和清理后文本留存均有依据。需补充：Quick Write测试暂不含团队版和企业版；23→60、15→50是整体语音生态口径，不能解读为所有套餐能力相同。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "306c59b6488ade2861bf5f6b293d932bf50b7c5c8aa1b6e9a3425dba5f87a745",
+        "title": "百度文心智能体平台将于2026年12月31日停服",
+        "verdict": "准确",
+        "comment": "停服时间及智能体、插件、工作流、知识库均无法继续访问的范围与公告一致，提前备份和迁移建议也成立。仍可提醒：资料未给出提现截止日，切勿将其写成已确定期限。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 36 个数字均可在事实底稿核对"
+    ]
+  },
+  "sources": {
+    "total_all": 15,
+    "total_main": 1,
+    "shown": 15,
+    "role_filter": "all",
+    "groups": [
+      {
+        "publisher": "科技媒体",
+        "group": "科技媒体",
+        "count": 13
+      },
+      {
+        "publisher": "OpenAI",
+        "group": "OpenAI",
+        "count": 1
+      },
+      {
+        "publisher": "Google",
+        "group": "Google",
+        "count": 1
+      }
+    ],
+    "items": [
+      {
+        "rank": 1,
+        "role": "main",
+        "role_label": "核心信源",
+        "publisher": "开源中国",
+        "group": "科技媒体",
+        "source_name": "开源中国",
+        "category": "",
+        "title": "微信拒绝与 OpenAI Skydive 共存,若观测到就强制退出登录",
+        "summary": "ChatGPT 新功能 Skydive 上线两天,撞上了第一个硬钉子:微信。 12 月 14 日 OpenAI 发布 Skydive,Mac 版 ChatGPT 的新交互界面,通过语音或文字指令让 AI 直接操作电脑桌面,支持点击、打字、跨应用切换,官方称响应速度最高达旧版的 26 倍。 两天后社交平台上陆续有人反馈:让 Skydive 操作电脑时,微信会被强制退出账...",
+        "link": "https://www.oschina.net/news/504363",
+        "published_at": "2026-12-17T03:35:37+00:00"
+      },
+      {
+        "rank": 2,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "腾讯混元推出图像生成模型 Hy Image3.5",
+        "summary": "内部盲测显示,Hy Image3.5较上一代Hy Image3.5 preview综合能力提升超过30%",
+        "link": "https://www.qbitai.com/2026/12/517675.html",
+        "published_at": "2026-12-17T03:24:00+00:00"
+      },
+      {
+        "rank": 3,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "美团联合复旦推出交互式世界模型新基准 WBench-Long",
+        "summary": "美团 LongCat 联合复旦大学推出 WBench-Long ,首次把交互式世界模型评测拉长至 1 小时,在 120 个场景、840 段第一人称导航会话中,用同一脚本检验 17 个开源模型的空间记忆与控制。结果显示,8 个模型连续生成上限仅 150—512 秒;能跑满 1 小时的模型也普遍后段漂移、重访塌缩,排名随时长翻转。 来源:龙猫LongCat",
+        "link": "https://mp.weixin.qq.com/s/tQUxDkvpgbMitSpTnfBZhw",
+        "published_at": "2026-12-16T16:00:00+00:00"
+      },
+      {
+        "rank": 4,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "Mistral News",
+        "group": "科技媒体",
+        "source_name": "Mistral News",
+        "category": "",
+        "title": "Mistral 5. Nano and Flash",
+        "summary": "Introducing the NemoChonks Worth the weight. We are announcing the preview of the Mistral 5 family of models, very officially, the NemoChonks. Mistral 5 Nano and Mistral 5 Flash are pound-for-pound (weight-for-weight?) the best open models ",
+        "link": "https://mistral.ai/news/mistral-5/",
+        "published_at": "2026-12-17T12:00:06+00:00"
+      },
+      {
+        "rank": 5,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "TechCrunch AI",
+        "group": "科技媒体",
+        "source_name": "TechCrunch AI",
+        "category": "",
+        "title": "Pocket says it has sold 600k devices as it preps to launch an agent for work automation",
+        "summary": "Pocket currently has annualized, run-rate revenue of $200 million, up from $100 million earlier this year, and software counts for 30% to 40% of its revenue.",
+        "link": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
+        "published_at": "2026-12-17T17:00:00+00:00"
+      },
+      {
+        "rank": 6,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "网信办政策法规",
+        "group": "科技媒体",
+        "source_name": "网信办政策法规",
+        "category": "",
+        "title": "我国加速推进人工智能赋能科学研究",
+        "summary": "当前,人工智能前沿技术的快速突破正加速其在科研各领域的深度应用。我国持续强化顶层部署、统筹研发力量、拓展科研场景,助力人工智能改变科研范式,为科学研究注入新动能。 在中科先进技术温州研究院内,11个机器人箱、上百个功能模块、超1500个零部件组成的材料智能制造实验流水线,在“配方语言模型”的指挥下,可以在无水无氧或者真空条件下,完成全自动材料合成、器件加工、原位检测全流程。这个由香港理工大学、北京大学等多家全国重点实验室共同推进的科研项目,6个月就已经完成了5万多个钙钛矿太阳",
+        "link": "https://www.cac.gov.cn/2026-12/16/c_1799174146903705.htm",
+        "published_at": "2026-12-16T12:00:00+00:00"
+      },
+      {
+        "rank": 7,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AIBase 新闻",
+        "group": "科技媒体",
+        "source_name": "AIBase 新闻",
+        "category": "",
+        "title": "Anthropic 桌面端上线测试版 Quick Write,支持跨应用语音输入与60种语言识别",
+        "summary": "Anthropic近日在桌面端Claude应用中推出测试版语音输入功能Quick Write,支持用户在Mac、Windows 和 Linux的多数应用或网页中通过快捷键直接语音输入,并由 AI 自动清理文本;另一组快捷键可用于撰写回复或编辑高亮内容。 权限与隐私边界上,该功能仅在按住快捷键时触发,不进行截屏,读取未选中文本前需征求许可,不存储音频但会保存语音请求与清理后的文本;终端及密码输入框不支持。套餐覆盖免费版、专业版、 高级 版与旗舰版,暂不含团队版和企业版。 此次更",
+        "link": "https://www.aibase.com/zh/news/32970",
+        "published_at": "2026-12-18T01:06:37+00:00"
+      },
+      {
+        "rank": 8,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "蓝点网",
+        "group": "科技媒体",
+        "source_name": "蓝点网",
+        "category": "",
+        "title": "百度文心智能体平台将在12月31日停服 用户需提前备份和提现",
+        "summary": "据百度发布的官方公告,百度文心智能体平台将在 2026 年 12 月 31 日 0 点起停止提供服务和功能访问。届时用户此前创建的智能体、插件、工作流和知识库等都将无法继续使用。 百度文心智能体平台提醒用户,有需要的用户应当尽早备份自己的智能体、插件、工作流和知识库等数据;在平台存有收益的用户,应尽快前往百度交易平台提现。 已创建的智能体和工作流都将停用: 文心智能体平台是百度基于文心模型推出的智能体构建平台,用户此前可以在平台上创建智能体、配置知识库、插件和工作流,可以公开",
+        "link": "https://www.landian.news/archives/156147.html",
+        "published_at": "2026-12-18T02:00:00+00:00"
+      },
+      {
+        "rank": 9,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "PaperWeekly",
+        "group": "科技媒体",
+        "source_name": "PaperWeekly",
+        "category": "",
+        "title": "同样是百万上下文,MiniMax 为什么重做「稀疏注意力」?",
+        "summary": "更慢的 SSD,更高的推理吞吐",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724623&idx=1&sn=70b25a1a5d6d899b37a1050adf9df2b0",
+        "published_at": "2026-12-17T01:06:00+00:00"
+      },
+      {
+        "rank": 10,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "The Decoder",
+        "group": "科技媒体",
+        "source_name": "The Decoder",
+        "category": "",
+        "title": "Advancing the Model Hardware Standard with Arm",
+        "summary": "Arm and Anthropic are teaming up on a shared standard for connecting AI agents to physical devices. Arm says it's working with Anthropic and the HHMI Janelia Research Campus to expand the Model Hardware Standard (MHS) beyond the research la",
+        "link": "https://the-decoder.com/arm-and-anthropic-want-one-standard-for-ai-agents-in-robotics-and-industry/",
+        "published_at": "2026-12-17T17:41:20+00:00"
+      },
+      {
+        "rank": 11,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "OpenAI News",
+        "group": "OpenAI",
+        "source_name": "OpenAI News",
+        "category": "",
+        "title": "Global post-election report",
+        "summary": "Supporting voters Accurate election information Politically neutral responses Traceable AI media Combating misuse System safeguards made misuse harder Proactive enforcement detects and disrupts misuse Equipping defenders ChatGPT added rough",
+        "link": "https://openai.com/index/global-post-election-report/",
+        "published_at": "2026-12-17T17:00:00+00:00"
+      },
+      {
+        "rank": 12,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "阿里巴巴中间件",
+        "group": "科技媒体",
+        "source_name": "阿里巴巴中间件",
+        "category": "",
+        "title": "算法、数据与 Infra 的年终思考:可规模化的 Verifier 是 RSI 的核心",
+        "summary": "技术干货。",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzcwOTMzMTQyMA==&mid=2247517801&idx=1&sn=326168183bd16721d6d27bdc9e0c9b5c",
+        "published_at": "2026-12-16T12:55:00+00:00"
+      },
+      {
+        "rank": 13,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "Google AI Blog",
+        "group": "Google",
+        "source_name": "Google AI Blog",
+        "category": "",
+        "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+        "summary": "The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today.",
+        "link": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+        "published_at": "2026-12-17T17:00:00+00:00"
+      },
+      {
+        "rank": 14,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "Cohere Blog",
+        "group": "科技媒体",
+        "source_name": "Cohere Blog",
+        "category": "",
+        "title": "Improving AI productivity: How exceptions reveal opportunities to save more time",
+        "summary": "A central goal of AI workflow automation is to reduce routine manual work and give employees more time for tasks that require their judgment and expertise. Automation rate offers a useful starting point for assessing whether that goal is be",
+        "link": "https://cohere.com/blog/ai-workflow-exceptions",
+        "published_at": "2026-12-16T20:19:00+00:00"
+      },
+      {
+        "rank": 15,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "Claude Blog",
+        "group": "科技媒体",
+        "source_name": "Claude Blog",
+        "category": "",
+        "title": "Advancing Claude for Microsoft 365",
+        "summary": "Claude for Outlook (opens in new tab) is now generally available on all paid plans, joining Claude for Excel, PowerPoint, and Word (opens in new tab) . We've also redesigned redlining in Word and improved how Claude builds decks in PowerPoi",
+        "link": "https://claude.com/resources/articles/claude-for-microsoft-365-enterprise",
+        "published_at": "2026-12-16T00:00:00+00:00"
+      }
+    ],
+    "warnings": []
+  },
+  "radar": {
+    "available": false,
+    "status": "unavailable",
+    "rules": {
+      "min_stars": 500,
+      "created_window_days": 30,
+      "recent_push_days": 21,
+      "repeat_window_days": 30,
+      "probe_limit": 12,
+      "pick_count": 1,
+      "runner_up_count": 2
+    },
+    "pick": null,
+    "runner_ups": [],
+    "yesterday": null,
+    "candidates": {
+      "total": 0,
+      "excluded_recent": 0,
+      "fresh": null,
+      "semantics": "unknown",
+      "detail_available": false,
+      "preview": null
+    },
+    "message": "该日期暂无项目雷达"
+  },
+  "quality": {
+    "mode": "normal",
+    "chars": 4132,
+    "turns": 35,
+    "host_a_chars": 1896,
+    "host_b_chars": 1991,
+    "host_char_ratio": 0.488,
+    "chapters": 5
+  },
+  "meta": {
+    "generated_from": {
+      "brief": "data/briefs/brief_2026-12-18.json",
+      "report": "data/editorial/2026-12-18/daily_report_2026-12-18.md",
+      "radar": "data/gh_radar/radar_2026-12-18.json",
+      "playlist": "site/episodes/2026-12-18/playlist.json",
+      "episodes": "data/episodes.json"
+    },
+    "warnings": [
+      "radar_candidate_detail_unavailable"
+    ]
+  }
+}
