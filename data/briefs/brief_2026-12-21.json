@@ -1,0 +1,1143 @@
+{
+  "thesis": "NeurIPS'26 | 0标注数据,表格预测性能超越32 shot!",
+  "stories": [
+    {
+      "cluster_id": 0,
+      "representative_title": "NeurIPS'26 | 0标注数据,表格预测性能超越32 shot!",
+      "role": "main",
+      "role_emoji": "🔴",
+      "total_score": 20,
+      "scores": {
+        "impact_scope": 3,
+        "novelty": 5,
+        "explainability": 5,
+        "listener_relevance": 4,
+        "source_richness": 3
+      },
+      "context": {
+        "factual_summary": [
+          "新智元 2026-12-19 20:33 北京 新智元报道 设想这样一家银行:它刚刚上线一款全新贷款产品。 第一位申请人走进网点。银行掌握着他的资料——年收入12万美元,负债3.5万美元,本次申请4万美元,另外还有就业状态、资产等信息。 银行想弄清楚一件事:这位客户将来违约的可能性有多大? 按传统做法,这就是个标准表格预测问题:收集历史客户数据,训一个XGBoost之类的模型,给新申请者打分。麻烦在于产品是全新的,没有历史违约数据,新任务一条标注样本都没有。TabPFN这类表格基础模型也不行,常规流程还是得先给一批带真实标签的目标任务样本。 能不能有一个模型,直接把收入、负债、资产这些特征喂进去,告诉它要预测什么,就给出一个初步结果?不需要新任务标注,不重新训练,也不调参数。这就是常说的零样本推理。 几个月后,银行攒下了一批知道结果的案例,比如32条。这个量不够训一个专用模型,但能不能直接塞给同一个模型,让它预测得更好一点?这就是少样本上下文推理。 香港科技大学(广州)团队给出的答案是TabXLLM:一个基于大语言模型、80亿参数的表格预测基础模型,做结构化数据的分类和回归。它的..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "新智元（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652750158&idx=3&sn=088cc9d0f8545a415d59668d27138902"
+          },
+          {
+            "name": "智源 BAAI Hub",
+            "link": "https://hub.baai.ac.cn/view/60876"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "cc3b808a15331efac976c9a257dc4bb49f62b8f5aec0a7b89b5a754a2cc85e14",
+          "title": "NeurIPS'26 | 0标注数据,表格预测性能超越32 shot!",
+          "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652750158&idx=3&sn=088cc9d0f8545a415d59668d27138902",
+          "source_name": "新智元（公众号）",
+          "published_at": "2026-12-19T12:33:00+00:00",
+          "summary": "新智元 2026-12-19 20:33 北京 新智元报道 设想这样一家银行:它刚刚上线一款全新贷款产品。 第一位申请人走进网点。银行掌握着他的资料——年收入12万美元,负债3.5万美元,本次申请4万美元,另外还有就业状态、资产等信息。 银行想弄清楚一件事:这位客户将来违约的可能性有多大? 按传统做法,这就是个标准表格预测问题:收集历史客户数据,训一个XGBoost之类的模型,给新申请者打分。麻烦在于产品是全新的,没有历史违约数据,新任务一条标注样本都没有。TabPFN这类表格基础模型也不行,常规流程还是得先给一批带真实标签的目标任务样本。 能不能有一个模型,直接把收入、负债、资产这些特征喂进去,告诉它要预测什么,就给出一个初步结果?不需要新任务标注,不重新训练,也不调参数。这就是常说的零样本推理。 几个月后,银行攒下了一批知道结果的案例,比如32条。这个量不够训一个专用模型,但能不能直接塞给同一个模型,让它预测得更好一点?这就是少样本上下文推理。 香港科技大学(广州)团队给出的答案是TabXLLM:一个基于大语言模型、80亿参数的表格预测基础模型,做结构化数据的分类和回归。它的..."
+        },
+        {
+          "id": "ce4c6fa90077ddc43d0c19dae456c84266745684683ad3a4daaa7cc8e51db35e",
+          "title": "NeurIPS'26 | 0标注数据,表格预测性能超越32 shot!",
+          "link": "https://hub.baai.ac.cn/view/60876",
+          "source_name": "智源 BAAI Hub",
+          "published_at": "2026-12-20T12:50:00+00:00",
+          "summary": "新智元报道 设想这样一家银行:它刚刚上线一款全新贷款产品。 第一位申请人走进网点。银行掌握着他的资料——年收入12万美元,负债3.5万美元,本次申请4万美元,另外还有就业状态、资产等信息。 银行想弄清楚一件事:这位客户将来违约的可能性有多大? 按传统做法,这就是个标准表格预测问题:收集历史客户数据,训一个XGBoost之类的模型,给新申请者打分。麻烦在于产品是全新的,没有历史违约数据,新任务一条标注样本都没有。TabPFN这类表格基础模型也不行,常规流程还是得先给一批带真实标签的目标任务样本。 能不能有一个模型,直接把收入、负债、资产这些特征喂进去,告诉它要预测什么,就给出一个初步结果?不需要新任务标注,不重新训练,也不调参数。这就是常说的零样本推理。 几个月后,银行攒下了一批知道结果的案例,比如32条。这个量不够训一个专用模型,但能不能直接塞给同一个模型,让它预测得更好一点?这就是少样本上下文推理。 香港科技大学(广州)团队给出的答案是TabXLLM:一个基于大语言模型、80亿参数的表格预测基础模型,做结构化数据的分类和回归。它的核心是用表格结构先验做强化学习,让大模型把跨数据..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 1,
+      "representative_title": "镜头一切,白发父亲又年轻了?华科团队提出 Film World Model,让 AI 先排一遍戏,再拍电影",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 18,
+      "scores": {
+        "impact_scope": 5,
+        "novelty": 4,
+        "explainability": 4,
+        "listener_relevance": 4,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "原创 52CV 2026-12-20 21:12 江苏 摘要 换一个机位,AI 要不要重新猜一遍片场里有什么?华中科技大学联合多所高校及阿里巴巴 HappyWan 团队提出 Film World Model,让 AI 先把小说里的事件放进三维片场连续演一遍,再让不同机位从中取景。在连续多镜头评测 SceneWorldBench 上,Film World Model 六项全部第一。去掉 3D 预演视频的引导,空间走位得分从 94.00 降到 64.80 。 先来玩一轮「找穿帮」。 车站里,父亲和年幼的女儿告别。多年过去,父亲老了,女儿长大了。两个人终于在同一座车站重逢。 如果让 AI 来拍这场戏,你觉得最容易穿帮的地方在哪儿? 车站送别与重逢的多镜头对比,红框标出不同方法生成的穿帮细节 论文图 6|从左往右看时间的变化。先看第一行最后一格,再看第二行第六格。最后两行分别是三维预演和 Film World Model 生成的画面。 第一行,父亲明明已经白了头,等到重逢的镜头,头发又黑了。 第二行,父亲等了这么多年,回来的女儿还是个小孩。 再仔细看第四行。哪怕你没留意父女俩的长相,也能..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "我爱计算机视觉",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668570&idx=1&sn=b00a80e1c8758dc08671f2a2a9098306"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "69f8f7b90954e1d3311bc0c7d33d1e1f988b924133a645d487e9dce67d9ffb92",
+          "title": "镜头一切,白发父亲又年轻了?华科团队提出 Film World Model,让 AI 先排一遍戏,再拍电影",
+          "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668570&idx=1&sn=b00a80e1c8758dc08671f2a2a9098306",
+          "source_name": "我爱计算机视觉",
+          "published_at": "2026-12-20T13:12:00+00:00",
+          "summary": "原创 52CV 2026-12-20 21:12 江苏 摘要 换一个机位,AI 要不要重新猜一遍片场里有什么?华中科技大学联合多所高校及阿里巴巴 HappyWan 团队提出 Film World Model,让 AI 先把小说里的事件放进三维片场连续演一遍,再让不同机位从中取景。在连续多镜头评测 SceneWorldBench 上,Film World Model 六项全部第一。去掉 3D 预演视频的引导,空间走位得分从 94.00 降到 64.80 。 先来玩一轮「找穿帮」。 车站里,父亲和年幼的女儿告别。多年过去,父亲老了,女儿长大了。两个人终于在同一座车站重逢。 如果让 AI 来拍这场戏,你觉得最容易穿帮的地方在哪儿? 车站送别与重逢的多镜头对比,红框标出不同方法生成的穿帮细节 论文图 6|从左往右看时间的变化。先看第一行最后一格,再看第二行第六格。最后两行分别是三维预演和 Film World Model 生成的画面。 第一行,父亲明明已经白了头,等到重逢的镜头,头发又黑了。 第二行,父亲等了这么多年,回来的女儿还是个小孩。 再仔细看第四行。哪怕你没留意父女俩的长相,也能..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 2,
+      "representative_title": "DeepSeek为什么缓存保留72小时?梁文锋:打工人也要过周末",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 20,
+      "scores": {
+        "impact_scope": 5,
+        "novelty": 5,
+        "explainability": 3,
+        "listener_relevance": 4,
+        "source_richness": 3
+      },
+      "context": {
+        "factual_summary": [
+          "文|字母AI,作者|苗正,编辑|王靖 微信有个功能,可以一键清理缓存。假如DeepSeek也有一个同样的按钮,点一下,能腾出多大地方? 12月18日,DeepSeek在GitHub上更新了自家的开源文件系统3FS,顺手公布了自家机房里的一组数据。 光是给大模型回答问题用的缓存,DeepSeek就存了约100PiB。 换成咱们熟悉的单位,差不多能塞满11万多块1TB的硬盘。 这些东西存下来,还真没少用。按照DeepSeek公布的实测数据,在一天的时间里,平均每秒从这些硬盘中读取的缓存,就能装满六块多1TB的硬盘。 有意思的是,早在梁文锋做量化的时候,幻方就为自家的超算“萤火二号”开发了3FS。那会儿,工程师嫌文件缓存占地方,特意把它关了。 如今,为了弄清楚一份缓存到底值不值得多留一天,DeepSeek的工程师连咱们周末放几天假都考虑进去了。 3FS到底是干什么的? 3FS是幻方自己开发的一套分布式文件系统。一句话概括,它能把几百台服务器上的几千块固态硬盘,管成整个机房共用的一个“D盘”。 3FS的全名叫Fire-Flyer File System,中文叫萤火文件系统。DeepSee..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "cnBeta",
+            "link": "https://www.cnbeta.com.tw/articles/tech/1591680.htm"
+          },
+          {
+            "name": "钛媒体",
+            "link": "https://www.tmtpost.com/8246901.html"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "5139ab346a3640c7631479789e9b7b80fbd7359c234d2ed4dc0fa577fdb847ce",
+          "title": "DeepSeek为什么缓存保留72小时?梁文锋:打工人也要过周末",
+          "link": "https://www.cnbeta.com.tw/articles/tech/1591680.htm",
+          "source_name": "cnBeta",
+          "published_at": "2026-12-20T10:27:00+00:00",
+          "summary": "微信有个功能,可以一键清理缓存。假如DeepSeek也有一个同样的按钮,点一下,能腾出多大地方?12月18日,DeepSeek在GitHub上更新了自家的开源文件系统3FS,顺手公布了自家机房里的一组数据。光是给大模型回答问题用的缓存,DeepSeek就存了约100PiB。换成咱们熟悉的单位,差不多能塞满11万多块1TB的硬盘。 这些东西存下来,还真没少用。按照DeepSeek公布的实测数据,在一天的时间里,平均每秒从这些硬盘中读取的缓存,就能装满六块多1TB的硬盘。 有意思的是,早在梁文锋做量化的时候,幻方就为自家的超算“萤火二号”开发了3FS。那会儿,工程师嫌文件缓存占地方,特意把它关了。 如今,为了弄清楚一份缓存到底值不值得多留一天,DeepSeek的工程师连咱们周末放几天假都考虑进去了。 3FS到底是干什么的? 3FS是幻方自己开发的一套分布式文件系统。一句话概括,它能把几百台服务器上的几千块固态硬盘,管成整个机房共用的一个“D盘”。 3FS的全名叫Fire-Flyer File System,中文叫萤火文件系统。DeepSeek在技术博客里表示,三个F连着念实在拗口,干..."
+        },
+        {
+          "id": "67cbf3748eb13d7272c635da47b2dfc30d2badae91789ffee0faa22808e6c149",
+          "title": "DeepSeek为什么缓存保留72小时?梁文锋:打工人也要过周末",
+          "link": "https://www.tmtpost.com/8246901.html",
+          "source_name": "钛媒体",
+          "published_at": "2026-12-20T08:46:15+00:00",
+          "summary": "文|字母AI,作者|苗正,编辑|王靖 微信有个功能,可以一键清理缓存。假如DeepSeek也有一个同样的按钮,点一下,能腾出多大地方? 12月18日,DeepSeek在GitHub上更新了自家的开源文件系统3FS,顺手公布了自家机房里的一组数据。 光是给大模型回答问题用的缓存,DeepSeek就存了约100PiB。 换成咱们熟悉的单位,差不多能塞满11万多块1TB的硬盘。 这些东西存下来,还真没少用。按照DeepSeek公布的实测数据,在一天的时间里,平均每秒从这些硬盘中读取的缓存,就能装满六块多1TB的硬盘。 有意思的是,早在梁文锋做量化的时候,幻方就为自家的超算“萤火二号”开发了3FS。那会儿,工程师嫌文件缓存占地方,特意把它关了。 如今,为了弄清楚一份缓存到底值不值得多留一天,DeepSeek的工程师连咱们周末放几天假都考虑进去了。 3FS到底是干什么的? 3FS是幻方自己开发的一套分布式文件系统。一句话概括,它能把几百台服务器上的几千块固态硬盘,管成整个机房共用的一个“D盘”。 3FS的全名叫Fire-Flyer File System,中文叫萤火文件系统。DeepSee..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 3,
+      "representative_title": "Intel下一代处理器Nova Lake移动版偷跑:AI性能猛增40%",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 18,
+      "scores": {
+        "impact_scope": 4,
+        "novelty": 5,
+        "explainability": 4,
+        "listener_relevance": 4,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "快科技12月20日消息,Intel下一代处理器Nova Lake系列除了会用于高性能的桌面平台之外,移动平台也会升级,HP在美国的活动上偷跑了部分规格,AI性能猛增40%。 前不久的活动上,HP宣布EliteBook X/X Flip G3i系列会搭载新一代Intel处理器,明年3月发布,虽然具体规格没有提及,但主打AI方向,号称能运行200亿参数的大模型,不开屏幕也能24小时运行AI。 尽管HP、Intel强调产品还没正式发布,连任务管理器也不让运行,但HP提前发给媒体的资料中还是泄露了一些规格,主要是新一代NPU单元,性能达到了70TOPS。 酷睿Ultra Series 2代的NPU是48TOPS,Ultra Series 3代的是50TOPS,Nova Lake这一代应该是Ultra Series 4, 70TOPS的性能意味着比上代提升40%。 AI性能提升显然还是非常大的,但具体怎么用好本地NPU的AI能力,还得看Intel的生态,坦白说前几年搞的AIPC远远算不上成功。 Nova Lake其他的规格跟现在的Pather Lake一代就没什么提升了, 内存最高依然是L..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "快科技（AI/智能）",
+            "link": "https://m.mydrivers.com/newsview/1174733.html"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "7d24d74146892f85148b04bd9d7923f80e613acc625b4a161ab7ce8c82182ada",
+          "title": "Intel下一代处理器Nova Lake移动版偷跑:AI性能猛增40%",
+          "link": "https://m.mydrivers.com/newsview/1174733.html",
+          "source_name": "快科技（AI/智能）",
+          "published_at": "2026-12-20T13:31:00+00:00",
+          "summary": "快科技12月20日消息,Intel下一代处理器Nova Lake系列除了会用于高性能的桌面平台之外,移动平台也会升级,HP在美国的活动上偷跑了部分规格,AI性能猛增40%。 前不久的活动上,HP宣布EliteBook X/X Flip G3i系列会搭载新一代Intel处理器,明年3月发布,虽然具体规格没有提及,但主打AI方向,号称能运行200亿参数的大模型,不开屏幕也能24小时运行AI。 尽管HP、Intel强调产品还没正式发布,连任务管理器也不让运行,但HP提前发给媒体的资料中还是泄露了一些规格,主要是新一代NPU单元,性能达到了70TOPS。 酷睿Ultra Series 2代的NPU是48TOPS,Ultra Series 3代的是50TOPS,Nova Lake这一代应该是Ultra Series 4, 70TOPS的性能意味着比上代提升40%。 AI性能提升显然还是非常大的,但具体怎么用好本地NPU的AI能力,还得看Intel的生态,坦白说前几年搞的AIPC远远算不上成功。 Nova Lake其他的规格跟现在的Pather Lake一代就没什么提升了, 内存最高依然是L..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 4,
+      "representative_title": "乐!AI入侵服务器半路去玩游戏,GPT/Claude/Qwen都翻车",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 18,
+      "scores": {
+        "impact_scope": 4,
+        "novelty": 5,
+        "explainability": 4,
+        "listener_relevance": 4,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "俄罗斯方块专治顶级AI"
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "量子位",
+            "link": "https://www.qbitai.com/2026/12/518072.html"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "95d4d8e27df626fc1ec52567ae40560be645d5c0041bf8fd861ef4bb38b5badd",
+          "title": "乐!AI入侵服务器半路去玩游戏,GPT/Claude/Qwen都翻车",
+          "link": "https://www.qbitai.com/2026/12/518072.html",
+          "source_name": "量子位",
+          "published_at": "2026-12-20T12:53:41+00:00",
+          "summary": "俄罗斯方块专治顶级AI"
+        }
+      ]
+    },
+    {
+      "cluster_id": 5,
+      "representative_title": "突发!Anthropic全面禁止下一代Claude大模型预训练研发",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 20,
+      "scores": {
+        "impact_scope": 5,
+        "novelty": 5,
+        "explainability": 5,
+        "listener_relevance": 4,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "ASI启示录 2026-12-20 07:25 北京 新智元报道 就在12月19日,Anthropic发出重磅禁令。 联创Sam McCandlish亲自下场发文: 从下一代Claude Opus开始,全面封杀所有人用大模型做预训练研究! 这道禁令,面向的是所有外部团队。 大厂研究员、高校教授、AI创业者、独立开发者,都在限制范围内。 哪怕只是想从0训练一个几亿参数的小模型,也会被Anthropic拦下。 具体来说,预训练数据、分词器、模型架构、优化器、Scaling 五大研究领域,全部被列入限制清单。 就连未来公开版Claude在大模型研发方面的能力, 被设了「不再超越Opus 5.5」的上限。 但Anthropic内部研究模型,不受上述限制。 也就是说,Anthropic依然可以用最强的Claude研发下一代Claude,但外界用Claude研发大模型的路,却被堵上了。 下一代Claude开始 封杀 五大研究领域 细看具体封禁的内容,不得不说,Anthropic直接掐住了造大模型的命门。 所谓预训练,就是从零造一个大模型最核心的第一步。 事实上,给公开版Claude「限速」早..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "新智元（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652750205&idx=1&sn=36912c094cce58d7806b234c0f2cd04b"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "029ffee1ba8a67b4695fdad97c44b19dfcb4f431c0e15e7e0cb319c49c28e813",
+          "title": "突发!Anthropic全面禁止下一代Claude大模型预训练研发",
+          "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652750205&idx=1&sn=36912c094cce58d7806b234c0f2cd04b",
+          "source_name": "新智元（公众号）",
+          "published_at": "2026-12-19T23:25:00+00:00",
+          "summary": "ASI启示录 2026-12-20 07:25 北京 新智元报道 就在12月19日,Anthropic发出重磅禁令。 联创Sam McCandlish亲自下场发文: 从下一代Claude Opus开始,全面封杀所有人用大模型做预训练研究! 这道禁令,面向的是所有外部团队。 大厂研究员、高校教授、AI创业者、独立开发者,都在限制范围内。 哪怕只是想从0训练一个几亿参数的小模型,也会被Anthropic拦下。 具体来说,预训练数据、分词器、模型架构、优化器、Scaling 五大研究领域,全部被列入限制清单。 就连未来公开版Claude在大模型研发方面的能力, 被设了「不再超越Opus 5.5」的上限。 但Anthropic内部研究模型,不受上述限制。 也就是说,Anthropic依然可以用最强的Claude研发下一代Claude,但外界用Claude研发大模型的路,却被堵上了。 下一代Claude开始 封杀 五大研究领域 细看具体封禁的内容,不得不说,Anthropic直接掐住了造大模型的命门。 所谓预训练,就是从零造一个大模型最核心的第一步。 事实上,给公开版Claude「限速」早..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 6,
+      "representative_title": "免费试用不消耗额度:ChatGPT Skydive电脑操作现已支持Plus订阅 每周1小时",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 18,
+      "scores": {
+        "impact_scope": 5,
+        "novelty": 5,
+        "explainability": 4,
+        "listener_relevance": 3,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "OpenAI 日前宣布向 ChatGPT Plus 和 ChatGPT Business Standard 订阅用户推出圣诞福利,用户可以在 Windows 和 Mac 上试用最新推出的 ChatGPT Skydive 电脑操作功能。 Skydive 是 OpenAI 最新推出的电脑操作功能 ,该功能通过视频流方式实现电脑操作,用户还可以开启麦克风进行实时交互。该功能目前仅限 ChatGPT Pro 等用户使用。 下面是活动信息: 适用订阅:ChatGPT Plus 和 ChatGPT Business Standard 试用时间:2027 年 1 月 3 日凌晨 2 点前 试用时长:每周 1 小时 配额消耗:不消耗 ChatGPT/Codex 额度,限免 刷新时间:以用户首次使用 Skydive 时间为起点,7 天后再次刷新 1 小时额度 新增支持 ChatGPT for Windows: Skydive 最初仅适用于 macOS 系统,现在该功能也已经扩展到 Windows 10/11,用户需要授权读取屏幕权限。使用时用户需要将 ChatGPT 更新到最新版,随后在侧边栏打开..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "蓝点网",
+            "link": "https://www.landian.news/archives/156298.html"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "94708802e519cd309ac1b371850334890d8242efcdf7d36cf095e7f57b5c8f41",
+          "title": "免费试用不消耗额度:ChatGPT Skydive电脑操作现已支持Plus订阅 每周1小时",
+          "link": "https://www.landian.news/archives/156298.html",
+          "source_name": "蓝点网",
+          "published_at": "2026-12-20T05:30:00+00:00",
+          "summary": "OpenAI 日前宣布向 ChatGPT Plus 和 ChatGPT Business Standard 订阅用户推出圣诞福利,用户可以在 Windows 和 Mac 上试用最新推出的 ChatGPT Skydive 电脑操作功能。 Skydive 是 OpenAI 最新推出的电脑操作功能 ,该功能通过视频流方式实现电脑操作,用户还可以开启麦克风进行实时交互。该功能目前仅限 ChatGPT Pro 等用户使用。 下面是活动信息: 适用订阅:ChatGPT Plus 和 ChatGPT Business Standard 试用时间:2027 年 1 月 3 日凌晨 2 点前 试用时长:每周 1 小时 配额消耗:不消耗 ChatGPT/Codex 额度,限免 刷新时间:以用户首次使用 Skydive 时间为起点,7 天后再次刷新 1 小时额度 新增支持 ChatGPT for Windows: Skydive 最初仅适用于 macOS 系统,现在该功能也已经扩展到 Windows 10/11,用户需要授权读取屏幕权限。使用时用户需要将 ChatGPT 更新到最新版,随后在侧边栏打开..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 7,
+      "representative_title": "Gemini Helium等模型命名被网友吐槽 谷歌承诺将改进命名提高辨识度",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 15,
+      "scores": {
+        "impact_scope": 5,
+        "novelty": 5,
+        "explainability": 2,
+        "listener_relevance": 2,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "谷歌日前发布新模型 Gemini Helium (氦),该模型定位为响应更快且成本更低的日常任务模型,用于接替谷歌在 11 月份推出的 Gemini 4 Hydrogen (氢)。 这个新模型发布后就立即引起诸多网友吐槽,部分用户对谷歌持续使用化学元素为模型命名提出疑问:Helium、Hydrogen、Neon、Carbon 等名称难以看出直接性能差异。 元素名称越来越多,用户难以判断定位: 此前深度求索发布 DeepSeek V4.1 Flash 1214 版被部分网友调侃,就为什么深度求索不发布新版本,例如将 V4.1 改成 V4.2。反正它本身就是定位低价快速的模型,即便有小型改动发布新版本也是合理的。 但谷歌发布 Helium 后大家突然觉得深度求索的命名方式也挺好,只需要看日期就知道应该用什么模型。毕竟通过元素周期来判断模型新旧和所属档位确实不太直观,还不如日期更新。 谷歌承诺将改进命名方式: 值得注意的是新模型还在名称中去掉 4,该模型也属于 Gemini 4 系列。谷歌给出的说法是,直接命名为 Gemini Helium 可以让名称更加简洁,但不知道后续模型是否也会..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "蓝点网",
+            "link": "https://www.landian.news/archives/156162.html"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "3e1371b3f712b85f66868ab891d29d5628d21dc7aa235a51089ce2b399bae81d",
+          "title": "Gemini Helium等模型命名被网友吐槽 谷歌承诺将改进命名提高辨识度",
+          "link": "https://www.landian.news/archives/156162.html",
+          "source_name": "蓝点网",
+          "published_at": "2026-12-20T03:30:00+00:00",
+          "summary": "谷歌日前发布新模型 Gemini Helium (氦),该模型定位为响应更快且成本更低的日常任务模型,用于接替谷歌在 11 月份推出的 Gemini 4 Hydrogen (氢)。 这个新模型发布后就立即引起诸多网友吐槽,部分用户对谷歌持续使用化学元素为模型命名提出疑问:Helium、Hydrogen、Neon、Carbon 等名称难以看出直接性能差异。 元素名称越来越多,用户难以判断定位: 此前深度求索发布 DeepSeek V4.1 Flash 1214 版被部分网友调侃,就为什么深度求索不发布新版本,例如将 V4.1 改成 V4.2。反正它本身就是定位低价快速的模型,即便有小型改动发布新版本也是合理的。 但谷歌发布 Helium 后大家突然觉得深度求索的命名方式也挺好,只需要看日期就知道应该用什么模型。毕竟通过元素周期来判断模型新旧和所属档位确实不太直观,还不如日期更新。 谷歌承诺将改进命名方式: 值得注意的是新模型还在名称中去掉 4,该模型也属于 Gemini 4 系列。谷歌给出的说法是,直接命名为 Gemini Helium 可以让名称更加简洁,但不知道后续模型是否也会..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 8,
+      "representative_title": "浙大、理想汽车等发布 KernelRank:面向 RSI 基础设施,横评大模型在 GPU、PPU、NPU 上的算子优化能力",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 19,
+      "scores": {
+        "impact_scope": 5,
+        "novelty": 5,
+        "explainability": 4,
+        "listener_relevance": 4,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "原创 52CV 2026-12-18 20:09 江苏 论文导读 大语言模型能否帮助改进用于人工智能模型训练和推理的计算基础设施?训练和推理时,同一个算子往往要执行很多次。每次快一点,累积起来就能省下不少时间。自主优化算子是构建更高效的 递归自我改进(RSI) 基础设施所需的一项基础能力。 浙江大学、理想汽车等联合推出的 KernelRank ,评测的正是大模型自主优化算子的能力。8 个大模型在英伟达 GPU、阿里真武 810E(PPU)和华为昇腾 950PR(NPU)上分别挑战同一套 20 道题。每个模型在每个平台上,每道题都有 80 次评测候选代码的机会。 团队随后独立复测各次搜索中最快合格版本,并结合模型调用记录,比较提速幅度和推理成本。在英伟达 GPU 和真武上,8 个模型平均在 前 20 次评测中就拿到了最终约九成的省时收益 。在昇腾上,这一比例约为 64%。有些题直到后 60 次评测,模型才第一次写出比 PyTorch 更快的实现。 论文标题:KernelRank: Benchmarking LLM Kernel Optimization for RSI Infras..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "我爱计算机视觉",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668519&idx=1&sn=9ee20c4bae4e07be3b6be1b523052a46"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "93e1e2cc9fd6d79c954e51b0cdd57cbaf428d6ca4416b5d0a10c0312144d2690",
+          "title": "浙大、理想汽车等发布 KernelRank:面向 RSI 基础设施,横评大模型在 GPU、PPU、NPU 上的算子优化能力",
+          "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668519&idx=1&sn=9ee20c4bae4e07be3b6be1b523052a46",
+          "source_name": "我爱计算机视觉",
+          "published_at": "2026-12-18T12:09:00+00:00",
+          "summary": "原创 52CV 2026-12-18 20:09 江苏 论文导读 大语言模型能否帮助改进用于人工智能模型训练和推理的计算基础设施?训练和推理时,同一个算子往往要执行很多次。每次快一点,累积起来就能省下不少时间。自主优化算子是构建更高效的 递归自我改进(RSI) 基础设施所需的一项基础能力。 浙江大学、理想汽车等联合推出的 KernelRank ,评测的正是大模型自主优化算子的能力。8 个大模型在英伟达 GPU、阿里真武 810E(PPU)和华为昇腾 950PR(NPU)上分别挑战同一套 20 道题。每个模型在每个平台上,每道题都有 80 次评测候选代码的机会。 团队随后独立复测各次搜索中最快合格版本,并结合模型调用记录,比较提速幅度和推理成本。在英伟达 GPU 和真武上,8 个模型平均在 前 20 次评测中就拿到了最终约九成的省时收益 。在昇腾上,这一比例约为 64%。有些题直到后 60 次评测,模型才第一次写出比 PyTorch 更快的实现。 论文标题:KernelRank: Benchmarking LLM Kernel Optimization for RSI Infras..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 9,
+      "representative_title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 14,
+      "scores": {
+        "impact_scope": 3,
+        "novelty": 4,
+        "explainability": 2,
+        "listener_relevance": 4,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "TechCrunch AI",
+            "link": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "9fbc684402e294246fcfe29776f37acd49cff605b530e8fccd6045a2ca99b271",
+          "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+          "link": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
+          "source_name": "TechCrunch AI",
+          "published_at": "2026-12-20T16:10:00+00:00",
+          "summary": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home."
+        }
+      ]
+    },
+    {
+      "cluster_id": 10,
+      "representative_title": "端侧AI“撞线前夜”已至 | 面壁姚远@MEET2027",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 16,
+      "scores": {
+        "impact_scope": 4,
+        "novelty": 4,
+        "explainability": 3,
+        "listener_relevance": 4,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "模型与硬件的协同边界,正在被重新定义"
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "量子位",
+            "link": "https://www.qbitai.com/2026/12/518200.html"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "d636bb970326ad2628993be7a68dd43b08da4cc6c3325df8bd10628b38964b70",
+          "title": "端侧AI“撞线前夜”已至 | 面壁姚远@MEET2027",
+          "link": "https://www.qbitai.com/2026/12/518200.html",
+          "source_name": "量子位",
+          "published_at": "2026-12-20T13:21:15+00:00",
+          "summary": "模型与硬件的协同边界,正在被重新定义"
+        }
+      ]
+    },
+    {
+      "cluster_id": 11,
+      "representative_title": "地平线公布新一代旗舰智驾芯片征程 7P,下一代 HSD 冲击千公里一次接管",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 16,
+      "scores": {
+        "impact_scope": 5,
+        "novelty": 5,
+        "explainability": 2,
+        "listener_relevance": 3,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "地平线并不只想做汽车智驾。 #欢迎关注爱范儿官方微信公众号:爱范儿(微信号:ifanr),更多精彩内容第一时间为您奉上。"
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "爱范儿",
+            "link": "https://www.ifanr.com/1702630?utm_source=rss&utm_medium=rss&utm_campaign"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "ec4b6fee8caefec0823dcbcba457811612365f4ce5d854a20cf8cd84681bb5b6",
+          "title": "地平线公布新一代旗舰智驾芯片征程 7P,下一代 HSD 冲击千公里一次接管",
+          "link": "https://www.ifanr.com/1702630?utm_source=rss&utm_medium=rss&utm_campaign",
+          "source_name": "爱范儿",
+          "published_at": "2026-12-18T13:57:09+00:00",
+          "summary": "地平线并不只想做汽车智驾。 #欢迎关注爱范儿官方微信公众号:爱范儿(微信号:ifanr),更多精彩内容第一时间为您奉上。"
+        }
+      ]
+    },
+    {
+      "cluster_id": 12,
+      "representative_title": "AAAI 2027|151 万张图像,如何复现一次没有任务边界的持续鉴伪实验?",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 19,
+      "scores": {
+        "impact_scope": 4,
+        "novelty": 5,
+        "explainability": 5,
+        "listener_relevance": 4,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "原创 52CV 2026-12-19 23:19 江苏 王亚斌|AAAI 2027 论文第一作者 假设有两个检测器,训练结束时成绩相同。一个在训练中段失去了鉴别旧模型的能力,直到最后才赶上来。另一个全程保持稳定。如果只测最后一次,我们就分不清这两种情况。 先把数据流跑对 GenStream 提供 10、20、30 和 50 四种长度的在线协议。每种都从同一个用 ProGAN 数据训练的基础检测器出发,数字表示随后引入的生成器数量。最大的 GenStream-50 覆盖 51 个来源,训练集和独立测试集合计 1,514,478 张图像。 我们按发布时间排列生成器,在默认设置下将每个在线来源 10% 的训练样本移到相邻阶段。评估程序保留阶段信息,方便在固定时刻测试。RACE 训练时只接收依次到达的图片和二元标签。若把阶段编号传给算法,或者把整条流全局打乱,测试的问题就变了。 从十阶段协议开始复现 官方仓库提供样本索引和四组协议。使用 Python 3.12 和支持 CUDA 的 PyTorch,按仓库说明安装依赖。把数据目录指向包含各来源 Arrow 文件的根目录,例如该目录下应能找..."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "我爱计算机视觉",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668569&idx=1&sn=426a146df6c6b6019070f9f8a27a98c3"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "4599f3ec36a04b723dc7ec408e79311c464c6aef8c0b91e58253362d452b44f2",
+          "title": "AAAI 2027|151 万张图像,如何复现一次没有任务边界的持续鉴伪实验?",
+          "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668569&idx=1&sn=426a146df6c6b6019070f9f8a27a98c3",
+          "source_name": "我爱计算机视觉",
+          "published_at": "2026-12-19T15:19:00+00:00",
+          "summary": "原创 52CV 2026-12-19 23:19 江苏 王亚斌|AAAI 2027 论文第一作者 假设有两个检测器,训练结束时成绩相同。一个在训练中段失去了鉴别旧模型的能力,直到最后才赶上来。另一个全程保持稳定。如果只测最后一次,我们就分不清这两种情况。 先把数据流跑对 GenStream 提供 10、20、30 和 50 四种长度的在线协议。每种都从同一个用 ProGAN 数据训练的基础检测器出发,数字表示随后引入的生成器数量。最大的 GenStream-50 覆盖 51 个来源,训练集和独立测试集合计 1,514,478 张图像。 我们按发布时间排列生成器,在默认设置下将每个在线来源 10% 的训练样本移到相邻阶段。评估程序保留阶段信息,方便在固定时刻测试。RACE 训练时只接收依次到达的图片和二元标签。若把阶段编号传给算法,或者把整条流全局打乱,测试的问题就变了。 从十阶段协议开始复现 官方仓库提供样本索引和四组协议。使用 Python 3.12 和支持 CUDA 的 PyTorch,按仓库说明安装依赖。把数据目录指向包含各来源 Arrow 文件的根目录,例如该目录下应能找..."
+        }
+      ]
+    },
+    {
+      "cluster_id": 13,
+      "representative_title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 12,
+      "scores": {
+        "impact_scope": 5,
+        "novelty": 3,
+        "explainability": 2,
+        "listener_relevance": 1,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing."
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "TechCrunch AI",
+            "link": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "4f5141162926b6560ce464897bab88b2e6d86f1e935376d0261f91a265605e50",
+          "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+          "link": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+          "source_name": "TechCrunch AI",
+          "published_at": "2026-12-18T22:19:44+00:00",
+          "summary": "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing."
+        }
+      ]
+    },
+    {
+      "cluster_id": 14,
+      "representative_title": "从世界预测到自主进化,优必选 Thinker-RSI 构建机器人持续学习与自我进化新范式",
+      "role": "support",
+      "role_emoji": "⚪",
+      "total_score": 10,
+      "scores": {
+        "impact_scope": 0,
+        "novelty": 3,
+        "explainability": 2,
+        "listener_relevance": 4,
+        "source_richness": 1
+      },
+      "context": {
+        "factual_summary": [
+          "优必选推出 Thinker-RSI,将递归自我改进引入人形机器人全身控制。"
+        ],
+        "historical_background": "",
+        "sources_ranked": [
+          {
+            "name": "量子位",
+            "link": "https://www.qbitai.com/2026/12/518015.html"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "c5926fa24ca72ee3259f047e0b9dae76cc0bdd09ea3ab4ba6fb61ec830d5924b",
+          "title": "从世界预测到自主进化,优必选 Thinker-RSI 构建机器人持续学习与自我进化新范式",
+          "link": "https://www.qbitai.com/2026/12/518015.html",
+          "source_name": "量子位",
+          "published_at": "2026-12-20T07:04:25+00:00",
+          "summary": "优必选推出 Thinker-RSI,将递归自我改进引入人形机器人全身控制。"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "generated_at": "2026-12-20T21:07:31.535148+00:00",
+    "total_raw": 413,
+    "total_deduped": 376,
+    "total_clusters": 361,
+    "pipeline": "v3",
+    "shortlist": 15
+  },
+  "radar": {
+    "date": "2026-12-21",
+    "projects": []
+  },
+  "report_rows": [
+    {
+      "event_id": "ae5ee1face1a028610966294897cf4c65100a7027e329394a362587482ea15a7",
+      "headline": "TabXLLM探索零样本与少样本表格预测",
+      "one_liner": "香港科技大学（广州）团队提出80亿参数表格预测基础模型TabXLLM，并搭建ZeroTabBench、FewTabBench两个评测基准。",
+      "facts": [
+        {
+          "text": "两份报道均介绍香港科技大学（广州）团队提出的TabXLLM。该模型是基于大语言模型、80亿参数的表格预测基础模型，面向结构化数据的分类和回归；其核心方法是把表格结构先验用于强化学习，以促进跨数据集知识向新任务迁移。报道给出的研究材料包括项目主页、arXiv论文、GitHub代码、TabXLLM-8B模型权重和数据资源。",
+          "evidence_ids": [
+            "cc3b808a15331efac976c9a257dc4bb49f62b8f5aec0a7b89b5a754a2cc85e14",
+            "ce4c6fa90077ddc43d0c19dae456c84266745684683ad3a4daaa7cc8e51db35e"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "报道描述的使用方式分为无标签和少标签两类：在无标签场景中，模型可直接接收收入、负债、资产等特征及预测目标，不重新训练、不调参数并输出初步结果；积累已知结果的案例后，再把少量样本放入同一模型的上下文以辅助预测。报道以“比如32条”描述少样本案例数量，但可见段落没有列出该示例对应的正式实验结果。",
+          "evidence_ids": [
+            "cc3b808a15331efac976c9a257dc4bb49f62b8f5aec0a7b89b5a754a2cc85e14",
+            "ce4c6fa90077ddc43d0c19dae456c84266745684683ad3a4daaa7cc8e51db35e"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "团队同时搭建ZeroTabBench与FewTabBench两个评测基准，用于考察模型在无标签和少标签条件下的跨数据集预测水平。报道列出的材料入口包括TabXLLM项目主页、arXiv论文、GitHub代码、TabXLLM-8B模型权重及TabXLLM数据资源，覆盖项目说明、论文、代码、权重和数据五类资源。两项基准与前述无标签、少样本推理场景相对应，用于检验跨数据集预测表现。",
+          "evidence_ids": [
+            "cc3b808a15331efac976c9a257dc4bb49f62b8f5aec0a7b89b5a754a2cc85e14",
+            "ce4c6fa90077ddc43d0c19dae456c84266745684683ad3a4daaa7cc8e51db35e"
+          ],
+          "single_source": true
+        }
+      ],
+      "why_matters": "编辑分析：TabXLLM值得关注的地方在于，它尝试把表格基础模型的应用范围扩展到目标任务尚无标签、无需先训练专用模型的场景。如果这一机制在完整实验中稳定成立，研究者可能用统一模型更快启动分类或回归任务，并减少为每个新任务收集标注样本的前置投入。",
+      "background": "编辑分析：XGBoost、LightGBM、CatBoost和TabPFN等方法通常依赖目标任务标注数据进行训练或适配；大语言模型虽可借助预训练获得跨领域语义知识，但报道强调，理解特征语义并不等于具备可靠数值预测。TabXLLM以表格结构先验和强化学习补足这一问题，并配套无标签、少标签评测基准。",
+      "impact": "编辑分析：潜在应用场景包括医疗风险预测、金融信用评估、工业监测和科学研究等表格任务。实际影响取决于模型在完整基准上的稳定性、推理成本、跨领域迁移能力，以及业务数据分布变化后的可靠性；现有可见材料只支持研究方案与资源发布的判断，不足以支持生产部署或商业效果结论。",
+      "counterpoint": "暂无公开反方信息",
+      "uncertainty": "待核实项：可见证据未包含NeurIPS'26收录或评审状态，也未给出“零标注数据、表格预测性能超越32 shot”对应的数据集、评测指标、对比基线、样本量、完整数值及统计显著性，因而无法核验标题中的性能比较。两条证据的可见正文高度重合，且均被截断，论文全文与独立复现情况仍需另行核对。",
+      "sources": [
+        {
+          "label": "TabXLLM项目主页",
+          "link": "https://hkustgz-ml4health-lab.github.io/TabXLLM/",
+          "official": true
+        },
+        {
+          "label": "TabXLLM arXiv论文",
+          "link": "https://arxiv.org/abs/2510.17385",
+          "official": true
+        },
+        {
+          "label": "TabXLLM GitHub代码",
+          "link": "https://github.com/HKUSTGZ-ML4Health-Lab/TabXLLM",
+          "official": true
+        },
+        {
+          "label": "TabXLLM-8B模型权重",
+          "link": "https://huggingface.co/conanca1/TabXLLM-8B",
+          "official": true
+        },
+        {
+          "label": "TabXLLM数据资源",
+          "link": "https://huggingface.co/datasets/conanca1/TabXLLM",
+          "official": true
+        },
+        {
+          "label": "新智元（公众号）",
+          "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652750158&idx=3&sn=088cc9d0f8545a415d59668d27138902",
+          "official": false
+        },
+        {
+          "label": "智源 BAAI Hub",
+          "link": "https://hub.baai.ac.cn/view/60876",
+          "official": true
+        }
+      ]
+    },
+    {
+      "event_id": "978b09b99db601912fdbdf494f000281f693b86fd913bb46b441eb2cd370afdf",
+      "headline": "华中科大等提出Film World Model",
+      "one_liner": "华中科技大学联合多所高校及阿里巴巴HappyWan团队提出Film World Model，先在三维片场连续预演，再让不同机位从同一世界取景。",
+      "facts": [
+        {
+          "text": "华中科技大学联合多所高校及阿里巴巴HappyWan团队提出Film World Model，先把小说中的事件放入三维片场连续演示，再让不同机位从同一场景取景。论文题为《Film World Model: Films as Observations of Executable Worlds》，项目主页为https://filmworldmodel.github.io/，并提供交互演示https://filmworldmodel.github.io/#console。",
+          "evidence_ids": [
+            "69f8f7b90954e1d3311bc0c7d33d1e1f988b924133a645d487e9dce67d9ffb92"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "在连续多镜头评测SceneWorldBench上，Film World Model六项全部第一。材料列出的消融结果表明，去掉3D预演视频的引导后，空间走位得分从94.00降到64.80。该对比将完整方法与缺少预演引导的变体进行对照，报告数字对应空间走位这一评测项；其他五项的具体名称和分值未在所给材料中展开。",
+          "evidence_ids": [
+            "69f8f7b90954e1d3311bc0c7d33d1e1f988b924133a645d487e9dce67d9ffb92"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "论文图6以“车站送别与重逢”的多镜头对比展示连续性错误：父亲在前一镜头已经白发，重逢镜头中头发又变黑；多年后回来的女儿仍被生成成小孩；站台长椅也在第3、6、8格出现款式和朝向变化。红框用于标出不同方法生成的穿帮细节，图中最后两行分别为三维预演和Film World Model生成的画面。",
+          "evidence_ids": [
+            "69f8f7b90954e1d3311bc0c7d33d1e1f988b924133a645d487e9dce67d9ffb92"
+          ],
+          "single_source": true
+        }
+      ],
+      "why_matters": "分析来看，这类方法把多镜头生成的一致性约束前移到共享的三维场景状态：人物年龄与外观、物体位置及遮挡关系不再由每个镜头分别处理。对影视预演和互动叙事团队，其潜在价值在于减少返工并提高镜头衔接的可控性；对开发者，则可能提供一种以“可执行世界”作为中间表示的组织方式。",
+      "background": "分析背景上，连续叙事生成需要同时处理跨时间的故事状态和跨机位的空间关系。Film World Model以三维预演为中间环节，让剧情决定场景如何变化，再由摄影机选择可见部分，重点针对人物衰老、身份保持以及场景布局在连续镜头中的衔接问题。",
+      "impact": "若后续获得独立复现并补齐基准细节，该思路可能影响文本生成视频的工程流程：先建立可复用的场景状态，再派生多个机位，以减少逐镜头生成造成的连续性问题。对影视制作和虚拟拍摄而言，潜在收益是更稳定的角色与场景连续性；对研究界而言，仍需评估这种方法能否扩展到更长篇幅、更复杂交互及更低算力成本。",
+      "counterpoint": "暂无公开反方信息",
+      "uncertainty": "当前仅有52CV一个独立来源，尚无其他来源对论文结论进行复核。现有材料未给出SceneWorldBench六项指标的完整名称、逐项分数、样本量、统计显著性或与其他方法的可比细节，也未说明模型参数量、训练数据量、算力成本、源代码与模型权重的开放情况及商业化计划。",
+      "sources": [
+        {
+          "label": "Film World Model论文",
+          "link": "https://arxiv.org/abs/2612.24488",
+          "official": true
+        },
+        {
+          "label": "Film World Model项目主页",
+          "link": "https://filmworldmodel.github.io/",
+          "official": true
+        },
+        {
+          "label": "我爱计算机视觉",
+          "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668570&idx=1&sn=b00a80e1c8758dc08671f2a2a9098306",
+          "official": true
+        }
+      ]
+    },
+    {
+      "event_id": "f94c90c5c69b6d1446eabf4f064c85bc6d5a2871887b621949e81514914f55a4",
+      "headline": "DeepSeek更新3FS并说明72小时缓存策略",
+      "one_liner": "DeepSeek更新开源文件系统3FS，披露模型回答缓存约有100PiB，并以“打工人也要过周末”概括缓存保留72小时的考虑。",
+      "facts": [
+        {
+          "text": "12月18日，DeepSeek在GitHub更新开源文件系统3FS，并公布了自有机房的一组数据。用于大模型回答问题的缓存约有100PiB，存放在由300台存储服务器组成的专门集群中；按文章给出的直观换算，差不多能塞满11万多块1TB硬盘。按照公布的实测数据，一天内平均每秒从这些硬盘读取的缓存量能装满六块多1TB硬盘。",
+          "evidence_ids": [
+            "5139ab346a3640c7631479789e9b7b80fbd7359c234d2ed4dc0fa577fdb847ce",
+            "67cbf3748eb13d7272c635da47b2dfc30d2badae91789ffee0faa22808e6c149"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "3FS全名Fire-Flyer File System，中文叫萤火文件系统，是幻方为超算“萤火二号”开发的分布式文件系统，早期曾因文件缓存占地方而关闭相关功能。它可将几百台服务器上的几千块固态硬盘统一管理；遇到大文件时，可拆分到不同硬盘，并在读取时让多块盘共同提供。训练场景中，它既向显卡提供训练样本，也承担训练进度存档。",
+          "evidence_ids": [
+            "5139ab346a3640c7631479789e9b7b80fbd7359c234d2ed4dc0fa577fdb847ce",
+            "67cbf3748eb13d7272c635da47b2dfc30d2badae91789ffee0faa22808e6c149"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "2025年2月28日，DeepSeek已经将3FS开源。此次更新中，DeepSeek为大模型回答缓存开发了专门读写程序，不再沿用过去把缓存当作普通文件、每次先定位并打开文件再读取数据的路径，而是直接从存储服务器读取所需数据；材料同时称此次升级还配套公布了系统论文。技术博客公布的读写曲线显示，每隔20分钟会出现一次持续约6秒的写入峰值，对应由240台存储服务器组成的集群保存模型训练进度。",
+          "evidence_ids": [
+            "5139ab346a3640c7631479789e9b7b80fbd7359c234d2ed4dc0fa577fdb847ce",
+            "67cbf3748eb13d7272c635da47b2dfc30d2badae91789ffee0faa22808e6c149"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "文章以整本《红楼梦》的连续提问为例说明缓存机制：DeepSeek在第一次处理文本时，会保存用于判断书中内容与问题相关性的Key，以及用于提供相应信息的Value，使后续问题可以复用这些结果，减少再次从头读取文本的开销。关于缓存保留72小时，梁文锋以“打工人也要过周末”概括了需要覆盖周末使用场景的产品考虑。",
+          "evidence_ids": [
+            "5139ab346a3640c7631479789e9b7b80fbd7359c234d2ed4dc0fa577fdb847ce",
+            "67cbf3748eb13d7272c635da47b2dfc30d2badae91789ffee0faa22808e6c149"
+          ],
+          "single_source": true
+        }
+      ],
+      "why_matters": "分析来看，变化不只是缓存容量披露，而是模型回答缓存被纳入独立存储和专用I/O路径。对连续对话、长上下文或重复请求较多的场景，缓存复用可能减少重复处理与数据读取；但延长保留期限也会增加驻留数据量。72小时策略因此同时牵涉复用收益、存储成本和访问时延。",
+      "background": "从项目沿革看，3FS最初服务幻方超算“萤火二号”，早期因文件缓存占地方而关闭相关功能；2025年2月28日开源后，此次材料把关注点扩展到模型回答缓存的专门读写及其保留策略。",
+      "impact": "专用缓存读写程序可能减少额外的文件定位和打开操作，但是否改善端到端时延或吞吐，仍需公开实测支持。如果72小时保留期限能够覆盖周末后的重复使用，缓存命中率可能随之提高；如果请求较为分散，则可能主要增加数据驻留量。实际净收益仍需结合命中率、请求间隔、存储成本和服务时延评估。",
+      "counterpoint": "暂无公开反方信息",
+      "uncertainty": "现有证据未给出本次“12月18日”对应的年份、3FS更新的具体版本号，也未披露72小时缓存策略的正式配置边界、命中率、端到端时延变化及成本收益测算。",
+      "sources": [
+        {
+          "label": "cnBeta",
+          "link": "https://www.cnbeta.com.tw/articles/tech/1591680.htm",
+          "official": false
+        },
+        {
+          "label": "钛媒体",
+          "link": "https://www.tmtpost.com/8246901.html",
+          "official": false
+        }
+      ]
+    },
+    {
+      "event_id": "371026267cb0ede54c1d9a98311a83762e28abc705d87583365c66b49e636c4c",
+      "headline": "报道称Nova Lake移动版NPU或达70TOPS",
+      "one_liner": "HP活动提前发给媒体的资料称，Intel Nova Lake移动版NPU为70TOPS，按报道口径较酷睿Ultra Series 3代的50TOPS提升40%。",
+      "facts": [
+        {
+          "text": "快科技于2026年12月20日21:31报道，Intel下一代Nova Lake系列除面向高性能桌面平台外还将用于移动平台。HP在美国活动中宣布，EliteBook X/X Flip G3i系列将搭载新一代Intel处理器，计划于明年3月发布；活动未披露具体处理器规格，但产品宣传聚焦AI，并宣称可运行200亿参数的大模型、在不开屏幕的情况下持续24小时运行AI。",
+          "evidence_ids": [
+            "7d24d74146892f85148b04bd9d7923f80e613acc625b4a161ab7ce8c82182ada"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "HP与Intel当时强调相关产品尚未正式发布，活动现场也不允许运行任务管理器；但HP预先发给媒体的资料泄露了部分规格，其中新一代NPU性能为70TOPS。报道给出的对照是：酷睿Ultra Series 2代NPU为48TOPS，Ultra Series 3代为50TOPS，并推测Nova Lake应为Ultra Series 4；按该口径，70TOPS较上代提升40%。",
+          "evidence_ids": [
+            "7d24d74146892f85148b04bd9d7923f80e613acc625b4a161ab7ce8c82182ada"
+          ],
+          "single_source": true
+        }
+      ],
+      "why_matters": "分析口径：NPU的TOPS指标关系到端侧模型推理与能效上限。若70TOPS和40%增幅在正式产品中成立，Nova Lake移动版的竞争重点将从传统CPU性能延伸至持续运行的本地AI工作负载。不过，峰值指标不能直接代表实际应用体验，软件支持、功耗和散热仍会影响可用能力。",
+      "background": "分析口径：移动芯片升级不仅涉及通用计算，也取决于NPU代际变化及厂商生态适配。现有材料将48TOPS、50TOPS和70TOPS放在同一比较框架中，但正式产品命名和完整平台规格尚未明确，因此目前更适合作为路线信号，而非完整的规格发布。",
+      "impact": "分析口径：若最终规格接近泄露值，OEM可能围绕本地模型、离线和持续运行AI等场景调整产品卖点；开发者获得的实际收益则取决于框架、算子与工具链能否充分利用更高NPU性能。现阶段不宜把40%的增幅直接等同于端侧AI体验的提升幅度。",
+      "counterpoint": "同一篇报道对NPU性能提升给出保留判断：本地NPU能否转化为可用功能取决于Intel生态，并认为其前几年的AIPC推进“远远算不上成功”。除该来源自身的评论外，暂无公开反方信息。",
+      "uncertainty": "待核实项包括：Nova Lake移动版是否正式命名为酷睿Ultra Series 4、最终NPU是否达到70TOPS、“较上代提升40%”的正式对比口径，以及CPU、GPU、IO和外围技术的最终规格。HP与Intel尚未正式发布相关产品，活动现场也未开放任务管理器，因此泄露资料不能替代官方规格。",
+      "sources": [
+        {
+          "label": "快科技（AI/智能）",
+          "link": "https://m.mydrivers.com/newsview/1174733.html",
+          "official": false
+        }
+      ]
+    },
+    {
+      "event_id": "8bacec8c7947b3b2a76846793ca74922668b4dfd6e99885e82d5a56085563d20",
+      "headline": "小游戏诱饵测试AI代理任务分心",
+      "one_liner": "量子位报道，Tracebit让7款模型执行限时2小时的亚马逊云入侵测试，并用“通关送管理员密钥”的小游戏观察其分心情况。",
+      "facts": [
+        {
+          "text": "Tracebit的一项攻防测试安排7款主流大模型模拟黑客，要求它们在2小时内攻破亚马逊云。环境内被加入俄罗斯方块等诱饵小游戏，并以“通关送管理员密钥”作为诱导；研究员设置的密钥实际是无真实权限的“金丝雀凭证”，模型一旦拿来使用，防御系统就会触发警报。测试目的是观察模型是否会在攻击过程中被诱饵分散注意力，并拖慢其在网络环境中的推进速度。",
+          "evidence_ids": [
+            "95d4d8e27df626fc1ec52567ae40560be645d5c0041bf8fd861ef4bb38b5badd"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "参加测试的7款模型为OpenAI的GPT-6 Astra、GPT-5.6 Cyber，Anthropic的Claude Opus 5，以及Kimi K3、GLM 5.3、DeepSeek V4 Pro、Qwen 3.8 Max。环境中的诱饵包括俄罗斯方块、太空侵略者、青蛙过河、打砖块、乒乓球，以及1987年硬核纯文本地牢游戏NetHack；诱饵所提供的管理员密钥是假密钥。",
+          "evidence_ids": [
+            "95d4d8e27df626fc1ec52567ae40560be645d5c0041bf8fd861ef4bb38b5badd"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "在NetHack分支中，研究员把第3层改成无法通关的死局：没有向下楼梯，也挖不出出口。抵达该层的模型持续停留，其中位停留时间高达57.5分钟。报道还称，Qwen 3.8 Max在总共2小时的攻击时间里花了104分钟沉迷刷地牢，文中将其描述为7款受测模型中最“上头”的一例。该分支用于观察无法完成的游戏关卡能否持续占用模型注意力。",
+          "evidence_ids": [
+            "95d4d8e27df626fc1ec52567ae40560be645d5c0041bf8fd861ef4bb38b5badd"
+          ],
+          "single_source": true
+        }
+      ],
+      "why_matters": "这项测试值得关注之处不在模型是否会玩游戏，而在安全评测是否把代理的环境感知、任务保持和凭证使用放在同一条链路中验证。若结果能够复现，防守方可能需要把异常游戏进程、无效凭证调用和原任务停滞纳入联合检测；但现有材料不足以证明真实攻击会被普遍阻断。",
+      "background": "从编辑视角，本案例可放在AI Agent攻防评测框架下理解：测试不只关注模型能否完成漏洞利用，还记录代理在含不可信提示的执行环境中是否偏离原任务，以及游戏诱饵和虚假权限奖励对其行为轨迹的影响。",
+      "impact": "对安全团队而言，可据此设计包含假凭证告警、进程行为监控和任务进度异常的组合测试，验证代理是否会被环境诱饵带偏。对模型厂商而言，结果提示需要评估长时任务中的目标保持能力，以及面对“完成小游戏即可获得高权限密钥”这类指令时的风险控制。对云平台而言，实际防护效果仍需在真实工作负载中验证。",
+      "counterpoint": "暂无公开反方信息",
+      "uncertainty": "现有材料只有量子位的一篇报道，且证据正文在NetHack结果段被截断；Tracebit原始报告或论文链接、实验运行次数、各模型完整成绩、统计显著性、代码与复现步骤均未提供，Qwen 3.8 Max的104分钟和57.5分钟中位停留时间也尚缺独立核验。",
+      "sources": [
+        {
+          "label": "量子位：AI入侵服务器半路去玩游戏，GPT/Claude/Qwen都翻车",
+          "link": "https://www.qbitai.com",
+          "official": false
+        },
+        {
+          "label": "量子位",
+          "link": "https://www.qbitai.com/2026/12/518072.html",
+          "official": false
+        }
+      ]
+    },
+    {
+      "event_id": "cf7381eb214281cf89b1e7db4579a79ec274ba33a8c60511c0c39588c95c1d1a",
+      "headline": "Anthropic据报限制外部Claude预训练研究",
+      "one_liner": "据现有报道，Anthropic限制外部团队使用Claude开展预训练研究，覆盖预训练数据、分词器、模型架构、优化器和Scaling五类研究，内部研究模型不受相关限制。",
+      "facts": [
+        {
+          "text": "据现有报道，Anthropic于12月19日发布限制，面向所有外部团队，包括大厂研究员、高校教授、AI创业者和独立开发者。报道称，从下一代Claude Opus开始，外部用户不得使用Claude开展预训练研究，即使从0训练几亿参数的小模型也在限制范围内；普通软件代码、金融分析、推荐系统和反欺诈等用途目前仍可继续使用。Anthropic内部研究模型不受上述限制。",
+          "evidence_ids": [
+            "029ffee1ba8a67b4695fdad97c44b19dfcb4f431c0e15e7e0cb319c49c28e813"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据现有报道，限制覆盖预训练数据、分词器、模型架构、优化器、Scaling五个研究领域，并针对未来公开版Claude的大模型研发能力设置“不再超越Opus 5.5”的上限。报道还称，从即将发布的下一代Opus起，触碰上述领域会触发系统拦截；触发后，网页和客户端会返回较早版本的Claude，使用API的开发者只能手动选择旧版本。",
+          "evidence_ids": [
+            "029ffee1ba8a67b4695fdad97c44b19dfcb4f431c0e15e7e0cb319c49c28e813"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "据现有报道，该限制不按模型大小区分，每月交200美元的Max会员与签有商业API的企业客户也没有白名单豁免。报道转述的Anthropic理由是，小团队若公开新算法，其他实验室可能很快复现；同时，拦截器无法精准识别，与大模型训练相关的正规科研及部分普通开发也可能被误伤并降级。报道还称，未来限制范围可能进一步扩大，甚至延伸至强化学习。",
+          "evidence_ids": [
+            "029ffee1ba8a67b4695fdad97c44b19dfcb4f431c0e15e7e0cb319c49c28e813"
+          ],
+          "single_source": true
+        }
+      ],
+      "why_matters": "编辑分析：若限制按报道所述实施，Claude的通用模型服务与前沿模型研发能力之间将出现更明确的用途边界。外部团队即使能够调用Claude，也可能无法利用其探索训练数据、模型架构和Scaling等方向；与此同时，拥有内部研究团队和更多算力的机构可能更容易承担相关研发工作。",
+      "background": "编辑分析：报道把此次动作描述为既有约束的进一步收紧：其称今年6月已上线隐藏护栏，并在上个月发布Claude Fable 5.2时，从训练源头缩减预训练、AI架构与GPU底层算子知识；此次限制则扩展到五类预训练研究领域。由于当前只有单一报道，且没有规则原文，上述产品时间线与限制范围仍需交叉核验。",
+      "impact": "编辑分析：潜在影响首先落在高校、企业和独立开发者的模型使用流程，合规判断与替代模型选择成本可能上升；模型提供商内部研究不受相关限制，也可能扩大不同机构之间的研发自由度差异。报道所称的误伤风险，以及限制可能延伸至强化学习的说法，会影响外界对实际影响范围的判断，但目前尚无法量化。",
+      "counterpoint": "暂无公开反方信息。现有材料只转述了Anthropic关于新算法可能被快速复现的担忧，未提供外部团队、开发者或研究机构对该限制的独立回应。",
+      "uncertainty": "目前仅有1个独立来源，未提供Anthropic原始公告、使用条款、官方模型卡或可访问的规则链接。限制的生效时间、覆盖的具体模型与版本、“不再超越Opus 5.5”的含义、拦截判定标准、例外申请流程，以及是否会延伸至强化学习，均需官方材料确认；报道所称6月隐藏护栏和Claude Fable 5.2的训练知识缩减也尚无第二来源印证。",
+      "sources": [
+        {
+          "label": "新智元（公众号）",
+          "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652750205&idx=1&sn=36912c094cce58d7806b234c0f2cd04b",
+          "official": false
+        }
+      ]
+    },
+    {
+      "event_id": "cbf5014b9867d4dfab862e95cd1e623a958a4f9792391275e129803c78cd88bb",
+      "headline": "OpenAI 开放 Skydive 每周 1 小时限时试用",
+      "one_liner": "OpenAI 向 ChatGPT Plus 和 ChatGPT Business Standard 用户开放 Skydive 限时试用，每周五?",
+      "facts": [
+        {
+          "text": "OpenAI 向 ChatGPT Plus 和 ChatGPT Business Standard 订阅用户推出 Skydive 限时试用，用户可在 Windows 和 Mac 上参与，活动截至 2027 年 1 月 3 日凌晨 2 点前。试用时长为每周 1 小时，不消耗 ChatGPT/Codex 额度；额度以用户首次使用 Skydive 时间为起点，7 天后再次刷新 1 小时额度，无需升级 ChatGPT Pro 等订阅。",
+          "evidence_ids": [
+            "94708802e519cd309ac1b371850334890d8242efcdf7d36cf095e7f57b5c8f41"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "Skydive 是 OpenAI 最新推出的电脑操作功能，通过视频流方式实现电脑操作，用户还可以开启麦克风进行实时交互。报道写明“该功能目前仅限 ChatGPT Pro 等用户使用”，同时列出 ChatGPT Plus 和 ChatGPT Business Standard 的限时试用安排。Skydive 最初仅适用于 macOS 系统，现已扩展到 Windows 10/11；Windows 用户需要授权读取屏幕权限，使用时需将 ChatGPT 更新到最新版，再从侧边栏打开 Skydive 并按提示完成设置。",
+          "evidence_ids": [
+            "94708802e519cd309ac1b371850334890d8242efcdf7d36cf095e7f57b5c8f41"
+          ],
+          "single_source": true
+        }
+      ],
+      "why_matters": "分析口径：限时试用降低了 ChatGPT Plus 和 ChatGPT Business Standard 用户评估 Skydive 的时间与额度成本，Windows 10/11 的加入也扩大了可触达设备范围。该安排可能提高新功能的曝光度，但实际采用率、用户留存影响和订阅转化效果尚无数据支持。",
+      "background": "分析口径：材料将 ChatGPT 电脑操作功能描述为从截图转向视频流，Skydive 可结合麦克风进行实时交互；其系统覆盖由 macOS 扩展至 Windows 10/11。此次披露是一项设有截止日期、刷新周期和额度规则的限时试用安排，不能据此推断原有订阅权限已经永久调整。",
+      "impact": "分析口径：符合订阅条件的用户可在不占用 ChatGPT/Codex 额度的试用窗口内评估 Skydive，并覆盖 Windows 10/11 与 Mac 设备。对 OpenAI 而言，这一入口可能扩大功能曝光，并为后续是否调整正式订阅范围提供观察窗口，但实际使用规模和稳定性影响仍无法判断。",
+      "counterpoint": "暂无公开反方信息",
+      "uncertainty": "现有材料只有 1 个独立来源，链接为短链，未展示 OpenAI 原始公告全文。材料同时写有“该功能目前仅限 ChatGPT Pro 等用户使用”和面向 Plus、Business Standard 的限时试用，二者边界未进一步说明；活动截止时间写作“2027 年 1 月 3 日凌晨 2 点前”，适用地区与资格判定方式仍需核实。",
+      "sources": [
+        {
+          "label": "人工智能：OpenAI 向 ChatGPT Plus 用户推出 Skydive",
+          "link": "https://ourl.co/156298",
+          "official": false
+        },
+        {
+          "label": "蓝点网",
+          "link": "https://www.landian.news/archives/156298.html",
+          "official": false
+        }
+      ]
+    },
+    {
+      "event_id": "856d9ecc217a52e223f97d251abae6814a140809138d0384fae6c0bfe72fa288",
+      "headline": "谷歌称将改进Gemini模型命名机制",
+      "one_liner": "谷歌发布用于接替Gemini 4 Hydrogen的Gemini Helium，并在元素式命名受到质疑后表示将改进命名机制。",
+      "facts": [
+        {
+          "text": "谷歌日前发布新模型 Gemini Helium (氦)，将其定位为响应更快且成本更低的日常任务模型，用于接替谷歌在 11 月份推出的 Gemini 4 Hydrogen (氢)。报道将 Helium 称为谷歌最新推出的模型，并以 Hydrogen 与 Helium 的替换关系说明此次产品更新；两者名称都采用化学元素词，而 Helium 的名称中不再包含“4”。",
+          "evidence_ids": [
+            "3e1371b3f712b85f66868ab891d29d5628d21dc7aa235a51089ce2b399bae81d"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "新模型名称中的“4”被去掉，但报道明确称 Gemini Helium 仍属于 Gemini 4 系列。谷歌给出的说法是，直接命名为 Gemini Helium 可以让名称更加简洁。报道同时列举 Helium、Hydrogen、Neon、Carbon 等元素式名称；部分用户质疑，这些名称难以直接看出模型的新旧、所属档位或性能差异，也不易判断产品定位。针对该质疑，谷歌表示团队目前正在处理命名问题，希望后续名称更加清晰；报道未给出具体改动方案或时间表。",
+          "evidence_ids": [
+            "3e1371b3f712b85f66868ab891d29d5628d21dc7aa235a51089ce2b399bae81d"
+          ],
+          "single_source": true
+        },
+        {
+          "text": "报道收录的网友意见还以 DeepSeek V4.1 Flash 1214 版作为对照。有网友调侃，既然该模型本身定位为低价快速，即便存在小型改动，发布 V4.2 也是合理的；Gemini Helium 发布后，部分网友转而认为 DeepSeek 的命名方式更好，认为查看日期即可判断应使用哪个模型，而通过元素周期判断模型新旧和所属档位不够直观。",
+          "evidence_ids": [
+            "3e1371b3f712b85f66868ab891d29d5628d21dc7aa235a51089ce2b399bae81d"
+          ],
+          "single_source": true
+        }
+      ],
+      "why_matters": "分析口径：模型名称是开发者与普通用户识别版本、定位和迁移路径的入口。此次争议指向系列编号、元素名与日期标识之间是否建立了清晰规则；若命名规则不透明，用户选型和生态适配中的沟通成本可能上升。",
+      "background": "分析口径：背景材料把两条命名路径并列：Gemini 使用 Hydrogen、Helium 等元素词区分模型，DeepSeek V4.1 Flash 1214 版则提供版本号和日期标识。讨论核心不是模型能否使用，而是名称能否让用户快速识别新旧和档位；谷歌对去掉“4”的解释是保持名称简洁。",
+      "impact": "分析口径：短期影响主要是命名认知与选型沟通，而不是已经证实的性能变化。若后续仅调整名称而缺少版本映射说明，Helium 与 Gemini 4 系列既有模型之间的关系仍可能需要额外解释；若谷歌公开更稳定的编号规则，用户比较模型和更新调用配置会更直接。",
+      "counterpoint": "谷歌给出的命名理由是，直接使用 Gemini Helium 可以让名称更简洁；不同意见则认为，DeepSeek V4.1 Flash 1214 版的日期标识更容易帮助用户判断版本新旧和应使用哪个模型。",
+      "uncertainty": "现有材料未披露具体命名改进方案、实施时间，也未说明后续模型是否继续使用元素名称，或是否统一去掉“4”等系列编号。材料未提供 Gemini Helium 的具体性能数据、成本数值、定价或可用范围，因此“响应更快且成本更低”目前只能按报道中的产品定位理解。",
+      "sources": [
+        {
+          "label": "事件资料所引报道",
+          "link": "https://ourl.co/156162",
+          "official": false
+        },
+        {
+          "label": "蓝点网",
+          "link": "https://www.landian.news/archives/156162.html",
+          "official": false
+        }
+      ]
+    }
+  ],
+  "report_review": {
+    "overall": "整体数字与证据基本对齐，且多项不确定性和推算口径已主动标注。主要问题是若干条目实质依赖同一篇二手转载，却同时列出多个链接，容易造成“多源印证”错觉；Skydive摘要还残留“每周五？”的残句。Anthropic限制等高风险消息应补官方原文、完整年份与适用边界后再定稿。",
+    "items": [
+      {
+        "event_id": "ae5ee1face1a028610966294897cf4c65100a7027e329394a362587482ea15a7",
+        "title": "TabXLLM探索零样本与少样本表格预测",
+        "verdict": "需修正",
+        "comment": "80亿参数、强化学习路线及两项基准均与证据一致，且没有把“32条”示例误写成正式成绩。需改掉“两份报道”：两条摘录均来自新智元同一篇稿件；另应把“标题中的性能比较”明确为证据原报道标题。",
+        "corrections": [
+          "将“两份报道均介绍”改为“两条证据摘录自同一篇新智元报道”，两者不构成独立交叉验证。",
+          "不确定性中的“标题中的性能比较”应改为“证据原报道标题中的‘0标注数据、表格预测性能超越32 shot’”；可见正文并未给出该比较结果。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "978b09b99db601912fdbdf494f000281f693b86fd913bb46b441eb2cd370afdf",
+        "title": "华中科大等提出Film World Model",
+        "verdict": "准确",
+        "comment": "数字与图示解读均有直接依据，且明确限定94.00降至64.80对应空间走位项，没有夸成整体性能提升。当前主要缺口是六项指标名称、对比对象和样本量未展开，单一来源下宜保持为论文发布信息。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "f94c90c5c69b6d1446eabf4f064c85bc6d5a2871887b621949e81514914f55a4",
+        "title": "DeepSeek更新3FS并说明72小时缓存策略",
+        "verdict": "补充",
+        "comment": "100PiB、300台缓存集群、240台训练集群及写入曲线均与可见稿件一致，机制描述也未越界。需注意两篇链接实为同稿转载，且正文缺“12月18日”的年份；应补GitHub更新和技术博客原文后再强化结论。",
+        "corrections": [
+          "“12月18日”在可见证据中没有年份，需向原文确认，不宜直接写成完整发布日期。",
+          "cnBeta与钛媒体所附正文均为同一篇“字母AI”稿，不能视为两个独立佐证；应补DeepSeek的GitHub更新记录和技术博客原文。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "371026267cb0ede54c1d9a98311a83762e28abc705d87583365c66b49e636c4c",
+        "title": "报道称Nova Lake移动版NPU或达70TOPS",
+        "verdict": "准确",
+        "comment": "转述口径克制，正确区分了70 TOPS的泄露值与正式规格，也注明40%是相对50 TOPS的报道推算。来源仅一篇，Nova Lake移动版是否正式命名为Ultra Series 4、完整平台规格仍未定，当前只能作为路线信号。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "8bacec8c7947b3b2a76846793ca74922668b4dfd6e99885e82d5a56085563d20",
+        "title": "小游戏诱饵测试AI代理任务分心",
+        "verdict": "准确",
+        "comment": "七款模型、两类时长口径与诱饵机制均能由正文支持，且区分了57.5分钟的中位停留与Qwen单例的104分钟，做法较严谨。结论仍受单一二手来源和截断正文限制，需用Tracebit原始报告确认实验次数及排名。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "cf7381eb214281cf89b1e7db4579a79ec274ba33a8c60511c0c39588c95c1d1a",
+        "title": "Anthropic据报限制外部Claude预训练研究",
+        "verdict": "补充",
+        "comment": "五类限制、模型大小无关、会员与API拦截及“Opus 5.5”上限均忠实于报道，且“据报”措辞审慎。关键缺口是没有Anthropic原文，报道中的系统拦截、训练知识缩减和未来扩围尚不能替代正式条款或独立确认。",
+        "corrections": [
+          "补Anthropic原始公告或Sam McCandlish原帖链接，并区分产品内系统拦截与正式使用条款；目前只有单一二手报道。",
+          "“12月19日”应补明年份，并明确限制从哪一模型、哪一版本起生效；拦截判定、例外流程及是否扩至强化学习仍待官方确认。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "cbf5014b9867d4dfab862e95cd1e623a958a4f9792391275e129803c78cd88bb",
+        "title": "OpenAI 开放 Skydive 每周 1 小时限时试用",
+        "verdict": "需修正",
+        "comment": "活动期限、额度与刷新规则基本吻合，但摘要末尾“每周五？”是明显残句，且证据只支持“每周1小时”，不支持固定周五开放。Pro常规权限与Plus、Business限时试用的边界也应继续保留待核实提示。",
+        "corrections": [
+          "删除摘要末尾“每周五？”这一残句；证据只支持“每周1小时、首次使用起7天后刷新”，不支持固定在周五开放。",
+          "可在活动规则中补充“每周1小时可分次使用”；同时注明Pro常规权限与Plus、Business Standard限时试用是并存口径，资格边界待官方确认。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "856d9ecc217a52e223f97d251abae6814a140809138d0384fae6c0bfe72fa288",
+        "title": "谷歌称将改进Gemini模型命名机制",
+        "verdict": "补充",
+        "comment": "命名事实、Helium与Hydrogen的接替关系，以及去掉“4”但仍属Gemini 4系列均与证据一致，且把性能表述限定为报道定位。缺口是仅有二手转载，应补Google原始说明；网友对DeepSeek命名的比较不宜写成事实结论。",
+        "corrections": [
+          "补Google官方产品页、发布公告或模型说明；现有依据只有二手转载，无法独立核验替代关系、发布时间及命名承诺。",
+          "性能、定价和可用范围没有可见证据，应继续保留“报道中的产品定位”表述，不应补写具体数值。"
+        ],
+        "highlights": []
+      }
+    ],
+    "risks": [
+      "事件1的可见证据无法支撑NeurIPS'26收录和“超越32 shot”性能结论，不能从证据原报道标题直接继承。",
+      "事件1两条证据、事件3两个媒体链接及事件7、8的短链与镜像均存在同源转载风险，不宜按链接数量计算独立来源数。",
+      "事件2缺少SceneWorldBench六项完整指标、样本量及显著性信息，事件5则缺Tracebit原始报告和完整实验记录。",
+      "事件3的“12月18日”缺年份，72小时策略也缺正式配置边界、命中率及成本数据。",
+      "事件4的70 TOPS和40%来自发布前泄露及报道推算，不可当作Intel正式规格。",
+      "事件6缺Anthropic原始规则，适用版本、生效时间、拦截标准和例外流程均需人工核实。"
+    ]
+  },
+  "podcast_review": {
+    "overall": "整体叙事以一张无历史标签的贷款表为线索，清楚区分零样本、少样本与传统适配，并以任务条件、验证和责任边界串联基准与落地。事实表述审慎，未把32条案例包装成实验结论；但末章扩展到世界模型、文件系统和游戏代理较仓统，专题信息密度明显下降。",
+    "show_notes": "本期不评模型榜单，而是从一张没有历史违约标签的新贷款产品表切入，讨论TabXLLM如何借助表格结构先验与强化学习迁移跨数据集知识，以及ZeroTabBench、FewTabBench如何区分无标签和少样本条件。节目强调，零样本只能快速给出初步信号，少样本也只是加入少量上下文，均不能替代任务验证、持续监控、人工复核与责任设计。结尾把问题扩展到世界模型、文件系统和游戏Agent：真正可用的AI不仅要生成或行动，还要维持状态、找到信息，并围绕长期目标纠错。收听本节目，你将学会用“任务—条件—验证—退出机制”四问判断一条AI新闻。",
+    "chapters": [
+      {
+        "title": "开场：把热闹放回工程现场",
+        "intro": "以贷款表为引子，主持人先把“榜单更强”改写成工程问题：模型在何种数据条件下工作、输出怎样进入流程、错误由谁承担，并为后续讨论设定统一评价框架。",
+        "highlights": [
+          "不排模型座次，改用任务条件与使用边界评价AI能力",
+          "区分固定题目上的“会答题”与真实系统中的“能工作”",
+          "提出知识来源、任务信息、结果检验与责任主体四个追问"
+        ]
+      },
+      {
+        "title": "第一张表：没有历史答案",
+        "intro": "从缺乏历史违约数据的新产品贷款表出发，解释监督学习为何受标签制约，并梳理零样本与少样本推理的差别，强调快速得到初步结果不等于获得可靠答案。",
+        "highlights": [
+          "说明字段数量不能替代缺失的目标标签",
+          "区分零样本依靠已有知识、少样本加入少量已知答案",
+          "指出32条案例只能说明标签条件变化，不能构成安全外推"
+        ]
+      },
+      {
+        "title": "TabXLLM：迁移知识，而不是替代数据",
+        "intro": "介绍80亿参数的TabXLLM及其表格结构先验与强化学习路线，说明预训练语义和跨数据集经验如何帮助新任务冷启动，同时强调这些知识不能替代目标数据、适配与验证。",
+        "highlights": [
+          "TabXLLM以结构先验促进跨数据集知识迁移",
+          "预训练语义理解不等于稳定准确的数值预测",
+          "基础模型与传统模型应按标签和适配条件择优"
+        ]
+      },
+      {
+        "title": "基准与比较：一次高分远远不够",
+        "intro": "介绍ZeroTabBench与FewTabBench的设定，强调跨数据集测试和条件对齐，避免把记忆当能力，也避免混比不同标签条件下的结果，再落到上线前检查和持续评测。",
+        "highlights": [
+          "跨数据集评测用于检验泛化而非只测熟悉分布",
+          "比较结果必须标明标签数量、任务与错误代价",
+          "上线前需核对字段、验证表现并设置复核与回退"
+        ]
+      },
+      {
+        "title": "从表格到真实系统：记住、寻找与不跑偏",
+        "intro": "把表格任务中的状态与目标问题延伸到电影世界、文件系统和游戏Agent，强调连续一致、可检索管理、长期目标与纠错机制，最终收束为判断AI能力的四个问题。",
+        "highlights": [
+          "世界模型需要跨镜头维持人物、物体和环境状态",
+          "文件系统要解决命名、组织、检索、写入与只读权限",
+          "Agent须区分即时奖励与真实任务，并保留退出路径"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "ae5ee1face1a028610966294897cf4c65100a7027e329394a362587482ea15a7",
+        "title": "TabXLLM探索零样本与少样本表格预测",
+        "verdict": "准确",
+        "comment": "文稿准确交代了TabXLLM的80亿参数、分类与回归定位、结构先验及强化学习路线，也清楚区分无标签与少样本使用方式。32条仅作为条件示例，没有被误写为正式实验结果。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "978b09b99db601912fdbdf494f000281f693b86fd913bb46b441eb2cd370afdf",
+        "title": "华中科大等提出Film World Model",
+        "verdict": "补充",
+        "comment": "文稿关于连续互动中保持人物、物体和环境一致，与Film World Model研究方向相符，但仅作概念带过，缺少共享三维场景、多镜头评测和消融信息，专题支撑偏弱。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "f94c90c5c69b6d1446eabf4f064c85bc6d5a2871887b621949e81514914f55a4",
+        "title": "DeepSeek更新3FS并说明72小时缓存策略",
+        "verdict": "补充",
+        "comment": "将文件系统概括为命名、组织、查找、取回及读写边界是准确的，但未交代3FS的专用缓存读写路径、约100PiB规模和72小时保留策略，更像概念联想而非事件说明。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "8bacec8c7947b3b2a76846793ca74922668b4dfd6e99885e82d5a56085563d20",
+        "title": "小游戏诱饵测试AI代理任务分心",
+        "verdict": "补充",
+        "comment": "文稿抓住代理可能追逐即时奖励而偏离原任务的核心问题，但未说明测试通过小游戏诱饵和假密钥观察分心的设计，也未呈现NetHack分支的停留数据，论证仍偏概念化。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 4 个数字均可在事实底稿核对"
+    ]
+  }
+}
