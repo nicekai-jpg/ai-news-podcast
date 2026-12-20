@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>今日AI看点 | 2026-12-21</title>
+  <style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.6}li{margin:12px 0}small{color:#555}</style>
+</head>
+<body>
+<h1>今日AI看点 | 2026-12-21</h1>
+<p>2026年12月21日</p>
+<p>本期不评模型榜单，而是从一张没有历史违约标签的新贷款产品表切入，讨论TabXLLM如何借助表格结构先验与强化学习迁移跨数据集知识，以及ZeroTabBench、FewTabBench如何区分无标签和少样本条件。节目强调，零样本只能快速给出初步信号，少样本也只是加入少量上下文，均不能替代任务验证、持续监控、人工复核与责任设计。结尾把问题扩展到世界模型、文件系统和游戏Agent：真正可用的AI不仅要生成或行动，还要维持状态、找到信息，并围绕长期目标纠错。收听本节目，你将学会用“任务—条件—验证—退出机制”四问判断一条AI新闻。</p>
+<h2>本期章节</h2>
+<ol>
+<li><strong>开场：把热闹放回工程现场</strong>: 以贷款表为引子，主持人先把“榜单更强”改写成工程问题：模型在何种数据条件下工作、输出怎样进入流程、错误由谁承担，并为后续讨论设定统一评价框架。<ul><li>不排模型座次，改用任务条件与使用边界评价AI能力</li><li>区分固定题目上的“会答题”与真实系统中的“能工作”</li><li>提出知识来源、任务信息、结果检验与责任主体四个追问</li></ul></li>
+<li><strong>第一张表：没有历史答案</strong>: 从缺乏历史违约数据的新产品贷款表出发，解释监督学习为何受标签制约，并梳理零样本与少样本推理的差别，强调快速得到初步结果不等于获得可靠答案。<ul><li>说明字段数量不能替代缺失的目标标签</li><li>区分零样本依靠已有知识、少样本加入少量已知答案</li><li>指出32条案例只能说明标签条件变化，不能构成安全外推</li></ul></li>
+<li><strong>TabXLLM：迁移知识，而不是替代数据</strong>: 介绍80亿参数的TabXLLM及其表格结构先验与强化学习路线，说明预训练语义和跨数据集经验如何帮助新任务冷启动，同时强调这些知识不能替代目标数据、适配与验证。<ul><li>TabXLLM以结构先验促进跨数据集知识迁移</li><li>预训练语义理解不等于稳定准确的数值预测</li><li>基础模型与传统模型应按标签和适配条件择优</li></ul></li>
+<li><strong>基准与比较：一次高分远远不够</strong>: 介绍ZeroTabBench与FewTabBench的设定，强调跨数据集测试和条件对齐，避免把记忆当能力，也避免混比不同标签条件下的结果，再落到上线前检查和持续评测。<ul><li>跨数据集评测用于检验泛化而非只测熟悉分布</li><li>比较结果必须标明标签数量、任务与错误代价</li><li>上线前需核对字段、验证表现并设置复核与回退</li></ul></li>
+<li><strong>从表格到真实系统：记住、寻找与不跑偏</strong>: 把表格任务中的状态与目标问题延伸到电影世界、文件系统和游戏Agent，强调连续一致、可检索管理、长期目标与纠错机制，最终收束为判断AI能力的四个问题。<ul><li>世界模型需要跨镜头维持人物、物体和环境状态</li><li>文件系统要解决命名、组织、检索、写入与只读权限</li><li>Agent须区分即时奖励与真实任务，并保留退出路径</li></ul></li>
+</ol>
+<h2>本期提到</h2>
+<ol>
+<li>🔴 <a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652750158&idx=3&sn=088cc9d0f8545a415d59668d27138902">NeurIPS'26 | 0标注数据,表格预测性能超越32 shot!</a> <small>(新智元（公众号）)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668570&idx=1&sn=b00a80e1c8758dc08671f2a2a9098306">镜头一切,白发父亲又年轻了?华科团队提出 Film World Model,让 AI 先排一遍戏,再拍电影</a> <small>(我爱计算机视觉)</small></li>
+<li>⚪ <a href="https://www.cnbeta.com.tw/articles/tech/1591680.htm">DeepSeek为什么缓存保留72小时?梁文锋:打工人也要过周末</a> <small>(cnBeta)</small></li>
+<li>⚪ <a href="https://m.mydrivers.com/newsview/1174733.html">Intel下一代处理器Nova Lake移动版偷跑:AI性能猛增40%</a> <small>(快科技（AI/智能）)</small></li>
+<li>⚪ <a href="https://www.qbitai.com/2026/12/518072.html">乐!AI入侵服务器半路去玩游戏,GPT/Claude/Qwen都翻车</a> <small>(量子位)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652750205&idx=1&sn=36912c094cce58d7806b234c0f2cd04b">突发!Anthropic全面禁止下一代Claude大模型预训练研发</a> <small>(新智元（公众号）)</small></li>
+<li>⚪ <a href="https://www.landian.news/archives/156298.html">免费试用不消耗额度:ChatGPT Skydive电脑操作现已支持Plus订阅 每周1小时</a> <small>(蓝点网)</small></li>
+<li>⚪ <a href="https://www.landian.news/archives/156162.html">Gemini Helium等模型命名被网友吐槽 谷歌承诺将改进命名提高辨识度</a> <small>(蓝点网)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668519&idx=1&sn=9ee20c4bae4e07be3b6be1b523052a46">浙大、理想汽车等发布 KernelRank:面向 RSI 基础设施,横评大模型在 GPU、PPU、NPU 上的算子优化能力</a> <small>(我爱计算机视觉)</small></li>
+<li>⚪ <a href="https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/">a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld</a> <small>(TechCrunch AI)</small></li>
+<li>⚪ <a href="https://www.qbitai.com/2026/12/518200.html">端侧AI“撞线前夜”已至 | 面壁姚远@MEET2027</a> <small>(量子位)</small></li>
+<li>⚪ <a href="https://www.ifanr.com/1702630?utm_source=rss&utm_medium=rss&utm_campaign">地平线公布新一代旗舰智驾芯片征程 7P,下一代 HSD 冲击千公里一次接管</a> <small>(爱范儿)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668569&idx=1&sn=426a146df6c6b6019070f9f8a27a98c3">AAAI 2027|151 万张图像,如何复现一次没有任务边界的持续鉴伪实验?</a> <small>(我爱计算机视觉)</small></li>
+<li>⚪ <a href="https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/">EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension</a> <small>(TechCrunch AI)</small></li>
+<li>⚪ <a href="https://www.qbitai.com/2026/12/518015.html">从世界预测到自主进化,优必选 Thinker-RSI 构建机器人持续学习与自我进化新范式</a> <small>(量子位)</small></li>
+</ol>
+</body>
+</html>
