@@ -1,0 +1,953 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-23",
+  "date_label": "2026年12月23日",
+  "issue": {
+    "number": null,
+    "label": null,
+    "source": "unavailable"
+  },
+  "availability": {
+    "podcast": true,
+    "transcript": true,
+    "playlist": true,
+    "report": true,
+    "sources": true,
+    "radar": false
+  },
+  "podcast": {
+    "title": "今日AI看点 | 2026-12-23",
+    "subtitle": "怕 AI“自己卷自己”失控,Anthropic 封锁新模型搞研发 14 天",
+    "mp3_url": "https://nicekai-jpg.github.io/ai-news-podcast/episodes/2026-12-23.mp3",
+    "duration_seconds": 715.447,
+    "duration_label": "11:55",
+    "speech_seconds": 695.0,
+    "segment_count": 44,
+    "hosts": [
+      {
+        "key": "A",
+        "name": "林夏",
+        "gender": "female",
+        "variants": [
+          {
+            "id": "lively",
+            "label": "青春女声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "professional",
+            "label": "亲切女声",
+            "available": false,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "B",
+        "name": "陈默",
+        "gender": "male",
+        "variants": [
+          {
+            "id": "professional",
+            "label": "专业男声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "lively",
+            "label": "活力男声",
+            "available": false,
+            "default": false
+          }
+        ]
+      }
+    ],
+    "transcript": {
+      "format": "playlist",
+      "segment_count": 44,
+      "segments_url": "episodes/2026-12-23/playlist.json",
+      "text_url": "episodes/2026-12-23.txt"
+    }
+  },
+  "lead": {
+    "text": "本期《今日AI看点》把AI竞争从“模型榜单”拉回工程与治理现场：一边是Anthropic限制Model 8参与下一代研发，试验递归式自我改进的刹车；另一边是Kimi K3.2Flash以低价、高并发子Agent承担流水线任务，并借WebRTC改善实时语音与视频链路。后半程谈到Agent运行时、可编辑3D世界模型，以及纽约州AI法案、芯片流向监管和网站面对AI抓取的新位置。结尾把观察落在两件事：完整专访将披露什么，以及Flash模型在真实长任务、文件边界与协作中能否稳定收尾。",
+    "source": "podcast_review",
+    "source_file": "data/editorial/2026-12-23/daily_report_2026-12-23.md"
+  },
+  "metrics": [
+    {
+      "key": "deduped_items",
+      "label": "今日入库",
+      "value": 556,
+      "unit": "条",
+      "source": "brief.metadata.total_deduped"
+    },
+    {
+      "key": "main_stories",
+      "label": "核心研判",
+      "value": 1,
+      "unit": "条",
+      "source": "brief.stories[role=main]"
+    },
+    {
+      "key": "podcast_segments",
+      "label": "双人对谈",
+      "value": 44,
+      "unit": "段",
+      "source": "playlist.chunks"
+    },
+    {
+      "key": "media_outlets",
+      "label": "覆盖媒体",
+      "value": 12,
+      "unit": "家",
+      "source": "brief.stories[].items[0].source_name"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "今日AI看点",
+      "start": 21.799,
+      "label": "00:22",
+      "source": "script"
+    },
+    {
+      "title": "自我改进的刹车",
+      "start": 50.259,
+      "label": "00:50",
+      "source": "script"
+    },
+    {
+      "title": "成本与实时体验",
+      "start": 145.953,
+      "label": "02:26",
+      "source": "script"
+    },
+    {
+      "title": "Agent与世界",
+      "start": 348.281,
+      "label": "05:48",
+      "source": "script"
+    },
+    {
+      "title": "规则与商业",
+      "start": 508.518,
+      "label": "08:29",
+      "source": "script"
+    },
+    {
+      "title": "明日看点",
+      "start": 661.056,
+      "label": "11:01",
+      "source": "script"
+    }
+  ],
+  "report": {
+    "title": "深度日报 2026-12-23",
+    "lead": "Anthropic 公布了一项为期 14 天的安全试验，期间禁止研究人员用最新内部模型 Model 8 推进下一代 AI 研发。措施把新模型用于此类研究的算力占比压到 0.3%，低于上一代约 12% 的水平，同时未影响常规安全研究。试验的核心是限制 Model 8 参与下一代 AI 研发的规模，而不是停止其在所有任务中的使用；模型在安全工作中的使用未被纳入同等限制。",
+    "deep_dives": [
+      {
+        "heading": "1、Anthropic 试行 Model 8 前沿研发限制",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "Anthropic 公布了一项为期 14 天的安全试验，期间禁止研究人员用最新内部模型 Model 8 推进下一代 AI 研发。措施把新模型用于此类研究的算力占比压到 0.3%，低于上一代约 12% 的水平，同时未影响常规安全研究。试验的核心是限制 Model 8 参与下一代 AI 研发的规模，而不是停止其在所有任务中的使用；模型在安全工作中的使用未被纳入同等限制。\n材料显示，Model 8 的整体表现虽未明显甩开 Model 7，但在机器学习研究与芯片底层内核代码方面显现出能力，这种局部表现差异触发了对“递归式自我改进”失控的担忧。围绕这一担忧，除安全工作外，提升能力、加速训练、搭建训练环境以及用新模型指挥旧模型均被列入限制清单，相关限制覆盖模型调用及其对旧模型的指挥。\n试验的执行主要依靠员工自觉和调用前确认，并辅以 AI 智能体提醒及小型团队排查违规。研发人员在调用前确认用途，智能体提供提醒，小型团队负责后续排查。材料称，多数越界属于误操作，但两周研发节奏因此受阻；该机制同时被指出难以防住蓄意绕开者，执行方式因而以人员配合和事前确认为主。\n试验还暴露出算力统计难以反映实际减速幅度，因为数学与科研产出在多智能体接力下难以清点归属。现有材料称，相关训练限制在试验期满后取消；Anthropic 后续考虑设置隔离工作区并引入红队寻找漏洞，同时明确这部分仅为概念验证。在更长周期和更大跃升下，相关限制仍存在灰色地带。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：此次试验置于 Anthropic 对“递归式自我改进”风险的内部讨论中。材料以 Model 7 作为对照，指出 Model 8 整体表现未明显领先，但在机器学习研究和芯片底层内核代码方面显现出能力；现有材料没有提供两者的参数规模、发布时间或完整能力基准。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：短期代价是两周研发节奏受阻，后续治理难点则涉及用途确认、行为监督、成果溯源和隔离执行。若隔离工作区与红队测试仍停留在概念验证阶段，现有限制能否覆盖长周期、多智能体协作及更大的能力跃升，无法由本次试验得出结论。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有材料自身提出两项主要质疑：该限制机制难以防止蓄意绕开，且多智能体接力下的成果归属难以清点，因此算力占比未必能真实反映研发减速幅度。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/33037",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "2、Hebbia称GPT‑6.3 Astra减少分析步骤",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "OpenAI的客户案例材料介绍，Hebbia是一家初创公司，主要为并购场景构建AI agents。银行家、投资者、顾问和律师使用Hebbia分析财务报表、审查合同，并追溯每个回答对应的来源引文。材料称，Hebbia的Andoni Tsougarakis负责go-to-market strategy；他此前从事投资银行和资产管理工作，并加入公司创始团队。"
+          },
+          {
+            "label": "背景",
+            "text": "从产品演进视角，所给材料把GPT‑6.3 Astra置于跨文档工作场景：模型不仅回答问题，还需把定义、合同条款和财务数字关联起来。Hebbia案例展示的是一个客户工作流内的比较，而不是跨模型、跨行业或统一任务集上的公开基准；因此，它更适合作为企业采用案例，而非普遍性能结论。"
+          },
+          {
+            "label": "影响",
+            "text": "如果类似结果能在更广泛任务中复现，GPT‑6.3 Astra可能成为企业agent选型时衡量完成轮次、跨文档推理和引文可追溯性的参考依据。对OpenAI的API业务而言，这类案例有助于说明其在专业服务流程中的适用性；但在缺少公开方法和第三方复现的情况下，尚不足以推导市场份额、成本变化或行业级替代效应。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有材料未展示独立基准、第三方复现或失败案例，且结论来自Hebbia内部测试及客户负责人表述；因此，不能据此认定GPT‑6.3 Astra在一般金融分析、其他行业任务或所有OpenAI模型对比中均更高效。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "OpenAI YouTube",
+            "link": "https://www.youtube.com/watch?v=LTjFyjJPhA0",
+            "official": false
+          },
+          {
+            "label": "OpenAI News",
+            "link": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra/",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "3、阿里云AI网关支持WebRTC实时音视频",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "阿里云 AI 网关已支持 WebRTC 与 WebSocket 双协议。现有材料称，网关现已支持 WebRTC 实时音视频；音频类 Model API 发布后即获得 WebRTC 能力，信令与媒体均经由网关，浏览器和 Agent 可使用标准 RTCPeerConnection 直连。通话过程中支持音频双向传输，浏览器还可开启摄像头，将画面实时发送给模型；材料列出的应用场景包括浏览器语音助手和编程 Agent。\n就实时语音链路的技术差异，现有材料将 WebSocket 描述为运行在 TCP 上：发生丢包后，后续音频需要停下来等待重传；WebRTC 运行在 UDP 上，具备抖动缓冲、丢包恢复和拥塞控制。材料还指出，浏览器的回声消除、降噪和自动增益能力内置于 WebRTC 栈；如果通过 WebSocket 自行传输 PCM，团队需要自行补齐这类处理。\n在弱网体验的讨论中，现有材料援引 LiveKit 工程博客称，丢掉 20ms 的一帧几乎听不出来，而 TCP 重传造成的 200ms 卡顿非常明显；文中同时援引 OpenAI 官方文档称，从浏览器或移动设备连接实时模型时，建议使用 WebRTC 而不是 WebSocket，以获得更一致的性能，并提到 GPT-Live 的 WARP 协议将媒体和数据通道启动的网络往返从 6 个压到 1 个。\n模型接入方面，现有材料称百炼的 Qwen-Omni-Realtime 支持 WebRTC，适用于浏览器与移动端的实时音视频交互；需要视觉输入时可开启视频上行。OpenAI 的 gpt-realtime 系列则可把摄像头的视频轨加入连接。两家的实时模型均只返回文本和音频，不返回视频，因此视频链路是单向的：由用户设备流向模型。"
+          },
+          {
+            "label": "背景",
+            "text": "从编辑分析看，材料将实时语音接入的主要问题分为两层：一是免提场景所需的回声消除、降噪和自动增益，二是弱网条件下丢包与队头阻塞对连续播放的影响。材料把 WebRTC 与 WebSocket 的差异放在这两类需求下比较，并将协议选择视为实时模型前端接入的一部分。"
+          },
+          {
+            "label": "影响",
+            "text": "从影响分析看，语音助手、编程 Agent 等场景可能通过 WebRTC 获得更适合浏览器和移动端的实时音视频接入方式，摄像头画面也可随会话上行。对企业开发者而言，实时会话能力开始更多集中在网关和模型接入层；不过，不同网络环境、客户端和模型之间能否获得一致收益，仍需实际项目验证。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "阿里巴巴中间件",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzcwOTMzMTQyMA==&mid=2247517857&idx=1&sn=910bf022ec4de913d787496837ee68ca",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "4、黄仁勋受访预告提及供应链监管强化",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，科技播客节目No Priors联合主持人Sarah Guo在X平台公布了黄仁勋复职后的首次专访预告。黄仁勋在预告中表示，遵守法律和芯片出口管制只是第一步，英伟达还将进一步强化供应链监管；完整专访内容预计将于12月23日公布。相关报道发布时间为2026年12月22日16:01，现有材料仍是预告报道，而非完整访谈记录。\n据现有报道，黄仁勋称，英伟达已从一家高速成长的科技公司转变为全球关键计算基础设施供应商，全球数十万家企业依赖其技术与产品，因此需要承担更大的责任。为此，英伟达正在探索新的产品设计、交付及供应链监管方式，相关方向包括产品流向全程监控、团队能力建设、内部管理系统升级，以及新的商业模式和产品。现有材料未说明这些措施已经全部实施。\n据现有报道，黄仁勋在预告中再次表达对开放及免费AI模型的支持，并认为企业99%的网络安全工作都应由开放模型和免费模型承担。他的解释是，面对由AI模型发起的网络攻击，企业需要调动大量低成本AI模型进行防御，只有显著降低模型使用成本，才能形成防御资源上的数量优势。该表述目前仅见于所引单一报道。\n据现有报道，美国国会已通过新一轮芯片出口管制法案，内容涉及先进AI芯片的位置验证及流向监管。报道将黄仁勋关于强化全供应链监管的表态置于这一政策背景下，并称其进一步明确了英伟达加强产品合规管理的方向。现有证据未给出法案名称、编号或具体条文，因而无法据此判断其适用范围、执行时间及对英伟达产品的实际影响。"
+          },
+          {
+            "label": "背景",
+            "text": "现有材料包含两条政策与技术脉络：一条涉及芯片出口管制以及先进AI芯片的位置验证和流向监管，另一条涉及开放、免费模型在网络安全防御中的成本优势。报道把黄仁勋的供应链合规表态与前者相连，把其开放模型主张与后者相连。由于完整专访尚未发布，这两条脉络目前只能依据预告内容理解，不能替代正式访谈或政策原文。"
+          },
+          {
+            "label": "影响",
+            "text": "若后续措施落地，潜在影响将同时落在硬件供应链和AI服务经济性上：前者可能涉及更细的组件、终端与交付追踪，后者取决于低成本模型能否支持企业较大规模部署防御。短期更确定的信息是完整专访仍待发布；中长期影响则取决于监管细则、企业执行成本和客户采购安排，现阶段不宜作确定判断。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "快科技（AI/智能）",
+            "link": "https://m.mydrivers.com/newsview/1175229.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "5、月之暗面发布Kimi K3.2Flash模型",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "月之暗面发布首个Flash模型Kimi K3.2Flash，模型提供100万tokens上下文，原生支持图片和视频输入，定位为速度、成本与性能的平衡。发布信息列出代码、推理与Agent任务基准测试，同时明确K3.1Pro在更难任务上仍更强，K3.2Flash与其他前沿模型相比也有明显差距。即日起，K3.2Flash陆续上线Kimi Work、Kimi Code、Kimi.com与Kimi app，预计24小时内覆盖全量用户，未来几周内上线API并开放模型权重。\n月之暗面对Kimi K3.2Flash的定价为每百万token输入2元、输出8元；命中缓存的输入价格为0.04元，仅为输入价的2%。发布信息将文档处理、信息抽取、内容分类、实时助手与浏览器操作列为适用场景，并说明该模型可作为子Agent，由K3.1Pro编排调度。该模型定位为速度、成本与性能的平衡，主要面向高频及延迟敏感任务。\n月之暗面称，Kimi K3.2Flash已针对华为昇腾950DT、平头哥真武890等国产芯片完成优化适配，并支持无损高效推理。团队还开发了K3.1Pro与K3.2Flash的内部研究版本，因可靠性与风险待评估暂不公开，将邀请少量AI研究机构与企业团队评测。K3.2Flash可作为子Agent由K3.1Pro编排调度。\n在一项发布方实测中，K3.1Pro并行协调10个Flash子Agent生成72个Blender场景，耗时从3.5小时缩短至1.8小时，token用量减少约65%。另一项科研场景中，31张Excel数据表被整理为14页论文成稿，耗时58分钟、使用3410万token，人工估计需40小时。发布方同时列出过度解释、Max档位过度思考、偶尔越界探索文件目录等局限，并建议在提示词中明确边界、配合沙箱控制。"
+          },
+          {
+            "label": "背景",
+            "text": "背景分析：从此次产品结构看，K3.1Pro与K3.2Flash被放在同一协作链路中，由Pro负责规划、Flash承接高频子任务。发布信息将这种组合概括为大模型产品从峰值能力转向成本与效率组合的趋势；上下文长度、模态支持和缓存定价则分别对应长文本及多媒体处理、高频调用需求。"
+          },
+          {
+            "label": "影响",
+            "text": "影响分析：短期看，Kimi Work、Kimi Code、Kimi.com与Kimi app的陆续接入可能扩大用户和开发者对低价模型的直接体验；中期影响取决于API和模型权重能否按计划开放，以及第三方能否复现基准与实测结果。国产芯片适配若在实际部署中成立，可能改善模型在非单一算力平台上的可用性，但现有材料不足以判断规模化部署成本。"
+          },
+          {
+            "label": "反方",
+            "text": "发布方披露的差异与限制构成主要反向信息：K3.1Pro在更难任务上仍更强，K3.2Flash与其他前沿模型相比也有明显差距；已知局限包括过度解释、Max档位过度思考、偶尔越界探索文件目录。暂无公开反方信息。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/33036",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "6、谷歌云博客讨论AI导流，相关文章被删",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "蓝点网报道，谷歌云团队日前发布博文，向网站推荐适配Markdown格式，以便AI爬虫抓取内容。报道将该建议与AI对话应用直接读取网页、生成回答后用户几乎不会点击引用链接的现象联系起来，并转述团队说法称，适配后网站可能仍有机会获得曝光，不适配则情况可能更差。蓝点网页面标注的发布时间为2026年12月22日 15:30。\n该报道同时转述谷歌此前的公开说法：谷歌搜索的AI概览继续为网站输送流量；报道并称，谷歌不承认AI概览导致大量网站流量暴跌。现有证据没有列出支持或反驳这一说法的统计口径、时间区间、样本范围，也没有提供相关流量数据或可访问的原始链接；这些内容仅见于蓝点网对不同表述的并列呈现。\n报道标题写明“相关文章随后被删除”，正文称上述谷歌云团队博文在引起关注后被谷歌删除。现有证据页面只显示被截断的转载正文，未提供原始博文链接、删除通知、删除时间、删除范围或删除原因，因此无法从这份材料判断删除动作由谁执行，也无法确认是否完全撤下；报道没有说明是否存在缓存、转载或后续恢复。"
+          },
+          {
+            "label": "背景",
+            "text": "报道将背景概括为：传统路径依赖爬虫收录、搜索结果展示和用户点击；AI对话应用则在抓取网页后直接给出回答，因而可能绕过原始网站。文章用这一变化解释面向AI爬虫适配内容格式的必要性，同时并列呈现谷歌此前关于AI概览仍输送流量的说法。"
+          },
+          {
+            "label": "影响",
+            "text": "短期看，网站可能需要同时维护面向传统搜索和面向AI抓取的可访问性；中期看，如果引用、链接点击和流量统计口径不清晰，不同站点之间的曝光差异可能扩大。上述仅是编辑分析：现有材料没有披露实际流量变化、采用Markdown后的效果或受影响站点范围，不能据此判断整体出版商或电商业务的收入影响。"
+          },
+          {
+            "label": "反方",
+            "text": "蓝点网报道提到一项不同口径：谷歌此前表示，AI概览继续为网站输送流量。现有材料没有提供这项表态的原始链接、统计口径或数据，也没有呈现谷歌对文章被删除原因及流量问题的进一步说明；除前述表态外，暂无公开反方信息。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "蓝点网",
+            "link": "https://www.landian.news/archives/156454.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "7、纽约州签署两项AI法案",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "纽约州州长凯西·霍楚（Kathy Hochul）于 12 月 20 日签署 2 项 AI 相关法案，以提高 AI 模型透明度和问责制。其中，《数字内容溯源法案》（S6954B/A6540E）要求 AI 服务提供商在 AI 生成内容中加入元数据，明确标明内容由 AI 生成，帮助公众辨别真伪并识别网络上的深度伪造图像。另一项法案（A6578B/S6955A）要求 AI 开发者在线公布训练数据相关信息，提供模型开发所用数据集的概要。\n州议员博雷斯称，公开训练数据信息相当于为 AI 模型加上“营养标签”。据其说明，数据集概要可供消费者了解潜在偏见以及是否使用私人信息，也可让艺术家和作家得知作品是否被未经许可使用。此次签署的两项法案中，在线公布数据集概要的要求面向 AI 开发者，生成内容元数据要求面向 AI 服务提供商；前者涉及模型开发过程，后者涉及生成内容的识别与辨别。\n据现有报道，纽约州此前已通过《RAISE 法案》，为前沿 AI 模型设定透明度、安全性和事故报告标准，并推出 Empire AI 联盟。该州还禁止未成年人使用不安全的 AI 聊天机器人功能，并对内置 AI 聊天机器人的玩具实施为期五年的暂停令。此次签署的两项 AI 法案分别新增生成内容元数据要求和训练数据概要披露要求。"
+          },
+          {
+            "label": "背景",
+            "text": "背景：纽约州此前已通过《RAISE 法案》、推出 Empire AI 联盟，并针对未成年人聊天机器人和内置 AI 聊天机器人玩具设置限制。此次两项法案新增生成内容标识和训练数据概要公开要求，延续该州以州级规则覆盖模型开发、内容生成和使用环节的治理路径。"
+          },
+          {
+            "label": "影响",
+            "text": "影响：若按现有法案要求落地，服务提供商可能需要调整生成与分发链路，开发者需要整理并公开训练数据概要；面向公众的内容识别工具及面向创作者的授权核查，也可能获得更明确的数据接口。现有资料不足以判断其对模型效果、训练成本或相关业务收入的影响。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "IT之家 AI",
+            "link": "https://www.ithome.com/1/045/566.htm",
+            "official": false
+          },
+          {
+            "label": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/33041",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "8、World Labs推出生成式3D模型Martel",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "World Labs推出生成式3D世界模型Martel，沿用Atlas的模型权重，并继续训练三套各约140亿参数的扩散Transformer。三套模型分别负责生成几何结构、PBR材质和3D高斯。报道将Martel的技术路线概括为直接在三维空间生成几何与外观，并以雪景输入扩展出包含道路、房屋、城堡和城墙的小镇场景，展示其与生成相机视角画面的路线差异。\n给Martel输入一张草地木亭照片后，报道所述流程在大约一分钟内生成长宽高各10米的3D区块。界面中的“Show voxels”可显示该区块由体素构成的三维结构；同一张照片还可以提取不止一个这样的区块。区块内的几何结构以体素形式呈现，为画面中木亭等对象的三维生成结果提供了可直接检查的表示。\n报道中的交互演示显示，输入只有一条小路和几栋房屋的雪景图后，Martel生成了包含城堡和城墙在内的小镇布局。用户可以选中山坡上的石塔并拖动，将整座塔移走；原位置留下坑后，模型还能把坑填上。这个演示覆盖了场景扩展、建筑搬移和局部补全三种操作，展示了生成结果在三维空间中的可编辑性。\n报道将Martel与Atlas的差别概括为“Views vs. Voxels”。Atlas需要按指定相机位置生成画面，并结合多个视角的图像和深度信息构建三维场景；Martel则在三维空间划出体素，先生成物体几何结构，再赋予外观。在报道展示的对比中，四个相机视角构建的场景仍有所有相机都未看到的区域，而Martel直接生成整个小场景的三维结构。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：报道以Atlas为前序路线，并用“Views vs. Voxels”解释技术转向：多视角画面与深度信息用于重建场景，体素则承担三维表示。Martel继承Atlas权重，再针对几何、PBR材质和3D高斯分别训练扩散Transformer，使此次更新同时涉及世界表示方式与从图像到可编辑场景的生成流程。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：潜在影响主要在可编辑世界资产的快速生成，以及几何、材质和外观分任务建模的组织方式。对开发者而言，若体素输出能被现有3D工具顺畅处理，生成结果可能更容易进入后续布局与制作流程；对研究者而言，三套各约140亿参数的扩散Transformer及其资源开销与评测方法值得继续核查。当前证据尚不足以证明其相对其他3D生成路线的质量或效率优势。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AI 工具集",
+            "link": "https://mp.weixin.qq.com/s/uipmKv4Z3TOglRtbQMz8gQ",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      }
+    ],
+    "frontier": [],
+    "raw_paragraphs": [],
+    "toc": [
+      {
+        "level": 3,
+        "text": "1、Anthropic 试行 Model 8 前沿研发限制"
+      },
+      {
+        "level": 3,
+        "text": "2、Hebbia称GPT‑6.3 Astra减少分析步骤"
+      },
+      {
+        "level": 3,
+        "text": "3、阿里云AI网关支持WebRTC实时音视频"
+      },
+      {
+        "level": 3,
+        "text": "4、黄仁勋受访预告提及供应链监管强化"
+      },
+      {
+        "level": 3,
+        "text": "5、月之暗面发布Kimi K3.2Flash模型"
+      },
+      {
+        "level": 3,
+        "text": "6、谷歌云博客讨论AI导流，相关文章被删"
+      },
+      {
+        "level": 3,
+        "text": "7、纽约州签署两项AI法案"
+      },
+      {
+        "level": 3,
+        "text": "8、World Labs推出生成式3D模型Martel"
+      }
+    ],
+    "char_count": 7161,
+    "reading_minutes": 18,
+    "editor_verdict": "整体事实与证据大体一致，未见核心数字冲突，且多处已标注单一来源、发布方口径和概念验证。需重点修正三类问题：部分“未提供链接”与现有来源栏矛盾；谷歌文章删除、黄仁勋专访等仍属预告或二手报道；政策与模型发布应补官方原文、适用范围和落地状态。\n\n【需修正】Anthropic 试行 Model 8 前沿研发限制：核心叙述与数字吻合，限制对象、0.3%/约12%及概念验证边界也交代清楚。主要问题是“未提供可核验链接”与来源栏实际列出的链接冲突；应改为未提供原始公告或完整试验材料，并继续标注单一来源。\n\n【补充】Hebbia称GPT‑6.3 Astra减少分析步骤：9步与约5步和证据一致，且正文保留了“某些金融分析”、约数及内部测试限定，尺度较稳。需说明实质证据只有OpenAI客户案例；YouTube抓取文本仅为页脚，不应计入支撑来源。\n\n【需修正】阿里云AI网关支持WebRTC实时音视频：功能与技术描述基本忠于原文，双向音频、视频单向回传及6→1个往返等数字均可核对。问题是uncertainty又称“完整来源链接未提供”，与来源栏的微信文章链接冲突；应改为缺少LiveKit、OpenAI等被引原始链接及可复现的弱网测试数据。\n\n【补充】黄仁勋受访预告提及供应链监管强化：稿件对“预告而非完整访谈”处理得当，也区分了探索中的措施与已落地措施。仍应把“数十万企业”和“99%网络安全工作”明确写成黄仁勋个人主张，并补No Priors预告原帖或完整访谈，不能让二手报道承担最终出处。\n\n【准确】月之暗面发布Kimi K3.2Flash模型：模型名称、100万上下文、2/8元与0.04元缓存价、3.5→1.8小时及65%等均与证据一致，派生计算也无误。基准、编排实测和“无损高效”均明确来自发布方，24小时覆盖、API及权重开放也写成计划。作为单一来源发布报道，证据边界交代充分，可刊。\n\n【需修正】谷歌云博客讨论AI导流，相关文章被删：转述内容基本有据，稿件没有沿用来源标题中“谷歌员工承认”的强结论，也保留了删除原因与范围的不确定性。仍应把标题改成“据报道相关博文被删”，因为现有证据只有蓝点网，未提供原博客、删除通知或可访问链接。\n\n【需修正】纽约州签署两项AI法案：法案编号、12月20日签署、两项义务及训练数据“营养标签”的表述均与证据一致，且已保留生效与适用范围未知。需要修正的是“第二篇报道链接未提供”：来源栏实际列出AIBase；同时应补州长公告和法案原文。\n\n【补充】World Labs推出生成式3D模型Martel：体素路线、三套约140亿参数、约1分钟和10米区块等数字均与证据一致，且未把演示外推为质量或效率结论。来源标注应说明“AI工具集”是量子位的转载页；公开可用范围、许可、代码或权重、评测与成本仍待官方材料确认。",
+    "source_file": "data/editorial/2026-12-23/report.json"
+  },
+  "report_review": {
+    "overall": "整体事实与证据大体一致，未见核心数字冲突，且多处已标注单一来源、发布方口径和概念验证。需重点修正三类问题：部分“未提供链接”与现有来源栏矛盾；谷歌文章删除、黄仁勋专访等仍属预告或二手报道；政策与模型发布应补官方原文、适用范围和落地状态。",
+    "items": [
+      {
+        "event_id": "da2c2c447847b38c1a2f5115ae5083051b562056322b273ee2e3169c6aaf757c",
+        "title": "Anthropic 试行 Model 8 前沿研发限制",
+        "verdict": "需修正",
+        "comment": "核心叙述与数字吻合，限制对象、0.3%/约12%及概念验证边界也交代清楚。主要问题是“未提供可核验链接”与来源栏实际列出的链接冲突；应改为未提供原始公告或完整试验材料，并继续标注单一来源。",
+        "corrections": [
+          "uncertainty 称“未提供可核验链接”，但 sources 已列 AIBase 链接；应改为“未提供 Anthropic 原始公告、完整试验文件或统计口径”，或说明现有链接不可访问。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "a2ea26016c11e625e8a5ed1bdfb97fe07909e7246dd346092485273f05c62b64",
+        "title": "Hebbia称GPT‑6.3 Astra减少分析步骤",
+        "verdict": "补充",
+        "comment": "9步与约5步和证据一致，且正文保留了“某些金融分析”、约数及内部测试限定，尺度较稳。需说明实质证据只有OpenAI客户案例；YouTube抓取文本仅为页脚，不应计入支撑来源。",
+        "corrections": [
+          "给定证据中的 OpenAI YouTube 文本只有网站页脚，无法确认频道归属，也不能作为数字结论的独立佐证；应注明其未形成实质证据，或从支撑来源中移除。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "ed892016e978ae9635f729f9d9cbf0b6eeeece962baaff5a0ffb7de3830b1f5b",
+        "title": "阿里云AI网关支持WebRTC实时音视频",
+        "verdict": "需修正",
+        "comment": "功能与技术描述基本忠于原文，双向音频、视频单向回传及6→1个往返等数字均可核对。问题是uncertainty又称“完整来源链接未提供”，与来源栏的微信文章链接冲突；应改为缺少LiveKit、OpenAI等被引原始链接及可复现的弱网测试数据。",
+        "corrections": [
+          "uncertainty 所称“完整来源链接……未提供”与 sources 中的微信原文链接不一致；应明确缺的是 LiveKit、OpenAI 文档等二级引用链接，以及可复现的弱网测试数据。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "8d151d91ddfaf92ead5fcefa5ee20e1215eb73f9ba6782f4b69bb261c506af1d",
+        "title": "黄仁勋受访预告提及供应链监管强化",
+        "verdict": "补充",
+        "comment": "稿件对“预告而非完整访谈”处理得当，也区分了探索中的措施与已落地措施。仍应把“数十万企业”和“99%网络安全工作”明确写成黄仁勋个人主张，并补No Priors预告原帖或完整访谈，不能让二手报道承担最终出处。",
+        "corrections": [
+          "补 No Priors 或 Sarah Guo 的预告原帖、完整访谈链接；当前来源只有快科技二手转述。",
+          "“美国国会已通过新一轮法案”需补官方法案名称、编号和条文；否则继续明确归因于报道。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "2618840b0aef715843b0124bc7681e4f13d4f7a03453eac6609fd908f19a594b",
+        "title": "月之暗面发布Kimi K3.2Flash模型",
+        "verdict": "准确",
+        "comment": "模型名称、100万上下文、2/8元与0.04元缓存价、3.5→1.8小时及65%等均与证据一致，派生计算也无误。基准、编排实测和“无损高效”均明确来自发布方，24小时覆盖、API及权重开放也写成计划。作为单一来源发布报道，证据边界交代充分，可刊。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "c0c1c9ca4e5af3960e60eac0c6be437e2c01f7317531babf7fcd13fb1e00f5f1",
+        "title": "谷歌云博客讨论AI导流，相关文章被删",
+        "verdict": "需修正",
+        "comment": "转述内容基本有据，稿件没有沿用来源标题中“谷歌员工承认”的强结论，也保留了删除原因与范围的不确定性。仍应把标题改成“据报道相关博文被删”，因为现有证据只有蓝点网，未提供原博客、删除通知或可访问链接。",
+        "corrections": [
+          "标题“相关文章被删”将二手报道的说法写成确定事实；应改为“蓝点网称相关谷歌云博文被删”或同等归因表述。",
+          "删除者、时间、范围与原因仍需原页面或删除通知佐证；现有证据不能确认文章是否已被完全撤下。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "4f10a096db7cc0045f3214b13ed6ac97396a963c154eadf72784dc2f7f1630ae",
+        "title": "纽约州签署两项AI法案",
+        "verdict": "需修正",
+        "comment": "法案编号、12月20日签署、两项义务及训练数据“营养标签”的表述均与证据一致，且已保留生效与适用范围未知。需要修正的是“第二篇报道链接未提供”：来源栏实际列出AIBase；同时应补州长公告和法案原文。",
+        "corrections": [
+          "uncertainty 称“第二篇独立报道的名称与链接亦未提供”与 sources 中 AIBase 链接不符；应改为“未提供州长公告、法案原文及生效条款”。",
+          "两条报道内容高度相似，宜说明是否均转述同一份州长公告，避免把报道数量直接视为独立核验强度。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "5a937d3c6865fa8bbcfa7ab46cdc74b08a84a903503cd216b662f13f56f0ab13",
+        "title": "World Labs推出生成式3D模型Martel",
+        "verdict": "补充",
+        "comment": "体素路线、三套约140亿参数、约1分钟和10米区块等数字均与证据一致，且未把演示外推为质量或效率结论。来源标注应说明“AI工具集”是量子位的转载页；公开可用范围、许可、代码或权重、评测与成本仍待官方材料确认。",
+        "corrections": [
+          "sources 将页面标作“AI工具集”，而证据正文来源为量子位，应注明转载关系，避免误作独立原始发布。",
+          "补 World Labs 官方公告或项目页；公开可用范围、许可、代码及权重开放状态目前均无证据支持。"
+        ],
+        "highlights": []
+      }
+    ],
+    "risks": [
+      "Anthropic的0.3%与约12%缺少分母、统计周期和原始试验材料，不能换算为整体研发减速比例。",
+      "OpenAI与Hebbia的9步、约5步仅是特定金融任务的内测，缺任务集、成功率、延迟和成本；给定YouTube文本不能视为复现。",
+      "黄仁勋完整访谈和美国芯片法案原文均待发布或核验，现阶段不宜将预告与政策说法并列为确定事实。",
+      "谷歌云博文被删仅有二手报道，删除者、时间、范围和原因均未证实。",
+      "Kimi的基准、65% token降幅、国产芯片适配和“无损高效”均为发布方口径；API、权重及全量上线仍是计划。",
+      "纽约两项法案缺官方文本、生效日期、适用主体和处罚条款；两条近似同文的报道不等同于两项独立核验。",
+      "Martel缺官方项目页、公开可用性、许可、评测和成本信息，当前只能视为技术发布展示。"
+    ]
+  },
+  "podcast_review": {
+    "overall": "本期结构清晰，以“能力扩张与约束同时发生”串联安全、成本、实时链路、Agent、3D和治理议题，叙事节奏完整。核心事件与所给材料大体一致；谷歌导流段把Markdown适配误写成llms.txt，Martel的扩展能力表述也应补证。若干外围快讯缺少对应材料，宜保留审慎措辞并等待完整来源。",
+    "show_notes": "本期《今日AI看点》把AI竞争从“模型榜单”拉回工程与治理现场：一边是Anthropic限制Model 8参与下一代研发，试验递归式自我改进的刹车；另一边是Kimi K3.2Flash以低价、高并发子Agent承担流水线任务，并借WebRTC改善实时语音与视频链路。后半程谈到Agent运行时、可编辑3D世界模型，以及纽约州AI法案、芯片流向监管和网站面对AI抓取的新位置。结尾把观察落在两件事：完整专访将披露什么，以及Flash模型在真实长任务、文件边界与协作中能否稳定收尾。",
+    "chapters": [
+      {
+        "title": "今日AI看点",
+        "intro": "本期从“AI正在同时踩油门和刹车”切入，把模型能力、成本结构、实时链路、Agent运行时与监管规则放在同一条线上，观察技术发布如何走向可部署、可审计的真实系统。",
+        "highlights": [
+          "能力变强不再只看参数规模，成本、接入和监管同样决定落地。",
+          "效率扩张与风险约束成为本期并行推进的两条主线。",
+          "结尾将观察落到完整专访与Kimi K3.2Flash的真实使用反馈。"
+        ]
+      },
+      {
+        "title": "自我改进的刹车",
+        "intro": "Anthropic用14天限制Model 8参与下一代AI研发，把风险问题从“模型会不会输出有害内容”推进到“模型能否加速造出更强的模型”，并检视审批、审计与成果归属留下的缺口。",
+        "highlights": [
+          "新模型参与前沿研发的算力占比从约12%压至0.3%。",
+          "限制清单覆盖能力提升、训练加速、训练环境搭建和新模型指挥旧模型。",
+          "执行依赖员工确认、智能体提醒和事后排查，难以完全阻止蓄意绕开。"
+        ]
+      },
+      {
+        "title": "成本与实时体验",
+        "intro": "这一章把成本与传输体验放在一起看：Kimi K3.2Flash试图用低价模型承担高频子任务，WebRTC则处理浏览器实时语音在弱网、延迟和回声上的工程痛点，模型之外仍是成本与链路竞争。",
+        "highlights": [
+          "K3.2Flash以低价和缓存机制承接高频、延迟敏感任务。",
+          "发布方实测中，Pro编排10个Flash子Agent缩短任务时间并减少token用量。",
+          "WebRTC与WebSocket在丢包、抖动及浏览器音频处理上存在明显差异。"
+        ]
+      },
+      {
+        "title": "Agent与世界",
+        "intro": "Agent被放进更长的真实工作链：上下文数据库、路由与隔离执行让任务跨群跨端持续运行，世界模型与视频生成则把能力从“看懂”推向修改三维场景和生产内容。",
+        "highlights": [
+          "OpenViking以长期上下文、Router和Worker承接跨端长任务。",
+          "Martel通过体素、PBR材质和3D高斯生成可检查、可编辑的三维场景。",
+          "Agent分层强调模型、工具、Harness与Runtime共同支撑持续执行。"
+        ]
+      },
+      {
+        "title": "规则与商业",
+        "intro": "当AI进入内容、芯片和网站，透明度与责任问题同步浮出：纽约州要求生成内容标识和训练数据概要，英伟达讨论供应链流向，而网站还要应对被AI抓取后原始流量承压。",
+        "highlights": [
+          "纽约州新增AI生成内容元数据与训练数据概要要求。",
+          "黄仁勋预告把出口管制合规延伸至产品流向与商业模式。",
+          "AI抓取引发网站曝光分歧，也推动网站重新评估内容适配策略。"
+        ]
+      },
+      {
+        "title": "明日看点",
+        "intro": "收尾不再增加新故事，而是把今天的产品与治理议题转成后续观察：完整专访能否给出可执行的供应链方案，以及K3.2Flash在长任务、文件边界和多人协作中能否稳定完成工作。",
+        "highlights": [
+          "关注12月23日公布的黄仁勋完整专访及其供应链方案。",
+          "观察Kimi K3.2Flash上线后的真实调用成本与稳定性反馈。",
+          "评价标准从单次“会做”转向长任务中的“稳定做完”。"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "da2c2c447847b38c1a2f5115ae5083051b562056322b273ee2e3169c6aaf757c",
+        "title": "Anthropic试行Model 8前沿研发限制",
+        "verdict": "准确",
+        "comment": "文稿准确呈现试验范围、0.3%与约12%的对比，以及依赖员工确认和智能体排查的执行弱点；把多智能体成果归属难统计讲清，是本章有价值的编辑判断。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "2618840b0aef715843b0124bc7681e4f13d4f7a03453eac6609fd908f19a594b",
+        "title": "月之暗面发布Kimi K3.2Flash模型",
+        "verdict": "准确",
+        "comment": "价格、上下文长度、上线节奏及10个Flash子Agent的效率数据均与发布材料一致；这些结果来自发布方实测，仍需真实业务验证，文件越界等短板也应随高权限部署评估。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "ed892016e978ae9635f729f9d9cbf0b6eeeece962baaff5a0ffb7de3830b1f5b",
+        "title": "阿里云AI网关支持WebRTC实时音视频",
+        "verdict": "准确",
+        "comment": "协议差异与视频单向回传表述均与材料一致，也保留了WebRTC在弱网和浏览器音频处理上的优势。后续仍需关注现有WebSocket架构的迁移成本与端到端延迟。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "5a937d3c6865fa8bbcfa7ab46cdc74b08a84a903503cd216b662f13f56f0ab13",
+        "title": "World Labs推出生成式3D模型Martel",
+        "verdict": "补充",
+        "comment": "三套约140亿参数模型、体素、PBR材质和3D高斯路线及单图约一分钟生成10米区块均吻合。“80米布局、重打光、改地图”超出所给材料，宜补来源或收窄表述。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "4f10a096db7cc0045f3214b13ed6ac97396a963c154eadf72784dc2f7f1630ae",
+        "title": "纽约州签署两项AI法案",
+        "verdict": "准确",
+        "comment": "两项法案的适用对象与要求区分得较清楚：生成内容元数据面向AI服务提供商，训练数据概要面向开发者。后续仍需关注生效时间、技术标准和实际执行成本。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "8d151d91ddfaf92ead5fcefa5ee20e1215eb73f9ba6782f4b69bb261c506af1d",
+        "title": "黄仁勋受访预告提及供应链监管强化",
+        "verdict": "补充",
+        "comment": "专访方向与供应链监控、开放免费模型的表态吻合，但目前依据仍是预告报道。法案未给名称、编号、条文和生效时间，完整访谈公布前不宜推断执行范围。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "c0c1c9ca4e5af3960e60eac0c6be437e2c01f7317531babf7fcd13fb1e00f5f1",
+        "title": "谷歌云博客讨论AI导流，相关文章被删",
+        "verdict": "需修正",
+        "comment": "文稿把材料所指的“适配Markdown格式”写成了配置llms.txt，两者并非同一件事；相关文章被删除的表述也应归于二手报道，并注明原始链接、删除范围与原因尚未确认。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "a2ea26016c11e625e8a5ed1bdfb97fe07909e7246dd346092485273f05c62b64",
+        "title": "Hebbia称GPT‑6.3 Astra减少分析步骤",
+        "verdict": "补充",
+        "comment": "“九步降至约五步”来自客户案例，足以说明交互轮次可能下降，但不能直接推出总成本、成功率或核验质量全面改善；该结论应限定在相关财务分析任务中。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 30 个数字均可在事实底稿核对"
+    ]
+  },
+  "sources": {
+    "total_all": 15,
+    "total_main": 1,
+    "shown": 15,
+    "role_filter": "all",
+    "groups": [
+      {
+        "publisher": "科技媒体",
+        "group": "科技媒体",
+        "count": 14
+      },
+      {
+        "publisher": "OpenAI",
+        "group": "OpenAI",
+        "count": 1
+      }
+    ],
+    "items": [
+      {
+        "rank": 1,
+        "role": "main",
+        "role_label": "核心信源",
+        "publisher": "AIBase 新闻",
+        "group": "科技媒体",
+        "source_name": "AIBase 新闻",
+        "category": "",
+        "title": "怕 AI“自己卷自己”失控,Anthropic 封锁新模型搞研发 14 天",
+        "summary": "Anthropic 近日公布了一项为期 14 天的安全试验,期间禁止研究人员用 最新 内部模型 Model 8 推进下一代 AI 研发。措施把新模型用于此类研究的算力占比压到 0.3%,远低于上一代约 12% 的水平,同时未影响常规安全研究。 内核能力冒头触发限速,靠自觉加智能体盯梢 Model 8 整体表现虽未明显甩开 Model 7,却在机器学习研究与芯片底层内核代码上亮出锋芒,触发公司对“递归式自我改进”失控的担忧。除安全工作外,提升能力、加速训练、搭建训练环境及用新模",
+        "link": "https://www.aibase.com/zh/news/33037",
+        "published_at": "2026-12-22T03:15:33+00:00"
+      },
+      {
+        "rank": 2,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "OpenAI YouTube",
+        "group": "OpenAI",
+        "source_name": "OpenAI YouTube",
+        "category": "",
+        "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+        "summary": "Andoni Tsougarakis, Head of GTM Strategy at Hebbia, shares how his team tests AI agents that help deal teams work across financial filings, credit agreements, and data rooms. On the financial analysis tasks Hebbia tested, GPT-6.3 Astra reac",
+        "link": "https://www.youtube.com/watch?v=LTjFyjJPhA0",
+        "published_at": "2026-12-22T19:48:07+00:00"
+      },
+      {
+        "rank": 3,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "阿里巴巴中间件",
+        "group": "科技媒体",
+        "source_name": "阿里巴巴中间件",
+        "category": "",
+        "title": "实时语音接入大模型:WebRTC 与 WebSocket 的弱网实测对比",
+        "summary": "阿里云 AI 网关已支持 WebRTC 与 WebSocket 双协议。",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzcwOTMzMTQyMA==&mid=2247517857&idx=1&sn=910bf022ec4de913d787496837ee68ca",
+        "published_at": "2026-12-22T09:03:00+00:00"
+      },
+      {
+        "rank": 4,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "快科技（AI/智能）",
+        "group": "科技媒体",
+        "source_name": "快科技（AI/智能）",
+        "category": "",
+        "title": "黄仁勋复职后首次受访!直言遵守芯片出口管制只是第一步:会强化全供应链监管",
+        "summary": "快科技12月22日消息, 科技播客节目No Priors联合主持人Sarah Guo在X平台公布了黄仁勋复职后的首次专访预告,黄仁勋明确表示,遵守法律和芯片出口管制只是第一步,英伟达还将进一步强化供应链监管。 黄仁勋指出,英伟达已经从一家高速成长的科技公司转变为全球关键计算基础设施供应商,全球数十万家企业依赖英伟达的技术与产品,公司必须承担更大的责任。 为此,英伟达正在探索新的产品设计、交付及供应链监管方式,加强对产品流向的全程监控,并通过团队能力建设、内部管理系统升级,以及",
+        "link": "https://m.mydrivers.com/newsview/1175229.html",
+        "published_at": "2026-12-22T08:01:00+00:00"
+      },
+      {
+        "rank": 5,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AIBase 新闻",
+        "group": "科技媒体",
+        "source_name": "AIBase 新闻",
+        "category": "",
+        "title": "月之暗面发布首个Flash模型Kimi K3.2Flash:100万tokens上下文,每百万token输入2元、输出8元",
+        "summary": "月之暗面Kimi今日发布首个Flash模型Kimi K3.2Flash,定位速度、成本与性能的平衡,回应用户对更快、更便宜的高频模型需求。模型拥有100万tokens上下文,原生支持图片和视频输入,基准测试显示其代码、推理与Agent任务表现不错,但官方明确K3.1Pro在更难任务上仍更强,与其他前沿模型相比也有明显差距。 即日起K3.2Flash陆续上线Kimi Work、Kimi Code、Kimi.com与Kimi app,预计24小时内覆盖全量用户,未来几周内上线AP",
+        "link": "https://www.aibase.com/zh/news/33036",
+        "published_at": "2026-12-22T02:46:34+00:00"
+      },
+      {
+        "rank": 6,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "蓝点网",
+        "group": "科技媒体",
+        "source_name": "蓝点网",
+        "category": "",
+        "title": "谷歌员工承认AI概览压根不会给网站带来多少流量 相关文章随后被删除",
+        "summary": "谷歌云 (GCP) 团队日前发布博客指出,随着 AI 对话应用直接抓取和总结网页内容并向用户提供回答,很少有用户会继续点击进入原始来源网站。谷歌云团队表示,网站与搜索爬虫之间延续多年的流量交换关系正在改变。 AI 直接提供回答,网站获得的点击很少: 这篇博客作者是谷歌云 CDN 产品经理和企业客户工程师,文章回顾以前网站与搜索引擎之间的关系:爬虫收录网页,搜索引擎展示链接,用户通过点击访问网站。 而 AI 对话应用正在摧毁这种模式:系统直接读取网页内容并生成摘要向用户提供回答",
+        "link": "https://www.landian.news/archives/156454.html",
+        "published_at": "2026-12-22T07:30:00+00:00"
+      },
+      {
+        "rank": 7,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "AI 生图必须亮“身份证”,纽约州连签两项新规",
+        "summary": "感谢IT之家网友 肥猫丶 的线索投递! IT之家 12 月 22 日消息,纽约州州长凯西 · 霍楚(Kathy Hochul)于 12 月 20 日发布公告, 宣布签署 2 项 AI 相关法案,从而提高 AI 模型的透明度和问责制。 其中,《数字内容溯源法案》(S6954B/A6540E)要求 AI 服务提供商在 AI 生成内容中加入元数据, 明确标明内容由 AI 生成 ,帮助公众辨别真伪,识别网络上的深度伪造图像。 另一项法案(A6578B/S6955A)要求 AI 开发者",
+        "link": "https://www.ithome.com/1/045/566.htm",
+        "published_at": "2026-12-22T05:59:17+00:00"
+      },
+      {
+        "rank": 8,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "李飞飞World Labs推出生成式 3D 世界模型 Martel",
+        "summary": "李飞飞团队World Labs推出生成式3D世界模型 Martel ,以体素(Voxel)直接生成几何、PBR材质和3D高斯,基于Atlas权重训练三套约140亿参数扩散Transformer。Martel可从单图约1分钟生成10米可编辑区块,再拼成80米布局并延展城市/室内,支持搬移建筑、重打光与地图改绘。 来源:量子位",
+        "link": "https://mp.weixin.qq.com/s/uipmKv4Z3TOglRtbQMz8gQ",
+        "published_at": "2026-12-21T16:00:00+00:00"
+      },
+      {
+        "rank": 9,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "字节跳动技术团队",
+        "group": "科技媒体",
+        "source_name": "字节跳动技术团队",
+        "category": "",
+        "title": "基于 OpenViking 搭建的 AI 同事都可以做什么?",
+        "summary": "基于 OpenViking 搭建的 AI 同事都可以做什么?",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ==&mid=2247525864&idx=2&sn=6d4574eb49af997a5f8f1e8455def48d",
+        "published_at": "2026-12-22T03:00:00+00:00"
+      },
+      {
+        "rank": 10,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "快科技（AI/智能）",
+        "group": "科技媒体",
+        "source_name": "快科技（AI/智能）",
+        "category": "",
+        "title": "时隔17年重返A阵营!显卡大厂同德推出锐龙AI Max+ 395迷你主机",
+        "summary": "快科技12月22日消息, 知名显卡厂商同德(Palit)正式发布三款搭载AMD处理器的迷你主机,这也是同德时隔17年再次推出基于AMD硬件的产品。 此次发布的高端机型为XTR Station 395和XTR Station 395 ELITE, 均搭载AMD锐龙AI Max+ 395处理器,拥有16个Zen 5架构CPU核心及32线程,热设计功耗最高为120W。 处理器集成Radeon 8060S核显,配备40个RDNA 3.5计算单元,NPU算力为50 TOPS,平台综合A",
+        "link": "https://m.mydrivers.com/newsview/1175301.html",
+        "published_at": "2026-12-22T10:36:00+00:00"
+      },
+      {
+        "rank": 11,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "极客公园（公众号）",
+        "group": "科技媒体",
+        "source_name": "极客公园（公众号）",
+        "category": "",
+        "title": "AI 动画走到新拐点,OiiOii 和可灵想寻找 AI 时代的神笔马良",
+        "summary": "AI 动画创作或许是当下所有人的机会。而一部参赛短片,或许就是一个原创动画 IP 的起点。",
+        "link": "https://mp.weixin.qq.com/s?__biz=MTMwNDMwODQ0MQ==&mid=2653119657&idx=1&sn=dd21f1d2c7b9211dfbffbd5a9aa383a6",
+        "published_at": "2026-12-21T16:00:00+00:00"
+      },
+      {
+        "rank": 12,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "腾讯技术工程",
+        "group": "科技媒体",
+        "source_name": "腾讯技术工程",
+        "category": "",
+        "title": "从 Prompt 到 Agent Runtime:WeClaw 从零开始做Agent",
+        "summary": "WeClaw 的一年进化之路",
+        "link": "https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA==&mid=2649812289&idx=1&sn=b452590bfc0dc45dcd47720af5193cb9",
+        "published_at": "2026-12-22T09:46:00+00:00"
+      },
+      {
+        "rank": 13,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "Mistral News",
+        "group": "科技媒体",
+        "source_name": "Mistral News",
+        "category": "",
+        "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+        "summary": "Recent months have brought extraordinary advances in mathematics, biology and computer science. Yet the scientists whose work made these advances possible increasingly have no guarantee of access to the models their research helped build. A",
+        "link": "https://mistral.ai/news/mistral-discovery/",
+        "published_at": "2026-12-22T12:00:42+00:00"
+      },
+      {
+        "rank": 14,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "快科技（AI/智能）",
+        "group": "科技媒体",
+        "source_name": "快科技（AI/智能）",
+        "category": "",
+        "title": "前台积电高管评价大陆芯片:性能虽然做得不够好 但关键时刻有芯可用",
+        "summary": "快科技12月22日消息, 前台积电研发处长杨光磊近日谈及了中国大陆半导体产业的发展,认为即使短期内难以追平全球最先进的芯片技术,庞大的内需市场仍是大陆发展自主技术的重要优势。 杨光磊曾任中芯国际独立董事及英特尔技术顾问。他认为,半导体竞争不仅取决于先进制程和芯片性能,不同市场的产业基础与应用需求,也会形成不同的技术发展路线。 在他看来,美国在高性能AI算力方面保持领先,而中国大陆可以依托现有算力,推动人工智能在机器人、新能源汽车等实体产业中的应用,并借助庞大市场扩大技术应用规",
+        "link": "https://m.mydrivers.com/newsview/1175215.html",
+        "published_at": "2026-12-22T07:25:00+00:00"
+      },
+      {
+        "rank": 15,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "Google Research",
+        "group": "科技媒体",
+        "source_name": "Google Research",
+        "category": "",
+        "title": "Embedding-free topic discovery in Google Shopping",
+        "summary": "People shop on Google more than a billion times every day, looking for products that solve real problems in their daily lives. For retailers and merchants, understanding aggregate search and query trends is essential. Understanding the cont",
+        "link": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+        "published_at": "2026-12-22T00:00:00+00:00"
+      }
+    ],
+    "warnings": []
+  },
+  "radar": {
+    "available": false,
+    "status": "unavailable",
+    "rules": {
+      "min_stars": 500,
+      "created_window_days": 30,
+      "recent_push_days": 21,
+      "repeat_window_days": 30,
+      "probe_limit": 12,
+      "pick_count": 1,
+      "runner_up_count": 2
+    },
+    "pick": null,
+    "runner_ups": [],
+    "yesterday": null,
+    "candidates": {
+      "total": 0,
+      "excluded_recent": 0,
+      "fresh": null,
+      "semantics": "unknown",
+      "detail_available": false,
+      "preview": null
+    },
+    "message": "该日期暂无项目雷达"
+  },
+  "quality": {
+    "mode": "normal",
+    "chars": 4202,
+    "turns": 44,
+    "host_a_chars": 1719,
+    "host_b_chars": 2175,
+    "host_char_ratio": 0.441,
+    "chapters": 6
+  },
+  "meta": {
+    "generated_from": {
+      "brief": "data/briefs/brief_2026-12-23.json",
+      "report": "data/editorial/2026-12-23/daily_report_2026-12-23.md",
+      "radar": "data/gh_radar/radar_2026-12-23.json",
+      "playlist": "site/episodes/2026-12-23/playlist.json",
+      "episodes": "data/episodes.json"
+    },
+    "warnings": [
+      "radar_candidate_detail_unavailable"
+    ]
+  }
+}
