@@ -1,0 +1,940 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-24",
+  "date_label": "2026年12月24日",
+  "issue": {
+    "number": null,
+    "label": null,
+    "source": "unavailable"
+  },
+  "availability": {
+    "podcast": true,
+    "transcript": true,
+    "playlist": true,
+    "report": true,
+    "sources": true,
+    "radar": false
+  },
+  "podcast": {
+    "title": "今日AI看点 | 2026-12-24",
+    "subtitle": "Kimi 给全体会员重置周额度,百万上下文模型敞开用",
+    "mp3_url": "https://nicekai-jpg.github.io/ai-news-podcast/episodes/2026-12-24.mp3",
+    "duration_seconds": 779.336,
+    "duration_label": "12:59",
+    "speech_seconds": 764.33,
+    "segment_count": 32,
+    "hosts": [
+      {
+        "key": "A",
+        "name": "林夏",
+        "gender": "female",
+        "variants": [
+          {
+            "id": "lively",
+            "label": "青春女声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "professional",
+            "label": "亲切女声",
+            "available": false,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "B",
+        "name": "陈默",
+        "gender": "male",
+        "variants": [
+          {
+            "id": "professional",
+            "label": "专业男声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "lively",
+            "label": "活力男声",
+            "available": false,
+            "default": false
+          }
+        ]
+      }
+    ],
+    "transcript": {
+      "format": "playlist",
+      "segment_count": 32,
+      "segments_url": "episodes/2026-12-24/playlist.json",
+      "text_url": "episodes/2026-12-24.txt"
+    }
+  },
+  "lead": {
+    "text": "AI 正从“会回答”走向“会执行”。本期先看 Kimi K3.2 Flash 如何借会员额度重置扩大试用面，以及国产算力、具身训练和推理优化怎样压低运行成本；再拆解 Claude 自动登录、GPT-6.2 Cyber 与 NOCA 带来的权限和责任问题；最后把视角拉到企业经营，讨论李开复的 2027 预判、主权 AI 合并与购物入口。结论不是追完发布清单，而是盯住三件事：演示能否复现，行动能否审批，业务能否落到收入、利润和现金流。",
+    "source": "podcast_review",
+    "source_file": "data/editorial/2026-12-24/daily_report_2026-12-24.md"
+  },
+  "metrics": [
+    {
+      "key": "deduped_items",
+      "label": "今日入库",
+      "value": 558,
+      "unit": "条",
+      "source": "brief.metadata.total_deduped"
+    },
+    {
+      "key": "main_stories",
+      "label": "核心研判",
+      "value": 1,
+      "unit": "条",
+      "source": "brief.stories[role=main]"
+    },
+    {
+      "key": "podcast_segments",
+      "label": "双人对谈",
+      "value": 32,
+      "unit": "段",
+      "source": "playlist.chunks"
+    },
+    {
+      "key": "media_outlets",
+      "label": "覆盖媒体",
+      "value": 11,
+      "unit": "家",
+      "source": "brief.stories[].items[0].source_name"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "模型与算力",
+      "start": 51.819,
+      "label": "00:52",
+      "source": "script"
+    },
+    {
+      "title": "智能体动手",
+      "start": 292.869,
+      "label": "04:53",
+      "source": "script"
+    },
+    {
+      "title": "公司与生意",
+      "start": 555.783,
+      "label": "09:16",
+      "source": "script"
+    },
+    {
+      "title": "明日看点",
+      "start": 717.3,
+      "label": "11:57",
+      "source": "script"
+    }
+  ],
+  "report": {
+    "title": "深度日报 2026-12-24",
+    "lead": "12月23日，月之暗面在微博宣布为所有 Kimi 会员重置周额度，以支持用户调用新上线的 Kimi K3.2 Flash 模型；现有材料称，该模型于前一日发布，是月之暗面首款 Flash 级产品，配备100万 tokens 上下文窗口，并原生支持图片与视频输入。现有材料还提到额度刷新与多端接入正在推进。",
+    "deep_dives": [
+      {
+        "heading": "1、Kimi会员周额度重置，支持调用K3.2 Flash",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "12月23日，月之暗面在微博宣布为所有 Kimi 会员重置周额度，以支持用户调用新上线的 Kimi K3.2 Flash 模型；现有材料称，该模型于前一日发布，是月之暗面首款 Flash 级产品，配备100万 tokens 上下文窗口，并原生支持图片与视频输入。现有材料还提到额度刷新与多端接入正在推进。\n现有基准测试显示，Kimi K3.2 Flash 在代码、推理及 Agent 任务中表现较为均衡，适合高频日常调用；但在高难度任务上仍不及家族内的 K3.1 Pro，与部分前沿模型之间也存在明显差距。在算力适配层面，该模型已针对华为昇腾950DT、平头哥真武890等国产芯片完成优化，现有材料称可在无损前提下发挥国产算力推理效能。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：K3.2 Flash 是月之暗面首款 Flash 级产品，家族内的 K3.1 Pro 在高难度任务上仍保持更强表现。此次事件由前一日的模型发布和12月23日的额度重置衔接构成，更接近产品开放试用与用户测试安排，而非独立的基础模型研究突破。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：短期可能增加 K3.2 Flash 的调用频次和多模态任务反馈，并降低开发者测试长上下文应用的门槛。中期影响取决于额度规则能否持续、实际推理负载下的成本与稳定性，以及国产芯片适配能否在真实业务环境中复现；现有材料尚不足以判断这些结果。"
+          },
+          {
+            "label": "反方",
+            "text": "现有评测信息同时指出，K3.1 Pro 在高难度任务上仍更强，K3.2 Flash 与部分前沿模型之间也存在明显差距，因此其 Flash 级定位不能直接等同于综合能力提升。除上述能力限制外，暂无公开反方信息。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/33068",
+            "official": false
+          },
+          {
+            "label": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/33066",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "2、百度百舸披露具身智能基础设施进展",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "2026-12-23，百度智能云在北京举办「具身智能的下一步：模型、数据与工程实践」Meetup。来自百度百舸团队及高校、开源社区与产业一线的嘉宾围绕数据基座、统一训练框架、算力与仿真优化、端边云推理架构展开交流，议题覆盖具身模型从数据生产、训练到仿真评测和真机部署的工程链路。报道还将海量视频数据流转、高并发仿真评测及端边云低时延推理列为物理AI规模化落地需要处理的系统级挑战。\n百度百舸的多模态数据湖支持数据资产检索、复现与复用；依托百舸工作流、分布式计算引擎及200多个数据处理算子，相关数据处理链路在单机8卡场景下的性能达到单卡的7.7倍。相机位姿恢复环节的GPU资源消耗最高降低43%，相关系统已支撑具身智能客户每日处理超百万个视频片段。\n在训练环节，百度百舸将大模型领域的工程能力复用于具身场景。今年4月开源的训练框架LoongForge已覆盖50多个主流开源模型系列，并支持异构算力。报道所述实测结果显示，通过算子融合、CUDA Graph及选择性FP8训练等优化，在多款主流具身模型上，相对于各自的开源基线，端到端训练加速比最高达到4.38倍。\n在评测与仿真环节，百度百舸通过进程解耦、1∶N并发调度和消除冗余渲染，实现4.1至23.2倍评测提速，相关优化用于应对多环境依赖冲突和长尾任务造成的验证延迟。报道给出的案例中，原本需要40余小时的5000回合评测被压缩至1.77小时；现有证据未提供该案例的对照配置或第三方复现材料。"
+          },
+          {
+            "label": "背景",
+            "text": "此次活动讨论的工程背景是，物理AI工作负载包括海量视频数据流转、具身模型训练、高并发仿真评测和端边云低时延推理。百舸的叙述顺序由数据基座延伸至统一训练，再覆盖仿真评测和端边云推理，核心问题是如何连接多个研发环节，并使数据处理与训练评测能力能够复用。"
+          },
+          {
+            "label": "影响",
+            "text": "如果报道中的性能数据能够在不同客户任务和硬件环境中复现，相关工程优化可能缩短模型研发与验证周期，并减少重复的数据处理和算力投入。目前材料主要呈现百度百舸一侧的测试结果与客户支撑规模，尚不足以判断这些收益对其他模型、硬件平台和具身智能任务的普适性。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/",
+            "official": false
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/519073.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "3、李开复在“预见2027”分享会提出七项AI判断",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "量子位于2026-12-23发布的报道显示，零一万物举办了名为“预见2027”的媒体分享会，李开复在会上提出对2027年AI发展的七项趋势判断。报道记录了他对近期“大睡理论”的回应：“有些公司睡一觉确实没了。”在同一问答环节，他称传统企业如果不转型，竞争对手会转型；如果竞争对手也都不转型，OPC（一人公司）会越来越强大。\n李开复给出的公司类型排序为“AI公司 ＞ 顶级VC ＞ 顶级OPC（一人公司）＞ 互联网公司 ＞ 软件公司  >>>> 传统企业”，并将传统企业置于这一排序末尾。他把总体主线概括为AI从“持续工作”走向“持续创造价值”，同时评价开发简单的工作流Agent“已经没有价值”，称这一领域“一片红海都不适合来描述这个状态，这是一文不值”。\n李开复的第一项预判是，2027年是产业AI的洗牌年，所有传统企业都必须启动AI转型；他称这场转型的影响规模将是过去IT转型、互联网转型的1000倍。关于2027年以后的公司形态，他提出两类：一类是由一号位亲自带队完成AI原生转型的传统企业，另一类是从成立第一天起由一个人带着AI运转的原生公司，并将后者概括为OPC（一人公司）。\n李开复的第二项预判是，常驻智能体将7×24小时在岗，在部分领先企业中，AI员工的数量将开始超过人类员工；他把这类AI描述为拥有持续经营目标、7×24小时在线盯盘，并称核心竞争标准是能否“长期托付”。他还提出“Loop经济学”，要求闭环更小，减少层层信息中转、跨部门交接和重复确认，并让每个业务闭环的终点指向收入、利润和现金流。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：本次材料以零一万物“预见2027”媒体分享会为语境，议题从“大睡理论”延伸到传统企业转型、简单工作流Agent的竞争程度、AI原生公司与常驻智能体。现有材料没有提供往期预测、企业落地案例或性能数据，因此无法在本次日报中比较这些预测与实际结果。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：对开发者、消费者和企业用户，短期影响主要是新增一组待验证的产品与组织假设，而非可直接执行的技术结论。开发者可据此检查工作流是否形成可闭环任务，企业可检验Agent持续运行所需的数据、权限和监控机制；报道没有披露成本、可靠性或安全数据，不能把预测直接等同于产品发布或商业成效。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位（2026-12-23报道）",
+            "link": "https://www.qbitai.com/",
+            "official": false
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/519021.html",
+            "official": false
+          },
+          {
+            "label": "智源 BAAI Hub",
+            "link": "https://hub.baai.ac.cn/view/60991",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "4、Anthropic 测试 Claude 苹果端代登录",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "Anthropic 于 12 月 23 日发布博文，宣布在苹果 iPhone 和 Mac 设备上，以 Beta 预览形式为 Claude 及 Claude Duet 推出保存登录信息功能。该 Beta 目前向美国地区的 Claude Pro、Max 和 Ultra 订阅用户开放，支持 Mac 与 iOS 平台。报道将其称为“保存登录信息”功能，区别于让 Claude 账号用于第三方网站登录的“使用 Claude 登录”功能。\n当任务需要登录网站时，Claude 可以调用用户事先保存的用户名和密码，自动完成登录并继续执行任务。与 12 月 17 日报道的“使用 Claude 登录”（Signing in with Claude）方向相反，后者用于让用户直接使用 Claude 账号注册或登录第三方网站、应用或插件，首批支持 22 款插件；前者则由 Claude 使用用户保存的登录信息进入其他网站。\n用户需要先保存目标网站的登录信息；当任务触发登录步骤时，Claude 调用相应用户名和密码完成自动登录，并在登录后继续执行任务。安全确认默认不是一次性授权：每次登录均需用户通过 Passkey 逐次批准。用户也可以针对特定网站开启“始终允许”，使 Claude 无需事先询问即可登录；Anthropic 建议仅使用苹果设备的用户将 Passkey 存放在苹果“密码”应用中。"
+          },
+          {
+            "label": "背景",
+            "text": "从产品连续性看，12 月 17 日的“使用 Claude 登录”把 Claude 账号作为第三方网站、应用或插件的身份入口；此次 Beta 则让 Claude 使用用户为其他网站保存的登录信息。分析上，这形成了两条相邻的身份交互路径，但现有材料不足以判断其整体账号战略、开放节奏或与既有插件体系的整合程度。"
+          },
+          {
+            "label": "影响",
+            "text": "按目前披露的范围，该功能直接面向美国地区的 Claude Pro、Max 和 Ultra 订阅用户以及 Mac、iOS 平台。分析上，如果 Passkey 逐次批准和特定网站“始终允许”机制运行稳定，Claude 处理需要身份验证的跨站任务时会更连续；但授权范围过宽或凭据管理不足，也会增加误操作及账号安全风险。实际影响将取决于用户的授权配置和后续扩展节奏。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "IT之家 AI",
+            "link": "https://www.ithome.com/1/046/017.htm",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "5、智子芯元开源昇腾950DT特化推理方案",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "智子芯元团队基于自研的AI计算加速底座KernelCAT，为昇腾950DT上的DeepSeek-V4.1-Flash设计特化推理方案，并通过轻量化模型切分、存算解耦与显存分级管理、灵衢点对点直传及自适应组批调度构建推理引擎。该方案以DeepSeek官方开源的高性能推理框架DeepInfer作为对照，完成生产级实测，相关成果已开源。\n测试中，智子芯元方案与DeepInfer（开源版）均使用同一批长短混合请求数据。智子芯元方案的单卡峰值输出吞吐为188.30 Token/s/卡，输入吞吐为6,241.94 Token/s/卡；DeepInfer为149.21 Token/s/卡。智子芯元方案峰值输出吞吐较DeepInfer提升26.2%。\n在模拟长短请求混合到达的在线测试中，门槛设为90%的请求达标率；在各自最高连续达标档位下，两种方案的请求达标率均达到97%及以上。智子芯元方案每秒完成12.22条达标请求，DeepInfer为3.64条/秒，智子芯元方案的在线有效吞吐为DeepInfer的3.36倍。\n在同时满足响应速度与流式输出流畅度要求的在线承载测试中，单台昇腾950DT运行DeepInfer最高可稳定承载约5.1 QPS，运行智子芯元方案则可稳定承载约13.1 QPS，并发承载能力提升至2.56倍。服务质量口径同时包括首字时延（TTFT）、单Token平均生成耗时（TPOT）及流式输出稳定性。"
+          },
+          {
+            "label": "背景",
+            "text": "编辑分析：此次评测区分了两类场景：压测关注芯片满载时每秒可产出的Token，在线服务关注长短请求陆续到达时的有效完成能力。服务质量口径包括同等服务质量要求下的单位算力产出，以及首字时延（TTFT）、单Token平均生成耗时（TPOT）和流式输出稳定性；因此，26.2%与3.36倍分别对应峰值输出吞吐和在线有效吞吐指标，并非所有工作负载下的统一提升。"
+          },
+          {
+            "label": "影响",
+            "text": "编辑分析：潜在影响主要在DeepSeek模型与昇腾950DT的软硬件协同优化，以及框架层调优对单位算力产出的改善。若代码完整、许可证清晰且结果可复现，该方案可能降低同类适配的试错成本；在独立验证出现前，尚不足以据此判断其对其他芯片、模型版本或生产集群的普遍领先程度。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "机器之心（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651082444&idx=1&sn=4be6e683a50e7ccef37051740c871d88",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "6、OpenAI推出网络安全模型GPT-6.2 Cyber",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "IT之家 12 月 22 日消息，据 TechCrunch 报道，OpenAI 当地时间周一发布新一代网络安全专用模型 GPT-6.2 Cyber，首批向旗下 Daybreak Red 计划中部分通过资质审核的安全防御团队开放。报道所述首批用户并非覆盖计划内全部团队，而是其中通过资质审核的部分安全防御团队。与此同时，OpenAI 宣布放宽现有模型的部分安全限制；报道提到，原有限制在一定程度上妨碍网络安全专业人员有效利用模型开展工作。\nOpenAI 公布的 ExploitBench Plus 基准测试数据显示，GPT-6.2 Cyber 的成绩超过了自家的 GPT-6.3 Astra、谷歌 Gemini Titanium 以及 Anthropic 的 Claude Mythos 5.2。该测试主要评估 AI 模型能否利用已知软件漏洞，对谷歌 Chrome 浏览器的渲染进程实施有效攻击。OpenAI 表示，GPT-6.2 Cyber 只需极少的人工指导即可执行任务。\n该模型的一个早期版本曾在一款主流移动操作系统中发现多个安全漏洞。此外，在 DeepBinary 测试中，GPT-6.2 Cyber 和 GPT-6.3 Astra 各自发现的 Windows 内核漏洞，预计均可获得超过 100 万美元的漏洞赏金。OpenAI 公布的基准测试数据同时显示，GPT-6.2 Cyber 完成 ExploitBench Plus 测试时消耗的 Token 数量是 GPT-6.3 Astra 的两倍。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：此次发布嵌在 OpenAI 既有的 Daybreak 安全合作体系中，GPT-6.2 Cyber 首批面向 Daybreak Red 中通过资质审核的部分防御团队，同时公司调整了现有模型的部分安全限制。现有证据还提到面向资源有限防御团队的补贴承诺和 Daybreak Blue 扩展计划，但不足以据此判断覆盖规模、开放节奏或商业化条件。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：若公布的测试结果能在真实漏洞发现、验证和修复流程中复现，GPT-6.2 Cyber 可能成为防御团队的新工具，并改变部分漏洞测试对人工指导的需求；但当前材料主要提供 OpenAI 公布的基准结果与早期案例，尚不足以证明实际部署中的成功率、成本优势、稳定性或对整体攻防平衡的影响。"
+          },
+          {
+            "label": "反方",
+            "text": "报道援引摩根大通 CEO 杰米·戴蒙称，付费购买 AI 公司的安全防护服务可比作“向纵火犯购买灭火器”；微软 CEO 萨蒂亚·纳德拉也提出，企业可能因前沿 AI 实验室持续发布更强模型而不得不投入更多资金，以维持前一天的安全水平。这些公开表态构成了对 AI 安全工具成本及攻防成本上升的担忧。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AI 工具集",
+            "link": "https://www.ithome.com/1/045/429.htm",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "7、Newton软体求解器升级，凌迪科技为提供方",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "量子位于2026-12-23 13:39:19发布的文章介绍，Newton是由英伟达、Google DeepMind和Disney Research共同开发的开源物理仿真引擎。Newton上的SolverStyle3D专门负责模拟布料、软体等形变物体运动；文章称，该求解器近期完成升级，提供一套新的刚体-柔体双向耦合求解器方案，并全面支持机器人仿真场景。\n文章称，SolverStyle3D背后的提供方是中国公司凌迪科技（Style3D），并将其称为Newton形变体仿真方向目前唯一公开的合作引擎方。凌迪科技成立于2015年，发源于服装3D工业软件；报道还提到，公司凭借自研的形变体物理仿真引擎以及十年积累的布料柔性数据进入物理AI赛道，并将自身最新定位为“物理AI的高质量数据基座”。\n文章给出的性能对比是：在高复杂度机器人操作场景下，凌迪科技的引擎仿真效率较现有的Isaac Sim等主流工具快5–10倍；其静动力学误差较Isaac Sim的PhysX降低了近20%。文章同时指出，柔性物体会随外力不断改变形状，布料、线缆等形变体在拉伸、折叠、揉捏过程中会发生非线性改变，对数学建模和计算求解提出更高要求。"
+          },
+          {
+            "label": "背景",
+            "text": "背景口径：文章把物理AI的近期关注点从刚体碰撞进一步延伸至形变体求解。其技术背景是，布料、线缆等物体在拉伸、折叠、揉捏时发生非线性变化，若算法不够强，模型可能在计算几步后崩溃。此次可见增量是Newton现有SolverStyle3D的耦合方案升级，以及提供方凌迪科技进入开源生态的角色披露。"
+          },
+          {
+            "label": "影响",
+            "text": "影响口径：短期影响主要体现在Newton功能覆盖和开源协作关系，而非已经得到验证的商业采用。对机器人和物理AI开发者，若相关求解器被广泛采用，可能影响柔性物体仿真流程、训练数据生成方式及工具选型；对凌迪科技，合作曝光可能提升其物理AI定位的可见度。但性能领先程度、实际用户规模、训练效果和收入影响，目前均不能从现有材料推出。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位（2026-12-23）",
+            "link": "https://www.qbitai.com/",
+            "official": false
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/518985.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "8、谷歌测试 Gemini 安卓会话搜索与回复折叠",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据 Android Authority 于2026年12月22日披露的 APK 拆解信息，谷歌正在 Google 应用 17.86.10.sa.arm64 版本中测试 Gemini 安卓应用的单会话搜索和长回复折叠、展开功能。相关代码出现在该版本中，但两项功能仍处于开发测试阶段，现有信息未显示其已经面向用户正式发布。\n单会话搜索的测试界面可通过右上角三点菜单唤起搜索栏，并使用匹配计数器和导航箭头帮助用户定位当前聊天中的内容。拆解信息称，命中词以黄色高亮显示，当前选中项以蓝色边框标记。谷歌此前已于2025年8月推出跨聊天记录搜索，网页端目前尚无同类原生功能。\n针对较长的 Gemini 回复，测试代码在现有回复操作区旁加入上下箭头控件，用于折叠和展开回复，较短回复不显示该入口。该设计与此前曝光、预计2025年11月推进的长提示词折叠思路一致，但相关功能仍处开发测试阶段，最终形态以及是否正式上线尚存变数。"
+          },
+          {
+            "label": "背景",
+            "text": "谷歌此前已于2025年8月推出跨聊天记录搜索，本次测试进一步把检索范围下沉至单个会话；长回复折叠延续了此前曝光、预计2025年11月推进的长提示词折叠思路。现有材料还提到主动式 Gemini Agent 强化单一持续对话并融合聊天与任务模式，长上下文管理因此成为相关交互设计的连续环节。"
+          },
+          {
+            "label": "影响",
+            "text": "若功能最终上线，用户可能更容易在复杂聊天中定位信息，并减少长回复占用屏幕带来的浏览负担。对开发者而言，这更接近客户端交互能力更新，而非底层模型能力发布；实际覆盖范围、交互完成度以及是否同步至其他端，现有拆解信息均未给出明确答案。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/33059",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      }
+    ],
+    "frontier": [],
+    "raw_paragraphs": [],
+    "toc": [
+      {
+        "level": 3,
+        "text": "1、Kimi会员周额度重置，支持调用K3.2 Flash"
+      },
+      {
+        "level": 3,
+        "text": "2、百度百舸披露具身智能基础设施进展"
+      },
+      {
+        "level": 3,
+        "text": "3、李开复在“预见2027”分享会提出七项AI判断"
+      },
+      {
+        "level": 3,
+        "text": "4、Anthropic 测试 Claude 苹果端代登录"
+      },
+      {
+        "level": 3,
+        "text": "5、智子芯元开源昇腾950DT特化推理方案"
+      },
+      {
+        "level": 3,
+        "text": "6、OpenAI推出网络安全模型GPT-6.2 Cyber"
+      },
+      {
+        "level": 3,
+        "text": "7、Newton软体求解器升级，凌迪科技为提供方"
+      },
+      {
+        "level": 3,
+        "text": "8、谷歌测试 Gemini 安卓会话搜索与回复折叠"
+      }
+    ],
+    "char_count": 6938,
+    "reading_minutes": 17,
+    "editor_verdict": "整份日报多数条目能忠实区分发布、测试与厂商自报数据，数字整体与证据一致。主要问题是来源治理不严：部分转载被标为“官方”，同一发布商被重复计数；个别标题覆盖范围大于正文，且一条点评提到证据中不存在的“accident”。涉及性能、漏洞与安全能力时，仍应补齐原始链接、测试条件和复现边界。\n\n【准确】Kimi会员周额度重置，支持调用K3.2 Flash：事实与证据基本一致，日期、100万 tokens 上下文、图片与视频输入及两款国产芯片均吻合，且对“无损”效果保留了来源归因。建议继续保持“发布方称”或“现有材料称”的表述，避免把厂商基准和适配结论写成第三方验证结果。\n\n【准确】百度百舸披露具身智能基础设施进展：活动日期、地点、主题及7.7倍、43%、4.38倍、4.1至23.2倍、1.77小时等数字均能在证据中找到。行文也明确这些是报道中的测试结果，并提示复现边界不足；建议后续补齐硬件配置和原始演讲材料，避免厂商口径被读成通用结论。\n\n【补充】李开复在“预见2027”分享会提出七项AI判断：七项判断及公司排序、1000倍、常驻智能体和Loop经济学均有原文支撑，但正文只展开前三项。来源标注尤其需要收紧：两条证据实际同属量子位，BAAI Hub又没有对应摘录，不能据此标作官方来源或独立佐证。\n\n【准确】Anthropic 测试 Claude 苹果端代登录：核心功能、开放范围与安全机制均与证据一致，尤其保留了Passkey逐次批准、特定网站“始终允许”和仅限美国Beta用户等关键限定。当前不足主要是缺少Anthropic原文链接、上线日期及凭据存储细节，结论本身无需改写。\n\n【补充】智子芯元开源昇腾950DT特化推理方案：188.30 Token/s/卡、26.2%、3.36倍、13.1 QPS及2.56倍均与证据逐项吻合，也正确区分峰值输出吞吐、在线有效吞吐和承载力。开源是报道结论，但缺仓库地址、许可证和完整测试环境，发布前应补齐这些复现入口。\n\n【补充】OpenAI推出网络安全模型GPT-6.2 Cyber：发布范围、ExploitBench Plus比较对象、DeepBinary赏金和Token消耗两倍等均与证据一致，且访问对象与基准成绩的归因没有越界。仍需补具体分数、测试条件及TechCrunch或OpenAI原始材料，并明确漏洞结果由OpenAI自行公布。\n\n【需修正】Newton软体求解器升级，凌迪科技为提供方：Newton、SolverStyle3D、凌迪科技及5–10倍、近20%等核心内容与可见正文一致，稿件也把“唯一合作方”等表述归于文章。不过不确定性中提到证据里并不存在的“accident”标注，这一内部字段既无依据，也与读者无关，应删除。\n\n【补充】谷歌测试 Gemini 安卓会话搜索与回复折叠：APK版本、两项测试功能、交互细节及2025年8月跨聊天搜索等均与证据一致，且没有把测试代码误写成正式发布。主要可补的是Android Authority原文链接和拆解局限，方便读者区分代码存在、功能可用与最终上线。",
+    "source_file": "data/editorial/2026-12-24/report.json"
+  },
+  "report_review": {
+    "overall": "整份日报多数条目能忠实区分发布、测试与厂商自报数据，数字整体与证据一致。主要问题是来源治理不严：部分转载被标为“官方”，同一发布商被重复计数；个别标题覆盖范围大于正文，且一条点评提到证据中不存在的“accident”。涉及性能、漏洞与安全能力时，仍应补齐原始链接、测试条件和复现边界。",
+    "items": [
+      {
+        "event_id": "0508fd19498f6e3d3a1f6472edbad5b5531177694362e0457cfdceba20c8d348",
+        "title": "Kimi会员周额度重置，支持调用K3.2 Flash",
+        "verdict": "准确",
+        "comment": "事实与证据基本一致，日期、100万 tokens 上下文、图片与视频输入及两款国产芯片均吻合，且对“无损”效果保留了来源归因。建议继续保持“发布方称”或“现有材料称”的表述，避免把厂商基准和适配结论写成第三方验证结果。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "c16e95e100f15baf9eb749b5042df79e0885a060db34389d284feae1848a6ae1",
+        "title": "百度百舸披露具身智能基础设施进展",
+        "verdict": "准确",
+        "comment": "活动日期、地点、主题及7.7倍、43%、4.38倍、4.1至23.2倍、1.77小时等数字均能在证据中找到。行文也明确这些是报道中的测试结果，并提示复现边界不足；建议后续补齐硬件配置和原始演讲材料，避免厂商口径被读成通用结论。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "446fa02b5ec17bf0f7db8f1d2baefc6542feb9012b91a71c394da66f4b13edba",
+        "title": "李开复在“预见2027”分享会提出七项AI判断",
+        "verdict": "补充",
+        "comment": "七项判断及公司排序、1000倍、常驻智能体和Loop经济学均有原文支撑，但正文只展开前三项。来源标注尤其需要收紧：两条证据实际同属量子位，BAAI Hub又没有对应摘录，不能据此标作官方来源或独立佐证。",
+        "corrections": [
+          "正文只呈现前三项判断；应补齐其余四项，或在标题和导语中明确“本条摘录仅涉及前三项”，避免让读者误以为已完整呈现七项。",
+          "BAAI Hub未附对应证据正文，给定材料也无法证明其属于零一万物或李开复的官方发布渠道；应补充原文并标为非官方转述，或删除该来源。",
+          "来源计数需核实：日报各事实均标为single_source=true，而证据元数据写有“独立来源数：2”；两条证据正文实际均为同一篇量子位报道。应补第二来源的独立摘录，否则按一个发布源处理，并避免把量子位首页与文章链接列成两项来源。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "f11ac943a59384832f5c4f645d2e5b62006e871a20ccf3db16bd2aca4c325ad7",
+        "title": "Anthropic 测试 Claude 苹果端代登录",
+        "verdict": "准确",
+        "comment": "核心功能、开放范围与安全机制均与证据一致，尤其保留了Passkey逐次批准、特定网站“始终允许”和仅限美国Beta用户等关键限定。当前不足主要是缺少Anthropic原文链接、上线日期及凭据存储细节，结论本身无需改写。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "23ebbae853287c0556f9378980c134f1f44e2a3f226ee2c4621a1998577f73c9",
+        "title": "智子芯元开源昇腾950DT特化推理方案",
+        "verdict": "补充",
+        "comment": "188.30 Token/s/卡、26.2%、3.36倍、13.1 QPS及2.56倍均与证据逐项吻合，也正确区分峰值输出吞吐、在线有效吞吐和承载力。开源是报道结论，但缺仓库地址、许可证和完整测试环境，发布前应补齐这些复现入口。",
+        "corrections": [
+          "补充开源仓库地址、许可证、测试脚本及关键环境配置；当前证据只称“相关成果已开源”，不足以支持读者复现或判断使用条件。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "8c32376962853206d01872ec5edd9c4eabfef88e41aac53a4cc365c4bfd7e717",
+        "title": "OpenAI推出网络安全模型GPT-6.2 Cyber",
+        "verdict": "补充",
+        "comment": "发布范围、ExploitBench Plus比较对象、DeepBinary赏金和Token消耗两倍等均与证据一致，且访问对象与基准成绩的归因没有越界。仍需补具体分数、测试条件及TechCrunch或OpenAI原始材料，并明确漏洞结果由OpenAI自行公布。",
+        "corrections": [
+          "补充ExploitBench Plus与DeepBinary的具体分数、样本和测试条件；现有证据只支持“超过”及赏金预估，不能量化领先幅度。",
+          "补充TechCrunch或OpenAI原始发布链接；当前只有IT之家转述，不宜把OpenAI公布的基准和漏洞结果写成独立验证。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "7fce9454542f0d11790aa7057457202c671cbb053ece0614dfa89f9dcaac8f36",
+        "title": "Newton软体求解器升级，凌迪科技为提供方",
+        "verdict": "需修正",
+        "comment": "Newton、SolverStyle3D、凌迪科技及5–10倍、近20%等核心内容与可见正文一致，稿件也把“唯一合作方”等表述归于文章。不过不确定性中提到证据里并不存在的“accident”标注，这一内部字段既无依据，也与读者无关，应删除。",
+        "corrections": [
+          "删除“事件标注中的‘accident’与可见正文所述升级、合作性质不一致”一句；给定证据没有任何“accident”标注，且该句属于内部元数据，不应对外展示。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "2e8a0374de322ee2bf765af07bbcedc7c1f9192a2a1f413c9c3b69f1d0250a34",
+        "title": "谷歌测试 Gemini 安卓会话搜索与回复折叠",
+        "verdict": "补充",
+        "comment": "APK版本、两项测试功能、交互细节及2025年8月跨聊天搜索等均与证据一致，且没有把测试代码误写成正式发布。主要可补的是Android Authority原文链接和拆解局限，方便读者区分代码存在、功能可用与最终上线。",
+        "corrections": [
+          "补充Android Authority原始报道链接，并明确APK代码只能证明功能开发痕迹，不能证明功能已经可用、进入灰度或正式上线。"
+        ],
+        "highlights": []
+      }
+    ],
+    "risks": [
+      "来源治理风险较高：同一发布商的文章与首页被同时列出，BAAI Hub还被标为官方来源，可能造成独立佐证数量和权威性被高估。",
+      "多项性能数据来自厂商或报道方自测，缺少统一硬件配置、软件版本、重复次数和第三方复现，不宜外推到其他模型或生产环境。",
+      "GPT-6.2 Cyber的基准、漏洞发现及赏金估值均为OpenAI公布结果，且未给出完整复现细节，编辑呈现时应持续保留来源归因。",
+      "事件1和事件4的证据只写“12月23日”，未标年份；发布前还需核对日期及官方公告，避免跨年归档错误。",
+      "事件5虽被称为已开源，但当前缺少仓库地址和许可证；事件3则只呈现七项判断中的前三项，均会影响读者复核与完整理解。"
+    ]
+  },
+  "podcast_review": {
+    "overall": "本期以“能力增加、成本变化、责任上移”串联模型、智能体与企业经营，结构清楚，观点也有克制。模型和工程指标较扎实，但部分性能结论仍需注明复现条件；企业部分需继续区分个人预判与已验证结果。整体适合作为新闻线索与问题清单，而非效果定论。",
+    "show_notes": "AI 正从“会回答”走向“会执行”。本期先看 Kimi K3.2 Flash 如何借会员额度重置扩大试用面，以及国产算力、具身训练和推理优化怎样压低运行成本；再拆解 Claude 自动登录、GPT-6.2 Cyber 与 NOCA 带来的权限和责任问题；最后把视角拉到企业经营，讨论李开复的 2027 预判、主权 AI 合并与购物入口。结论不是追完发布清单，而是盯住三件事：演示能否复现，行动能否审批，业务能否落到收入、利润和现金流。",
+    "chapters": [
+      {
+        "title": "开场",
+        "intro": "本期不按发布会顺序罗列消息，而是用“能力增加、成本变化、责任上移”串起模型、智能体与经营三层变化，并提出三个核心追问：演示能否成为可重复服务，智能体权限由谁负责，Token 成本能否进入经营账。",
+        "highlights": [
+          "以“能力—成本—责任”串联分散新闻",
+          "技术演示、可重复服务与企业账目构成三个追问",
+          "模型、智能体、公司经营三段递进"
+        ]
+      },
+      {
+        "title": "模型与算力",
+        "intro": "从 Kimi 的使用门槛与国产芯片适配，到具身智能的数据和训练管线，再到视频生成推理优化，本章关注模型能力之外的系统效率。相关数字适合用作选型线索，但跨硬件、模型和任务的可比性仍需验证。",
+        "highlights": [
+          "Kimi 扩大试用面，但复杂任务能力上限未被抬升",
+          "国产算力比较从峰值吞吐延伸至在线承载",
+          "数据、训练、评测与推理优化共同决定落地成本"
+        ]
+      },
+      {
+        "title": "智能体动手",
+        "intro": "当 Claude 能代为登录、网络模型能寻找漏洞，能力与风险同步上升。本章对照逐次批准、框架级审批和隔离环境，讨论授权粒度、凭据保护、任务可追溯性与攻防成本，而不只追问“能不能做”。",
+        "highlights": [
+          "Claude 自动登录仍以逐次授权和网站粒度控制为核心",
+          "网络安全模型成绩与 Token 消耗需要同时衡量",
+          "NOCA 将执行判断留给规则、权限与审批框架"
+        ]
+      },
+      {
+        "title": "公司与生意",
+        "intro": "企业叙事从技术能力转向组织与商业模式：李开复提出产业 AI 洗牌和 Loop 经济学，主权 AI 合并强调本地治理，Amazon 则开放购物目录。本章重点区分个人预判、已发生交易和产品边界。",
+        "highlights": [
+          "李开复的 2027 判断属于尚待验证的产业预判",
+          "Loop 经济学把业务闭环指向收入、利润和现金流",
+          "主权 AI 与购物目录分别呈现控制权和流量入口"
+        ]
+      },
+      {
+        "title": "明日看点",
+        "intro": "收束到能力、代价与边界：Kimi 的真实负载和成本、NOCA 的权限设计，以及登录自动化与网络模型开放后的审批机制，都需要后续证据。后续观察重点将从模型榜单转向可复现性、治理和业务闭环。",
+        "highlights": [
+          "观察 Kimi 额度重置后的真实负载与成本",
+          "检验智能体登录和漏洞利用中的审批边界",
+          "以可复现、可持续闭环筛选下一批 AI 新闻"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "0508fd19498f6e3d3a1f6472edbad5b5531177694362e0457cfdceba20c8d348",
+        "title": "Kimi会员周额度重置，支持调用K3.2 Flash",
+        "verdict": "准确",
+        "comment": "会员周额度重置、100万 tokens 上下文及图片和视频输入均与材料一致，国产芯片适配也有依据。定位为高频试用入口较稳妥，但复杂任务仍落后 K3.1 Pro，不能据此判断能力上限上移。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "c16e95e100f15baf9eb749b5042df79e0885a060db34389d284feae1848a6ae1",
+        "title": "百度百舸披露具身智能基础设施进展",
+        "verdict": "补充",
+        "comment": "数据湖、8卡性能、GPU消耗降低及评测提速等数字与材料一致。需补充：结果依赖具体硬件、模型和测试配置，部分案例也缺少第三方复现，宜作为工程参考而非通用结论。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "446fa02b5ec17bf0f7db8f1d2baefc6542feb9012a1f413c9c3b69f1d0250a34",
+        "title": "李开复在“预见2027”分享会提出七项AI判断",
+        "verdict": "准确",
+        "comment": "文稿明确将产业 AI 洗牌、AI 员工超过人类员工及“一文不值”等表述归因于李开复判断，没有写成既成事实。与材料一致，但应继续视为待验证预判，缺少经营数据支撑。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "f11ac943a59384832f5c4f645d2e5b62006e871a20ccf3db16bd2aca4c325ad7",
+        "title": "Anthropic测试Claude苹果端代登录",
+        "verdict": "准确",
+        "comment": "代登录功能、Beta范围、Passkey逐次批准和特定网站“始终允许”均交代清楚，也区分了便利与授权风险。文稿准确呈现了凭据调用与逐次确认之间的张力。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "23ebbae853287c0556f9378980c134f1f44e2a3f226ee2c4621a1998577f73c9",
+        "title": "智子芯元开源昇腾950DT特化推理方案",
+        "verdict": "补充",
+        "comment": "26.2%峰值吞吐提升、3.36倍达标请求吞吐和2.56倍承载提升均与材料一致，对照条件也具体。结论应限定在同一模型、硬件和负载测试中，并等待独立复现。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "8c32376962853206d01872ec5edd9c4eabfef88e41aac53a4cc365c4bfd7e717",
+        "title": "OpenAI推出网络安全模型GPT-6.2 Cyber",
+        "verdict": "补充",
+        "comment": "受控开放、基准表现、百万美元赏金与 Token 消耗翻倍均与材料一致，也保留了资格限制。但“10亿美元补贴”不在所给事实材料中，需补充出处并区分承诺与实际投入。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "7fce9454542f0d11790aa7057457202c671cbb053ece0614dfa89f9dcaac8f36",
+        "title": "Newton软体求解器升级，凌迪科技为提供方",
+        "verdict": "补充",
+        "comment": "Newton、SolverStyle3D升级、凌迪科技合作身份及5至10倍仿真效率均与材料一致。需要补充独立验证条件，并区分厂商披露与已复现结论，仿真速度也不能直接等同于机器人训练效果。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "2e8a0374de322ee2bf765af07bbcedc7c1f9192a2a1f413c9c3b69f1d0250a34",
+        "title": "谷歌测试Gemini安卓会话搜索与回复折叠",
+        "verdict": "准确",
+        "comment": "文稿明确限定为 APK 代码暴露，保留“开发测试中、是否上线未定”的判断，没有把功能曝光写成正式发布。搜索范围与回复折叠的描述也与材料一致。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 50 个数字均可在事实底稿核对"
+    ]
+  },
+  "sources": {
+    "total_all": 15,
+    "total_main": 1,
+    "shown": 15,
+    "role_filter": "all",
+    "groups": [
+      {
+        "publisher": "科技媒体",
+        "group": "科技媒体",
+        "count": 14
+      },
+      {
+        "publisher": "Google",
+        "group": "Google",
+        "count": 1
+      }
+    ],
+    "items": [
+      {
+        "rank": 1,
+        "role": "main",
+        "role_label": "核心信源",
+        "publisher": "AIBase 新闻",
+        "group": "科技媒体",
+        "source_name": "AIBase 新闻",
+        "category": "",
+        "title": "Kimi 给全体会员重置周额度,百万上下文模型敞开用",
+        "summary": "月之暗面宣布为所有 Kimi 会员重置周额度,方便大家集中体验刚发布的 Kimi K3.2 Flash。这款模型是团队 首款 Flash 级产品,配备 100 万 tokens 上下文,并原生支持图片与视频输入。 能力定位与实测表现 基准测试显示,K3.2 Flash 在代码、推理和智能体任务上均有不错发挥,适合高频日常调用。不过在自家体系里,K3.1 Pro 面对更难的任务依然更强,与其他前沿模型相比也存在明显差距。 国产芯片适配落地 该模型还针对华为昇腾 950DT、平头",
+        "link": "https://www.aibase.com/zh/news/33068",
+        "published_at": "2026-12-23T07:50:57+00:00"
+      },
+      {
+        "rank": 2,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "面向物理AI规模化落地打造基础设施 百度百舸让具身模型更快跑起来",
+        "summary": "从数据基座到统一训练,让具身模型更快跑起来",
+        "link": "https://www.qbitai.com/2026/12/519073.html",
+        "published_at": "2026-12-23T14:10:35+00:00"
+      },
+      {
+        "rank": 3,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "李开复被问到「大睡理论」:有些公司睡一觉确实没了",
+        "summary": "李开复2027最新AI认知分享。",
+        "link": "https://www.qbitai.com/2026/12/519021.html",
+        "published_at": "2026-12-23T05:52:33+00:00"
+      },
+      {
+        "rank": 4,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "Claude AI 支持自己输密码了,苹果 iPhone 和 Mac 端上线网页自动登录功能",
+        "summary": "IT之家 12 月 23 日消息,Anthropic 今天(12 月 23 日)发布博文,宣布在苹果 iPhone 和 Mac 设备上, 以 Beta 预览形式为 Claude 及 Claude Duet 推出保存登录信息功能。 IT之家曾于 12 月 17 日报道, Anthropic 推出“使用 Claude 登录”(Signing in with Claude)功能 , 让用户直接使用 Claude 账号注册或登录第三方网站、应用或插件 ,首批支持 22 款插件。 而本",
+        "link": "https://www.ithome.com/1/046/017.htm",
+        "published_at": "2026-12-22T23:32:33+00:00"
+      },
+      {
+        "rank": 5,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "机器之心（公众号）",
+        "group": "科技媒体",
+        "source_name": "机器之心（公众号）",
+        "category": "",
+        "title": "超越DeepInfer!生产实测吞吐提升26.2%,智子芯元开源DeepSeek × 昇腾950DT推理方案",
+        "summary": "同样的芯片运行同一个大模型,推理框架能让性能相差多少?",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651082444&idx=1&sn=4be6e683a50e7ccef37051740c871d88",
+        "published_at": "2026-12-23T04:11:00+00:00"
+      },
+      {
+        "rank": 6,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "OpenAI 推出网络安全专用模型 GPT-6.2 Cyber",
+        "summary": "OpenAI推出网络安全专用模型 GPT-6.2 Cyber ,首批面向Daybreak Red计划中通过审核的防御团队开放。GPT-6.2 Cyber在ExploitBench Plus基准上超越 GPT-6.3 Astra 、Gemini Titanium和 Claude Mythos 5.2 ,曾在一款主流移动操作系统中发现多个漏洞,并在DeepBinary测试中发现预计赏金超100万美元的Windows内核漏洞。 来源:IT之家",
+        "link": "https://www.ithome.com/1/045/429.htm",
+        "published_at": "2026-12-21T16:00:00+00:00"
+      },
+      {
+        "rank": 7,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "英伟达物理仿真引擎底层,塞进了一位中国「冠军」",
+        "summary": "",
+        "link": "https://www.qbitai.com/2026/12/518985.html",
+        "published_at": "2026-12-23T05:39:19+00:00"
+      },
+      {
+        "rank": 8,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AIBase 新闻",
+        "group": "科技媒体",
+        "source_name": "AIBase 新闻",
+        "category": "",
+        "title": "谷歌测试安卓版 Gemini 单聊内搜索与长回复折叠功能",
+        "summary": "谷歌正为Gemini 安卓应用测试“在聊天中查找”与长回复折叠展开两项交互功能,旨在降低用户在复杂对话中的检索与浏览成本。 据 Android Authority 于2026年12月22日披露的 APK 拆解信息,相关代码出现在 Google 应用 17.86.10.sa.arm64 版本中。此前谷歌已于2025年8月推出跨聊天记录搜索,而此次测试进一步下沉至单个会话内部:用户可通过右上角三点菜单唤起搜索栏,借助匹配计数器和导航箭头定位内容,命中词以黄色高亮显示,当前选中项则",
+        "link": "https://www.aibase.com/zh/news/33059",
+        "published_at": "2026-12-23T01:47:23+00:00"
+      },
+      {
+        "rank": 9,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "PaperWeekly",
+        "group": "科技媒体",
+        "source_name": "PaperWeekly",
+        "category": "",
+        "title": "北大×南大开源Spark-H3,免训练加速MiniMax-H3视频生成",
+        "summary": "少步生成还能再加速",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724823&idx=2&sn=c3419d0284bcc816c3e61dfb7f7a55b6",
+        "published_at": "2026-12-22T10:47:00+00:00"
+      },
+      {
+        "rank": 10,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "阿里技术",
+        "group": "科技媒体",
+        "source_name": "阿里技术",
+        "category": "",
+        "title": "LOGOS v1.5:让科学语言与自然语言在同一基座中共存",
+        "summary": "阿里巴巴 ATH-Token Foundry 的 AI for Science 团队推出 LOGOS v1.5,一个原生支持科学语言与自然语言的科学大模型",
+        "link": "https://mp.weixin.qq.com/s?__biz=Mzg4NTczNzg2OA==&mid=2247513174&idx=1&sn=fef9c00431e244f8e0f7f9930747f974",
+        "published_at": "2026-12-23T10:11:00+00:00"
+      },
+      {
+        "rank": 11,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "Cohere Blog",
+        "group": "科技媒体",
+        "source_name": "Cohere Blog",
+        "category": "",
+        "title": "Cohere and Aleph Alpha complete business combination, creating a global sovereign AI powerhouse",
+        "summary": "Combined company brings together AI talent from Canada and Germany to accelerate the future of sovereign AI for enterprises and governments worldwide. Today, we're proud to announce that Cohere's business combination transaction with Aleph ",
+        "link": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination",
+        "published_at": "2026-12-23T11:00:00+00:00"
+      },
+      {
+        "rank": 12,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "新智元（公众号）",
+        "group": "科技媒体",
+        "source_name": "新智元（公众号）",
+        "category": "",
+        "title": "OpenAI刚引爆全网,中国队就杀来了!超硬核4B开源反超巨头",
+        "summary": "ASI启示录 2026-12-22 12:31 美国 新智元报道 AI圈这几天最疯狂的一件事,就是大模型集体开始「长手」了! 就在今天,OpenAI爆出的 全新模型GPT-Ada,竟已能操控机器人弹钢琴了 。 一段包含59个音符的旋律,GPT-Ada从弹错12个音符,到一个音符都没错,只用了不到20分钟。 几乎同一时间,Anthropic祭出的Claude Opus 5.6, 操控机械臂和上一代模型下起了棋。 两代模型轮流指挥机械臂在纸上画线、抢占方格。30局对决,Opus ",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652750935&idx=1&sn=3bfb99613b719ca19b5fac2248a76dbc",
+        "published_at": "2026-12-22T04:31:00+00:00"
+      },
+      {
+        "rank": 13,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "DeepMind Blog",
+        "group": "Google",
+        "source_name": "DeepMind Blog",
+        "category": "",
+        "title": "Bringing real-time security oversight to AI agents",
+        "summary": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+        "link": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+        "published_at": "2026-12-22T14:02:46+00:00"
+      },
+      {
+        "rank": 14,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "英伟达开源计算机智能体研究框架 NOCA",
+        "summary": "英伟达开源计算机智能体研究框架 NOCA ,采用 Apache 2.0 协议,不绑定模型权重,可接入 Claude、DeepSeek 或本地模型做对照实验。NOCA 能操作桌面应用、浏览器和终端,完成建模、电路板设计、论文协作等任务,形成“观察—规划—执行—校验”闭环。 来源:AI工具集",
+        "link": "https://ai-bot.cn/noca/",
+        "published_at": "2026-12-22T16:00:00+00:00"
+      },
+      {
+        "rank": 15,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "The Decoder",
+        "group": "科技媒体",
+        "source_name": "The Decoder",
+        "category": "",
+        "title": "Amazon opens its product catalog to AI assistant Instinct",
+        "summary": "US startup Instinct now uses Amazon's \"Alexa for Shopping\" AI service to recommend products to people in the US over iMessage and RCS. Instinct is a personal AI assistant you can text to help organize everyday tasks. Amazon says Instinct au",
+        "link": "https://the-decoder.com/amazon-opens-its-product-catalog-to-ai-assistant-instinct/",
+        "published_at": "2026-12-22T14:16:48+00:00"
+      }
+    ],
+    "warnings": []
+  },
+  "radar": {
+    "available": false,
+    "status": "unavailable",
+    "rules": {
+      "min_stars": 500,
+      "created_window_days": 30,
+      "recent_push_days": 21,
+      "repeat_window_days": 30,
+      "probe_limit": 12,
+      "pick_count": 1,
+      "runner_up_count": 2
+    },
+    "pick": null,
+    "runner_ups": [],
+    "yesterday": null,
+    "candidates": {
+      "total": 0,
+      "excluded_recent": 0,
+      "fresh": null,
+      "semantics": "unknown",
+      "detail_available": false,
+      "preview": null
+    },
+    "message": "该日期暂无项目雷达"
+  },
+  "quality": {
+    "mode": "normal",
+    "chars": 4485,
+    "turns": 32,
+    "host_a_chars": 2322,
+    "host_b_chars": 1939,
+    "host_char_ratio": 0.455,
+    "chapters": 5
+  },
+  "meta": {
+    "generated_from": {
+      "brief": "data/briefs/brief_2026-12-24.json",
+      "report": "data/editorial/2026-12-24/daily_report_2026-12-24.md",
+      "radar": "data/gh_radar/radar_2026-12-24.json",
+      "playlist": "site/episodes/2026-12-24/playlist.json",
+      "episodes": "data/episodes.json"
+    },
+    "warnings": [
+      "radar_candidate_detail_unavailable"
+    ]
+  }
+}
