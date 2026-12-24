@@ -1,0 +1,556 @@
+{
+  "episode_id": "2026-12-25",
+  "chunks": [
+    {
+      "id": 1,
+      "host": "A",
+      "text": "今天最值得听的，是开源、智能体和硬件支持同时到了需要算账的阶段，因为这些变化正决定AI能不能进入真实工作，而不只是停在演示里。",
+      "start": 1.0,
+      "duration": 11.16,
+      "audios": {
+        "lively": "chunk_001_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 2,
+      "host": "B",
+      "text": "哈，夏夏这句先把尺度立住了。今天我会盯技术路径和商业逻辑，你来追问它离普通用户、公司和研究者到底有多近。",
+      "start": 12.609,
+      "duration": 9.28,
+      "audios": {
+        "professional": "chunk_002_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 3,
+      "host": "A",
+      "text": "行，先从开源话题拆起，不过咱们不只看“开源了”几个字，得把权重、推理成本和失败边界放到同一张账上。",
+      "start": 22.386,
+      "duration": 8.32,
+      "audios": {
+        "lively": "chunk_003_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 4,
+      "host": "A",
+      "text": "智谱正式开放GLM-5.4模型权重，Hugging Face上提供MXFP8和BF16两个版本，开发者可以自行部署、微调和商用；它有7540亿参数，所以开放权重实际是在交付一套完整底座。",
+      "start": 31.159,
+      "duration": 18.79,
+      "audios": {
+        "lively": "chunk_004_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "开放与成本"
+    },
+    {
+      "id": 5,
+      "host": "B",
+      "text": "真正值得拆的是Loop Transformer。GLM-5.4把底座中间的28层网络循环跑两遍，等效计算深度从78层拉到106层，而且没有增加参数量；智谱还配合门控渐进式更新、混合KV Cache和稀疏注意力索引复用。",
+      "start": 50.354,
+      "duration": 18.79,
+      "audios": {
+        "professional": "chunk_005_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 6,
+      "host": "A",
+      "text": "社区团队RadixArk很快做出MXFP4-FP8量化版，公布的测试结果是权重体积缩小45.5%，HumanEval编程测试成绩保持98.78%不变。压缩和可用性，真的能同时保住吗？",
+      "start": 69.577,
+      "duration": 17.79,
+      "audios": {
+        "lively": "chunk_006_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 7,
+      "host": "B",
+      "text": "至少在那组公开测试里可以，换到别的框架仍得实测。另一张更直接的成本账来自Fireworks AI研究：DeepSeek V4.1 Flash 1214在DeepSWE完成率80%，高于GPT-6.3 Astra的77.8%，单次成本约0.16美元、约为后者四十四分之一；PWNBench里排第三，平均5.28美元识别42%已知漏洞，1000美元预算排查出34个潜在漏洞。",
+      "start": 87.832,
+      "duration": 29.62,
+      "audios": {
+        "professional": "chunk_007_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 8,
+      "host": "A",
+      "text": "别把便宜直接等同于稳定。12月版较10月版全面提分、单价减半，也会并行调用工具减少交互轮数；但银行业务测试曾误调不存在工具284次，表格任务还会过度验算卡死，企业仍得结合自己的框架实测与后训练调优。",
+      "start": 117.914,
+      "duration": 21.87,
+      "audios": {
+        "lively": "chunk_008_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 9,
+      "host": "B",
+      "text": "腾讯混元的Hy4.1 flash也选择开源。PPT编辑、Word文档和表格处理都有提升，在OSWorld 2.1的任务成功率达到74.9%，比Hy4 flash高6.8个百分点；OpenCode的30个真实GitHub PR任务完成26个，token用量约少18%，Hy4.1 flash维持Hy4 flash定价，Hy4价格也不变。",
+      "start": 140.235,
+      "duration": 26.3,
+      "audios": {
+        "professional": "chunk_009_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 10,
+      "host": "A",
+      "text": "订阅侧也在纠偏。月之暗面取消Kimi新老套餐的周额度限制，但保留5小时滚动频率窗口和每月总额度；所有订阅用户获得1次额度回退，从已用额度扣掉相当于月额度25%的用量，已用60%会变35%，已用10%则直接清零。",
+      "start": 167.035,
+      "duration": 22.11,
+      "audios": {
+        "lively": "chunk_010_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 11,
+      "host": "B",
+      "text": "把这些放在一起，开放只是起点，权重怎么部署、token是否省得下来、限额是否合理、失败时谁兜底，才决定它会不会真进入工作流。",
+      "start": 189.583,
+      "duration": 9.8,
+      "audios": {
+        "professional": "chunk_011_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 12,
+      "host": "A",
+      "text": "Anthropic这次把Claude用在了更硬的研究现场。12月17日，数千个Claude智能体扫过超过150亿条蛋白数据，从230万条原始线索中凝练出270条公开生物学猜想，并附带最高1亿美元的探索资助计划。",
+      "start": 199.844,
+      "duration": 20.11,
+      "audios": {
+        "lively": "chunk_012_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "科研闭环"
+    },
+    {
+      "id": 13,
+      "host": "B",
+      "text": "这条技术漏斗也有清楚节奏：智能体在两个月内挖出230万条研究线索，再经多智能体交叉质疑、文献检索和人类科学家筛滤，留下270条公开猜想；报道提到，模型代际跃迁让这类效率提高约50倍。可问题是，270条猜想里又有多少真能验证？",
+      "start": 220.399,
+      "duration": 23.55,
+      "audios": {
+        "professional": "chunk_013_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 14,
+      "host": "A",
+      "text": "更值得琢磨的是验证落差。Anthropic在发布猜想前，还为其中一些最好的猜想提交临时专利申请；270条里由它亲手跑通的只有4条。生物学的两道瓶颈，一个是智力，另一个是实验验证。",
+      "start": 244.423,
+      "duration": 17.75,
+      "audios": {
+        "lively": "chunk_014_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 15,
+      "host": "B",
+      "text": "报道还称，全库270条中唯一与慢性肾脏病相关的三大核心机制，悉数收敛于礼邦医药现有管线和底层平台；这是值得追的产业线索，不等于实验已经完成验证。",
+      "start": 262.6,
+      "duration": 14.32,
+      "audios": {
+        "professional": "chunk_015_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 16,
+      "host": "A",
+      "text": "同批材料里的VIA-align也值得技术读者留意。它以Apache 2.0协议开源，思路是用三维结构找酶：序列相似度可能掉进低于20%的“暮光区”，传统序列比对会判定无关，结构比对却可能看到几乎相同的催化口袋。",
+      "start": 277.384,
+      "duration": 21.43,
+      "audios": {
+        "lively": "chunk_016_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 17,
+      "host": "B",
+      "text": "视线拉回个人科研，北大系团队元空AI推出主动式个人科研智能体Fili。它能结合研究记录主动追踪论文、提醒项目进度，并接入E2Sci调用专业软件、科学计算和实验设备，把仿真与实验串成干湿闭环。",
+      "start": 299.231,
+      "duration": 17.55,
+      "audios": {
+        "professional": "chunk_017_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 18,
+      "host": "A",
+      "text": "主动科研还有一道自我改进的考题。北京大学深圳研究生院袁粒团队与元空智能开源RSI4S-Bench，用48项任务检验AI能否根据反馈改进研究方法；综合榜首Gemini-4-Argon只在1项任务里修改自己的复盘程序，说明“会复盘”仍不是自动成立。",
+      "start": 317.217,
+      "duration": 21.91,
+      "audios": {
+        "lively": "chunk_018_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 19,
+      "host": "B",
+      "text": "空间智能领域则补了一张更系统的地图。12月18日，来自牛津大学等19家机构的39位学者发布662页手册，5个部分、17章，配163张图、78张表，引用3000多篇文献并梳理570多个数据集和基准，把三维视觉、机器人、空间语言、地理信息和认知科学接到一起。",
+      "start": 339.544,
+      "duration": 22.75,
+      "audios": {
+        "professional": "chunk_019_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 20,
+      "host": "A",
+      "text": "这几条拼起来，科研智能体的难题不只是生成得像模像样，而是形成猜想、调用工具、获得验证，再把结果喂回下一轮；只有提示会动的助手，还不是完整的科研闭环。",
+      "start": 362.79,
+      "duration": 14.2,
+      "audios": {
+        "lively": "chunk_020_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 21,
+      "host": "A",
+      "text": "谷歌官方博客请DeepMind副总裁、Gemini后训练负责人Melvin Johnson复盘，他已经在谷歌工作11年。核心判断很直接：团队没有被外界噪音牵着走，而是从头重建编程和Agent训练数据、后训练方案及评估管线。",
+      "start": 377.402,
+      "duration": 20.19,
+      "audios": {
+        "lively": "chunk_021_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "系统工程"
+    },
+    {
+      "id": 22,
+      "host": "B",
+      "text": "路线是小模型与大模型双线并行：用Flash 3.5至3.8快速验证后训练方案，同时推进新的预训练基座，再把验证过的经验迁到新底座上。谷歌还建立了超10万名工程师参与的内部反馈闭环。",
+      "start": 398.071,
+      "duration": 16.75,
+      "audios": {
+        "professional": "chunk_022_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 23,
+      "host": "A",
+      "text": "结果也写进了产品侧：Google AI Ultra付费订阅数翻了一倍多，Gemini App使用量创下历史新高，Neon上线两周就在谷歌API累计处理超100万亿Token；这套复盘更像工程账，而不是宣传稿。",
+      "start": 415.253,
+      "duration": 17.15,
+      "audios": {
+        "lively": "chunk_023_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 24,
+      "host": "B",
+      "text": "字节视频架构负责人王悦在火山引擎FORCE大会提出，模型决定智能上限，多模态能力决定AI落地边界；视频AI正在经历能力、交互、传输三重跃迁，从提供能力走向交付结果。",
+      "start": 432.871,
+      "duration": 15.15,
+      "audios": {
+        "professional": "chunk_024_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 25,
+      "host": "A",
+      "text": "落到系统上，视频云正从服务人转向服务智能体。不是每一帧连续画面都有意义，系统要筛选包含变化和关键细节的有效帧，并补齐输入、上下文和任务约束；否则回答跑偏，未必是模型上限到了头。",
+      "start": 448.511,
+      "duration": 17.79,
+      "audios": {
+        "lively": "chunk_025_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 26,
+      "host": "B",
+      "text": "阿里云AgentCore则把工程经验做成了问题库。问题来自全球Agent开源项目Issue、开发者社区讨论、公开企业实践和故障复盘，并配有最小复现、根因分析、常见误区、解决方案、示例代码、验证方法和检查清单。",
+      "start": 466.778,
+      "duration": 18.79,
+      "audios": {
+        "professional": "chunk_026_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 27,
+      "host": "A",
+      "text": "这些不是抽象问题：Agent为何陷入无限循环，Memory为何接入后变差，换了更强模型为何成功率反而下降，测试环境表现好为何上线后变差，都需要落到可复现的排查路径。",
+      "start": 485.986,
+      "duration": 15.47,
+      "audios": {
+        "lively": "chunk_027_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 28,
+      "host": "B",
+      "text": "上汽大众与浪潮信息在内网部署ADAS测试用例生成Agent后，过去一个多月的测试用例编写缩到几天完成自动生成和人工审核；面对上万条用例，工程师终于能把更多时间放回实车测试。",
+      "start": 501.895,
+      "duration": 15.99,
+      "audios": {
+        "professional": "chunk_028_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 29,
+      "host": "A",
+      "text": "把谷歌的复盘、字节的系统工程和阿里的故障库放在一起看，模型能力只是起点，数据重建、评估、工具调用、部署链路和上线验证，决定智能体能不能从“好用一次”变成“持续可用”。",
+      "start": 518.297,
+      "duration": 16.59,
+      "audios": {
+        "lively": "chunk_029_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 30,
+      "host": "A",
+      "text": "规则层面，Sam Altman提议美国成立新的联邦机构监管先进AI，职责有两项：保护人们免受AI严重伤害，同时确保技术及其收益能被广泛获得；Anthropic CEO Dario Amodei和SpaceXAI CEO Elon Musk也主张放慢AI发展节奏。",
+      "start": 535.38,
+      "duration": 21.55,
+      "audios": {
+        "lively": "chunk_030_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "规则与硬件"
+    },
+    {
+      "id": 31,
+      "host": "B",
+      "text": "提案把对象限定在最先进实验室，以及“有可能造成灾难性伤害”的系统。机构可设共同能力上限，要求越过上限前提交安全论证、检查模型开发过程，并最终限制AI相对人的智能水平；这是把治理从承诺变成可检查的门槛。",
+      "start": 557.339,
+      "duration": 20.11,
+      "audios": {
+        "professional": "chunk_031_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 32,
+      "host": "A",
+      "text": "另一边，OSI公开反对美国国会众议院提出的TRACE法案。法案若通过，受监管平台可能要登记下载者的姓名、所在国家、所属机构、经验证的邮箱和电话号码；上传者还可能被要求提交政府签发身份证件、机构成立或注册证明、实际受益人姓名和身份信息。",
+      "start": 577.936,
+      "duration": 22.07,
+      "audios": {
+        "lively": "chunk_032_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 33,
+      "host": "B",
+      "text": "平台还要保留上传和下载的时间、IP地址与模型身份记录，GitHub和Hugging Face是主要监管对象。OSI担心登记抬高开放模型使用门槛，给独立开发者、小型企业和研究人员增加隐私与合规负担，反而让市场向少数闭源AI公司集中。",
+      "start": 600.448,
+      "duration": 18.55,
+      "audios": {
+        "professional": "chunk_033_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 34,
+      "host": "A",
+      "text": "回到用户设备，OpenAI在12月18日版本说明中宣布，自2027年1月15日起停止对Intel芯片Mac的官方支持，涉及ChatGPT桌面端、Codex命令行界面包括codex exec，以及Codex IDE扩展。",
+      "start": 619.458,
+      "duration": 19.59,
+      "audios": {
+        "lively": "chunk_034_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 35,
+      "host": "B",
+      "text": "那是不是意味着2027年1月15日一过，Intel Mac用户就不能用了？",
+      "start": 639.519,
+      "duration": 6.2,
+      "audios": {
+        "professional": "chunk_035_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 36,
+      "host": "A",
+      "text": "不是一刀切。现有安装不会被禁用，之后仍可能发布更新版本，但不再保证兼容性或修复问题；老款Intel Mac继续使用相关工具，就得自行承担潜在故障风险。",
+      "start": 646.131,
+      "duration": 14.4,
+      "audios": {
+        "lively": "chunk_036_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 37,
+      "host": "B",
+      "text": "Apple芯片Mac则要确认版本。OpenAI建议在同一台电脑上安装原生版本；可在访达中选中ChatGPT，依次点“文件”和“获取信息”，查看“类型”，若显示为Intel版应用就应更换。",
+      "start": 660.976,
+      "duration": 14.87,
+      "audios": {
+        "professional": "chunk_037_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 38,
+      "host": "A",
+      "text": "硬件另一端，Eratech提前上架的华硕灵耀S16 2027预计搭载Medusa Point锐龙AI 9系列处理器、Zen 6架构、10核心20线程，配16英寸OLED、32GB LPDDR5X和1TB存储，标价为5961阿塞拜疆马纳特，约合人民币2.35万元。",
+      "start": 676.301,
+      "duration": 26.83,
+      "audios": {
+        "lively": "chunk_038_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 39,
+      "host": "A",
+      "text": "今天串下来的主线是，开放权重让部署选择变多，低成本模型让自动化更普及，但科研和业务落地的门槛，是可验证的结果与完整工程链路。",
+      "start": 703.571,
+      "duration": 13.96,
+      "audios": {
+        "lively": "chunk_039_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "明日看点"
+    },
+    {
+      "id": 40,
+      "host": "B",
+      "text": "监管也在补位：TRACE争的是谁能接触开放模型，联邦机构提案争的是谁来约束最先进系统；Intel Mac的支持终点则提醒我们，产品生命周期和硬件同样绑定。",
+      "start": 718.009,
+      "duration": 13.24,
+      "audios": {
+        "professional": "chunk_040_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 41,
+      "host": "A",
+      "text": "明日看点，我会盯TRACE法案有没有更明确的条文进展，也会看GLM-5.4社区部署和Hy4.1 flash的真实使用反馈；科学线则继续等270条猜想里的验证消息。",
+      "start": 731.73,
+      "duration": 15.91,
+      "audios": {
+        "lively": "chunk_041_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 42,
+      "host": "B",
+      "text": "硬件端可以先记下2027年1月5日的CES新品发布会；至于Intel Mac用户，2027年1月15日之后相关工具的兼容与修复边界，比一句“还能用”更值得盯。",
+      "start": 748.066,
+      "duration": 13.32,
+      "audios": {
+        "professional": "chunk_042_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    }
+  ]
+}
