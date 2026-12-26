@@ -32,6 +32,19 @@ case "${1:-}" in
 esac
 
 log() { echo "[$(date '+%F %T')] [nas-daily] $*"; }
+retry() {
+  local attempt=1 max=3 delay=15
+  while ! "$@"; do
+    if [ "$attempt" -ge "$max" ]; then
+      log "重试 ${max} 次仍失败: $*"
+      return 1
+    fi
+    log "第 ${attempt}/${max} 次失败，${delay}s 后重试: $*"
+    sleep "$delay"
+    attempt=$((attempt + 1))
+    delay=$((delay * 2))
+  done
+}
 
 if ! [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || [ "$(date -d "$DATE" +%F 2>/dev/null || true)" != "$DATE" ]; then
   echo "非法日期: $DATE" >&2
@@ -46,7 +59,7 @@ else
 fi
 
 log "开始: mode=$MODE date=$DATE branch=$BRANCH"
-git -C "$REPO" fetch --depth=1 origin main
+retry git -C "$REPO" fetch --depth=1 origin main
 MAIN_SHA="$(git -C "$REPO" rev-parse FETCH_HEAD)"
 git -C "$REPO" checkout -f -B "$BRANCH" "$MAIN_SHA"
 git -C "$REPO" clean -fd
@@ -148,7 +161,7 @@ if ! git -C "$REPO" diff --cached --quiet; then
     git -C "$REPO" commit -q -m "nas: handoff ${DATE}"
   fi
 fi
-git -C "$REPO" push --force origin "HEAD:refs/heads/${BRANCH}"
+retry git -C "$REPO" push --force origin "HEAD:refs/heads/${BRANCH}"
 log "交接已推送: branch=$BRANCH date=$DATE base_main=${MAIN_SHA:0:12}"
 if [ "$MODE" = "dryrun" ]; then
   log "干跑下一步（在 Mac）：gh workflow run nas_daily.yml --ref nas-dryrun -f date=$DATE -f dry_run=true"

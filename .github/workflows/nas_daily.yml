@@ -86,9 +86,10 @@ jobs:
             echo "skip=false"
           } >> "$GITHUB_OUTPUT"
 
-          BASE_MAIN="$(python3 - "$MANIFEST" "$DATE" <<'PY'
+          BASE_MAIN="$(DRY_RUN="$DRY_RUN" python3 - "$MANIFEST" "$DATE" <<'PY'
           import hashlib
           import json
+          import os
           import sys
           from pathlib import Path
 
@@ -99,6 +100,8 @@ jobs:
           assert manifest.get("date") == date, "manifest date mismatch"
           mode = manifest.get("mode")
           assert mode in {"run", "dryrun"}, f"bad mode: {mode}"
+          if os.environ.get("DRY_RUN") != "true":
+              assert mode == "run", "production handoff must be produced in run mode"
           base = str(manifest.get("base_main") or "")
           assert len(base) == 40 and all(c in "0123456789abcdef" for c in base), "bad base_main"
 
@@ -164,6 +167,10 @@ jobs:
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 必须带父提交：后面要用 merge-base 验证 main 仍是本次交接的基准，
+          # 并以 HEAD:main 快进推送；默认 fetch-depth:1 会把父提交裁掉导致误判。
+          fetch-depth: 3
 
       - uses: actions/setup-python@v5
         with:
