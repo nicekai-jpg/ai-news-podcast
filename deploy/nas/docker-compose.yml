@@ -1,0 +1,39 @@
+name: ai-news-podcast-nas
+
+services:
+  # 一次性前端容器：只跑 S1–S7，不挂载 CosyVoice，也没有 TTS/发布入口。
+  # 由宿主 nas-daily.sh（cron 08:05）或人工用 `docker compose run --rm app ...` 触发。
+  app:
+    build:
+      context: ./app
+      dockerfile: deploy/nas/Dockerfile
+    image: ai-news-podcast:nas
+    profiles: ["job"]
+    user: "1000:1001"
+    working_dir: /app
+    env_file:
+      - ./.env
+    environment:
+      TZ: Asia/Shanghai
+      RSSHUB_BASE: ${RSSHUB_BASE:-http://host.docker.internal:1200}
+      KG_FACTS_ENABLED: ${KG_FACTS_ENABLED:-false}
+      HOME: /tmp
+      XDG_CACHE_HOME: /tmp/.cache
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./app/data:/app/data
+      - ./app/site:/app/site
+      - ./logs:/app/logs
+      - ./app/deploy/nas:/app/deploy/nas:ro
+    restart: "no"
+
+  # 仅保留为 NAS 本地预览（旧内容）；正式播客由 GHA 发布到 GitHub Pages。
+  site:
+    image: nginx:alpine
+    container_name: podcast-site
+    restart: unless-stopped
+    ports:
+      - "8899:80"
+    volumes:
+      - ./app/site:/usr/share/nginx/html:ro

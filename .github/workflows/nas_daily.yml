@@ -1,0 +1,372 @@
+name: Daily Podcast Hybrid
+
+# 分工：
+#   NAS 只跑 S1–S7，把 brief、文稿、覆盖账本和清单提交到 nas-inbox；
+#   本 workflow 只做 TTS（S8）与发布（S9），不再在 GHA 重跑采集/推荐/写作。
+#
+# 触发：
+#   - push 到 nas-inbox：自动生产发布（若当天已在 main 的 episodes.json 中则跳过，绝不覆盖旧期）。
+#   - workflow_dispatch：手动干跑/补跑。默认 dry_run=true；nas-dryrun 分支无论怎么传都强制干跑。
+#
+# main 是唯一状态源：发布成功后把这一期的输出与 NAS 更新过的覆盖账本提交回 main，
+# NAS 第二天运行前先从 main 回灌账本、历史 brief 与 episodes.json。
+
+on:
+  push:
+    branches: [nas-inbox]
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Episode date YYYY-MM-DD (must match handoff/nas/{date}.json on the selected ref)"
+        required: true
+        type: string
+      dry_run:
+        description: "只合成与校验，不部署 gh-pages、不写 main"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+# 与旧 v3_daily.yml、旧 daily.yml、prune_pages.yml 共用同一组，避免同时写 gh-pages/main。
+concurrency:
+  group: podcast-pipeline
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: "Validate NAS handoff"
+    runs-on: ubuntu-latest
+    outputs:
+      date: ${{ steps.handoff.outputs.date }}
+      dry_run: ${{ steps.handoff.outputs.dry_run }}
+      skip: ${{ steps.handoff.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # base_main 是交接 commit 的父提交；多取几层，方便手动补跑时验证祖先关系。
+          fetch-depth: 3
+
+      - name: Validate manifest and resolve mode
+        id: handoff
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DATE: ${{ github.event.inputs.date }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            DATE="$INPUT_DATE"
+          else
+            DATE="$(python3 - <<'PY'
+          import json
+          print(json.load(open("handoff/nas/latest.json", encoding="utf-8"))["date"])
+          PY
+            )"
+          fi
+          if ! [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "::error::invalid episode date: $DATE"
+            exit 1
+          fi
+
+          DRY_RUN="false"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$INPUT_DRY_RUN" = "true" ]; then
+            DRY_RUN="true"
+          fi
+          if [ "${GITHUB_REF:-}" = "refs/heads/nas-dryrun" ]; then
+            DRY_RUN="true"
+          fi
+
+          MANIFEST="handoff/nas/${DATE}.json"
+          [ -f "$MANIFEST" ] || { echo "::error::missing $MANIFEST"; exit 1; }
+          {
+            echo "date=$DATE"
+            echo "dry_run=$DRY_RUN"
+            echo "skip=false"
+          } >> "$GITHUB_OUTPUT"
+
+          BASE_MAIN="$(python3 - "$MANIFEST" "$DATE" <<'PY'
+          import hashlib
+          import json
+          import sys
+          from pathlib import Path
+
+          manifest = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          date = sys.argv[2]
+          assert manifest.get("version") == 1, "unsupported manifest version"
+          assert manifest.get("producer") == "nas", "producer must be nas"
+          assert manifest.get("date") == date, "manifest date mismatch"
+          mode = manifest.get("mode")
+          assert mode in {"run", "dryrun"}, f"bad mode: {mode}"
+          base = str(manifest.get("base_main") or "")
+          assert len(base) == 40 and all(c in "0123456789abcdef" for c in base), "bad base_main"
+
+          allowed = {
+              f"site/episodes/{date}.txt",
+              f"data/briefs/brief_{date}.json",
+              "data/coverage/ledger.json",
+              f"data/gh_radar/radar_{date}.json",
+              f"data/gh_snapshots/snap_{date}.json",
+              f"data/facts/facts-{date}.jsonl",
+              f"data/facts/manifest-{date}.json",
+          }
+          required = {f"site/episodes/{date}.txt", f"data/briefs/brief_{date}.json"}
+          if mode == "run":
+              required.add("data/coverage/ledger.json")
+          files = manifest.get("files") or {}
+          assert required <= set(files), f"required files missing: {required - set(files)}"
+          for rel, meta in files.items():
+              assert rel in allowed, f"file not allowed in handoff: {rel}"
+              payload = Path(rel).read_bytes()
+              assert len(payload) == meta.get("bytes"), f"size mismatch: {rel}"
+              assert hashlib.sha256(payload).hexdigest() == meta.get("sha256"), f"sha mismatch: {rel}"
+
+          script = Path(f"site/episodes/{date}.txt").read_text(encoding="utf-8")
+          assert len(script.strip()) > 200, "script too short"
+          brief = json.loads(Path(f"data/briefs/brief_{date}.json").read_text(encoding="utf-8"))
+          assert isinstance(brief, dict) and brief.get("stories"), "brief missing stories"
+          if "data/coverage/ledger.json" in files:
+              ledger = json.loads(Path("data/coverage/ledger.json").read_text(encoding="utf-8"))
+              assert isinstance(ledger, dict) and isinstance(ledger.get("entries"), list), "bad ledger"
+          print(base)
+          PY
+          )"
+          if ! git merge-base --is-ancestor "$BASE_MAIN" HEAD; then
+            echo "::error::handoff base_main $BASE_MAIN is not an ancestor of HEAD"
+            exit 1
+          fi
+          echo "handoff valid: date=$DATE mode=$(python3 -c 'import json;print(json.load(open("handoff/nas/latest.json"))["mode"])') dry_run=$DRY_RUN base=${BASE_MAIN:0:12}"
+
+          # 自动生产（push nas-inbox）按日期幂等：当天已发布就绝不重做、绝不覆盖。
+          if [ "$DRY_RUN" != "true" ]; then
+            git fetch --depth=1 origin main
+            git show FETCH_HEAD:data/episodes.json > /tmp/main-episodes.json
+            if python3 - "$DATE" /tmp/main-episodes.json <<'PY'
+          import json
+          import sys
+
+          data = json.load(open(sys.argv[2], encoding="utf-8"))
+          episodes = data if isinstance(data, list) else data.get("episodes", [])
+          raise SystemExit(0 if any(str(e.get("id")) == sys.argv[1] for e in episodes) else 1)
+          PY
+            then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "::notice::$DATE is already published on main; skip TTS and deploy"
+            fi
+          fi
+
+  release:
+    name: "TTS + publish (NAS handoff)"
+    needs: prepare
+    if: ${{ needs.prepare.outputs.skip != 'true' }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11.9"
+
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: "latest"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Install system deps
+        run: sudo apt-get update -qq && sudo apt-get install -y sox libsox-dev ffmpeg
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Cache CosyVoice
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/cosyvoice_src
+            ~/cosyvoice_models
+            ~/cosyvoice_venv
+          key: cosyvoice-gha-v7
+
+      - name: Setup CosyVoice environment
+        run: bash scripts/setup_cosyvoice_env.sh
+
+      - name: Synthesize episode audio
+        env:
+          TZ: Asia/Shanghai
+          EPISODE: ${{ needs.prepare.outputs.date }}
+        run: |
+          export COSYVOICE_MODEL_DIR="$HOME/cosyvoice_models/CosyVoice2-0.5B"
+          export PYTHONPATH="$HOME/cosyvoice_src:$HOME/cosyvoice_src/third_party/Matcha-TTS"
+          "$HOME/cosyvoice_venv/bin/python" scripts/gha_tts_cosyvoice.py \
+            --script "site/episodes/${EPISODE}.txt" \
+            --output "site/episodes/${EPISODE}.mp3" \
+            --model-dir "$HOME/cosyvoice_models/CosyVoice2-0.5B"
+
+      - name: Upload episode audio artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-audio-${{ needs.prepare.outputs.date }}
+          path: |
+            site/episodes/${{ needs.prepare.outputs.date }}.mp3
+            site/episodes/${{ needs.prepare.outputs.date }}/playlist.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish feed and site (workspace only)
+        env:
+          TZ: Asia/Shanghai
+          EPISODE: ${{ needs.prepare.outputs.date }}
+          MIN_MP3_BYTES: '100000'
+        run: uv run podcast-publish --date "$EPISODE"
+
+      - name: Validate episode artifacts
+        env:
+          EPISODE: ${{ needs.prepare.outputs.date }}
+          MIN_MP3_BYTES: '100000'
+        run: |
+          python3 - "$EPISODE" <<'PYEOF'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          ep = sys.argv[1]
+          min_bytes = int(os.environ["MIN_MP3_BYTES"])
+          mp3 = Path(f"site/episodes/{ep}.mp3")
+          assert mp3.exists(), f"missing {mp3}"
+          size = mp3.stat().st_size
+          assert size > min_bytes, f"mp3 too small: {size} bytes"
+          feed = Path("site/feed.xml").read_text(encoding="utf-8")
+          assert f"episodes/{ep}.mp3" in feed, "feed.xml missing episode enclosure"
+          index = json.loads(Path("data/episodes.json").read_text(encoding="utf-8"))
+          eps = index if isinstance(index, list) else index.get("episodes", [])
+          assert any(str(e.get("id")) == ep for e in eps), "episodes.json missing entry"
+          print(f"validated {ep}: mp3={size} bytes")
+          PYEOF
+
+      - name: Upload publish artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nas-publish-${{ needs.prepare.outputs.date }}
+          path: |
+            site/
+            data/episodes.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Ensure main is still based on this handoff
+        if: ${{ needs.prepare.outputs.dry_run != 'true' }}
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin main
+          if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then
+            echo "::error::origin/main advanced since handoff; refusing to deploy or force-push"
+            exit 1
+          fi
+
+      - name: Remove .gitignore to ensure ignored files are deployed
+        if: ${{ needs.prepare.outputs.dry_run != 'true' }}
+        run: rm -f .gitignore
+
+      - name: Deploy GitHub Pages
+        if: ${{ needs.prepare.outputs.dry_run != 'true' }}
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          keep_files: true
+
+      - name: Commit published outputs to main
+        if: ${{ needs.prepare.outputs.dry_run != 'true' }}
+        env:
+          EPISODE: ${{ needs.prepare.outputs.date }}
+        run: |
+          set -euo pipefail
+          git restore .gitignore 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/briefs/ data/coverage/ data/episodes.json
+          for DIR in data/gh_radar data/gh_snapshots data/facts; do
+            if [ -d "$DIR" ]; then git add -A "$DIR"; fi
+          done
+          git add -u site/
+          if [ -d site/data ]; then git add -f site/data/; fi
+          if [ -f "site/episodes/${EPISODE}/playlist.json" ]; then
+            git add -f "site/episodes/${EPISODE}/playlist.json"
+          fi
+          if git diff --cached --quiet; then
+            echo "No extra site changes; push handoff commit as-is"
+          else
+            git commit -m "daily: publish ${EPISODE} (NAS hybrid) [skip ci]"
+          fi
+          # 当前 HEAD 的父提交就是基准 main；这里把 NAS 交接 + 发布输出快进到 main。
+          git push origin HEAD:main
+
+  notify:
+    name: Notify
+    needs: [prepare, release]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Write job summary
+        env:
+          PREPARE_RESULT: ${{ needs.prepare.result }}
+          RELEASE_RESULT: ${{ needs.release.result }}
+          EPISODE: ${{ needs.prepare.outputs.date }}
+          DRY_RUN: ${{ needs.prepare.outputs.dry_run }}
+          SKIP: ${{ needs.prepare.outputs.skip }}
+        run: |
+          {
+            echo "## Daily Podcast Hybrid · ${EPISODE:-unknown}"
+            echo ""
+            echo "| item | value |"
+            echo "| --- | --- |"
+            echo "| prepare | $PREPARE_RESULT |"
+            echo "| release | $RELEASE_RESULT |"
+            echo "| dry_run | ${DRY_RUN:-unknown} |"
+            echo "| skipped (already published) | ${SKIP:-unknown} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open failure issue
+        if: ${{ contains(needs.*.result, 'failure') }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          EPISODE: ${{ needs.prepare.outputs.date }}
+          DRY_RUN: ${{ needs.prepare.outputs.dry_run }}
+        run: |
+          EP="${EPISODE:-$(TZ=Asia/Shanghai date +%F)}"
+          if [ "$DRY_RUN" = "true" ]; then
+            PREFIX="⚠️ hybrid dry-run failed"
+          else
+            PREFIX="⚠️ hybrid pipeline failed"
+          fi
+          TITLE="$PREFIX: $EP"
+          BODY="prepare=${{ needs.prepare.result }} release=${{ needs.release.result }}"
+          BODY="$BODY"$'\n\nrun: '"${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          NUMBER=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$NUMBER" ]; then
+            gh issue comment "$NUMBER" --body "$BODY"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi
+
+      - name: Close failure issues on success
+        if: ${{ !contains(needs.*.result, 'failure') && needs.release.result == 'success' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for PREFIX in '⚠️ hybrid pipeline failed:' '⚠️ hybrid dry-run failed:'; do
+            gh issue list --state open --limit 50 \
+              --search "in:title \"$PREFIX\"" --json number --jq '.[].number' \
+            | while read -r NUMBER; do
+                [ -z "$NUMBER" ] || gh issue close "$NUMBER" --comment "混合流水线已恢复（run ${{ github.run_id }}）"
+              done
+          done

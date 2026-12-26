@@ -1,22 +1,19 @@
 name: Daily Watchdog
 
-# Fallback for the v3 daily podcast: GitHub's scheduler occasionally drops or very
-# late-fires the scheduled v3_daily.yml. This checks whether today's (Asia/Shanghai)
-# episode is already published and, if not, re-dispatches v3_daily.yml once.
+# 只读巡检：生产已改为 NAS 前端（S1–S7）+ nas_daily.yml（TTS/发布）。
+# 每天 04:00 UTC ≈ 12:00 北京时间检查当天是否发布；若缺失且混合线也没有在跑/排队，开 issue 告警。
+# 不再自动重派旧 v3_daily.yml：GHA 重跑 S1–S7 会写另一套账本/产物，破坏 main 作为唯一状态源。
+# 需要回滚时人工在工作流页面 dispatch v3_daily.yml。
 
 on:
   schedule:
-    # 00:00 UTC ≈ 08:00 Asia/Shanghai — well after the daily run should be done
-    - cron: "0 0 * * *"
+    # 04:00 UTC ≈ 12:00 Asia/Shanghai —— 给 NAS 08:05 前端与 GHA TTS 留出时间
+    - cron: "0 4 * * *"
   workflow_dispatch:
-
-concurrency:
-  group: podcast-pipeline
-  cancel-in-progress: false
 
 permissions:
   contents: read
-  actions: write
+  actions: read
   issues: write
 
 jobs:
@@ -28,8 +25,7 @@ jobs:
           fetch-depth: 1
 
       - name: Sync latest main before checking
-        # 定时任务排队可能很久；run 的 SHA 可能落后于刚发布/提交的 main，
-        # 不刷新会拿旧 episodes.json 误判“本期缺失”并重复派发。
+        # 定时任务排队可能很久；先刷新 main，避免拿旧 episodes.json 误报缺失。
         run: git fetch origin main && git reset --hard origin/main
 
       - name: Check today's episode is published
@@ -39,42 +35,39 @@ jobs:
         run: |
           EP=$(TZ=Asia/Shanghai date +%F)
           echo "date=$EP" >> "$GITHUB_OUTPUT"
-
-          # 已有 v3/daily 在跑/排队时不要再派发，否则会互相排队、互相取消 pending
-          RUNNING_V3=$(gh run list --workflow=v3_daily.yml --limit 10 --json status \
-            --jq '[.[] | select(.status == "in_progress" or .status == "queued")] | length' 2>/dev/null || echo 0)
-          RUNNING_OLD=$(gh run list --workflow=daily.yml --limit 10 --json status \
-            --jq '[.[] | select(.status == "in_progress" or .status == "queued")] | length' 2>/dev/null || echo 0)
-          RUNNING=$(( ${RUNNING_V3:-0} + ${RUNNING_OLD:-0} ))
-          echo "running=$RUNNING" >> "$GITHUB_OUTPUT"
-          if [ "${RUNNING:-0}" -gt 0 ]; then
-            echo "v3_daily.yml / daily.yml 已在运行/排队，跳过本次检查"
-            echo "found=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          echo "active=false" >> "$GITHUB_OUTPUT"
 
           if jq -e --arg d "$EP" 'any(.[]; .id == $d)' data/episodes.json >/dev/null 2>&1; then
             echo "found=true" >> "$GITHUB_OUTPUT"
           else
             echo "found=false" >> "$GITHUB_OUTPUT"
+            RUNNING=$(gh run list --workflow=nas_daily.yml --limit 10 --json status \
+              --jq '[.[] | select(.status == "in_progress" or .status == "queued")] | length' 2>/dev/null || echo 0)
+            if [ "${RUNNING:-0}" -gt 0 ]; then
+              echo "active=true" >> "$GITHUB_OUTPUT"
+              echo "nas_daily.yml 正在运行/排队，暂不告警"
+            fi
           fi
 
-      - name: Re-dispatch daily workflow if today's episode is missing
-        if: steps.check.outputs.found == 'false'
+      - name: Alert if today's episode is missing and hybrid line is idle
+        if: steps.check.outputs.found == 'false' && steps.check.outputs.active != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          echo "::warning::no episode for ${{ steps.check.outputs.date }} — re-dispatching v3_daily.yml"
-          # 显式带日期：不要依赖 wall clock（GHA 调度可能延迟数小时）
-          gh workflow run v3_daily.yml \
-            -f date="${{ steps.check.outputs.date }}" \
-            -f fulltext=true \
-            -f run_tts=true \
-            -f run_publish=true \
-            -f deploy=true
+          EP="${{ steps.check.outputs.date }}"
+          TITLE="⚠️ hybrid daily missing: $EP"
+          BODY="12:00 前 main 的 data/episodes.json 没有 $EP，nas_daily.yml 也没有在运行/排队。请检查 NAS 08:05 前端日志、nas-inbox 推送与 GitHub Actions。"
+          echo "::warning::$BODY"
+          NUMBER=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$NUMBER" ]; then
+            gh issue comment "$NUMBER" --body "$BODY"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi
 
       - name: Alert on permanently missing days
-        # 错过的那天不派发（live RSS 补不回历史新闻，派发会得到错日期内容），只显式告警
+        # 错过的那天不自动派发（live RSS 补不回历史新闻），只显式告警
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}

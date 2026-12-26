@@ -1,9 +1,9 @@
 name: Daily Podcast v3
 
-# 新链 Stage 1–7 的手动验证工作流：
+# 手动回滚/演练工作流（原定时全链路已停用，生产改走 nas_daily.yml）：
 # - 默认只跑完、上传产物，不部署 gh-pages、不提交 main；
 # - 勾选 deploy 才部署并提交（与旧 daily.yml 串行，共享 podcast-pipeline 并发组）。
-# 旧 daily.yml 保持不变，可随时回滚。
+# 只有人工明确选择时才跑完整 S1–S9；不要恢复 schedule，否则会和 NAS 前端双跑。
 #
 # Stage 2 A/B 对比（方案 A=文本相似度聚类，方案 B=三元组聚类）：
 #   同一个日期跑两次，两次都设 skip_script=true（跑完 S7 就停，不合成音频、不发布）：
@@ -13,8 +13,6 @@ name: Daily Podcast v3
 #   产物结构完全一致：data/ocean/{date}/events.json、data/selection/{date}/shortlist.json、
 #   data/editorial/{date}/*；B 方案的聚类统计在 data/ocean/{date}/manifest.json 的 stats.cluster。
 on:
-  schedule:
-    - cron: "30 17 * * *"   # 17:30 UTC ≈ 北京 01:30；GitHub 调度通常延迟 0–3h
   workflow_dispatch:
     inputs:
       date:
