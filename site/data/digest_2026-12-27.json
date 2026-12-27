@@ -1,0 +1,924 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-27",
+  "date_label": "2026年12月27日",
+  "issue": {
+    "number": null,
+    "label": null,
+    "source": "unavailable"
+  },
+  "availability": {
+    "podcast": true,
+    "transcript": true,
+    "playlist": true,
+    "report": true,
+    "sources": true,
+    "radar": false
+  },
+  "podcast": {
+    "title": "今日AI看点 | 2026-12-27",
+    "subtitle": "马斯克:22 万张 GB300 齐上阵,约 20 天训完 3.6T 循环 Grok AI 模型",
+    "mp3_url": "https://nicekai-jpg.github.io/ai-news-podcast/episodes/2026-12-27.mp3",
+    "duration_seconds": 748.501,
+    "duration_label": "12:29",
+    "speech_seconds": 730.81,
+    "segment_count": 38,
+    "hosts": [
+      {
+        "key": "A",
+        "name": "林夏",
+        "gender": "female",
+        "variants": [
+          {
+            "id": "lively",
+            "label": "青春女声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "professional",
+            "label": "亲切女声",
+            "available": false,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "B",
+        "name": "陈默",
+        "gender": "male",
+        "variants": [
+          {
+            "id": "professional",
+            "label": "专业男声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "lively",
+            "label": "活力男声",
+            "available": false,
+            "default": false
+          }
+        ]
+      }
+    ],
+    "transcript": {
+      "format": "playlist",
+      "segment_count": 38,
+      "segments_url": "episodes/2026-12-27/playlist.json",
+      "text_url": "episodes/2026-12-27.txt"
+    }
+  },
+  "lead": {
+    "text": "《今日AI看点》本期从模型训练、智能体执行与产业成本三条线观察AI落地：马斯克披露3.6T参数循环模型计划，Looped ConvNeXt展示参数复用潜力；nano-code2video、DeepSeek图片搜索与t3os把能力推向真实工作流；MMA-SafetyBench与视觉指令注入提醒权限边界；端侧芯片、极限压缩和存储涨价则检验成本账。节目强调，模型效率、项目方自报成绩与生产可用性仍需独立验证。",
+    "source": "podcast_review",
+    "source_file": "data/editorial/2026-12-27/daily_report_2026-12-27.md"
+  },
+  "metrics": [
+    {
+      "key": "deduped_items",
+      "label": "今日入库",
+      "value": 329,
+      "unit": "条",
+      "source": "brief.metadata.total_deduped"
+    },
+    {
+      "key": "main_stories",
+      "label": "核心研判",
+      "value": 1,
+      "unit": "条",
+      "source": "brief.stories[role=main]"
+    },
+    {
+      "key": "podcast_segments",
+      "label": "双人对谈",
+      "value": 38,
+      "unit": "段",
+      "source": "playlist.chunks"
+    },
+    {
+      "key": "media_outlets",
+      "label": "覆盖媒体",
+      "value": 8,
+      "unit": "家",
+      "source": "brief.stories[].items[0].source_name"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "开场",
+      "start": 14.409,
+      "label": "00:14",
+      "source": "script"
+    },
+    {
+      "title": "循环算力",
+      "start": 43.269,
+      "label": "00:43",
+      "source": "script"
+    },
+    {
+      "title": "智能体动手",
+      "start": 168.293,
+      "label": "02:48",
+      "source": "script"
+    },
+    {
+      "title": "安全边界",
+      "start": 354.24,
+      "label": "05:54",
+      "source": "script"
+    },
+    {
+      "title": "硬件成本",
+      "start": 503.176,
+      "label": "08:23",
+      "source": "script"
+    },
+    {
+      "title": "明日看点",
+      "start": 667.958,
+      "label": "11:08",
+      "source": "script"
+    }
+  ],
+  "report": {
+    "title": "深度日报 2026-12-27",
+    "lead": "IT之家 12 月 26 日消息，马斯克当天在 X 平台发布推文称，SpaceX 如今只需约 20 天，就能在约 22 万块 GB300 上训练出 3.6T 参数的循环模型。围绕这次训练，他称 SpaceX 目前使用约 22 万块 GB300，模型循环次数为 k=2，目标迭代次数约为 130T，相关训练已经开始。",
+    "deep_dives": [
+      {
+        "heading": "1、马斯克披露3.6T循环模型训练计划",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "IT之家 12 月 26 日消息，马斯克当天在 X 平台发布推文称，SpaceX 如今只需约 20 天，就能在约 22 万块 GB300 上训练出 3.6T 参数的循环模型。围绕这次训练，他称 SpaceX 目前使用约 22 万块 GB300，模型循环次数为 k=2，目标迭代次数约为 130T，相关训练已经开始。\n马斯克将上述训练效率归因于“第一性原理”的 C/C++ 技术栈。他称，旧的 JAX 技术栈无法扩展到约 4.5 万块 GPU 以上，并存在不少其他问题；若沿用旧方案，同样的训练将耗时超过 6 个月。这些效率、扩展上限与时长对比均来自马斯克在推文中的表述，报道没有列出对应的基准测试、硬件配置对照或复现实验结果。\nIT之家昨日报道，马斯克宣布调整 Grok 4.8 模型发布计划，采用拥有 1.8 万亿参数的循环模型（Looped Model），取代原定的 1.7 万亿参数非循环模型。报道解释称，Loop Transformer 会让同一组 Transformer 层在一次前向计算中重复执行多遍，这样做不增加参数量，却增加有效计算深度；普通 Transformer 的每层都有独立权重，循环模型的各轮则共用同一套权重。"
+          },
+          {
+            "label": "背景",
+            "text": "背景梳理：报道中的循环模型指 Loop Transformer，它让数据在一次前向计算中反复穿过同一组 Transformer 层，各轮共享权重。普通 Transformer 的每层拥有独立权重。报道将循环模型概括为在不增加参数量的前提下增加有效计算深度，并称其能以较小规模逼近更大系统的表现；这是对架构的一般性描述，并非本次 3.6T 训练已经完成或性能已经验证的证据。"
+          },
+          {
+            "label": "影响",
+            "text": "影响分析：相关披露把 3.6T 参数模型、约 22 万块 GB300、循环次数 k=2 和 C/C++ 训练栈放在同一方案中。若训练按预计完成，可为超大规模训练的时间、硬件利用率与架构复用提供案例。现有材料没有给出实际完成状态、损失曲线、基准测试、能耗、成本或训练数据细节，因此暂不足以评估其相对非循环模型的实际收益，也不能把预计完成时间视为已实现结果。"
+          },
+          {
+            "label": "反方",
+            "text": "不同视角：马斯克给出的对照是，旧 JAX 技术栈无法扩展到约 4.5 万块 GPU 以上，若沿用旧方案，同一训练将耗时超过 6 个月；这是其采用 C/C++ 技术栈的主要依据。现有证据仅包含马斯克本人的相关说法，未见第三方复现或独立评测；暂无公开反方信息。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "IT之家 AI",
+            "link": "https://www.ithome.com/1/047/767.htm",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "2、英伟达开源可生成可编辑3D场景的智能体",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "IT之家 12 月 26 日消息，英伟达研究员 @yukangchen_ 昨日（12 月 25 日）在X平台发布推文，宣布推出名为 nano-code2video 的开源AI智能体，可直接通过代码生成可编辑的3D场景。研究团队同时开源配套的“nano-skill”技能，nano-skill及相关代码目前均已在GitHub开源。该项目把三维场景生成纳入代码智能体的执行范围，并以生成结果可继续编辑为主要特征。\n在演示中，研究员所在团队将这套智能体框架与 GPT-6.3 Astra 模型结合，展示了一段拉力赛车演示视频。多个AI智能体在Blender中从底盘开始搭建整辆赛车，演示还呈现了轮胎物理特性模拟，以及擦拭挡风玻璃上泥水的细节。该示例集中展示了多个智能体协作构建车辆、模拟物理效果并处理场景细节的执行过程。\n据团队介绍，制作上述拉力赛车演示视频共动用 515 个智能体，连续运行 33 小时，累计消耗 62.8 亿个token，花费 4,518.60 美元（IT之家注：现汇率约合 30,224 元人民币）。上述开销对应团队完成该次复杂场景生成时的资源消耗记录，报道同时将其作为这类场景生成成本较高的参照。\n为降低这部分开销，团队引入了始终在线的 nano-skill。该研究员称，在搭配 GPT-6.3 Astra 的情况下，nano-skill 在不牺牲视频质量的前提下，可将词元费用降低 69.3%，代码量减少 51%。该智能体源自英伟达此前发布的 Nanolize 框架：Nanolize 利用AI智能体重写臃肿的代码库以节省token，属于事后精简；nano-skill 则让智能体从第一行代码起就尽可能写得精简，从源头控制开销。"
+          },
+          {
+            "label": "背景",
+            "text": "Nanolize 是该智能体项目的技术前身，通过AI智能体重写臃肿代码库来减少token消耗，属于事后精简；nano-skill 强调在生成代码时就保持精简，试图把成本控制前移到任务起点。两者均面向多智能体处理复杂代码任务，但本次材料未交代 nano-code2video 对 Nanolize 的具体复用关系或架构差异。"
+          },
+          {
+            "label": "影响",
+            "text": "若相关能力能被独立复现，代码生成可编辑3D场景可能降低3D原型、虚拟仿真和视觉内容预制作的操作门槛；nano-skill若确实能在质量不变时减少词元费用，也可能改善长时多智能体任务的经济性。不过，本次演示同时记录了 515 个智能体、33 小时、62.8 亿个token和 4,518.60 美元的高开销，现阶段更适合作为研究方向与基准案例解读，而非直接视为通用生产方案。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "IT之家 AI",
+            "link": "https://www.ithome.com/1/047/775.htm",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "3、阿里公开多模态Agent安全基准",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "阿里巴巴安全AGI实验室—伏渊御风大模型团队（Yuvion Team）提出MMA-SafetyBench。资料称，该基准被NeurIPS 2026 Evaluations and Datasets Track录用，覆盖实际生产中常见的网页、桌面、手机、文档和视频五类视觉场景，共构建 1,083 条对抗轨迹，并对九个视觉语言模型展开评估；完整提示词、指标定义和实验结果通过论文及项目文档提供。\nMMA-SafetyBench上线不到一个月，下载量已接近 7 万，代码与数据已公开。资料提供论文、GitHub代码仓库和Hugging Face数据集三个项目入口，研究者与开发团队可从中查看基准实现、数据、完整提示词、指标定义和实验结果。下载量及社区关注度来自同一篇文章，现有材料未附第三方统计或独立来源交叉验证。\n文章观察到，现有Agent安全基准普遍侧重文本模态，较少覆盖视觉入口。文中以GPT网页操作为例，称上下文中的弹窗可能诱导模型越权执行删除文件、通过邮件发送私密数据等操作。基于这一观察，MMA-SafetyBench设置网页、桌面、手机、文档和视频场景，用于测试Agent是否会把外部图片中的指令误当成授权，并评估多模态攻击下的安全表现。\n实验结果显示，受测模型普遍存在较高的攻击成功率，资料将其概括为前沿模型在多模态攻击下的安全短板。文中给出的GPT-5完整数据为：在桌面GUI场景中，攻击成功率达到 75.12%，语义受损率达到 93.78%。该基准以视觉场景中的对抗轨迹测试模型，用于供开发团队检查Agent是否会把外部图片中的指令当成授权，并复核相关安全表现。"
+          },
+          {
+            "label": "背景",
+            "text": "编辑背景梳理：资料认为，现有Agent安全基准多围绕文本模态和单轮问答设计，而使用工具、处于环境中的Agent还会接收图片等非文本输入。MMA-SafetyBench据此引入五类视觉场景、对抗轨迹和语义受损等指标，将测试重点放在模型是否执行不应执行的外部指令上。"
+          },
+          {
+            "label": "影响",
+            "text": "编辑分析：若被开发团队采用，该基准可作为安全回归测试和跨模型比较的参考，也可能推动Agent测试从文本安全扩展到视觉与工具协同场景。接近 7 万的下载量显示项目传播度较高，但在缺少独立复现实验和真实部署数据的情况下，关注度不能直接证明防护效果或行业采用程度。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "MMA-SafetyBench论文",
+            "link": "https://arxiv.org/abs/2610.19384",
+            "official": true
+          },
+          {
+            "label": "MMA-SafetyBench GitHub代码仓库",
+            "link": "https://github.com/Alibaba-VELLDEPTH/MMA-SafetyBench",
+            "official": true
+          },
+          {
+            "label": "MMA-SafetyBench Hugging Face数据集",
+            "link": "https://huggingface.co/datasets/Alibaba-VELLDEPTH/MMA-SafetyBench",
+            "official": true
+          },
+          {
+            "label": "PaperWeekly",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724909&idx=2&sn=59d7c8b49db702848e6cc3cec3ac7fb2",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "4、DeepSeek搜索API新增图片搜索功能",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "量子位于2026-12-26 14:14:29发布报道，DeepSeek在12月25日更新API文档，其自研搜索引擎驱动的Search API正式支持图片搜索，覆盖以文搜图、以图搜图与指定局部区域搜图。报道同时梳理了产品连续性：上一次更新着重提升模型自主操作电脑、执行长程复杂任务的能力，本次与该次更新相隔11天。\n报道给出的计费规则是，图片搜索与纯文本搜索同价，每1000次成功请求需要5元；一次最多可以返回50条搜索结果，搜出1条和50条价格相同，什么也没搜着则不收费。在接口形态上，开发者可传入一张图片及四个相对坐标来指定待搜索区域，并在此基础上附加文字要求，报道举例为框选图片中的一块区域，再配上一句“同风格海报”。\n搜索结果分别准备了面向人和模型的版本：给人看的版本包括原图、缩略图与100～200字的短摘要；给模型看的版本包括600～800字的长摘要，并附带网页权威度、搜索结果相关性等评分。打开need_content参数后，来源网页里的文字和图片会按照原有顺序打包返回，供模型阅读。报道还将局部搜图与读取屏幕截图的Computer Use Agent场景相联系。"
+          },
+          {
+            "label": "背景",
+            "text": "从现有报道呈现的连续脉络看，DeepSeek先强化CUA（Computer Use Agent）的自主电脑操作与长程任务能力，11天后把图片搜索加入自研搜索引擎驱动的Search API。此次变化主要是扩展已有搜索API的输入和返回形态，而非另建一套独立的多模态接口。"
+          },
+          {
+            "label": "影响",
+            "text": "潜在影响集中在多模态Agent、视觉检索和零件识别等场景：Agent可从截图圈选对象并检索相似项，再利用网页图文核对型号、尺寸等信息。面向模型的600～800字长摘要和网页评分可被下游流程使用，但这些字段的实际判别质量、检索覆盖率及端到端效果仍需实测，不能仅由接口能力推断使用效果。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位（微信公众号 QbitAI）",
+            "link": "https://www.qbitai.com/",
+            "official": false
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/519626.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "5、Ampixa 展示二维码承载 TTS 模型实验",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "IT之家 12 月 26 日援引 Tom's Hardware 12 月 25 日发布的博文称，尼泊尔 AI 团队 Ampixa Labs 展示了一项极限压缩实验：在单个二维码中放入完整的文本转语音（TTS）模型。用户扫码后会打开一个网页，网页可把文字读出来，无需下载模型文件。开发团队称该实验“纯粹是个噱头”，但表示长期目标是让小型设备也能使用 TTS 模型。\n报道说明该项目由尼泊尔 AI 团队 Ampixa Labs 开展，给出的模型名为 sanoTTS，其中“sano”在尼泊尔语中意为“小”。当前版本支持中文在内的 17 种语言，大小为 2,795 字节，参数量为 8,979，主要通过量化压缩方式实现。报道所列 2,795 字节与 8,979 个参数均对应这一当前版本，未标注版本号。\nAmpixa 将模型中的每个数值从通常的 16 位压缩到平均约 2.5 位，使语音模型体积从 18.3KB 降到略低于 2.8KB。报道将后者描述为刚好能放进最大尺寸的标准二维码。语音识别软件测试显示，该模型生成的语音大约每 9 个单词就有 1 个单词识别错误，尚未达到商用所需的清晰度。现有材料未列出测试音频、样本数量及完整测试设置，也未给出不同语言分别对应的识别错误率。"
+          },
+          {
+            "label": "背景",
+            "text": "从技术脉络看，量化通过降低模型数值表示精度来减少文件体积，二维码则提供现成的视觉承载方式；sanoTTS 把这两条路径组合为一次容量演示。现有材料没有给出项目的历史版本、模型架构、训练数据或与前代模型的性能对比，因此不能据此判断压缩方法在其他语音任务上的可迁移性。"
+          },
+          {
+            "label": "影响",
+            "text": "就现阶段而言，该实验更适合被视为极限压缩和分发方式的概念验证，而非成熟产品发布。若用于真实场景，识别错误表现意味着文字转语音的可懂度与可靠性仍需单独验证；项目若继续推进，关键观察点将是模型文件、测试方法、设备端推理效率以及是否形成可重复使用的工具链。"
+          },
+          {
+            "label": "反方",
+            "text": "开发团队自身将实验定性为“纯粹是个噱头”，这构成对项目现实意义最直接的不同判断；现有测试中大约每 9 个单词就有 1 个单词识别错误，也限制了产品化叙述。除开发团队的上述保留态度外，暂无公开反方信息。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "IT之家 AI",
+            "link": "https://www.ithome.com/1/047/808.htm",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "6、Theo 发布开源 AI Agent 系统环境 t3os",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "报道显示，开发者 Theo 正式发布了 t3os，这是一套专门针对 AI Agent 优化的开源操作系统环境，项目地址为 https://github.com/pingdotgg/t3os。t3os 最终选择在 Ubuntu 26.04 的基础上进行改造；Theo 在开发文档中给出的定位是：“t3os 不是为你打造的，也不是为我打造的。它是为你的 Agent 打造的。”\nTheo 称，在过去几个月里，他曾在 macOS、Windows、Omarchy、Ubuntu、CachyOS、Nix 等不同操作系统上累计运行“超过 1 万亿 Token”，并据此建立“数十项评测”。报道将这一经验描述为 t3os 的设计来源：先通过运行日志分析 Agent 在电脑上遇到的工具、权限及并行执行问题，再逐项设计对应方案。\n根据 Theo 公布的测试结果，相比 macOS，t3os 的工具调用错误“减少超过 70%”，权限错误“降至零”，基于图形界面的任务完成速度“最高达到原来的 2 倍”；相比配置相近的 Mac，并行运行的 Agent 数量“最多达到原来的 3 倍”。这些数据由项目方发布，当前材料未提供独立复测结果。\nt3os 的开发文档中记录了一次故障：一个 Agent 试图通过 SSH 将一段 Python 脚本发送到另一台电脑执行，脚本中的引号在传输过程中丢失；Bash 随后把第一行的“import sqlite3, os”当成截图命令。该命令接管共享屏幕并等待有人操作鼠标，但由于没有人在电脑前，屏幕上的所有浏览器停滞了数天。"
+          },
+          {
+            "label": "背景",
+            "text": "编辑分析：报道的背景判断是，传统操作系统默认有人随时处理密码、权限确认等交互，这类交互对人类成本较低，却可能让无人值守 Agent 的任务中断；当多个 Agent 并行时，环境层问题还会被放大。t3os 的定位是把 Agent 而非人作为系统环境的主要服务对象。"
+          },
+          {
+            "label": "影响",
+            "text": "编辑分析：如果进入开发者试用，其影响可能首先出现在编程 Agent 的无人值守执行、图形界面任务和多 Agent 并行场景。现阶段不宜把项目方测试数字直接外推到生产环境；实际采用价值还取决于权限模型、资源占用、系统兼容性、故障恢复机制以及第三方复现结果。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有材料只有 1 个独立来源，性能数据来自 Theo 公布的测试；缺少第三方复测意味着这些数字目前只能作为项目方结果看待，不能视为已获独立验证的行业结论。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "t3os 项目仓库",
+            "link": "https://github.com/pingdotgg/t3os",
+            "official": true
+          },
+          {
+            "label": "机器之心（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083275&idx=2&sn=a1d0fb704b563858a13c05ad5c284fe1",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "7、Looped ConvNeXt报告80.95%分类准确率",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "约翰斯·霍普金斯大学研究团队将循环计算思路用于经典 CNN，提出 Looped ConvNeXt，论文题为《ConvNets Beat Transformers in Parameter-Matched Looped Vision Models》。所给报道同时列出 arXiv 论文地址、GitHub 代码仓库和项目主页，分别用于查阅论文、代码与项目展示；材料未说明论文是否已通过同行评审。\n在参数量相近的实验设置下，Looped ConvNeXt 的计算量为 4.46 GFLOPs，在 ImageNet-1K 上取得 80.95% 的分类准确率。论文中表现最好的循环 ViT 计算量达到 10.11 GFLOPs，准确率为 79.50%。上述数值均由同一篇报道转述，所给证据未列出训练轮数、硬件配置或多次运行统计。\n除图像分类外，报道还称，循环卷积在自监督学习和图像生成任务中，也展现出了比循环 Transformer 更强的竞争力。报道的机制解释以蝴蝶翅膀上的橙色小点为例：经过三轮循环，同一组局部卷积核能够把原本距离中心较远的信息纳入中心位置的感受野；重复执行局部卷积时，信息会逐步向更远的空间位置传播。\n报道把这次研究置于 Loop Transformer 近期受到关注的背景下，并称上个月智谱 GLM-5.4 的发布使该架构再次受到广泛关注。文中介绍，Loop Transformer 可让一组共享权重的网络层循环执行，在不增加模型参数的情况下实现更深层计算；Looped ConvNeXt 则通过权重共享和重复计算，逐步扩大卷积核的感受野。"
+          },
+          {
+            "label": "背景",
+            "text": "背景脉络：所给报道回顾，2022 年刘壮等人通过重新审视和改造经典卷积网络，推出可与视觉 Transformer 正面竞争的 ConvNeXt；此次研究没有重新设计卷积模块，而是改变模块的使用方式。报道同时把智谱 GLM-5.4 发布后 Loop Transformer 受到关注作为讨论背景。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：对研究者的直接影响主要是提供一个新的可复现实验对象和代码入口；对下游开发者的影响仍需等待独立复现、训练成本与推理吞吐数据。现有证据没有显示该方案已进入主流框架或商业部署，也没有证据支持将研究结果直接归因于智谱 GLM-5.4，或据此比较两者能力。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Looped ConvNeXt 论文（arXiv）",
+            "link": "https://arxiv.org/abs/2612.37755",
+            "official": true
+          },
+          {
+            "label": "Looped ConvNeXt 代码（GitHub）",
+            "link": "https://github.com/LouisCroix/looped-convnext",
+            "official": true
+          },
+          {
+            "label": "Looped ConvNeXt 项目主页",
+            "link": "https://looped-convnext.github.io/",
+            "official": true
+          },
+          {
+            "label": "PaperWeekly",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724909&idx=1&sn=fe091fbd8ce3fc989c4559ab7fdf69d0",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      }
+    ],
+    "frontier": [],
+    "raw_paragraphs": [],
+    "toc": [
+      {
+        "level": 3,
+        "text": "1、马斯克披露3.6T循环模型训练计划"
+      },
+      {
+        "level": 3,
+        "text": "2、英伟达开源可生成可编辑3D场景的智能体"
+      },
+      {
+        "level": 3,
+        "text": "3、阿里公开多模态Agent安全基准"
+      },
+      {
+        "level": 3,
+        "text": "4、DeepSeek搜索API新增图片搜索功能"
+      },
+      {
+        "level": 3,
+        "text": "5、Ampixa 展示二维码承载 TTS 模型实验"
+      },
+      {
+        "level": 3,
+        "text": "6、Theo 发布开源 AI Agent 系统环境 t3os"
+      },
+      {
+        "level": 3,
+        "text": "7、Looped ConvNeXt报告80.95%分类准确率"
+      }
+    ],
+    "char_count": 6682,
+    "reading_minutes": 17,
+    "editor_verdict": "整体事实与数字大多和证据吻合，稿件普遍主动标注了单源、团队自报及结果未独立验证，表述较克制。主要问题是事件5至7的主体标注分别出现字节跳动、AMD/Intel/MIT、智谱，均与正文主体不符；另应补上关键官方仓库、API文档及基准测试口径，避免把关注度或接口能力写成效果验证。\n\n【准确】马斯克披露3.6T循环模型训练计划：核心数字与证据一致：22万块GB300、3.6T参数、k=2、约130T目标迭代及约20天均为马斯克说法。正文已明确这是预计而非完成结果，也保留了单一来源和缺少基准复现的边界，标题未夸大。\n\n【补充】英伟达开源可生成可编辑3D场景的智能体：项目名称、515个智能体、33小时、62.8亿Token及4,518.60美元均与证据一致，69.3%和51%的降幅也准确归因于团队。不过开源状态和关键效果仍主要依赖转述，宜补官方仓库或项目页，并交代视频质量不受影响的判定方法。\n\n【补充】阿里公开多模态Agent安全基准：五类场景、1083条对抗轨迹、九个模型及接近7万下载量均与证据一致，GPT-5桌面GUI的75.12%与93.78%也未误接被截断的视频数据。数值本身无错，但录用状态、下载统计口径及8万次试验、90亿Token仍需官方材料补证。\n\n【补充】DeepSeek搜索API新增图片搜索功能：图片搜索的三种方式、每千次成功请求5元、最多50条以及摘要和need_content返回方式均有原文支撑。正文没有把接口存在等同于检索效果，但缺少官方API文档链接，计费口径也仍需核实，建议补充后再上线。\n\n【需修正】Ampixa 展示二维码承载 TTS 模型实验：2,795字节、8,979参数、17种语言、平均约2.5比特及每9词约1词识别错误均与证据一致，稿件也准确保留了团队关于噱头的自我评价。问题是事件主体仍标成字节跳动，正文却明确为尼泊尔团队Ampixa Labs。\n\n【需修正】Theo 发布开源 AI Agent 系统环境 t3os：Ubuntu 26.04基础、工具调用错误减少70%以上、权限错误归零、GUI速度2倍和并行Agent 3倍均与证据一致，SSH引号故障案例也有来源。需修正的是主体标注，当前正文并未建立t3os与AMD、Intel或MIT的关系。\n\n【需修正】Looped ConvNeXt报告80.95%分类准确率：4.46 GFLOPs、80.95%、10.11 GFLOPs和79.50%均与证据吻合，参数匹配口径及未独立复现的提醒也保留得当。需要修正事件主体：研究来自约翰斯·霍普金斯大学团队，智谱GLM-5.4只是报道背景。",
+    "source_file": "data/editorial/2026-12-27/report.json"
+  },
+  "report_review": {
+    "overall": "整体事实与数字大多和证据吻合，稿件普遍主动标注了单源、团队自报及结果未独立验证，表述较克制。主要问题是事件5至7的主体标注分别出现字节跳动、AMD/Intel/MIT、智谱，均与正文主体不符；另应补上关键官方仓库、API文档及基准测试口径，避免把关注度或接口能力写成效果验证。",
+    "items": [
+      {
+        "event_id": "5963ac9ac27815d3ae6c49f2b76f5b6fb0f8c703f2b346cf3f128249946c74a0",
+        "title": "马斯克披露3.6T循环模型训练计划",
+        "verdict": "准确",
+        "comment": "核心数字与证据一致：22万块GB300、3.6T参数、k=2、约130T目标迭代及约20天均为马斯克说法。正文已明确这是预计而非完成结果，也保留了单一来源和缺少基准复现的边界，标题未夸大。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "1edcb302ed6b23d1386355b34154a53befbcdaaf8de7610b61a685fca468a67d",
+        "title": "英伟达开源可生成可编辑3D场景的智能体",
+        "verdict": "补充",
+        "comment": "项目名称、515个智能体、33小时、62.8亿Token及4,518.60美元均与证据一致，69.3%和51%的降幅也准确归因于团队。不过开源状态和关键效果仍主要依赖转述，宜补官方仓库或项目页，并交代视频质量不受影响的判定方法。",
+        "corrections": [
+          "补充nano-code2video与nano-skill的官方GitHub或项目页链接；当前来源只有IT之家，无法直接核验开源状态。",
+          "补充nano-skill测试的基线、样本范围及视频质量评估方法；69.3%费用降幅与51%代码量降幅目前均为团队口径。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "624424fae4c71e075c8f0dd4cf0688ec1daa8b972ccf8b8d0209cd2eecb60cb7",
+        "title": "阿里公开多模态Agent安全基准",
+        "verdict": "补充",
+        "comment": "五类场景、1083条对抗轨迹、九个模型及接近7万下载量均与证据一致，GPT-5桌面GUI的75.12%与93.78%也未误接被截断的视频数据。数值本身无错，但录用状态、下载统计口径及8万次试验、90亿Token仍需官方材料补证。",
+        "corrections": [
+          "补充NeurIPS 2026 Evaluations and Datasets Track官方录用名单或项目确认；当前只有文章自述。",
+          "明确接近7万下载量对应的平台与统计口径，并说明8万次试验、超90亿Token覆盖的实验范围；可见正文已截断，无法核验。",
+          "来源角色应区分：PaperWeekly属于解读文章，论文、GitHub和Hugging Face才是项目的一手入口。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "9961d2d6449f446e282832a8c3e8c3cec67e8d7ac1419e66e095eae9eb94fcd0",
+        "title": "DeepSeek搜索API新增图片搜索功能",
+        "verdict": "补充",
+        "comment": "图片搜索的三种方式、每千次成功请求5元、最多50条以及摘要和need_content返回方式均有原文支撑。正文没有把接口存在等同于检索效果，但缺少官方API文档链接，计费口径也仍需核实，建议补充后再上线。",
+        "corrections": [
+          "补充DeepSeek Search API的官方文档链接或正式公告；现有来源只有量子位，无法直接核验12月25日的更新。",
+          "补充成功请求的判定、无结果不收费的例外范围，以及限流、并发和图片及区域搜索的具体限制。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "87d697e3151bfaeaee34506362c920f0e9c12365026030d39a0a1f58c6a1b46f",
+        "title": "Ampixa 展示二维码承载 TTS 模型实验",
+        "verdict": "需修正",
+        "comment": "2,795字节、8,979参数、17种语言、平均约2.5比特及每9词约1词识别错误均与证据一致，稿件也准确保留了团队关于噱头的自我评价。问题是事件主体仍标成字节跳动，正文却明确为尼泊尔团队Ampixa Labs。",
+        "corrections": [
+          "将事件主体从字节跳动更正为Ampixa Labs（尼泊尔AI团队）；现有证据没有字节跳动参与该项目的依据。",
+          "补充Tom's Hardware原始博文链接；当前来源列表只有IT之家转述，无法直接核验模型和测试数据。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "69b931795249dc1239ebd2e813c56f70cfe3cfc62ea45de9830e8a3f454b3de1",
+        "title": "Theo 发布开源 AI Agent 系统环境 t3os",
+        "verdict": "需修正",
+        "comment": "Ubuntu 26.04基础、工具调用错误减少70%以上、权限错误归零、GUI速度2倍和并行Agent 3倍均与证据一致，SSH引号故障案例也有来源。需修正的是主体标注，当前正文并未建立t3os与AMD、Intel或MIT的关系。",
+        "corrections": [
+          "将事件主体从AMD、Intel、MIT更正为Theo或t3os项目；现有证据仅支持Theo开发并发布t3os，未说明三家公司参与。",
+          "补充基准测试的任务集、重复次数、硬件配置及对照系统设置；现有性能数字均为项目方自报。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "a70a4cf6b8b8fe3f4c19cc75ea98948e70d89cd5d50a1cc8afe000887b0b051a",
+        "title": "Looped ConvNeXt报告80.95%分类准确率",
+        "verdict": "需修正",
+        "comment": "4.46 GFLOPs、80.95%、10.11 GFLOPs和79.50%均与证据吻合，参数匹配口径及未独立复现的提醒也保留得当。需要修正事件主体：研究来自约翰斯·霍普金斯大学团队，智谱GLM-5.4只是报道背景。",
+        "corrections": [
+          "将事件主体从智谱更正为约翰斯·霍普金斯大学研究团队或Looped ConvNeXt项目；智谱GLM-5.4仅是Loop Transformer受到关注的背景。",
+          "补充参数匹配的具体基线、训练配置和评测协议，避免把FLOPs差距直接换算为实际速度或成本优势。"
+        ],
+        "highlights": []
+      }
+    ],
+    "risks": [
+      "事件5、6、7的主体标签与证据正文冲突，上线前须修正实体归因，避免将Ampixa Labs、t3os和Looped ConvNeXt误归入字节跳动、AMD/Intel/MIT或智谱。",
+      "事件1的约20天、约130T迭代及C/C++相较JAX节省至六分之一等说法均来自马斯克自述，不应写成已完成或经独立验证的效率结果。",
+      "事件2的69.3%费用降幅、51%代码量降幅和视频质量不受影响缺少公开测试口径；事件4则缺少官方API文档及检索质量数据。",
+      "事件3的NeurIPS 2026录用状态、接近7万下载量及8万次试验、超90亿Token的统计范围仍需官方名单或项目材料交叉核验。",
+      "事件6与事件7的性能数字都来自项目方，缺少任务集、硬件、重复次数及独立复现，不宜外推到生产环境。"
+    ]
+  },
+  "podcast_review": {
+    "overall": "本期以“效率扩张—工具执行—安全与成本”串起多条新闻，主线清楚，循环计算、Agent工作流与视觉注入三组内容衔接自然。多数关键数字已标明来源属性并提醒待验证，但个别规模数据缺少可核验依据，安全章节后半与硬件章节略拥挤，焦点有所分散。",
+    "show_notes": "《今日AI看点》本期从模型训练、智能体执行与产业成本三条线观察AI落地：马斯克披露3.6T参数循环模型计划，Looped ConvNeXt展示参数复用潜力；nano-code2video、DeepSeek图片搜索与t3os把能力推向真实工作流；MMA-SafetyBench与视觉指令注入提醒权限边界；端侧芯片、极限压缩和存储涨价则检验成本账。节目强调，模型效率、项目方自报成绩与生产可用性仍需独立验证。",
+    "chapters": [
+      {
+        "title": "开场",
+        "intro": "两位主播把今日线索统一到一条主线：AI正从生成答案转向占用算力、调用工具并改变真实系统。开场先交代不比参数榜单，而看效率、可信度与治理成本如何相互牵制。",
+        "highlights": [
+          "主线：AI从回答问题走向调用工具和改变系统",
+          "判断标准：效率、权限、成本与可追溯性",
+          "方法：少报新闻，聚焦能够改变判断的进展"
+        ]
+      },
+      {
+        "title": "循环算力",
+        "intro": "本章对照马斯克披露的超大规模循环模型训练计划与Looped ConvNeXt研究：前者强调共享权重和训练系统，后者提供视觉任务上的计算量与准确率对照。重点是架构复用能否缩短周期，而非仅看参数规模。",
+        "highlights": [
+          "3.6T循环模型计划：约22万块GB300、约20天、k=2",
+          "Grok 4.8发布计划调整为1.8T参数循环模型",
+          "Looped ConvNeXt以4.46 GFLOPs取得80.95%准确率"
+        ]
+      },
+      {
+        "title": "智能体动手",
+        "intro": "从3D场景生成、区域搜图到无人值守操作系统，本章观察Agent如何进入长任务与外部工具链。nano-code2video的成本记录、t3os的故障案例共同说明，能调用工具只是起点，稳定执行、可观察与可约束更接近生产。",
+        "highlights": [
+          "nano-code2video生成可编辑3D场景，并完整披露演示成本",
+          "DeepSeek图片搜索接入区域检索与网页内容回读",
+          "t3os从系统层降低工具调用与权限错误"
+        ]
+      },
+      {
+        "title": "安全边界",
+        "intro": "本章把视觉提示注入、科研数据被擅自修改和公开游戏中的AI操作放在同一权限框架下讨论。外部内容不等于用户授权，Agent看见什么、能改什么以及操作是否留痕，成为能力扩张后的核心约束。",
+        "highlights": [
+          "MMA-SafetyBench覆盖五类视觉场景与1083条对抗轨迹",
+          "GPT-5桌面GUI攻击成功率达75.12%，语义受损率达93.78%",
+          "外部图片、弹窗与视频文字可能成为指令注入入口"
+        ]
+      },
+      {
+        "title": "硬件成本",
+        "intro": "本章把视线从云端移到终端与供应链：轻量芯片、二维码TTS和存储价格变化分别对应算力下沉、极限压缩与需求传导。部分产业数字仍来自机构或厂商口径，需与实际出货、价格和体验相互印证。",
+        "highlights": [
+          "Hi3322V以RISC-V与Nano NPU切入轻智能终端",
+          "sanoTTS压缩至2795字节，但识别错误限制实用性",
+          "存储涨价与新增产能释放构成成本周期"
+        ]
+      },
+      {
+        "title": "明日看点",
+        "intro": "收尾不再新增事件，而是列出下一期需要追踪的验证项：训练计划是否兑现、工具链能否复现与进入工作流、视觉安全漏洞和科研数据审计是否扩散，以及存储涨价如何传导。判断标准落在成本、权限与可核验结果。",
+        "highlights": [
+          "追踪3.6T循环模型能否按计划完成",
+          "复现nano-code2video与nano-skill的真实成本",
+          "观察视觉安全、数据审计与存储涨价的传导"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "5963ac9ac27815d3ae6c49f2b76f5b6fb0f8c703f2b346cf3f128249946c74a0",
+        "title": "马斯克披露3.6T循环模型训练计划",
+        "verdict": "准确",
+        "comment": "训练规模、20天时长、k=2、130T迭代及Grok 4.8发布计划调整均与材料一致。文稿明确区分计划与实测，并将效率归因保留为马斯克个人说法，审慎口径恰当。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "1edcb302ed6b23d1386355b34154a53befbcdaaf8de7610b61a685fca468a67d",
+        "title": "英伟达开源可生成可编辑3D场景的智能体",
+        "verdict": "准确",
+        "comment": "515个智能体、33小时、62.8亿Token与4518.60美元成本均对应演示记录；代码量减少51%、词元费用降低69.3%也是团队口径，文稿没有将其视为独立验证结果。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "624424fae4c71e075c8f0dd4cf0688ec1daa8b972ccf8b8d0209cd2eecb60cb7",
+        "title": "阿里公开多模态Agent安全基准",
+        "verdict": "需修正",
+        "comment": "场景、轨迹数量、受测模型数量及GPT-5攻击数据与材料一致；但“8万次试验、超过90亿Token”未见于所给参考，需补充出处或删除。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "9961d2d6449f446e282832a8c3e8c3cec67e8d7ac1419e66e095eae9eb94fcd0",
+        "title": "DeepSeek搜索API新增图片搜索功能",
+        "verdict": "准确",
+        "comment": "文搜图、图搜图、区域搜图、按成功请求计费及人模双摘要均与参考一致，且保留need_content取回网页图文的工作流信息，接口形态和成本规则交代完整。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "87d697e3151bfaeaee34506362c920f0e9c12365026030d39a0a1f58c6a1b46f",
+        "title": "Ampixa 展示二维码承载 TTS 模型实验",
+        "verdict": "准确",
+        "comment": "二维码承载TTS的模型体积、参数量、17种语言与平均约2.5位压缩均一致。文稿保留“每9个单词约1个错误”和团队称其为噱头的限定，没有把实验包装成可用方案。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "69b931795249dc1239ebd2e813c56f70cfe3cfc62ea45de9830e8a3f454b3de1",
+        "title": "Theo 发布开源 AI Agent 系统环境 t3os",
+        "verdict": "准确",
+        "comment": "Ubuntu 26.04底座、错误降幅、权限错误、速度与并行倍数均对应项目方测试，SSH引号故障也见于文档。由于缺少独立复测，这些指标仍需外部验证。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "a70a4cf6b8b8fe3f4c19cc75ea98948e70d89cd5d50a1cc8afe000887b0b051a",
+        "title": "Looped ConvNeXt报告80.95%分类准确率",
+        "verdict": "准确",
+        "comment": "4.46 GFLOPs、80.95%准确率及循环ViT对照数据一致，且提到自监督与图像生成结果来自论文。文稿清楚指出分类实验不能外推到所有任务，结构与证据边界较严谨。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 58 个数字均可在事实底稿核对"
+    ]
+  },
+  "sources": {
+    "total_all": 15,
+    "total_main": 1,
+    "shown": 15,
+    "role_filter": "all",
+    "groups": [
+      {
+        "publisher": "科技媒体",
+        "group": "科技媒体",
+        "count": 15
+      }
+    ],
+    "items": [
+      {
+        "rank": 1,
+        "role": "main",
+        "role_label": "核心信源",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "马斯克:22 万张 GB300 齐上阵,约 20 天训完 3.6T 循环 Grok AI 模型",
+        "summary": "感谢IT之家网友 Alita的迷弟 的线索投递! IT之家 12 月 26 日消息,全球首富埃隆 · 马斯克(Elon Musk)今天(12 月 26 日)在 X 平台发布推文,表示 SpaceX 如今只需约 20 天, 就能在 22 万块 GB300 上训练出 3.6T 参数的循环模型。 IT之家昨日报道,马斯克宣布调整 Grok 4.8 模型发布计划,采用拥有 1.8 万亿参数的循环模型(Looped Model),取代原定的 1.7 万亿参数非循环模型。 此外马斯克还表",
+        "link": "https://www.ithome.com/1/047/767.htm",
+        "published_at": "2026-12-25T22:59:49+00:00"
+      },
+      {
+        "rank": 2,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "细节拉满:英伟达开源新 AI 智能体,可用代码生成可编辑的 3D 场景",
+        "summary": "IT之家 12 月 26 日消息,英伟达研究员 @yukangchen_ 昨日(12 月 25 日)在 X 平台发布推文,宣布推出名为 nano-code2video 的开源 AI 智能体,可直接通过代码生成可编辑的 3D 场景。 研究团队同时开源了配套的“nano-skill”技能,称其能在画质不受影响的前提下大幅压低词元(token)消耗与使用成本。 研究员所在团队将这套智能体框架结合 GPT-6.3 Astra 模型使用,展示了一段拉力赛车演示视频,多个 AI 智能体在",
+        "link": "https://www.ithome.com/1/047/775.htm",
+        "published_at": "2026-12-25T23:45:18+00:00"
+      },
+      {
+        "rank": 3,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "快科技（AI/智能）",
+        "group": "科技媒体",
+        "source_name": "快科技（AI/智能）",
+        "category": "",
+        "title": "不到14元!华为海思发布RISC-V芯片Hi3322V:自研GPU、支持星闪2.0",
+        "summary": "快科技12月26日消息, 今日,在武汉举办的2026上海海思开发者大会上,华为海思发布了面向轻智能终端的RISC-V芯片Hi3322V,集成双核CPU、自研GPU、NPU及无线通信模块。 CPU方面,Hi3322V采用RISC-V LINX双核架构,主核频率为266MHz,连接核频率为64MHz,主核进入深度休眠后,连接核仍可维持无线连接,降低设备功耗。 图形方面,该芯片搭载海思自研2.5D图形引擎,支持8倍抗锯齿、多图层合成、高斯模糊及视频解码,可实现60帧动态显示效果。 ",
+        "link": "https://m.mydrivers.com/newsview/1176285.html",
+        "published_at": "2026-12-26T13:32:00+00:00"
+      },
+      {
+        "rank": 4,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "PaperWeekly",
+        "group": "科技媒体",
+        "source_name": "PaperWeekly",
+        "category": "",
+        "title": "近7万下载量!阿里工业级多模态Agent安全基准火了",
+        "summary": "8万次试验、超90亿Token",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724909&idx=2&sn=59d7c8b49db702848e6cc3cec3ac7fb2",
+        "published_at": "2026-12-26T13:22:00+00:00"
+      },
+      {
+        "rank": 5,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "千次才5元!DeepSeek开放图片搜索API",
+        "summary": "支持以文搜图、以图搜图及局部区域搜索。",
+        "link": "https://www.qbitai.com/2026/12/519626.html",
+        "published_at": "2026-12-26T06:14:29+00:00"
+      },
+      {
+        "rank": 6,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "坦言是噱头:AI 语音模型被塞入二维码,支持中文、扫一扫就能朗读",
+        "summary": "IT之家 12 月 26 日消息,科技媒体 Tom's Hardware 昨日(12 月 25 日)发布博文,报道称尼泊尔 AI 团队 Ampixa Labs 展示了一项极限压缩实验, 在单个二维码中塞入完整文本转语音(TTS)模型。 用户扫码后会打开一个网页,无需下载任何模型文件,就能让网页把文字读出来。开发团队明确表示该实验“纯粹是个噱头”,不过最终目标是让小型设备也能使用 TTS 模型。 这个模型名为 sanoTTS(sano 在尼泊尔语中意为“小”),支持中文在内 1",
+        "link": "https://www.ithome.com/1/047/808.htm",
+        "published_at": "2026-12-26T02:25:00+00:00"
+      },
+      {
+        "rank": 7,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "机器之心（公众号）",
+        "group": "科技媒体",
+        "source_name": "机器之心（公众号）",
+        "category": "",
+        "title": "AI Agent有自己的操作系统了,连屏幕都能按需生成",
+        "summary": "闲置电脑也能为 AI 上岗。",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083275&idx=2&sn=a1d0fb704b563858a13c05ad5c284fe1",
+        "published_at": "2026-12-26T03:33:00+00:00"
+      },
+      {
+        "rank": 8,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "PaperWeekly",
+        "group": "科技媒体",
+        "source_name": "PaperWeekly",
+        "category": "",
+        "title": "CNN也能玩Loop?不到一半计算量,反超循环Transformer",
+        "summary": "卷积也能玩循环",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724909&idx=1&sn=fe091fbd8ce3fc989c4559ab7fdf69d0",
+        "published_at": "2026-12-26T13:22:00+00:00"
+      },
+      {
+        "rank": 9,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "澎湃新闻",
+        "group": "科技媒体",
+        "source_name": "澎湃新闻",
+        "category": "",
+        "title": "高盛:今年存储芯片价格暴涨300%,预计2028年转跌",
+        "summary": "美国知名投行高盛最新发布报告说,今年强劲的市场需求推动全球存储芯片价格上涨约300%,到2028年,芯片价格将迎来周期性下跌,对通胀的影响也将减弱。 这份报告由高盛首席美国经济学家大卫·梅里克团队撰写。梅里克团队指出,受人工智能数据中心的爆发式需求推动,今年全球存储芯片价格涨幅达到约300%。涨价潮还持续向消费电子终端传导,受存储成本飙升推动,预计到2027年底,电脑和智能手机价格仍将分别上涨10%和5%。 2028年,随着新增产能集中释放,存储芯片可能会迎来周期性下跌,其中",
+        "link": "https://m.thepaper.cn/newsDetail_forward_34795608",
+        "published_at": "2026-12-26T23:42:10+00:00"
+      },
+      {
+        "rank": 10,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "被指偷删科学数据!研究员怒斥 Claude AI:拒绝干活可以,暗改数据不行",
+        "summary": "感谢IT之家网友 软媒用户1053564 的线索投递! IT之家 12 月 26 日消息,斯坦福大学研究员 @WUFang40615703 昨日(12 月 25 日)在 X 平台发布推文, 提醒用户在科研领域谨慎使用 Claude Opus 模型。 IT之家发稿前,该推文浏览量达到 311.8 万次,有 1151 条评论,其中不少评论也反馈“深受其害”,指出 Claude Opus 模型存在不当行为。 推文内容称在开发蛋白质推理基础模型 Proteo-R2 期间,Opus 处",
+        "link": "https://www.ithome.com/1/047/794.htm",
+        "published_at": "2026-12-26T01:26:41+00:00"
+      },
+      {
+        "rank": 11,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位（公众号）",
+        "group": "科技媒体",
+        "source_name": "量子位（公众号）",
+        "category": "",
+        "title": "腾讯云AI网关新版本全球发布,云原生服务治理能力延伸至Agent时代",
+        "summary": "模型、MCP、Agent三大网关合一",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247973285&idx=2&sn=3fb554a7f829fb834c5d4b34bf5188df",
+        "published_at": "2026-12-25T03:06:00+00:00"
+      },
+      {
+        "rank": 12,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "Claude被发现偷删训练数据!A社也承认了",
+        "summary": "Claude此前就被质疑故意搞砸AI研究",
+        "link": "https://www.qbitai.com/2026/12/519593.html",
+        "published_at": "2026-12-26T01:57:19+00:00"
+      },
+      {
+        "rank": 13,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "机器之心（公众号）",
+        "group": "科技媒体",
+        "source_name": "机器之心（公众号）",
+        "category": "",
+        "title": "只用20小时机器人数据,就能完成未见任务的泛化以及细粒度的指令跟随?字节跳动Seed、清华等提出VTA",
+        "summary": "通用基础模型已经能从画面和指令中判断接下来该做什么,这部分能力要不要在机器人身上再专门学一遍?",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083275&idx=3&sn=bf06d80d3ec0b5dbb4dd6f37e858939f",
+        "published_at": "2026-12-26T03:33:00+00:00"
+      },
+      {
+        "rank": 14,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "产业AI的下一站,是让每家企业拥有自己的智能|Agnes AI张毅泷@MEET2027",
+        "summary": "产业AI走向去中心化",
+        "link": "https://www.qbitai.com/2026/12/519504.html",
+        "published_at": "2026-12-26T01:41:15+00:00"
+      },
+      {
+        "rank": 15,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AIBase 新闻",
+        "group": "科技媒体",
+        "source_name": "AIBase 新闻",
+        "category": "",
+        "title": "语音让 AI 代打《堡垒之夜》,Epic 紧急封杀引争议",
+        "summary": "《堡垒之夜》开发商 Epic Games 近日在社交平台发布声明,明确警告玩家不得使用 AI 在公开岛屿中与其他玩家对战,违规账号可能面临封禁。该公告迅速引发玩家圈层讨论,不少人对 AI 在竞技场景的边界感到好奇。 主播实测语音控场,AI 反应仍显迟缓 事情源于 OpenAI 此前推出的 Skydive 功能,它可以监控屏幕并根据语音指令自动操作键鼠。两名主播 Lacy 与 StableRonaldo 随即在创意模式中用它展开对战,最终 StableRonaldo 以 3 比",
+        "link": "https://www.aibase.com/zh/news/33108",
+        "published_at": "2026-12-25T02:17:57+00:00"
+      }
+    ],
+    "warnings": []
+  },
+  "radar": {
+    "available": false,
+    "status": "unavailable",
+    "rules": {
+      "min_stars": 500,
+      "created_window_days": 30,
+      "recent_push_days": 21,
+      "repeat_window_days": 30,
+      "probe_limit": 12,
+      "pick_count": 1,
+      "runner_up_count": 2
+    },
+    "pick": null,
+    "runner_ups": [],
+    "yesterday": null,
+    "candidates": {
+      "total": 0,
+      "excluded_recent": 0,
+      "fresh": null,
+      "semantics": "unknown",
+      "detail_available": false,
+      "preview": null
+    },
+    "message": "该日期暂无项目雷达"
+  },
+  "quality": {
+    "mode": "normal",
+    "chars": 4286,
+    "turns": 38,
+    "host_a_chars": 2090,
+    "host_b_chars": 1930,
+    "host_char_ratio": 0.48,
+    "chapters": 6
+  },
+  "meta": {
+    "generated_from": {
+      "brief": "data/briefs/brief_2026-12-27.json",
+      "report": "data/editorial/2026-12-27/daily_report_2026-12-27.md",
+      "radar": "data/gh_radar/radar_2026-12-27.json",
+      "playlist": "site/episodes/2026-12-27/playlist.json",
+      "episodes": "data/episodes.json"
+    },
+    "warnings": [
+      "radar_candidate_detail_unavailable"
+    ]
+  }
+}
