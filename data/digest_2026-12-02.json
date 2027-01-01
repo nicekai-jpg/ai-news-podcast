@@ -1,0 +1,824 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "date_label": "2026年12月02日",
+  "issue": {
+    "number": null,
+    "label": null,
+    "source": "unavailable"
+  },
+  "availability": {
+    "podcast": true,
+    "transcript": true,
+    "playlist": true,
+    "report": true,
+    "sources": true,
+    "radar": false
+  },
+  "podcast": {
+    "title": "今日AI看点 | 2026-12-02",
+    "subtitle": "速查:专盯 AI Skills 的新型攻击肆虐网络,超 480 个开源仓库沦陷",
+    "mp3_url": "https://nicekai-jpg.github.io/ai-news-podcast/episodes/2026-12-02.mp3",
+    "duration_seconds": 725.039,
+    "duration_label": "12:05",
+    "speech_seconds": 702.83,
+    "segment_count": 48,
+    "hosts": [
+      {
+        "key": "A",
+        "name": "林夏",
+        "gender": "female",
+        "variants": [
+          {
+            "id": "lively",
+            "label": "青春女声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "professional",
+            "label": "亲切女声",
+            "available": false,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "B",
+        "name": "陈默",
+        "gender": "male",
+        "variants": [
+          {
+            "id": "professional",
+            "label": "专业男声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "lively",
+            "label": "活力男声",
+            "available": false,
+            "default": false
+          }
+        ]
+      }
+    ],
+    "transcript": {
+      "format": "playlist",
+      "segment_count": 48,
+      "segments_url": "episodes/2026-12-02/playlist.json",
+      "text_url": "episodes/2026-12-02.txt"
+    }
+  },
+  "lead": {
+    "text": "本期《今日AI看点》从两条线观察AI落地：一条追踪能力如何前进——Meta尝试预演训练轨迹，Ergo以开放权重进入企业智能体与软件开发；另一条审视代价如何显形——TrojanPony借Agent Skills与Claude Code插件窃取凭证。节目还串起QBot、Dots、AWS托管智能体，以及Seed TTS 3.0、Unlimited SVG等快讯，最终把问题落到权限、数据、持续执行与责任归属。厂商基准、价格和单篇研究结果仍需独立复现。",
+    "source": "podcast_review",
+    "source_file": "data/editorial/2026-12-02/daily_report_2026-12-02.md"
+  },
+  "metrics": [
+    {
+      "key": "deduped_items",
+      "label": "今日入库",
+      "value": 617,
+      "unit": "条",
+      "source": "brief.metadata.total_deduped"
+    },
+    {
+      "key": "main_stories",
+      "label": "核心研判",
+      "value": 1,
+      "unit": "条",
+      "source": "brief.stories[role=main]"
+    },
+    {
+      "key": "podcast_segments",
+      "label": "双人对谈",
+      "value": 48,
+      "unit": "段",
+      "source": "playlist.chunks"
+    },
+    {
+      "key": "media_outlets",
+      "label": "覆盖媒体",
+      "value": 13,
+      "unit": "家",
+      "source": "brief.stories[].items[0].source_name"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "今日为何值得听",
+      "start": 11.209,
+      "label": "00:11",
+      "source": "script"
+    },
+    {
+      "title": "技能生态暗流",
+      "start": 51.434,
+      "label": "00:51",
+      "source": "script"
+    },
+    {
+      "title": "训练轨迹可预演",
+      "start": 182.033,
+      "label": "03:02",
+      "source": "script"
+    },
+    {
+      "title": "智能体开始上班",
+      "start": 294.681,
+      "label": "04:55",
+      "source": "script"
+    },
+    {
+      "title": "快讯与明日看点",
+      "start": 482.318,
+      "label": "08:02",
+      "source": "script"
+    }
+  ],
+  "report": {
+    "title": "深度日报 2026-12-02",
+    "lead": "据现有报道，当地时间周二，亚马逊在拉斯维加斯年度大会上发布开放权重模型 Ergo，并将其定位为“为现实工作设计的能动推理模型”，主要面向企业智能体与软件开发。报道将其称为亚马逊目前最快、最便宜的模型之一。Ergo 的设计目标是自主处理长链条的多步任务，包括探索问题、验证结果，并在完成后停止；模型权重已在 HuggingFace 开放，外部人员可以下载并检验相关数字。",
+    "deep_dives": [
+      {
+        "heading": "1、亚马逊发布开放权重推理模型 Ergo",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，当地时间周二，亚马逊在拉斯维加斯年度大会上发布开放权重模型 Ergo，并将其定位为“为现实工作设计的能动推理模型”，主要面向企业智能体与软件开发。报道将其称为亚马逊目前最快、最便宜的模型之一。Ergo 的设计目标是自主处理长链条的多步任务，包括探索问题、验证结果，并在完成后停止；模型权重已在 HuggingFace 开放，外部人员可以下载并检验相关数字。\n据现有报道，Ergo 在 DeepSWE、AutomationBench-AA、Terminal-Bench Science 0.1 等智能体测试中取得结果。亚马逊称，在七个编程基准中，Ergo 位居美国开放权重模型第一、所有开放权重模型前二；此外，亚马逊还在零售到芯片设计等自家业务任务中进行了测试，报道所述结果是其跑赢了包括 GPT-5.5 和 Opus 4.8 在内的所有对比模型。\n据现有报道，在 AI SWE 工作中，Ergo 平均单次工作用时 14.3 分钟，每项任务成本 1.41 美元（约合 9.4 元）；亚马逊称，这项任务比 Kimi K3.1 Pro 快 50%、成本低约 10%。在 Amazon Bedrock 上，Ergo 的运行速度为每秒超 400 个输出 Token，计费价格为每百万输入 Token 1 美元、输出 3 美元。"
+          },
+          {
+            "label": "背景",
+            "text": "编辑分析：现有材料呈现的是一次以模型发布为核心的更新，证据链覆盖权重开放、基准表现、内部业务测试和 Amazon Bedrock 定价，但尚不足以建立其相对既有模型或后续版本的长期趋势。后续背景仍需补充第三方评测、真实任务记录及版本迭代数据。"
+          },
+          {
+            "label": "影响",
+            "text": "编辑分析：如果第三方测试能够在相近配置下复现结果，开放权重可能降低检验与二次开发门槛，企业用户也可能更直接地比较速度、任务成本和输出吞吐量。现阶段更合理的判断是，Ergo 值得持续关注，但尚不能仅凭厂商自报数据认定其在实际工作中普遍领先。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有比较结果主要由亚马逊自报，且当前只有 1 个独立来源，尚无第三方复测材料可供交叉验证。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/32652",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "2、亚马逊云科技发布 Amazon Ergo 并开放权重",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据量子位2026-12-02报道，亚马逊云科技在 re:Invent 2026 发布首个开源前沿模型 Amazon Ergo，高级副总裁 Peter DeSantis 发布了该模型。报道显示，Ergo 采用 MoE 架构，总参数量为1.1万亿，单Token激活参数量为550亿，上下文窗口为100万Token，最大输出长度为128K；模型权重已在 Hugging Face 提供下载，开发者可通过 SGLang、vLLM 在自有硬件上运行并微调。\n据量子位对发布现场信息的报道，Ergo 在 DeepSWE、AutomationBench-AA 两项测试中均取得参评模型第二名，排名仅次于 Kimi K3.1 Pro；报道同时称，Ergo 的表现超过 Claude Opus 5.5 和 GPT-6 Astra。在亚马逊此次披露的7项编程能力测试中，Ergo 位列参评美国开放权重模型第一名。上述名次均为现有报道转述的现场结果。\n据量子位报道，Ergo 推理速度最高可达2200 Token/s；在 Amazon Bedrock 上，标准模式输出速度超过400 Token/s，Turbo 模式较标准模式再提升将近5倍。标准模式每百万Token的输入价格和输出价格分别为1美元、3美元，缓存输入为0.03美元。亚马逊云科技内部软件工程任务测试中，Ergo 平均完成一个任务需要14.3分钟、花费1.41美元；相较 Kimi K3.1 Pro，任务完成速度快了约50%，成本低了约10%。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：这次发布将开放权重模型放入云平台产品体系，开发者既可从 Amazon Bedrock 调用，也可通过 SGLang、vLLM 在自有硬件运行。现有材料未提供 Ergo 的研发时间线及更早发布脉络，因此背景判断主要限于本次发布所呈现的产品形态。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：可下载权重以及 SGLang、vLLM 支持，可能降低开发者试用和自托管的接入门槛；Amazon Bedrock 上的速度与价格信息则提供了云端调用的评估基线。对生产环境而言，实际表现可能受到硬件配置、并发负载和服务实现影响，现有材料不足以量化这些变量。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/",
+            "official": false
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/514404.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "3、字节跳动发布 Seed TTS 3.0 语音合成模型",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，火山引擎推出新一代豆包语音合成模型 Seed TTS 3.0，升级方向包括情感控制、声音复刻、多语种与方言支持。发布材料称，模型原生支持覆盖情感、副语言、声音属性三大类的“80+控制标签”，提供“1000+官方音色”，覆盖“100+语种”与“17种中文方言”。上述功能与数量均来自同一发布来源，属于单一来源信息。\n据现有报道，Seed TTS 3.0 的标签控制能力覆盖情绪强度、气息状态、停顿节奏和发声方式。发布材料列举的控制项包括轻笑、叹气、倒吸气、抽泣、耳语、呐喊、语速变化、音高起伏，以及委屈、惊喜、急切、温柔等情绪表达；用户可在文本中直接写入方括号标签。材料将其描述为对文本中“导演指令”的理解和情绪衔接控制。\n据现有报道，Seed TTS 3.0 已在即梦、剪映、LibTV、TapNow 等应用上线，API 已通过火山引擎对外开放。发布材料列出的使用方向包括有声书、播客、影视配音等内容创作场景，以及 voice Agent、智能客服、数字人等实时交互场景。上述上线状态、开放方式和场景归类均仅见于当前火山引擎来源，尚无其他独立来源交叉验证。\n据现有报道，火山引擎给出的计费口径为“每百万字符20美金”，并称“折合每千字符约1毛4分”，生成一条“1分钟”的中文配音“只需约3分5厘”。该表述把字符用量、折合单价和中文配音时长示例放在一起公布，属于火山引擎给出的价格信息；材料同时列出了内容创作和实时交互两类使用场景。"
+          },
+          {
+            "label": "背景",
+            "text": "分析：从本次发布材料看，Seed TTS 3.0 同时面向内容生产和实时交互两类场景，并尝试通过文本标签提供更细粒度的语音控制。现有资料未提供与上一代产品或其他语音模型的系统对比，因此本次升级的实际幅度仍需更多数据判断。"
+          },
+          {
+            "label": "影响",
+            "text": "分析：如果方括号标签能够按发布材料描述的方式工作，内容创作者可能减少为情绪、停顿和发声方式反复调参的步骤，实时交互开发者也可能获得更细的语音输出控制。对音色数量、语言覆盖和价格示例的实际收益，仍取决于具体任务中的稳定性、延迟、字符统计方式与用户接受度，不宜仅按官方数量估算采用规模。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AI 工具集",
+            "link": "https://mp.weixin.qq.com/s/WRy4-LvJyKC5DBqgYq0LdQ",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "4、Qoder 发布 QBot 智能体协作产品",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "Qoder 发布 QBot，将其定位为“7×24 小时在线的 AI 团队”。用户可在对话中说明目标和要求，QBot 在云端拆解任务、调用工具并安排分工；遇到授权或决策节点时再向用户确认，完成后交付结果供验收。所引材料均将持续执行、过程跟进与关键节点人工介入列为产品交互方式。\nQoder 国际版和中国版订阅用户（包含个人与企业用户）可获得 1000 QBot 专属 Credits 的限时福利。官方材料称，符合条件的用户需将 Qoder 升级到0.6.1及以上版本；企业用户还须由管理员先打开 QBot 功能，具体领取方式以官网文档为准。这一福利面向符合条件的订阅用户开放，并非所有用户均可无条件领取。\n据现有报道，QBot 支持多个 Bot 分工协作和跨 Bot 任务转交。其中一个流程是：负责整理反馈的 Bot 将归纳出的问题转交给负责研发的 Bot 核对，转交对象会在原对话中显示。对于反复出现的工作，用户可约定检查时间，由云端任务按周期跟进，并在电脑关机后继续运行，结果自动发回。\n据现有报道，QBot 运行在云电脑上，可浏览网页、运行程序、处理文件，并能把工作委派给已授权在线的本地设备。报道转述的 Qoder 内部实测案例中，QBot 接手一个安卓项目并通过 GitHub 了解现状，随后依据对话要求准备环境、交付 APK，验证选图与 65:24 裁剪主链路后回传截图；后续宣传视频任务也被继续制作并交回。"
+          },
+          {
+            "label": "背景",
+            "text": "编辑分析：Qoder 将 QBot 放在 Coding Agent 普及后的背景下：具体编码任务中的理解代码、实现改动、运行测试和生成预览已可交给 Agent，但同时推进多项任务也增加了跟进与协调负担。QBot 因而试图把交互边界从“启动一次 Agent”延伸到“持续管理一组任务”，这是对其产品设计脉络的分析，并非已经验证的市场结果。"
+          },
+          {
+            "label": "影响",
+            "text": "编辑分析：若 QBot 的跨 Bot 协作、定时跟进和云端续跑在真实项目中可靠，它可能成为编码智能体从个人辅助工具走向团队式任务编排的一层接口。对个人用户，潜在影响是减少多任务管理；对企业用户，潜在影响是增加执行层自动化，但管理员授权、审计、成本控制和异常处理能力将决定其可部署性。上述内容属于影响路径分析，不代表已有部署成效。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AI 工具集",
+            "link": "https://mp.weixin.qq.com/s/pC1oLeNZpB-gIlsPKCr1mg",
+            "official": false
+          },
+          {
+            "label": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/32658",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "5、百度文心开源可编辑 SVG 生成模型",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，IT之家于 12 月 1 日消息称，百度文心多模态团队发布专用矢量图形模型“文心 Unlimited SVG”。该模型可将照片、截图、户型图、零件图及论文结构图等输入内容，逐步还原为可编辑的 SVG 矢量代码；其技术基础为 DeepSeek-OCR。报道还称，该模型采用 MIT 许可证，并提供 Transformers 与 vLLM 两种推理方式。\n据 IT之家报道，“文心 Unlimited SVG”采用混合专家架构，每个词元仅激活约 0.5B 参数，总参数量约 3B，并支持 2048×2048 图像的全局推理。报道将其定位为专用矢量图形模型，输出形式为 SVG 代码；SVG 代码可记录线条、色块、坐标、字体样式及图层遮挡关系，便于对结果逐项核对与修改。\n据现有报道，Unlimited-SVG 通过 DeepEncoder 将整幅 2048×2048 图像压缩为仅 1024 个视觉词元；报道同时称，这一过程保留小字、细线条及精确空间坐标等关键细节。其解码端借助稀疏激活计算，在超过 10,000 个词元时仍可维持实时生成能力。报道还称，传统模型为复杂图像生成完整 SVG 时往往需要超过 10,000 个词元，并存在长上下文处理速度慢、成本高的问题。"
+          },
+          {
+            "label": "背景",
+            "text": "编辑分析：SVG 以代码保存几何、样式和图层关系，比直接生成像素图更适合后续逐项编辑。本事件采用图像编码器加稀疏化解码的技术路线，关注复杂图像转换为长序列 SVG 时的词元规模与推理成本。采样温度则需按 CAD 图纸、图表、示意图或自然照片等输入类型调整，是生成结果控制的一部分。"
+          },
+          {
+            "label": "影响",
+            "text": "编辑分析：相关能力可能首先影响开发者工具、文档处理、CAD 与图纸整理，以及消费级图片编辑工作流。开发者可基于 Transformers 或 vLLM 探索本地部署，并将矢量转换接入现有编辑流程。对终端用户而言，这提供了一条由多模态模型直接生成可编辑矢量结果的技术路径；实际采用规模、适用边界和商业影响目前无法由单一报道判断。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "IT之家 AI",
+            "link": "https://www.ithome.com/1/035/053.htm",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "6、Dots智能体向ChatGPT Plus用户开放",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，Dots拥有自己的虚拟计算机，可通过这一环境获取并执行任务。它会利用用户此前与ChatGPT和Codex的对话上下文，以记住用户偏好。报道列举的能力包括替用户预订餐位、订购杂货、就特定主题起草邮件，以及监控网页或账号并标记更新、发现日程变化、收集客户反馈或关注价格下降。材料还说明，Dots能够执行所获取的任务，并借助既有对话和Codex上下文保持对用户偏好的记忆。\n据现有报道，Dots可使用“more than 10,000 plugins”，并可使用这些服务中的数据；报道列出的服务包括Slack、Google Drive、Gmail、OpenTable、Figma、Atlassian和Instacart。OpenAI同时称，Dots新增了活动视图，用户可通过该视图监控正在进行的任务，并在需要时停止其中任何任务；这是现有材料列出的此次功能更新之一。"
+          },
+          {
+            "label": "背景",
+            "text": "据现有报道，Dots于9月首次推出，OpenAI将其描述为对Instinct、Meta的Muse和Fo等助手的回应；此次变化是在已有产品基础上扩大ChatGPT Plus用户的可用范围。当前材料未提供更早的产品演进、地区分批策略或版本历史，因此无法判断此次开放属于统一发布还是逐步推送。"
+          },
+          {
+            "label": "影响",
+            "text": "分析而言，如果跨服务任务能够稳定完成，Dots可能改变用户对ChatGPT的预期，使其更多承担订餐、采购、邮件起草和持续监控等流程；对开发者与商家而言，插件权限、数据使用和可中断任务将成为重要集成问题。现有材料没有执行性能、收费方式、地区开放节奏或隐私影响的实测信息，实际影响仍需后续使用数据验证。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "TechCrunch AI",
+            "link": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      }
+    ],
+    "frontier": [],
+    "raw_paragraphs": [],
+    "toc": [
+      {
+        "level": 3,
+        "text": "1、亚马逊发布开放权重推理模型 Ergo"
+      },
+      {
+        "level": 3,
+        "text": "2、亚马逊云科技发布 Amazon Ergo 并开放权重"
+      },
+      {
+        "level": 3,
+        "text": "3、字节跳动发布 Seed TTS 3.0 语音合成模型"
+      },
+      {
+        "level": 3,
+        "text": "4、Qoder 发布 QBot 智能体协作产品"
+      },
+      {
+        "level": 3,
+        "text": "5、百度文心开源可编辑 SVG 生成模型"
+      },
+      {
+        "level": 3,
+        "text": "6、Dots智能体向ChatGPT Plus用户开放"
+      }
+    ],
+    "char_count": 5130,
+    "reading_minutes": 13,
+    "editor_verdict": "整体数字与证据正文基本吻合，分析措辞也较克制。最需处理的是 Amazon Ergo 被重复成两条看点，且其中一条主体误标为 DeepSeek；性能、价格和“上线”信息多为厂商自报或单一来源，建议合并去重、修正元数据，并等待第三方复测。\n\n【需修正】亚马逊发布开放权重推理模型 Ergo：所列发布信息、基准名次、14.3 分钟、1.41 美元及 Bedrock 单价均与证据一致，分析也明确区分厂商自报与独立验证。需与事件2合并去重，避免同一发布在日报中重复占位。\n\n【需修正】亚马逊云科技发布 Amazon Ergo 并开放权重：数字与证据吻合，并区分了最高 2200 Token/s、Bedrock 标准模式超 400 Token/s 及 Turbo 模式。但条目与事件1重复，且资料主体“DeepSeek”误标，需修正元数据后刊发。\n\n【准确】字节跳动发布 Seed TTS 3.0 语音合成模型：80+标签、1000+音色、100+语种、17种方言及每百万字符20美元均可在证据中找到；应用上线与 API 开放也有来源。稿件对单一来源和缺少横向实测提示充分，可原样刊发。\n\n【准确】Qoder 发布 QBot 智能体协作产品：产品流程、1000 Credits、0.6.1 版本门槛、云电脑能力及安卓案例均与两条证据一致，且对内部演示与规模化成效作了区分。未见数字冲突，主要缺口是成功率、时延、权限与数据安全。\n\n【需修正】百度文心开源可编辑 SVG 生成模型：模型名称、3B/0.5B 参数、2048×2048 输入、1024 视觉词元、MIT 许可及两种推理方式均与证据一致，分析也保留了“实时”缺少测试口径的限制。资料主体标注需要整理。\n\n【准确】Dots智能体向ChatGPT Plus用户开放：Plus 开放范围、10,000+插件、活动视图与可停止任务均能在引文中找到；9月首发和地区范围也有来源。摘要提到的移动端标签页未写入事实，处理稳妥，具体推送日和权限仍待补。",
+    "source_file": "data/editorial/2026-12-02/report.json"
+  },
+  "report_review": {
+    "overall": "整体数字与证据正文基本吻合，分析措辞也较克制。最需处理的是 Amazon Ergo 被重复成两条看点，且其中一条主体误标为 DeepSeek；性能、价格和“上线”信息多为厂商自报或单一来源，建议合并去重、修正元数据，并等待第三方复测。",
+    "items": [
+      {
+        "event_id": "468a77e06f28809eb04d841d8a1e3b43ff856c52b3b924b85893b975e893959f",
+        "title": "亚马逊发布开放权重推理模型 Ergo",
+        "verdict": "需修正",
+        "comment": "所列发布信息、基准名次、14.3 分钟、1.41 美元及 Bedrock 单价均与证据一致，分析也明确区分厂商自报与独立验证。需与事件2合并去重，避免同一发布在日报中重复占位。",
+        "corrections": [
+          "与事件2报道的是同一场 Amazon Ergo 发布，建议合并为一条，并可补充事件2中的 2200 Token/s、Turbo 模式及缓存输入价格。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "a9a1f6ee3de9458e174f8bdebb9cb751c5a3e7cf728ea39e1082ce6c6a3b936b",
+        "title": "亚马逊云科技发布 Amazon Ergo 并开放权重",
+        "verdict": "需修正",
+        "comment": "数字与证据吻合，并区分了最高 2200 Token/s、Bedrock 标准模式超 400 Token/s 及 Turbo 模式。但条目与事件1重复，且资料主体“DeepSeek”误标，需修正元数据后刊发。",
+        "corrections": [
+          "与事件1为同一场 Amazon Ergo 发布，应合并去重，不宜作为两项独立事件展示。",
+          "资料标注“主体=DeepSeek”与证据不符；发布主体应为 Amazon/亚马逊云科技，DeepSeek 仅为报道中的类比对象。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "754b654d93222bf320b82602d8113407e3cf3fe6beb22393af062959e72ec4d5",
+        "title": "字节跳动发布 Seed TTS 3.0 语音合成模型",
+        "verdict": "准确",
+        "comment": "80+标签、1000+音色、100+语种、17种方言及每百万字符20美元均可在证据中找到；应用上线与 API 开放也有来源。稿件对单一来源和缺少横向实测提示充分，可原样刊发。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "8e35275d4670397d5bb634ad3c4e9732f497b904dbe29e2e6bbc1a32803a6706",
+        "title": "Qoder 发布 QBot 智能体协作产品",
+        "verdict": "准确",
+        "comment": "产品流程、1000 Credits、0.6.1 版本门槛、云电脑能力及安卓案例均与两条证据一致，且对内部演示与规模化成效作了区分。未见数字冲突，主要缺口是成功率、时延、权限与数据安全。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "1ed8b2781e4a590698f21b68c2afa4137f1b16a5a5e964807f311ad835d76bd7",
+        "title": "百度文心开源可编辑 SVG 生成模型",
+        "verdict": "需修正",
+        "comment": "模型名称、3B/0.5B 参数、2048×2048 输入、1024 视觉词元、MIT 许可及两种推理方式均与证据一致，分析也保留了“实时”缺少测试口径的限制。资料主体标注需要整理。",
+        "corrections": [
+          "证据标注“主体=DeepSeek、百度、MIT”需修正：发布主体为百度，DeepSeek-OCR 是技术基础，MIT 是许可证，不应作为事件主体。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "9e7bfae5ff230d48abc7790b117710a374cf6844cdfb265ca66c85843080dedf",
+        "title": "Dots智能体向ChatGPT Plus用户开放",
+        "verdict": "准确",
+        "comment": "Plus 开放范围、10,000+插件、活动视图与可停止任务均能在引文中找到；9月首发和地区范围也有来源。摘要提到的移动端标签页未写入事实，处理稳妥，具体推送日和权限仍待补。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "risks": [
+      "Amazon Ergo 两条记录属于同一发布，去重时不应计作两项事件；第二条主体还需从 DeepSeek 改为 Amazon。",
+      "Ergo 的名次、快50%、成本低10%、2200/400 Token/s及任务成本均依赖厂商披露，尚缺测试配置与第三方复现。",
+      "现有证据明确的是模型权重开放，未给出完整许可证和模型卡，不宜据此直接判断为完整开源。",
+      "Seed TTS 3.0 的字符折算及一分钟示例缺少计费样本；QBot 的 Credits 消耗、权限审计与异常恢复，以及 Dots 的开放日、隐私和插件边界仍待披露。",
+      "Unlimited SVG 所称“实时”以及小字、细线保留效果，仍缺少硬件条件和统一评测结果。"
+    ]
+  },
+  "podcast_review": {
+    "overall": "本期以“能力前进、代价显形”为主线，安全、训练预测、智能体落地与快讯的递进关系清楚，口播也主动区分了官方结果与待复现结论。Ergo等核心数字与参考要点基本吻合，但若干发布数据仅来自厂商，若补充来源层级、实测边界和适用条件，会更适合作为决策型播客。",
+    "show_notes": "本期《今日AI看点》从两条线观察AI落地：一条追踪能力如何前进——Meta尝试预演训练轨迹，Ergo以开放权重进入企业智能体与软件开发；另一条审视代价如何显形——TrojanPony借Agent Skills与Claude Code插件窃取凭证。节目还串起QBot、Dots、AWS托管智能体，以及Seed TTS 3.0、Unlimited SVG等快讯，最终把问题落到权限、数据、持续执行与责任归属。厂商基准、价格和单篇研究结果仍需独立复现。",
+    "chapters": [
+      {
+        "title": "今日为何值得听",
+        "intro": "开场用一组反差建立问题：智能体正在连续执行任务，技能供应链却可能同步窃取密码；训练轨迹能否预演、机器人价值能否算清，则把讨论拉回能力与落地成本。",
+        "highlights": [
+          "两条主线：能力如何前进，代价如何显形",
+          "统一判断标准：AI是在演示，还是能接活",
+          "普通用户的三项检查：权限、数据与责任"
+        ]
+      },
+      {
+        "title": "技能生态暗流",
+        "intro": "本章聚焦TrojanPony对Agent Skills与Claude Code插件的伪装传播。恶意副本借合法更新程序和DLL侧加载植入窃密组件，再修改Defender排除项并持续驻留，显示平台信任信号可能同时失效。",
+        "highlights": [
+          "仿冒热门技能，以“增强版”诱导下载",
+          "合法更新程序与DLL侧加载构成多层伪装",
+          "星标、平台展示和扫描通过均不能替代供应链核验"
+        ]
+      },
+      {
+        "title": "训练轨迹可预演",
+        "intro": "本章介绍Meta FAIR的Universal Scaling Law：研究不只预测训练终点，还结合公开关系、小模型数据和前23%阶段的检查点，预演大模型后续Loss、基准表现与参数变化。",
+        "highlights": [
+          "从预测终点转向预演完整训练过程",
+          "92个验证检查点的平均误差为0.34%",
+          "若能跨模型复现，将有助于算力预算和训练风险预判"
+        ]
+      },
+      {
+        "title": "智能体开始上班",
+        "intro": "本章把竞争焦点从模型问答推向持续执行：Ergo提供开放权重与明确价格，QBot强调云端分工和周期跟进，Dots与AWS补上执行环境、监控、授权和本地治理。",
+        "highlights": [
+          "Ergo同时提供云端调用、开放权重和自部署路径",
+          "QBot与Dots探索持续任务、多Bot协作及跨服务执行",
+          "成本核算从Token扩展到托管、治理与人工接管"
+        ]
+      },
+      {
+        "title": "快讯与明日看点",
+        "intro": "快讯部分扫过多模态生成、可编辑SVG、机器人净值、细胞治疗预测、内容溯源、风险评估和服务器合作，并以明日三项追踪收束本期。",
+        "highlights": [
+          "语音生成与可编辑矢量图扩展内容生产方式",
+          "机器人净值和内容治理补充价值与责任视角",
+          "明日关注技能安全、轨迹预测复现和智能体真实反馈"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "468a77e06f28809eb04d841d8a1e3b43ff856c52b3b924b85893b975e893959f",
+        "title": "亚马逊发布开放权重推理模型 Ergo",
+        "verdict": "准确",
+        "comment": "开放权重定位、七项编程基准、自家业务对照和AI SWE的14.3分钟、1.41美元均与材料一致，文稿也明确归因于亚马逊。峰值、排名和任务成本仍应等待独立复现，不宜直接外推到生产效率。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "a9a1f6ee3de9458e174f8bdebb9cb751c5a3e7cf728ea39e1082ce6c6a3b936b",
+        "title": "亚马逊云科技发布 Amazon Ergo 并开放权重",
+        "verdict": "补充",
+        "comment": "MoE参数、100万上下文、128K输出、托管与自部署路径及价格均吻合。需补充这些规格和速度主要来自发布现场材料，真实负载下的吞吐、显存需求与总拥有成本仍需实测。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "754b654d93222bf320b82602d8113407e3cf3fe6beb22393af062959e72ec4d5",
+        "title": "字节跳动发布 Seed TTS 3.0 语音合成模型",
+        "verdict": "补充",
+        "comment": "情感标签、音色与语种数量、方言覆盖及计费均与材料一致。需要补充的是，这些指标和上线状态目前主要来自火山引擎，实际音质、延迟、稳定性及跨语言效果仍待独立验证。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "8e35275d4670397d5bb634ad3c4e9732f497b904dbe29e2e6bbc1a32803a6706",
+        "title": "Qoder 发布 QBot 智能体协作产品",
+        "verdict": "补充",
+        "comment": "7×24运行、云端拆解、多Bot协作、周期跟进及安卓交付案例与材料一致，且文稿标明案例来自官方。仍应补充稳定性、授权频率、失败恢复和实际成本尚无量化验证。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "1ed8b2781e4a590698f21b68c2afa4137f1b16a5a5e964807f311ad835d76bd7",
+        "title": "百度文心开源可编辑 SVG 生成模型",
+        "verdict": "补充",
+        "comment": "架构、视觉词元压缩、输出长度、许可证与部署方式均吻合。关键缺口是单一来源限制未在口播中点明，实际矢量还原质量、速度及对复杂图纸的可用性仍待复现。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "9e7bfae5ff230d48abc7790b117710a374cf6844cdfb265ca66c85843080dedf",
+        "title": "Dots智能体向ChatGPT Plus用户开放",
+        "verdict": "补充",
+        "comment": "虚拟电脑、插件调用、跨服务执行、活动视图与停止任务均有材料支撑，Plus用户范围也与标题一致。但欧洲经济区、英国和瑞士的开放情况在所给材料中未列明，且仍需补充权限边界与接入方式。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 36 个数字均可在事实底稿核对"
+    ]
+  },
+  "sources": {
+    "total_all": 15,
+    "total_main": 1,
+    "shown": 15,
+    "role_filter": "all",
+    "groups": [
+      {
+        "publisher": "科技媒体",
+        "group": "科技媒体",
+        "count": 13
+      },
+      {
+        "publisher": "Google",
+        "group": "Google",
+        "count": 1
+      },
+      {
+        "publisher": "NVIDIA",
+        "group": "NVIDIA",
+        "count": 1
+      }
+    ],
+    "items": [
+      {
+        "rank": 1,
+        "role": "main",
+        "role_label": "核心信源",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "速查:专盯 AI Skills 的新型攻击肆虐网络,超 480 个开源仓库沦陷",
+        "summary": "IT之家 12 月 2 日消息,AIR Security 于 11 月 27 日发布博文,披露称名为 TrojanPony 的恶意活动正肆虐网络,通过伪装成适用于 Claude Code 的 Agent Skills 和插件, 在 Windows 10 、 Windows 11 电脑上搜刮密码等敏感信息。 IT之家援引博文介绍,本次恶意活动最早可以追溯到 2026 年 7 月,攻击者仿冒 ponytail、agents-council 和 andrej-karpathy-sk",
+        "link": "https://www.ithome.com/1/035/502.htm",
+        "published_at": "2026-12-02T03:30:39+00:00"
+      },
+      {
+        "rank": 2,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位（公众号）",
+        "group": "科技媒体",
+        "source_name": "量子位（公众号）",
+        "category": "",
+        "title": "刚刚,Meta爆改升级Scaling Law",
+        "summary": "可以预测模型训练的整个过程了。",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247957804&idx=2&sn=1cf681a7cd92c7cd12fae28005c898e6",
+        "published_at": "2026-12-01T08:59:00+00:00"
+      },
+      {
+        "rank": 3,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AIBase 新闻",
+        "group": "科技媒体",
+        "source_name": "AIBase 新闻",
+        "category": "",
+        "title": "亚马逊发布开放权重推理模型 Ergo:自称比 Kimi K3.1 Pro 快 50%、便宜 10%",
+        "summary": "当地时间周二,亚马逊在拉斯维加斯年度大会上发布开放权重模型 Ergo,定位是“为现实工作设计的能动推理模型”,主攻企业智能体与软件开发,也是其目前最快、 最便宜 的模型之一。 亚马逊没只跑基准:Ergo 先在 DeepSWE、AutomationBench-AA、Terminal-Bench Science 0.1 等智能体测试上拿了好成绩——七个编程基准中居美国开放权重模型 第一 、所有开放权重模型前二;又在零售到芯片设计等自家业务任务里实测,跑赢了包括 GPT-5.5 和",
+        "link": "https://www.aibase.com/zh/news/32652",
+        "published_at": "2026-12-02T10:15:59+00:00"
+      },
+      {
+        "rank": 4,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "刚刚,「云计算一哥」首个开源大模型发布!有美版DeepSeek那味儿了",
+        "summary": "万亿参数,2200 Token/s",
+        "link": "https://www.qbitai.com/2026/12/514404.html",
+        "published_at": "2026-12-02T06:22:10+00:00"
+      },
+      {
+        "rank": 5,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "字节跳动推出新一代语音合成模型 Seed TTS 3.0",
+        "summary": "字节跳动推出新一代语音合成模型 Seed TTS 3.0 ,原生支持 80 余种情感控制标签,可精准控制情绪、气息、停顿与发声方式;提供 1000 余种官方音色,覆盖 100 多种语言及 17 种中文方言。声音复刻分极速、精品两档方案,能保留原声呼吸质感与情感张力。 来源:火山引擎",
+        "link": "https://mp.weixin.qq.com/s/WRy4-LvJyKC5DBqgYq0LdQ",
+        "published_at": "2026-12-01T16:00:00+00:00"
+      },
+      {
+        "rank": 6,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "Qoder 推出 7×24 小时在线的 AI 团队 QBot",
+        "summary": "Qoder 正式推出 QBot ,一支7×24在线的AI团队。用户能像交代同事一样用对话交代目标,QBot即在云端自主拆解任务、调用工具、按需分工,只在需要授权或决策时与用户确认。QBot支持跨Bot协作、按约定持续跟进、连接外部应用,电脑关机任务也不断。 来源:Qoder",
+        "link": "https://mp.weixin.qq.com/s/pC1oLeNZpB-gIlsPKCr1mg",
+        "published_at": "2026-12-01T16:00:00+00:00"
+      },
+      {
+        "rank": 7,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "百度开源文心 Unlimited SVG:基于 DeepSeek-OCR,照片一键变可编辑矢量图",
+        "summary": "IT之家 12 月 1 日消息,百度文心多模态团队发布专用矢量图形模型“文心 Unlimited SVG”, 可将照片、截图、户型图、零件图及论文结构图等输入内容,逐步还原为可编辑的 SVG 矢量代码。 该模型基于 DeepSeek-OCR 构建,采用混合专家架构,每个词元仅激活约 0.5B 参数,总参数量约 3B,支持 2048×2048 图像的全局推理。 不同于用文字描述图像,SVG 以代码形式记录线条、色块、坐标、字体样式及图层遮挡关系,能够直接渲染为高清画面,也便于逐",
+        "link": "https://www.ithome.com/1/035/053.htm",
+        "published_at": "2026-12-01T07:35:42+00:00"
+      },
+      {
+        "rank": 8,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "TechCrunch AI",
+        "group": "科技媒体",
+        "source_name": "TechCrunch AI",
+        "category": "",
+        "title": "OpenAI rolls out Dots agent to ChatGPT Plus",
+        "summary": "OpenAI is also updating ChatGPT mobile app's design with a tab for dots",
+        "link": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
+        "published_at": "2026-12-02T14:35:00+00:00"
+      },
+      {
+        "rank": 9,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "36Kr 快讯",
+        "group": "科技媒体",
+        "source_name": "36Kr 快讯",
+        "category": "",
+        "title": "AMD与HPE扩大合作,推进人工智能基础设施规模化部署",
+        "summary": "AMD与慧与(HPE)宣布扩大合作,帮助云服务提供商和企业规模化部署人工智能基础设施,并升级企业关键应用。HPE将成为首批出货AMD Helios机架级人工智能解决方案的OEM厂商之一,双方还将合作开发面向智能体人工智能工作负载的AMD Helion AI机架。双方同时扩展HPE ProLiant Gen13服务器产品线,推出四款搭载第六代AMD EPYC处理器的新服务器,面向企业计算、虚拟化、混合云及数据分析等应用。此外,AMD MEXT Predictive Memory",
+        "link": "https://www.36kr.com/newsflashes/4094995699827463",
+        "published_at": "2026-12-02T11:25:02+00:00"
+      },
+      {
+        "rank": 10,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "Claude Blog",
+        "group": "科技媒体",
+        "source_name": "Claude Blog",
+        "category": "",
+        "title": "New ways to build with Claude on AWS",
+        "summary": "Claude Managed Agents for Amazon Bedrock is now available in public preview. Bedrock customers can build autonomous agents with the infrastructure and data processing managed by AWS. This release gives AWS customers another way to build wit",
+        "link": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+        "published_at": "2026-12-02T00:00:00+00:00"
+      },
+      {
+        "rank": 11,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "爱范儿",
+        "group": "科技媒体",
+        "source_name": "爱范儿",
+        "category": "",
+        "title": "逐际动力提出机器人岗位价值的衡量标准,开始回答「一台机器人,究竟值多少钱?」",
+        "summary": "榨取机器人的剩余价值。 #欢迎关注爱范儿官方微信公众号:爱范儿(微信号:ifanr),更多精彩内容第一时间为您奉上。",
+        "link": "https://www.ifanr.com/1696879?utm_source=rss&utm_medium=rss&utm_campaign",
+        "published_at": "2026-12-01T04:36:35+00:00"
+      },
+      {
+        "rank": 12,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "DeepMind Blog",
+        "group": "Google",
+        "source_name": "DeepMind Blog",
+        "category": "",
+        "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+        "summary": "",
+        "link": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+        "published_at": "2026-12-01T17:01:46+00:00"
+      },
+      {
+        "rank": 13,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "网信办政策法规",
+        "group": "科技媒体",
+        "source_name": "网信办政策法规",
+        "category": "",
+        "title": "庄荣文:以网络生态治理更好服务国家造福人民",
+        "summary": "2026年第23期《求是》杂志刊发中央宣传部副部长、中央网信办主任、国家网信办主任庄荣文署名文章。全文如下: 加强网络生态治理是为强国建设、民族复兴凝心聚力的必然要求,是推动互联网发展成果更好造福人民的关键之举。党的十八大以来,习近平总书记站在时代和科技前沿,洞察国内国际发展大势,把握管网治网工作规律,围绕网络生态治理作出一系列重要论述。2025年11月28日,总书记在主持二十届中央政治局第二十三次集体学习时,进一步系统阐述加强网络生态治理的重大意义、成效经验、目标方向、主要",
+        "link": "https://www.cac.gov.cn/2026-12/01/c_1797881483340723.htm",
+        "published_at": "2026-12-01T12:00:00+00:00"
+      },
+      {
+        "rank": 14,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "Mistral News",
+        "group": "科技媒体",
+        "source_name": "Mistral News",
+        "category": "",
+        "title": "Content authenticity and detection tools for generative AI transparency",
+        "summary": "What we are releasing today Today Mistral announces the availability of generative output marking and detection in its products and inference layer. Mistral relies on two complementary, but independent techniques to achieve this: metadata a",
+        "link": "https://mistral.ai/news/content-authenticity/",
+        "published_at": "2026-12-02T10:43:32+00:00"
+      },
+      {
+        "rank": 15,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "NVIDIA Newsroom",
+        "group": "NVIDIA",
+        "source_name": "NVIDIA Newsroom",
+        "category": "",
+        "title": "NVIDIA Announces Model Risk Bench to Help Identify and Mitigate Safety Risks",
+        "summary": "NVIDIA is introducing Model Risk Bench , a suite that builds on joint risk-management and evaluation work with Microsoft and contributions from the broader ecosystem, helping developers and enterprises assess model risks and evaluate potent",
+        "link": "https://blogs.nvidia.com/blog/open-model-risk-management-framework/",
+        "published_at": "2026-12-01T10:00:04+00:00"
+      }
+    ],
+    "warnings": []
+  },
+  "radar": {
+    "available": false,
+    "status": "unavailable",
+    "rules": {
+      "min_stars": 500,
+      "created_window_days": 30,
+      "recent_push_days": 21,
+      "repeat_window_days": 30,
+      "probe_limit": 12,
+      "pick_count": 1,
+      "runner_up_count": 2
+    },
+    "pick": null,
+    "runner_ups": [],
+    "yesterday": null,
+    "candidates": {
+      "total": 0,
+      "excluded_recent": 0,
+      "fresh": null,
+      "semantics": "unknown",
+      "detail_available": false,
+      "preview": null
+    },
+    "message": "该日期暂无项目雷达"
+  },
+  "quality": {
+    "mode": "normal",
+    "chars": 4338,
+    "turns": 48,
+    "host_a_chars": 2092,
+    "host_b_chars": 1910,
+    "host_char_ratio": 0.477,
+    "chapters": 5
+  },
+  "meta": {
+    "generated_from": {
+      "brief": "data/briefs/brief_2026-12-02.json",
+      "report": "data/editorial/2026-12-02/daily_report_2026-12-02.md",
+      "radar": "data/gh_radar/radar_2026-12-02.json",
+      "playlist": "site/episodes/2026-12-02/playlist.json",
+      "episodes": "data/episodes.json"
+    },
+    "warnings": [
+      "radar_candidate_detail_unavailable"
+    ]
+  }
+}

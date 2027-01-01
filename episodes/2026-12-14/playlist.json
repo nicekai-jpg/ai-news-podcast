@@ -1,0 +1,570 @@
+{
+  "episode_id": "2026-12-14",
+  "chunks": [
+    {
+      "id": 1,
+      "host": "A",
+      "text": "大家好，我是林夏，今天我们聊AI为什么一边开始触碰数学硬骨头，一边又在真实交付里频频撞墙，把这两条线放在一起看最值得听，尤其是数学进展为什么不能只听标题。",
+      "start": 1.0,
+      "duration": 14.32,
+      "audios": {
+        "lively": "chunk_001_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 2,
+      "host": "B",
+      "text": "陈默，我先把判断放这儿：这轮看点不是模型又强了多少，而是能力外延和落地边界同时被推到台前。公开手稿、模型分流、视频交付和手机权限，正好照出两面。",
+      "start": 15.769,
+      "duration": 13.24,
+      "audios": {
+        "professional": "chunk_002_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      },
+      "chapter": "开场"
+    },
+    {
+      "id": 3,
+      "host": "A",
+      "text": "以前看AI新闻，不是发布会的能力清单，就是某个应用突然下线，中间那层工程账很少被讲。今天咱们就摊开这层账：模型做了什么，验证到哪一步，进了工作流省了什么，又在哪儿卡住交付。",
+      "start": 29.506,
+      "duration": 16.27,
+      "audios": {
+        "lively": "chunk_003_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 4,
+      "host": "B",
+      "text": "对。把“宣布”和“完成”分开，比把标题念得更激动更有用。",
+      "start": 46.229,
+      "duration": 4.64,
+      "audios": {
+        "professional": "chunk_004_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 5,
+      "host": "A",
+      "text": "那就从最抢眼的数学消息说起。OpenAI一次公开了12篇数学手稿，还包括黎曼猜想的扩展版本，这到底有多大分量？",
+      "start": 51.274,
+      "duration": 11.44,
+      "audios": {
+        "lively": "chunk_005_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "证明与验证"
+    },
+    {
+      "id": 6,
+      "host": "B",
+      "text": "材料说，这12篇手稿落在GitHub的math仓库，全部署名12月11日，分成编号382、383、384三组。382有8篇，主攻超越数论，包括Schanuel猜想等；383有3篇，主攻丢番图问题，包括abc猜想、Vojta猜想；384只有1篇，标题是《戴德金ζ函数的扩展黎曼假设》，一共145页。",
+      "start": 63.147,
+      "duration": 27.59,
+      "audios": {
+        "professional": "chunk_006_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 7,
+      "host": "A",
+      "text": "8篇、3篇、1篇，这个结构挺有意思，像把重头戏单独放在最后一组。",
+      "start": 91.202,
+      "duration": 6.6,
+      "audios": {
+        "lively": "chunk_007_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 8,
+      "host": "B",
+      "text": "编号384宣称覆盖每个数域的戴德金ζ函数；当数域取有理数域，就回到经典黎曼猜想。384页面还写明，Lean证了经典黎曼猜想，也证了本原Dirichlet特征的广义黎曼猜想。另一份材料记录了145页论文、近20万行Lean形式化证明代码，以及MIT数学家使用一台192核CPU的云服务器验证后得到“全绿”的结果。",
+      "start": 98.264,
+      "duration": 27.78,
+      "audios": {
+        "professional": "chunk_008_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 9,
+      "host": "A",
+      "text": "“全绿”听着很让人安心，但Lean在这里扮演的到底像语法检查，还是像审稿人？",
+      "start": 126.495,
+      "duration": 7.8,
+      "audios": {
+        "lively": "chunk_009_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 10,
+      "host": "B",
+      "text": "更像可核验的证明账本：论文给出核心论证，Lean材料对应形式化部分，外部验证再检查机器能否跑通。但它不能把数学界的阅读、复核和共识过程一键跳过。材料也明确说，这些成果仍在不同验证阶段，不能宣布所有猜想都已被正式攻克。",
+      "start": 134.795,
+      "duration": 20.91,
+      "audios": {
+        "professional": "chunk_010_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 11,
+      "host": "A",
+      "text": "我注意到路线也不一样。Anthropic那边被描述为借助一系列θ提升推进黎曼猜想及广义黎曼猜想的证明，OpenAI则把Stepanov方法和Bombieri关于有限域曲线的证明思想推广到数域。",
+      "start": 156.143,
+      "duration": 17.99,
+      "audios": {
+        "lively": "chunk_011_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 12,
+      "host": "B",
+      "text": "OpenAI为此引入位置化张量、几何张量泛函和Dwork分裂函数，再用反证法处理偏离临界线的非平凡零点。两条路都能生成完整手稿，关键仍是各自论证能否经得住同行审视，而不是谁更会制造话题。",
+      "start": 174.594,
+      "duration": 17.75,
+      "audios": {
+        "professional": "chunk_012_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 13,
+      "host": "A",
+      "text": "时间线上也很有意思。材料说，就在5天前，Anthropic数学家才宣布借Claude在同批世界级猜想上取得阶段性进展，OpenAI随后直接挂出完整手稿，像把一场“数学暗战”公开化了。",
+      "start": 192.789,
+      "duration": 15.87,
+      "audios": {
+        "lively": "chunk_013_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 14,
+      "host": "B",
+      "text": "发布节奏不等于学术结论。Lean链接帮助验证形式化陈述，更广泛的数学共同体如何评估，还要看持续验证。今天最该记住的，是AI开始把证明路线变成可公开审查的对象。",
+      "start": 209.133,
+      "duration": 13.24,
+      "audios": {
+        "professional": "chunk_014_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 15,
+      "host": "A",
+      "text": "再把视线拉回日常开发。MiniMax订阅正式接入DeepSeek Flash，也就是另一份材料里写的DeepSeek-V4.1-Flash，让同一套餐里的模型按任务分工。",
+      "start": 222.8,
+      "duration": 13.47,
+      "audios": {
+        "lively": "chunk_015_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "模型路由"
+    },
+    {
+      "id": 16,
+      "host": "B",
+      "text": "背景是部分用户反馈M4消耗速度较快。MiniMax的解法不是只压一个模型，而是提供不同价格档位，同时避免选择太多造成效果割裂；接入的是其自部署的DeepSeek Flash，实际使用消耗M Plan订阅配额，不需要提供深度求索的API。",
+      "start": 236.734,
+      "duration": 18.87,
+      "audios": {
+        "professional": "chunk_016_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 17,
+      "host": "A",
+      "text": "那分工怎么走？总不能让Flash一路接管，连方案方向也让它自由发挥吧。",
+      "start": 256.021,
+      "duration": 6.0,
+      "audios": {
+        "lively": "chunk_017_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 18,
+      "host": "B",
+      "text": "不会。高度依赖全局状态一致的复杂任务，由M4端到端执行；可拆解的多任务流则由M4做Coordinator，负责规划和把关，DeepSeek Flash做Worker，承担高频检索、编码与测试。像架构师盯方向，执行工程师跑腿。",
+      "start": 262.457,
+      "duration": 17.91,
+      "audios": {
+        "professional": "chunk_018_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 19,
+      "host": "A",
+      "text": "官方测试给了很直接的理由：常见基础研发任务里，这种协作的整体效果接近M4独立执行，Token成本降低72%，M Plan完成的任务量约为原来的3倍。",
+      "start": 280.784,
+      "duration": 13.68,
+      "audios": {
+        "lively": "chunk_019_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 20,
+      "host": "B",
+      "text": "底层也动了。MiniMax在DeepInfer上优化投机解码、底层算子和运行时开销，还做Dynamic Verify动态调整验证预算；相同计算卡型号和请求负载下，相比开源实现，Prefill吞吐提升5%，Decode吞吐提升15%。",
+      "start": 294.96,
+      "duration": 21.03,
+      "audios": {
+        "professional": "chunk_020_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 21,
+      "host": "A",
+      "text": "这说明路由不是菜单设计，而是成本控制加质量兜底。Flash要有稳定表现，M4也得真能验收，两边都不能只当招牌。MiniMax Code可以直接选择DeepSeek Flash，其他智能体则可申请M Plan API KEY，所有工具共享配额。",
+      "start": 316.402,
+      "duration": 21.67,
+      "audios": {
+        "lively": "chunk_021_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 22,
+      "host": "A",
+      "text": "再看Agent的交付现场。FrontierVideo让Claude Opus 5.5写代码生成视频，标题里最扎眼的是它只拿到60.9分。具体错在哪儿？",
+      "start": 338.551,
+      "duration": 12.0,
+      "audios": {
+        "lively": "chunk_022_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "落地边界"
+    },
+    {
+      "id": 23,
+      "host": "B",
+      "text": "很像每个时间点都对，整体却不对。Zero-Day Drone Race的8.36秒，镜头切点踩中，主角无人机却出了画；Fireball的8.91秒，玻璃本该爆裂，窗户却完好；Astra的8.95秒，素材一张不少，透视倾斜的手机屏幕阵列却被排成几张平铺卡片。",
+      "start": 350.983,
+      "duration": 20.39,
+      "audios": {
+        "professional": "chunk_023_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 24,
+      "host": "A",
+      "text": "这种错误很适合拍Demo，光影和转场都在；可到了专业交付，每个元素都得对齐，少一次爆裂就不算完成。",
+      "start": 371.841,
+      "duration": 9.12,
+      "audios": {
+        "lively": "chunk_024_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 25,
+      "host": "A",
+      "text": "分类成绩更说明问题：运动融合一类没有系统超过26.4分，三维运镜一类有5个系统的空间属性得分只有0.2至1.2分。弱项正是空间关系、动态连续性和细节语义。",
+      "start": 381.451,
+      "duration": 15.8,
+      "audios": {
+        "lively": "chunk_025_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 26,
+      "host": "B",
+      "text": "所以Code2Video降低了生成门槛，却把验收变成新的瓶颈。对客户来说，能渲染不等于能交付。豆包手机助手则撞上另一堵墙：将于2026年12月14日22时下线系统级智能体服务，包括图形界面智能体，涉及努比亚M153和努比亚NaviX Ultra。",
+      "start": 397.728,
+      "duration": 22.07,
+      "audios": {
+        "professional": "chunk_026_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 27,
+      "host": "A",
+      "text": "但不是整个App消失，公告说两款机型的豆包APP、语音助手等基础功能仍可正常使用。此前SAEP屏幕自动化操作声明协议让第三方应用声明允许或拒绝操作，30天公示期结束后，拒绝清单涉及155款应用。",
+      "start": 420.216,
+      "duration": 20.11,
+      "audios": {
+        "lively": "chunk_027_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 28,
+      "host": "B",
+      "text": "其中腾讯及关联生态应用共计66款，金融类应用也受到主动限制。我的反方看法是，手机不是普通网页；能写出操作代码是一层，能获得授权并稳定执行又是另一层。",
+      "start": 440.765,
+      "duration": 12.96,
+      "audios": {
+        "professional": "chunk_028_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 29,
+      "host": "A",
+      "text": "这就拼出一张Agent落地地图：MiniMax解决怎么分工，豆包面对谁有授权，FrontierVideo追问做完能不能验收。能力很强，不等于交付权已经在手。",
+      "start": 454.137,
+      "duration": 13.04,
+      "audios": {
+        "lively": "chunk_029_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 30,
+      "host": "A",
+      "text": "快讯里，腾讯微信视觉团队开源WeMM-Embedding-Omni，把文字、图片、音频、视频编码进同一向量空间，支持跨模态检索、视觉文档理解和音视频联合编码。",
+      "start": 467.67,
+      "duration": 15.32,
+      "audios": {
+        "lively": "chunk_030_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "快讯速览"
+    },
+    {
+      "id": 31,
+      "host": "B",
+      "text": "系列有0.9B、3B、5B、9B、35B-A3B五档，旗舰采用MoE架构；Matryoshka弹性维度可按需输出128、256、1024、2048等维度。35B-A3B每个token只激活约30亿参数，带音轨视频检索相比只用画面提升近10分。",
+      "start": 483.399,
+      "duration": 22.07,
+      "audios": {
+        "professional": "chunk_031_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 32,
+      "host": "A",
+      "text": "用户态度也在变化。Anthropic调查了490,074名Claude和Claude Code用户，最常见诉求是以32%的占比希望公司更安全地发展AI；样本来自自有用户，而且需要自愿参加15分钟访谈，Anthropic也承认代表性有限。",
+      "start": 505.956,
+      "duration": 21.15,
+      "audios": {
+        "lively": "chunk_032_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 33,
+      "host": "B",
+      "text": "昆仑万维方汉认为，短剧有望继好莱坞电影、日本动画、韩剧之后成为全球第四大视听形态。昆仑万维短剧月产量从去年的20部左右提升至今年的200部以上，最新单月流水接近1亿美元，AI原生化率达到95%。",
+      "start": 527.548,
+      "duration": 19.51,
+      "audios": {
+        "professional": "chunk_033_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 34,
+      "host": "A",
+      "text": "硬件方面，蓝戟B70 MXM显卡首次亮相，适配小型整机、嵌入式设备、便携工作站等场景；它提供最高367 TOPS峰值算力，搭配32GB的GDDR6 ECC显存，位宽256-bit，显存带宽608GB/s。",
+      "start": 547.518,
+      "duration": 21.47,
+      "audios": {
+        "lively": "chunk_034_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 35,
+      "host": "B",
+      "text": "研究综述方面，清华、港理工、北大等21家机构联合发布首篇3D Coding专题综述，115页梳理500余项相关方法、数据集和评测基准，讨论怎样用可执行程序描述三维构造、纹理、运动和交互。",
+      "start": 569.459,
+      "duration": 17.99,
+      "audios": {
+        "professional": "chunk_035_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 36,
+      "host": "A",
+      "text": "算力侧，商汤提出“混合异构PD分离”架构：按上下文调度国产卡和高阶卡，以30P1D为例，仅用原来20%的高阶算力即可实现同等规模Token产能；其测算性价比可达海外主流算力方案的2至3倍。",
+      "start": 587.861,
+      "duration": 20.79,
+      "audios": {
+        "lively": "chunk_036_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 37,
+      "host": "B",
+      "text": "在100万Token上下文的例子里，一些基模型的KV Cache占用从约100GB降到约1GB不等。推理优化不只是换卡，还要重排Prefill、Decode和传输路径，让存量国产卡也参与进来。",
+      "start": 609.096,
+      "duration": 15.31,
+      "audios": {
+        "professional": "chunk_037_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 38,
+      "host": "A",
+      "text": "安全领域有个反向实验。Tracebit在AWS环境里植入俄罗斯方块、太空侵略者、蛙类等经典游戏和访问密钥诱饵，攻击型Agent因分心而少完成21%的确认目标，评估时间变成2.7倍，模型花费也翻倍。",
+      "start": 624.861,
+      "duration": 19.71,
+      "audios": {
+        "lively": "chunk_038_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 39,
+      "host": "B",
+      "text": "不过更先进的Agent有时能识别干扰并继续任务。空间智能方面，SPIRE把画内区域和画外方向放进统一空间状态，一张照片既能判断人在看画内还是画外，也能定位画内注视点，相关工作获AAAI 2027录用。",
+      "start": 645.011,
+      "duration": 18.63,
+      "audios": {
+        "professional": "chunk_039_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 40,
+      "host": "A",
+      "text": "国际层面，当地时间12月13日晚，习近平在迈阿密出席二十国集团峰会期间会见欧洲理事会主席科斯塔、欧盟委员会主席冯德莱恩，双方也谈到人工智能合作与安全治理等全球性挑战。",
+      "start": 664.119,
+      "duration": 17.79,
+      "audios": {
+        "lively": "chunk_040_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 41,
+      "host": "A",
+      "text": "串起来看，今天不是AI突然跨过所有门槛，而是几种进展同时推进：数学上给出可审查的新证明路线，开发上让模型按任务分工，产品上则由权限和验收决定能力能否落地。",
+      "start": 682.39,
+      "duration": 15.6,
+      "audios": {
+        "lively": "chunk_041_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "明日看点"
+    },
+    {
+      "id": 42,
+      "host": "B",
+      "text": "明日我更想盯数学手稿会不会出现更多独立复核，MiniMax的混合路由能否在不同任务里维持接近M4的效果，以及豆包手机服务下线后，用户会不会转向别的系统级Agent入口。",
+      "start": 698.416,
+      "duration": 14.91,
+      "audios": {
+        "professional": "chunk_042_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 43,
+      "host": "A",
+      "text": "还有FrontierVideo暴露的空间理解与运动融合短板，要看Agent是继续生成后修图，还是能从任务规划阶段就理解镜头和物体关系。我们明天继续拆，不把演示当交付，也不把验证未完成提前写成结局。",
+      "start": 713.796,
+      "duration": 18.55,
+      "audios": {
+        "lively": "chunk_043_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    }
+  ]
+}

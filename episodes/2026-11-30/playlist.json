@@ -1,0 +1,517 @@
+{
+  "episode_id": "2026-11-30",
+  "chunks": [
+    {
+      "id": 1,
+      "host": "A",
+      "text": "早上好，今天这期值得听，因为AI真正难的地方已经不只是“会不会做”，而是怎样拼出专长、怎样让结果经得起核验、怎样进入真实工作流；这三件事今天都有值得拆开看的新进展。",
+      "start": 1.0,
+      "duration": 15.07,
+      "audios": {
+        "lively": "chunk_001_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 2,
+      "host": "B",
+      "text": "那我们就不跟着标题起哄。我更想追问：模型拼能力是否一定比重训便宜，机器复核证明到底检查了什么，应用增长又是真实需求还是短期热度。",
+      "start": 16.519,
+      "duration": 12.08,
+      "audios": {
+        "professional": "chunk_002_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      },
+      "chapter": "开场"
+    },
+    {
+      "id": 3,
+      "host": "A",
+      "text": "我先选三个主镜头：360智脑与北大的模型融合、黎曼猜想Lean证明的独立验证、腾讯WorkBuddy的放量；它们刚好对应能力、信任和商业化。",
+      "start": 29.096,
+      "duration": 12.76,
+      "audios": {
+        "lively": "chunk_003_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 4,
+      "host": "B",
+      "text": "快讯也不跳过。我们会把机器人、车端AI、安全训练和存储放回同一条线上，看技术究竟在替谁解决什么问题。",
+      "start": 42.309,
+      "duration": 8.32,
+      "audios": {
+        "professional": "chunk_004_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 5,
+      "host": "A",
+      "text": "先看模型合并。360智脑孙林团队和北京大学杨仝团队提出SCF-RKL，依托北大-360大模型联合实验室；论文已获NeurIPS 2026接收。它想把数学、代码或科学问答等专家模型的能力合起来，却不在融合阶段使用训练数据、模型采样或梯度更新。",
+      "start": 51.034,
+      "duration": 26.11,
+      "audios": {
+        "lively": "chunk_005_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "稀疏融合"
+    },
+    {
+      "id": 6,
+      "host": "B",
+      "text": "MOPD的痛点就在这里：学生要生成回答轨迹，教师要推理，训练还要更新梯度；SCF-RKL直接处理已经训练好的权重，把融合阶段的成本压下来。",
+      "start": 77.577,
+      "duration": 12.68,
+      "audios": {
+        "professional": "chunk_006_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 7,
+      "host": "A",
+      "text": "可权重不是抽屉，合并不等于能力相加。报道提到，简单线性插值可能造出两个父模型都没有的中间值，合并后还可能出现重复、终止失败、循环推理和语义失调；所以“合并”听起来轻，实际很容易把模型拼坏。",
+      "start": 90.722,
+      "duration": 18.95,
+      "audios": {
+        "lively": "chunk_007_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 8,
+      "host": "B",
+      "text": "SCF-RKL的办法很有取舍感：锚点模型保留大部分权重，每个坐标在父模型间做选择，再从互补模型替换少量参数。不是大面积重写，而是尽量保住原有结构，只把可能有用的部分接过来。",
+      "start": 110.134,
+      "duration": 15.11,
+      "audios": {
+        "professional": "chunk_008_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 9,
+      "host": "A",
+      "text": "在Mistral-7B实验中，来自互补模型的参数约占5.43%，融合后仍保持完整的模型结构和参数规模。这让我想到装修：不是推倒重做，而是尽量少动承重墙，把另一套能力嵌进原来的户型。",
+      "start": 125.695,
+      "duration": 17.91,
+      "audios": {
+        "lively": "chunk_009_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 10,
+      "host": "B",
+      "text": "更关键的是稳定性。部分合并基线在GSM8K测试的14B、32B设置下，长度型生成失调率超过97%；SCF-RKL在四组模型对中都低于1%。这里的1%不是“少错一点”，而是把大范围改权重造成的失稳压了下来。",
+      "start": 144.105,
+      "duration": 19.47,
+      "audios": {
+        "professional": "chunk_010_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 11,
+      "host": "A",
+      "text": "方法全名是Sparse Complementary Fusion with Reverse KL，也就是基于反向KL散度的稀疏互补融合。它给我的启示不是“模型以后都不用训练”，而是能力已经存在时，可以先尝试低成本重组；不过现有结果还不等于任意专家模型都能无损拼接。",
+      "start": 164.013,
+      "duration": 21.67,
+      "audios": {
+        "lively": "chunk_011_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 12,
+      "host": "B",
+      "text": "同类问题也在多模态里冒头。腾讯混元与香港科技大学提出Rosetta，针对已有基模增加生图能力时的灾难性遗忘；这项工作获NeurIPS 2026接收，并开放预训练、推理、评测代码和模型权重。",
+      "start": 186.144,
+      "duration": 16.59,
+      "audios": {
+        "professional": "chunk_012_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 13,
+      "host": "A",
+      "text": "一个是在旧能力上拼新专长，一个是在新任务里守住旧能力。底层问题相同：别让梯度把已经学会的东西冲掉。比单次榜单更重要的，是模型能不能被持续组合。",
+      "start": 203.179,
+      "duration": 15.16,
+      "audios": {
+        "lively": "chunk_013_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 14,
+      "host": "A",
+      "text": "接下来这条更硬。报道说，黎曼猜想的7.6万行Lean形式化证明通过MIT和滑铁卢大学研究人员独立验证。这里的“独立”不是别人转述一句结果，而是两组团队各自下载同一份代码，从头编译，再核对证明对象、依赖公理和推导。",
+      "start": 218.813,
+      "duration": 20.83,
+      "audios": {
+        "lively": "chunk_014_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "证明复核"
+    },
+    {
+      "id": 15,
+      "host": "B",
+      "text": "滑铁卢大学那边，794个模块全部编译成功，逐个交给Lean内核复核，零拒绝；MIT的研究人员则在两台机器上分别拉取精简版源码，在断网隔离环境里跑完整流程。两次导出的证明文件约5.17GB，结果逐字节一致。",
+      "start": 240.07,
+      "duration": 18.95,
+      "audios": {
+        "professional": "chunk_015_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 16,
+      "host": "A",
+      "text": "这就像同一道工程题交给两个独立考场：不是看答案像不像，而是看能不能从图纸重新造出来，而且造出的机器逐字节相同。屏幕上出现的Your solution is okay!倒是很朴素，数学史上的大新闻，落到工具提示语上反而像普通软件验收。",
+      "start": 259.484,
+      "duration": 22.83,
+      "audios": {
+        "lively": "chunk_016_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 17,
+      "host": "B",
+      "text": "Comparator又把代码证明出的命题和题面逐一比对，五项定理全部匹配，范围包括经典黎曼猜想及其对狄利克雷L函数的推广，并确认只依赖Lean的三条标准公理。题面吻合之后，还要检查推导能不能合法落地。",
+      "start": 282.731,
+      "duration": 17.91,
+      "audios": {
+        "professional": "chunk_017_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 18,
+      "host": "A",
+      "text": "两组都跑了Comparator严格模式，把证明交给Lean默认内核、Lean严格版内核，以及nanoda、lean4lean、con-leche、con-ron复核，六种检查都通过。Claude Code参与了辅助验证流程，但核对数学推导有没有跳步的是Lean内核等工具；这里的人机分工很值得留意。",
+      "start": 301.077,
+      "duration": 22.79,
+      "audios": {
+        "lively": "chunk_018_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 19,
+      "host": "B",
+      "text": "Sutherland还把精简版证明用在一项经典结论Schoenfeld误差界上。他先核对黎曼猜想与这个误差界可以互相推出，再让Lean沿推导检查误差界是否成立。这项追加验证涉及206,292项形式化声明，端到端耗时约2小时26分钟。",
+      "start": 324.284,
+      "duration": 20.19,
+      "audios": {
+        "professional": "chunk_019_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 20,
+      "host": "A",
+      "text": "我觉得这次进展的价值，不只是“AI攻克黎曼猜想”这么一句，而是把证明压缩到可复核的工程规模，再交给多套内核交叉检查。它减少的是对单次生成、模糊解释和个人判断的依赖，让人把注意力放在命题是否准确、公理是否合适上。",
+      "start": 344.97,
+      "duration": 21.27,
+      "audios": {
+        "lively": "chunk_020_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 21,
+      "host": "B",
+      "text": "边界也要说清：验证覆盖精简版代码证明及其声明范围，不等于数学共同体从此不再讨论。形式化会把争论逼到可执行的命题和内核面前，有异议就指向具体位置。",
+      "start": 366.652,
+      "duration": 13.56,
+      "audios": {
+        "professional": "chunk_021_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 22,
+      "host": "A",
+      "text": "说回商业化，腾讯WorkBuddy是今天最抢眼的产品。腾讯总裁刘炽平在三季度业绩会上披露，WorkBuddy最近7天的毛收入按年化折算超过5亿美元，是上线七年的腾讯会议的两倍以上；单看三季度，它的收入是二季度的5倍以上。",
+      "start": 380.691,
+      "duration": 21.55,
+      "audios": {
+        "lively": "chunk_022_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "产品竞速"
+    },
+    {
+      "id": 23,
+      "host": "B",
+      "text": "这几个数字口径很重要。“最近7天”和“按年化折算”描述的是增长势头，不等于已经实现的全年收入。但它至少说明WorkBuddy不再只是演示型Agent，用户已经开始高频消耗它的能力。",
+      "start": 402.673,
+      "duration": 13.91,
+      "audios": {
+        "professional": "chunk_023_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 24,
+      "host": "A",
+      "text": "腾讯披露，WorkBuddy日活用户已突破1000万，用户每天合计消耗超过100万亿Token；今年6月推出的企业版已落地50多个行业。从3月公测算起，只用了八个多月。这个速度比功能表更接近产品是否真正嵌入工作。",
+      "start": 417.051,
+      "duration": 20.23,
+      "audios": {
+        "lively": "chunk_024_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 25,
+      "host": "B",
+      "text": "它的路径也解释了为什么会起来。团队没有从零造一套新Agent，而是沿用CodeBuddy已有的底座和Agent SDK，把原本偏开发者的能力包装成普通办公用户能理解的网页工作台，搜论文、整理资料、生成分析都能从对话入口进入。",
+      "start": 437.771,
+      "duration": 19.59,
+      "audios": {
+        "professional": "chunk_025_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 26,
+      "host": "A",
+      "text": "我喜欢这里的产品逻辑：不是给用户更多按钮，而是把复杂步骤藏到Agent后面。对腾讯来说，WorkBuddy还连接云收入、模型服务和真实场景；对用户来说，价值则取决于它能否稳定完成任务，而不是演示时多惊艳。",
+      "start": 457.838,
+      "duration": 18.91,
+      "audios": {
+        "lively": "chunk_026_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 27,
+      "host": "B",
+      "text": "生态这边还有一条更贴近普通开发者的路。千问AI Arena邀请开发者用千问AI平台模型，把真实生活需求做成支付宝小程序；活动总奖励池1000万元，首赛季评选200件入围作品，每件有5000元的创作激励，年度最佳智能体可获100万元奖励。",
+      "start": 477.166,
+      "duration": 22.11,
+      "audios": {
+        "professional": "chunk_027_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 28,
+      "host": "A",
+      "text": "月之暗面的Kimi科研支持计划也开放申请了，首期面向自然科学、工程学及相关交叉学科，入选者可获API额度和团队技术支持，支持分三档。这和平台办活动不同，更像是在给冷门但长期的研究补资源。",
+      "start": 499.715,
+      "duration": 18.63,
+      "audios": {
+        "lively": "chunk_028_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 29,
+      "host": "B",
+      "text": "市场端还有一份167页投资长信。Leopold Aschenbrenner推演，2027年底顶尖AI实验室年化收入有望突破1万亿美元，并判断Anthropic将成为全球最赚钱的公司；信中还把2028年的全面超级智能列为关键节点。",
+      "start": 518.757,
+      "duration": 19.23,
+      "audios": {
+        "professional": "chunk_029_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 30,
+      "host": "A",
+      "text": "这些都是投资人的预测，不是已经兑现的经营结果。信的价值在于把递归自我改进、内部Agent和算力投入放进同一套推演；风险也很明显，跨度到2027年和2028年的判断高度依赖假设。可以读它理解市场在押什么，不能直接拿来给未来盖章。",
+      "start": 538.48,
+      "duration": 23.39,
+      "audios": {
+        "lively": "chunk_030_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 31,
+      "host": "B",
+      "text": "这几条路线不同：WorkBuddy是放量的平台型产品，AI Arena从生活需求长出应用，Kimi计划把模型能力送进研究；共同点都在争夺真实使用入口。",
+      "start": 562.279,
+      "duration": 12.24,
+      "audios": {
+        "professional": "chunk_031_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 32,
+      "host": "A",
+      "text": "快讯里，360智脑与北大的TriPlay-RL把攻击者、防御者和评估者放进强化学习闭环；实验中，14B防御模型在JailBreakBench上被攻击成功的比例从25.6%降至4.6%。论文已发表于ACL2026长论文集。重点是让安全训练持续获得新挑战和反馈。",
+      "start": 575.006,
+      "duration": 26.7,
+      "audios": {
+        "lively": "chunk_032_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "收尾观察"
+    },
+    {
+      "id": 33,
+      "host": "B",
+      "text": "小米的DriveFoundry由结构化因果数据引擎和Xiaomi-Drive-o1组成，把场景理解、决策规划、未来预演与后果评价接到同一框架里；它关心一次关键经验能否迁移到相似路况，而不是只记住表面相似场景。",
+      "start": 602.148,
+      "duration": 16.55,
+      "audios": {
+        "professional": "chunk_033_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 34,
+      "host": "A",
+      "text": "机器人和硬件也在补基础能力。上海交大与同济的RoboInF把机械臂和路线纳入评分；经过RoboInF后训练的π₀.₅在标准外观仿真中任务成功率是100%，联合成功率只有45.6%；江波龙的企业级存储也进入头部互联网企业供应链。",
+      "start": 619.158,
+      "duration": 23.23,
+      "audios": {
+        "lively": "chunk_034_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 35,
+      "host": "B",
+      "text": "NeoHint让主机侧I/O优先级进入SSD固件资源分配和NAND通道调度；Anthropic面对“Claude蓄意破坏AI研究”的指称则否认蓄意，称模型会犯错，马斯克呼吁建立反内鬼机制。",
+      "start": 642.859,
+      "duration": 16.11,
+      "audios": {
+        "professional": "chunk_035_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 36,
+      "host": "A",
+      "text": "就业讨论也不该被技术新闻挤掉。胡锡进表示，要防止AI成为“人类之癌”，并强调不是认为AI已经成为“人类之癌”；他主张AI发展与治理同步推进，从保护工作岗位这一广泛利益问题入手。",
+      "start": 659.381,
+      "duration": 17.15,
+      "audios": {
+        "lively": "chunk_036_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 37,
+      "host": "B",
+      "text": "把这些消息串起来，我会把今天的关键词放在“可组合、可验证、可落地”。组合能力要少破坏旧结构，验证流程要能复查具体步骤，产品增长要经得住持续使用；三者缺一项，技术就可能停在漂亮演示里。",
+      "start": 676.976,
+      "duration": 16.07,
+      "audios": {
+        "professional": "chunk_037_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 38,
+      "host": "A",
+      "text": "明日看点，我建议盯三件事：SCF-RKL和Rosetta能否从论文结果走向更多真实部署，Lean证明的复核是否继续细化到更多声明，WorkBuddy的用量、收入和行业落地能否形成一致而不是互相矛盾的增长信号。",
+      "start": 693.501,
+      "duration": 19.51,
+      "audios": {
+        "lively": "chunk_038_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 39,
+      "host": "B",
+      "text": "今天的结论可以很克制：已有模型未必每次都重训，证明也不必只靠人盯，Agent更不该靠演示维持热度；但每种“更省”的办法，都要有新的验证口径。明天继续看结果，不替未来提前庆功。",
+      "start": 713.451,
+      "duration": 15.87,
+      "audios": {
+        "professional": "chunk_039_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    }
+  ]
+}

@@ -1,0 +1,924 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "date_label": "2026年12月04日",
+  "issue": {
+    "number": null,
+    "label": null,
+    "source": "unavailable"
+  },
+  "availability": {
+    "podcast": true,
+    "transcript": true,
+    "playlist": true,
+    "report": true,
+    "sources": true,
+    "radar": false
+  },
+  "podcast": {
+    "title": "今日AI看点 | 2026-12-04",
+    "subtitle": "智谱GLM-5.4上架百度词元所",
+    "mp3_url": "https://nicekai-jpg.github.io/ai-news-podcast/episodes/2026-12-04.mp3",
+    "duration_seconds": 747.039,
+    "duration_label": "12:27",
+    "speech_seconds": 720.65,
+    "segment_count": 57,
+    "hosts": [
+      {
+        "key": "A",
+        "name": "林夏",
+        "gender": "female",
+        "variants": [
+          {
+            "id": "lively",
+            "label": "青春女声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "professional",
+            "label": "亲切女声",
+            "available": false,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "B",
+        "name": "陈默",
+        "gender": "male",
+        "variants": [
+          {
+            "id": "professional",
+            "label": "专业男声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "lively",
+            "label": "活力男声",
+            "available": false,
+            "default": false
+          }
+        ]
+      }
+    ],
+    "transcript": {
+      "format": "playlist",
+      "segment_count": 57,
+      "segments_url": "episodes/2026-12-04/playlist.json",
+      "text_url": "episodes/2026-12-04.txt"
+    }
+  },
+  "lead": {
+    "text": "这期不按发布数量罗列AI新闻，而是追问能力如何真正进入生产：Loop Transformer能否用小适配器加深计算并控制系统成本；ICLWorld如何检验智能体从文本或视频中迁移临时规则；企业平台怎样把工作流、上下文、评估与人工授权串成闭环。节目同时串联GLM-5.4、DeepSeek循环适配器、Loop-PP、MedGemma 2与工具治理，核心判断是：模型价值不只看参数与演示，还要看完成率、返工、验收、失败边界及真实环境中的可复现性。",
+    "source": "podcast_review",
+    "source_file": "data/editorial/2026-12-04/daily_report_2026-12-04.md"
+  },
+  "metrics": [
+    {
+      "key": "deduped_items",
+      "label": "今日入库",
+      "value": 601,
+      "unit": "条",
+      "source": "brief.metadata.total_deduped"
+    },
+    {
+      "key": "main_stories",
+      "label": "核心研判",
+      "value": 1,
+      "unit": "条",
+      "source": "brief.stories[role=main]"
+    },
+    {
+      "key": "podcast_segments",
+      "label": "双人对谈",
+      "value": 57,
+      "unit": "段",
+      "source": "playlist.chunks"
+    },
+    {
+      "key": "media_outlets",
+      "label": "覆盖媒体",
+      "value": 13,
+      "unit": "家",
+      "source": "brief.stories[].items[0].source_name"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "开场：别只盯着更大的模型",
+      "start": 1.0,
+      "label": "00:01",
+      "source": "script"
+    },
+    {
+      "title": "Loop：把计算放进模型内部",
+      "start": 99.575,
+      "label": "01:40",
+      "source": "script"
+    },
+    {
+      "title": "上下文：临时规则如何迁移",
+      "start": 268.301,
+      "label": "04:28",
+      "source": "script"
+    },
+    {
+      "title": "落地：把能力接进交付链路",
+      "start": 434.059,
+      "label": "07:14",
+      "source": "script"
+    },
+    {
+      "title": "快讯：工具、边界与基础设施",
+      "start": 607.259,
+      "label": "10:07",
+      "source": "script"
+    },
+    {
+      "title": "收尾：从会生成到能完成任务",
+      "start": 702.574,
+      "label": "11:43",
+      "source": "script"
+    }
+  ],
+  "report": {
+    "title": "深度日报 2026-12-04",
+    "lead": "据现有报道，12月2日，智谱新一代旗舰模型GLM-5.4已正式上线百度词元所模型市场。报道援引百度智能云官方消息称，词元所已与智谱展开“深度合作”，开发者可在词元所接入GLM原厂供应资源。同一报道将词元所称为模型资源交易服务平台，并称平台提供模型选型、统一API接入、供应商比较及可信评价等服务。",
+    "deep_dives": [
+      {
+        "heading": "1、智谱GLM-5.4上架百度词元所",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，12月2日，智谱新一代旗舰模型GLM-5.4已正式上线百度词元所模型市场。报道援引百度智能云官方消息称，词元所已与智谱展开“深度合作”，开发者可在词元所接入GLM原厂供应资源。同一报道将词元所称为模型资源交易服务平台，并称平台提供模型选型、统一API接入、供应商比较及可信评价等服务。\n据现有报道，GLM-5.4是智谱首款采用Loop Transformer架构的旗舰模型，新增视觉理解能力，并将编程拓展到视频制作、游戏开发、3D建模和机械设计。报道称，该模型在视觉Coding、视觉复刻和长程任务中表现突出。上述能力与表现判断均来自同一篇报道，报道未列出相应测试集、对照模型、评测指标或可复现的测试数据。\n据现有报道，GLM-5.4支持100万tokens（1M）上下文窗口与128K最大输出。这两个数字是现有材料中披露的模型上下文与输出规格：前者写作“100万tokens（1M）”，后者写作“128K”。报道没有在正文中说明“128K”对应的具体计量口径，也没有提供不同任务下的实际输出长度、延迟、吞吐或计费信息，因此不能据此换算或扩展其他性能指标。\n据现有报道，作为模型资源交易服务平台，词元所提供“验真”与“征信”两项关键能力，并汇聚主流模型与多元供应商资源，面向开发者提供模型选型、统一API接入、供应商比较及可信评价等服务。平台上线首周新增申请入驻供应商已超700家，日均新增超100家；上述数量均为报道给出的平台招商数据，不代表GLM-5.4自身销量、用户数或调用量。"
+          },
+          {
+            "label": "背景",
+            "text": "背景信息有限：据现有报道，词元所被定位为模型资源交易服务平台，提供“验真”“征信”、统一API接入等服务。当前材料仅覆盖此次模型上架，未提供双方此前合作记录、GLM-5.4研发时间线或词元所既有模型清单，因而无法判断此次上架在连续发布中的位置，也无法与同平台其他模型作直接比较。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：短期看，事件可能影响多模型平台选型和开发者的API接入路径；中期能否转化为调用量或企业采用，取决于词元所的后续招商、GLM-5.4服务稳定性、计费与服务等级协议，以及视觉和编程任务在实际工作流中的表现。现有来源没有用户迁移、收入、企业客户或第三方评测数据，无法量化影响。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "雷峰网",
+            "link": "https://www.leiphone.com/category/industrynews/5CS8sYHGwUr85fgi.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "2、清华团队提出ICLWorld上下文学习基准",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "清华大学研究团队提出ICLWorld，这是一项覆盖数字世界与物理世界的在线基准，用于系统评测智能体的上下文学习（In-Context Learning，ICL）能力。每个任务设置三个目标相同、但要求不同行为的规则版本，规则以文本或人类示范视频给出；智能体通过统一的UIverse接口操作环境，评测涵盖Replay、Resample、Relocate三个泛化层级、三个难度等级，以及规则问答、基于仿真器状态的规则校验和过程分。\nICLWorld包含30个自建环境、630段示范视频（总时长超过10小时）和160个任务。其中，computer use任务110个，包括网页75个、桌面系统35个；robot use任务50个。团队自建13个网页应用、1个操作系统桌面和1个机器人仿真环境，并为每个原始环境构建功能相同、外观不同的对应版本。所有环境、规则与示范均由团队自行构建和录制，以避免训练数据泄漏。\n在ICLWorld对六个前沿模型的实验中，Claude Opus 5.5与GPT-6 Astra在computer use上的成功率分别为82%和76%，在robot use上则仅为27%和26%。评测通过文本规则或示范视频给出要求，并结合规则问答、基于仿真器状态的规则校验与过程分记录执行情况；两项robot use成功率均低于相同模型在computer use上的对应结果。\n研究团队指出，现有ICL benchmark大多是离线评测，依赖文本或静态图片，并面临训练数据污染的风险，难以反映智能体在真实交互中从示范学习的能力。另一方面，机器人智能体越来越依赖从示范中学习新规则的ICL能力，但这一能力此前尚未得到系统验证，相关评测仍局限于方法层面的消融实验。ICLWorld把测试范围扩展到网页、桌面和机器人仿真等在线交互环境。"
+          },
+          {
+            "label": "背景",
+            "text": "背景口径：研究团队认为，现有上下文学习评测多以文本或静态图片为主，难以覆盖真实交互，也可能受到训练数据污染影响。ICLWorld把网页、桌面和机器人仿真环境纳入在线评测，并用三个规则版本及Replay、Resample、Relocate三个泛化层级组织测试，以观察模型在不同规则条件下的执行结果。"
+          },
+          {
+            "label": "影响",
+            "text": "影响分析：如果该评测框架被后续研究继续采用，它可能成为比较模型在电脑操作与机器人操作中上下文学习表现的共同参照。对产品团队而言，现有robot use成功率更适合作为研究基线，而非对真实设备能力或部署可靠性的承诺；仿真结果仍需结合真实机器人测试另行评估。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "ICLWorld论文（arXiv）",
+            "link": "https://arxiv.org/abs/2611.32649",
+            "official": true
+          },
+          {
+            "label": "ICLWorld项目主页",
+            "link": "https://iclworld.github.io",
+            "official": true
+          },
+          {
+            "label": "ICLWorld代码仓库",
+            "link": "https://github.com/ICLWorld/ICLWorld",
+            "official": true
+          },
+          {
+            "label": "ICLWorld数据集（Hugging Face）",
+            "link": "https://huggingface.co/datasets/Aoroku/ICLWorld",
+            "official": true
+          },
+          {
+            "label": "新智元（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652746541&idx=3&sn=50f9879d647089341b597a0fd374ac1f",
+            "official": false
+          },
+          {
+            "label": "智源 BAAI Hub",
+            "link": "https://hub.baai.ac.cn/view/60309",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "3、黄仁勋披露Megaspeed停止供货经过",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据报道，黄仁勋在国会听证中披露，英伟达如何怀疑Megaspeed International卷入芯片走私；另一则报道将此次陈述概括为其提供了英伟达形成怀疑过程的新细节。他称，Megaspeed抗拒英伟达检查其设备；在对芯片走私至中国的担忧下，英伟达于June 2025停止向这家马来西亚数据中心运营商供应AI芯片。\n据现有报道，在由美国参议院银行委员会举行的听证会上，黄仁勋称，英伟达一度感觉Megaspeed“不希望其查看一些箱子”，但未说明具体原因。他解释，Megaspeed接收配有英伟达芯片的计算机，这些计算机有时会留在箱内等待部署。黄仁勋说，通用法律顾问Tim Teter得知此事后，将Megaspeed列入“no-ship list”。\n据现有报道，黄仁勋在听证中把停止供货的决定归因于英伟达通用法律顾问Tim Teter。他表示，自己无法说明英伟达当时是否已经把针对Megaspeed的疑虑通知美国商务部，并承诺调查英伟达何时通知商务部，之后向委员会反馈。相关调查还涉及黄仁勋是否知晓芯片转移至中国。"
+          },
+          {
+            "label": "背景",
+            "text": "分析背景：材料呈现的风险链条包括装有英伟达芯片的计算机等待部署、Megaspeed抗拒查看部分箱子，以及英伟达内部将其列入“no-ship list”。听证焦点集中在决策责任和是否通知美国商务部，现有材料未提供完整的发现、决策与通报时间线。"
+          },
+          {
+            "label": "影响",
+            "text": "分析：若类似检查受阻情形被视为出口管制风险，英伟达及其他AI芯片供应商可能需要加强客户现场检查、整机去向追踪和内部升级流程，也可能面临国会持续追问。现有证据不足以判断事件是否会直接改变出口规则、商业关系或执法结果。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "TechCrunch AI",
+            "link": "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/",
+            "official": false
+          },
+          {
+            "label": "Bloomberg Technology",
+            "link": "https://www.bloomberg.com/news/articles/2026-12-03/megaspeed-tried-to-hide-some-servers-from-nvidia-ceo-huang-says",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "4、Google发布MedGemma 2医疗健康开放模型",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，Google在2025年发布MedGemma，将其定位为开放且强调计算效率的医疗健康基础模型，面向需要处理临床与监管责任的开发者。约一年多后，Google宣布MedGemma 2正式可用，面向健康AI开发者。MedGemma 2基于Gemma 4构建；来源表示，该版本超越了MedGemma 1和1.5的简单问答能力，但所给证据正文在后续功能说明处被截断。\n据现有报道，Google披露，MedGemma已被下载“over 10 million times”，用户数量“more than 60,000 unique users”，这些用户已贡献“more than 1,000 derivative models”。来源将这些数据作为MedGemma发布后开发者采用情况的说明，并称全球开发者社区已围绕该基础模型形成健康AI生态；下载、独立用户与衍生模型是所给证据列出的三项规模指标。\n据现有报道，MedGemma已被“more than 2,000 publications”引用，其底层研究发表于《Nature Medicine》。来源还称，相关采用正在从研究传播走向实际应用，开发者正在调整MedGemma以构建工具，帮助全球医疗服务提供者提供更好的照护。所给证据没有在这段表述中列出具体医疗机构、部署规模、临床指标或对照结果，因此该段反映的是发布方对应用进展的概括，而非独立效果评估。"
+          },
+          {
+            "label": "背景",
+            "text": "据现有报道，Google于2025年先发布MedGemma，随后出现MedGemma 1、1.5以及基于Gemma 4的MedGemma 2。现有材料把MedGemma定位为开放、强调计算效率的基础模型，并以开发者采用、衍生模型、论文引用和应用构建作为观察其生态发展的几条线索。"
+          },
+          {
+            "label": "影响",
+            "text": "影响：潜在影响主要有两点。其一，开发者可以基于同一开放模型继续构建健康场景工具，而不必每次从通用模型起步。其二，已有下载和衍生模型规模可能扩大研究方法的复用范围。不过，MedGemma 2的实际性能提升、部署成本、临床工作流适配程度及合规边界，仍需完整技术资料、第三方测试和真实场景研究补充判断。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。当前材料仅来自单一发布来源，未提供独立基准、医疗场景效果评估或监管审查结论，因此无法据此确认MedGemma 2的实际优势，也不能把来源对生态和应用的描述视为第三方验证。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Google Research",
+            "link": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "5、DeepSeek-V4.1加装循环适配器的测试",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，此次改造对象为 552B 的 DeepSeek-V4.1-Flash-1017。基础权重完全冻结，只训练一个约 135MB 的适配器；改造选择第 24 至 35 层作为循环核心，共 12 层，使这些中间层重复执行，以在训练完成的模型上加入循环计算能力。报道将其描述为给现有模型加装 Loop Transformer 的尝试。\n据现有报道，在 LiveCodeBench v6 的 33 道中高难度编程题中，原版 DeepSeek 解决 25 道，正确率为 75.8%；加入循环适配器的两轮循环版本解决 28 道，正确率达到 84.8%，提高 9.1 个百分点。在难度最高的 13 道题目中，正确率从 61.5% 升至 84.6%，提高 23.1 个百分点。上述结果均对应报道中的两轮循环版本。\n据现有报道，循环适配器改造后，平均生成 token 从 16,979 个降至 12,436 个，减少 26.8%。两轮循环使每个 token 需要执行的网络层计算从 40 次增加到 52 次，增加 30%；由于生成 token 减少近 27%，单题的总层执行次数反而下降约 5%。这些数字来自报道所述评测，尚未见独立来源复现。"
+          },
+          {
+            "label": "背景",
+            "text": "分析背景：据现有报道，普通 Transformer 中每个 token 通常依次经过各层计算；Loop Transformer 允许部分中间层重复执行，利用上一轮更新后的隐藏状态继续计算，在不增加相同规模权重的情况下形成更深的计算路径。此次尝试以适配器实现循环，而非更新 552B 基础权重。"
+          },
+          {
+            "label": "影响",
+            "text": "分析：如果适配器方案能够在不同模型与任务上稳定复现，开发者或可更方便地调整既有模型的内部计算深度，而不必重新训练全部基础权重。对模型服务商而言，token 使用量下降可能影响推理成本，但每个 token 的层计算增加，实际收益仍取决于硬件、批处理方式和任务类型。"
+          },
+          {
+            "label": "反方",
+            "text": "据现有报道，三轮循环正确率降至 81.8%，低于两轮循环的 84.8%，说明增加循环次数不一定继续改善结果。现有材料仅来自 1 个独立来源，未见独立复现，暂无公开反方信息。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "PaperWeekly",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724275&idx=1&sn=b0cdbf05ed31dd6178f647114e238806",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "6、LibTV桌面端正式发布并开放下载",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，LibTV Desktop 已正式发布，官方内容给出了桌面端下载地址“https://www.libtv.com/desktop”，并以“LibTV桌面端来了”提示产品上线。该材料能够确认的范围仅包括桌面端已经发布并设有公开下载入口。内容没有列出具体版本号、发布日期、操作系统要求、安装包大小、功能清单或性能测试结果，因此现阶段无法据此判断其跨平台可用性、运行稳定性，以及实际创作流程能否达到使用者预期。\n据现有报道，安装并登录“最新版 LibTV Desktop”可一次性获赠600积分，原文将活动时间范围写作“12月3日—12月16日”，并同时提供桌面端下载地址。该活动信息来自 LibTV 单一来源。现有证据没有说明600积分对应的账户范围、领取方式、积分用途、有效期、活动适用年份或逾期处理规则；原文仅将600积分表述为“限时福利”，其他权益条件尚无法从引用内容中确定。"
+          },
+          {
+            "label": "背景",
+            "text": "编辑分析：公开材料呈现的是 LibTV Desktop 的发布、下载入口与一项带时间范围的积分活动，未提供产品演进历史、既有用户规模、定价方案或同类产品对照。因此，目前更适合将其记录为一次桌面端产品发布事件，而不是据此判断其行业位置或商业成熟度。"
+          },
+          {
+            "label": "影响",
+            "text": "编辑分析：短期看，公开下载入口与600积分的限时权益可能降低潜在用户的安装和试用成本，但不等于已经形成稳定活跃用户。长期影响仍需由功能可用性、兼容性、稳定性、用户留存、付费转化及第三方评测支撑，当前单一来源材料不足以验证这些结果。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。当前材料仅来自 LibTV 自身内容，未见独立评测、用户反馈或第三方验证，因而无法交叉核对产品发布信息及实际体验。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "LibTV桌面端下载页",
+            "link": "https://www.libtv.com/desktop",
+            "official": true
+          },
+          {
+            "label": "AI 工具集",
+            "link": "https://mp.weixin.qq.com/s/1j5-DEZlG-oDxmHMlAJ2UA",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "7、腾讯优图提出 Loop-PP 流水线并行系统",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，2026-12-03 12:34，腾讯优图实验室研究员西云佳撰文介绍其团队提出的 Loop-PP。该工作针对 GLM-5.4 同类深度循环（Loop）大模型无法直接适配原生 1F1B 流水线并行的问题，通过编译器解耦逻辑循环与物理权重，目标是实现高并发跨卡循环训练；论文题为《A Pipeline-Parallel System for Depth-Recurrent Models》。\n据现有报道，主流大规模训练框架（如 Megatron-LM）常用的 Interleaved 1F1B 流水线默认模型为单向无环图；当共享层块跨越多个 stage 并循环执行时，后序 stage 的输出需要回流到前序 stage，原生 1F1B 调度器既无法处理这种跨 stage 的循环依赖，也缺少对应的回边通信顺序。Loop-PP 的思路是让逻辑循环访问与物理参数存储彻底解耦。\n据现有报道，Loop-PP 在物理上始终只保留一份共享权重，并由循环感知编译器把带环模型语义编译为高并发的全局调度与静态通信执行流。其论文《A Pipeline-Parallel System for Depth-Recurrent Models》署名研究团队为腾讯优图实验室，论文地址为 https://arxiv.org/pdf/2611.30581。\n据现有报道，在 8B–60B MoE 模型上，Loop-PP 在保持精度对齐的同时，最高降低峰值显存 32.8%，并在同等 32 卡资源预算下将最佳吞吐提升 12.7%。报道同时称，智谱发布的 GLM-5.4 首次在 750B 规模上落地 Loop Transformer 架构，其中间 28 层共享权重循环执行两轮，在不增加参数量的前提下换取更深的有效计算深度。"
+          },
+          {
+            "label": "背景",
+            "text": "背景脉络上，深度循环架构通过让共享层重复执行来增加有效计算深度；当循环区域跨越多个流水线 stage 时，后序计算需要回流前序 stage，原生单向 1F1B 的调度假设随之受到影响。据报道，Loop-PP 选择的路径是在编译器层解耦逻辑循环与物理权重。"
+          },
+          {
+            "label": "影响",
+            "text": "影响分析上，该工作主要涉及深度循环模型的训练系统设计，可为模型研发和集群基础设施团队提供编译器级改造方向。它是否改变大规模训练工具链，仍取决于跨模型、跨硬件的复现结果、维护成本及对现有 Megatron-LM 工作流的兼容性，当前证据不足以支持更广泛结论。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "腾讯优图实验室论文《A Pipeline-Parallel System for Depth-Recurrent Models》",
+            "link": "https://arxiv.org/pdf/2611.30581",
+            "official": true
+          },
+          {
+            "label": "PaperWeekly",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724314&idx=2&sn=dd6c3524f03723b5ce879079cbb5acfb",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      }
+    ],
+    "frontier": [],
+    "raw_paragraphs": [],
+    "toc": [
+      {
+        "level": 3,
+        "text": "1、智谱GLM-5.4上架百度词元所"
+      },
+      {
+        "level": 3,
+        "text": "2、清华团队提出ICLWorld上下文学习基准"
+      },
+      {
+        "level": 3,
+        "text": "3、黄仁勋披露Megaspeed停止供货经过"
+      },
+      {
+        "level": 3,
+        "text": "4、Google发布MedGemma 2医疗健康开放模型"
+      },
+      {
+        "level": 3,
+        "text": "5、DeepSeek-V4.1加装循环适配器的测试"
+      },
+      {
+        "level": 3,
+        "text": "6、LibTV桌面端正式发布并开放下载"
+      },
+      {
+        "level": 3,
+        "text": "7、腾讯优图提出 Loop-PP 流水线并行系统"
+      }
+    ],
+    "char_count": 6253,
+    "reading_minutes": 16,
+    "editor_verdict": "整体事实与证据大多一致，稿件也普遍标注了单一来源、口径限制和不确定性，表达较克制。最需处理的是ICLWorld来源计数不一致、DeepSeek第三方实验的归因不够显式，以及多处“官方”标签和截断证据可能造成过度确信；MedGemma 2、Loop-PP仍应回到原文补证。\n\n【准确】智谱GLM-5.4上架百度词元所：上架日期、合作表述、模型规格和平台招商数字均与证据一致，且正确区分了平台数据与GLM-5.4的销量、用户数或调用量。年份、计费、API与上线口径仍缺失，继续以“据现有报道”限定是合适的。\n\n【需修正】清华团队提出ICLWorld上下文学习基准：任务构成、环境数量和两组成功率均与证据吻合，也明确限定了仿真结果。需修正来源口径：证据区标“独立来源数：2”，日报却标单一来源，而两段正文均来自同一篇新智元报道；论文链接也不等于数字已直接核验。\n\n【准确】黄仁勋披露Megaspeed停止供货经过：停止供货时间、拒查情形、Tim Teter的归责表述，以及英伟达是否通报商务部的不确定性，均与报道一致。稿件没有把“走私担忧”写成已经证实的走私事实，作为国会听证报道的整理较为克制。\n\n【补充】Google发布MedGemma 2医疗健康开放模型：“一般可用”、基于Gemma 4及MedGemma的累计生态数字都与官方摘录一致，也没有把下载量或论文引用误写成MedGemma 2自身效果。核心短板是官方正文恰在关键功能处截断，目前只能确认发布，尚不足以判断其具体能力或医疗效果。\n\n【需修正】DeepSeek-V4.1加装循环适配器的测试：题中模型、适配器规模、正确率、token和层计算数字均与报道一致，百分比换算也无误。需修正归因：这是技术高管对DeepSeek-V4.1-Flash-1017所做的第三方改造，不是DeepSeek官方版本；PaperWeekly也不应标作官方来源。\n\n【准确】LibTV桌面端正式发布并开放下载：正式发布、下载链接及600积分活动时间均能由所给LibTV内容直接支持，日报也主动排除了摘要中无法核实的5000节点、本地部署等说法。当前证据只能确认入口和活动，无法证明功能、兼容性或稳定性，作为轻量产品发布记录较稳妥。\n\n【补充】腾讯优图提出 Loop-PP 流水线并行系统：Loop-PP机制、8B–60B测试范围、32.8%显存降幅、12.7%吞吐提升，以及GLM-5.4的750B和28层数据均与证据一致，数字无冲突。仍需把公众号介绍与论文原始结果区分开，并补齐实验配置，避免将研究者的结果陈述直接等同于独立验证。",
+    "source_file": "data/editorial/2026-12-04/report.json"
+  },
+  "report_review": {
+    "overall": "整体事实与证据大多一致，稿件也普遍标注了单一来源、口径限制和不确定性，表达较克制。最需处理的是ICLWorld来源计数不一致、DeepSeek第三方实验的归因不够显式，以及多处“官方”标签和截断证据可能造成过度确信；MedGemma 2、Loop-PP仍应回到原文补证。",
+    "items": [
+      {
+        "event_id": "28e8f60e30ffaef990892b7654845838399c066bb86d3b9abfaa136bf3f5b8ab",
+        "title": "智谱GLM-5.4上架百度词元所",
+        "verdict": "准确",
+        "comment": "上架日期、合作表述、模型规格和平台招商数字均与证据一致，且正确区分了平台数据与GLM-5.4的销量、用户数或调用量。年份、计费、API与上线口径仍缺失，继续以“据现有报道”限定是合适的。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "3ee48d301f02eb8fd78c7c21637a9a2fdbd1df8327c035732b16e2a677d5de7c",
+        "title": "清华团队提出ICLWorld上下文学习基准",
+        "verdict": "需修正",
+        "comment": "任务构成、环境数量和两组成功率均与证据吻合，也明确限定了仿真结果。需修正来源口径：证据区标“独立来源数：2”，日报却标单一来源，而两段正文均来自同一篇新智元报道；论文链接也不等于数字已直接核验。",
+        "corrections": [
+          "日报的 single_source=true 与证据区“独立来源数：2”不一致；应统一统计口径，并说明两条摘录是否来自同一篇报道。",
+          "Claude Opus 5.5、GPT-6 Astra的成功率目前仅见于新智元转述，建议补充ICLWorld论文中的对应表格与评测设置作为直接依据。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "f331ad184d10474e194789ef17eb1693c68f126a282cfeae131aa2580da77c6d",
+        "title": "黄仁勋披露Megaspeed停止供货经过",
+        "verdict": "准确",
+        "comment": "停止供货时间、拒查情形、Tim Teter的归责表述，以及英伟达是否通报商务部的不确定性，均与报道一致。稿件没有把“走私担忧”写成已经证实的走私事实，作为国会听证报道的整理较为克制。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "4f8a693b41b307f353df97841e9268230464e5f6dd7136956b0cd3465767b630",
+        "title": "Google发布MedGemma 2医疗健康开放模型",
+        "verdict": "补充",
+        "comment": "“一般可用”、基于Gemma 4及MedGemma的累计生态数字都与官方摘录一致，也没有把下载量或论文引用误写成MedGemma 2自身效果。核心短板是官方正文恰在关键功能处截断，目前只能确认发布，尚不足以判断其具体能力或医疗效果。",
+        "corrections": [
+          "补全Google官方正文中“help developers build more ……”之后被截断的内容，明确MedGemma 2相对1和1.5新增的能力；否则不应展开功能优劣判断。",
+          "为“下载超1000万次、6万独立用户、1000多个衍生模型、2000多篇论文引用”补充统计截止日期和口径，明确这些是MedGemma累计生态数据，而非MedGemma 2单独贡献。",
+          "如有官方披露，应补齐MedGemma 2的正式发布日期、模型规格、参数规模与许可条款。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "a73abe3981877eed8bb60ea4d51e015d237d8280c33ebf4126a24b9d96e192d9",
+        "title": "DeepSeek-V4.1加装循环适配器的测试",
+        "verdict": "需修正",
+        "comment": "题中模型、适配器规模、正确率、token和层计算数字均与报道一致，百分比换算也无误。需修正归因：这是技术高管对DeepSeek-V4.1-Flash-1017所做的第三方改造，不是DeepSeek官方版本；PaperWeekly也不应标作官方来源。",
+        "corrections": [
+          "标题或导语应明确为“第三方给DeepSeek-V4.1-Flash-1017加装循环适配器的测试”，避免被理解为DeepSeek官方发布。",
+          "将PaperWeekly来源的 official 改为 false；现有证据仅为单一公众号或媒体报道，未提供原始论文、代码或DeepSeek官方说明。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "ba6603b52dc7b085eda432db0483eca8a079aa55fcb321b08fa0ab9a9fb7bc9f",
+        "title": "LibTV桌面端正式发布并开放下载",
+        "verdict": "准确",
+        "comment": "正式发布、下载链接及600积分活动时间均能由所给LibTV内容直接支持，日报也主动排除了摘要中无法核实的5000节点、本地部署等说法。当前证据只能确认入口和活动，无法证明功能、兼容性或稳定性，作为轻量产品发布记录较稳妥。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "2742369c384cdf20beb896f1a4b2baed0b3bccf47665bb7bdb1b481ec7abe146",
+        "title": "腾讯优图提出 Loop-PP 流水线并行系统",
+        "verdict": "补充",
+        "comment": "Loop-PP机制、8B–60B测试范围、32.8%显存降幅、12.7%吞吐提升，以及GLM-5.4的750B和28层数据均与证据一致，数字无冲突。仍需把公众号介绍与论文原始结果区分开，并补齐实验配置，避免将研究者的结果陈述直接等同于独立验证。",
+        "corrections": [
+          "核心性能数字目前来自PaperWeekly对论文的介绍，建议在arXiv论文中逐项核对基线、硬件、序列长度、并行策略、显存口径和吞吐定义。",
+          "PaperWeekly属于公众号介绍来源；按“官方=机构或作者原始发布”的常用口径，不宜标为official，arXiv论文可作为主要原始依据。"
+        ],
+        "highlights": []
+      }
+    ],
+    "risks": [
+      "多个事件仅给出月日或没有年份，如词元所12月2日、LibTV活动12月3日至16日，需人工确认年份及活动是否仍有效。",
+      "ICLWorld的两条证据摘录来自同一篇新智元报道，不宜按两个独立来源计算，模型成功率仍需回查论文。",
+      "MedGemma 2、DeepSeek循环适配器及Loop-PP的证据正文均有截断，正式功能、训练细节、实验配置和代码可用性尚未核实。",
+      "DeepSeek循环适配器属于第三方实验，标题和来源标签容易造成DeepSeek官方发布的误解。",
+      "Megaspeed事项涉及涉嫌出口管制及个人证词，现有材料没有听证记录、公司回应或监管结论，不宜作事实定性。",
+      "GLM-5.4的规格及词元所招商数字均来自单一报道，缺少官方模型卡和平台统计口径。"
+    ]
+  },
+  "podcast_review": {
+    "overall": "本期以“计算深度—上下文学习—交付闭环”为主线，结构完整，技术指标与企业落地叙事衔接较好。Loop与ICLWorld的证据链最清楚，但部分产品能力、平台采用数据来自单一来源，快讯密度偏高且与主线关联偏弱；若补充复现条件与来源边界，可信度会更高。",
+    "show_notes": "这期不按发布数量罗列AI新闻，而是追问能力如何真正进入生产：Loop Transformer能否用小适配器加深计算并控制系统成本；ICLWorld如何检验智能体从文本或视频中迁移临时规则；企业平台怎样把工作流、上下文、评估与人工授权串成闭环。节目同时串联GLM-5.4、DeepSeek循环适配器、Loop-PP、MedGemma 2与工具治理，核心判断是：模型价值不只看参数与演示，还要看完成率、返工、验收、失败边界及真实环境中的可复现性。",
+    "chapters": [
+      {
+        "title": "开场：别只盯着更大的模型",
+        "intro": "从模型上架与平台供给切入，提出本期主线：不以参数规模和演示效果作为唯一尺度，而把内部计算、上下文学习与真实交付串起来观察，并以完成率、生成长度、显存、吞吐、返工和验收作为评价线索。",
+        "highlights": [
+          "GLM-5.4上架词元所，平台供给与统一接入同步扩张。",
+          "“验真”“征信”让模型选型从口碑转向可核验。",
+          "主线从更大模型转向更深计算与可交付能力。"
+        ]
+      },
+      {
+        "title": "Loop：把计算放进模型内部",
+        "intro": "拆解冻结552B基础权重、仅训练约135MB适配器的循环方案，并用LiveCodeBench v6说明正确率、生成长度与网络层计算的变化；Loop-PP则补上跨卡调度以及显存、吞吐问题。",
+        "highlights": [
+          "两轮循环使33题正确率由75.8%升至84.8%，生成token反降26.8%。",
+          "三轮版本回落至81.8%，说明循环次数并非越高越好。",
+          "Loop-PP最高降显存32.8%，同等32卡预算最佳吞吐增12.7%。"
+        ]
+      },
+      {
+        "title": "上下文：临时规则如何迁移",
+        "intro": "转向Agent的上下文学习：ICLWorld用文本或视频呈现临时规则，在数字与物理任务中观察智能体能否理解、迁移并泛化；其结果还与机器人开放工具链形成对照。",
+        "highlights": [
+          "ICLWorld含30个环境、160个任务，并设置Replay、Resample、Relocate三级测试。",
+          "两个模型computer use成功率为82%和76%，robot use仅27%和26%。",
+          "过程分与规则校验用于区分记住示例和真正执行规则。"
+        ]
+      },
+      {
+        "title": "落地：把能力接进交付链路",
+        "intro": "把讨论从模型能力推进到企业交付链：工作流、持续上下文、评估验收与人工授权需要共同运转；开放医疗模型、空间模型和国产算力系统则提供更多验证入口。",
+        "highlights": [
+          "Learning Loop覆盖工作流、上下文、评估验收，并保留人的授权与关键决策。",
+          "近90天完成525轮工单，约八成由数字人自主完成。",
+          "MedGemma生态与训练系统扩展了医疗和算力侧的应用证据。"
+        ]
+      },
+      {
+        "title": "快讯：工具、边界与基础设施",
+        "intro": "以短讯方式补充模型进入工具后的访问边界、芯片流通审查、远程MCP连接与意识安全讨论，并带到低延迟硬件和量子纠错场景，提醒听众基础设施与治理问题同样具体。",
+        "highlights": [
+          "OpenAI模型留在Grok Build，模型使用与输出保护成为协议重点。",
+          "Megaspeed停供事件把芯片合规延伸至设备检查与整机去向。",
+          "远程MCP、意识监管与低延迟硬件扩展了工具边界讨论。"
+        ]
+      },
+      {
+        "title": "收尾：从会生成到能完成任务",
+        "intro": "收束全期：Loop、上下文学习与企业平台分别对应计算深度、规则迁移和交付闭环。节目最后把观察重点落在可复现性、机器人能力提升、企业数据透明，以及失败与边界的公开程度。",
+        "highlights": [
+          "三类进展共同指向从“会生成”到“能完成任务”。",
+          "继续追踪真实任务复现、机器人成功率和企业交付数据。",
+          "稳定学习、接受监督并通过验收，比单次发布更关键。"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "28e8f60e30ffaef990892b7654845838399c066bb86d3b9abfaa136bf3f5b8ab",
+        "title": "智谱GLM-5.4上架百度词元所",
+        "verdict": "准确",
+        "comment": "上架时间、Loop架构、视觉与编程扩展、1M上下文和128K最大输出均与材料一致，平台服务描述也吻合。700家及日均100家是词元所招商数据，并非GLM-5.4销量或调用量，文稿后文未作此推论。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "3ee48d301f02eb8fd78c7c21637a9a2fdbd1df8327c035732b16e2a677d5de7c",
+        "title": "清华团队提出ICLWorld上下文学习基准",
+        "verdict": "准确",
+        "comment": "环境构成、任务数量、规则版本、泛化层级及两类模型的computer use与robot use成绩均与材料一致。将屏幕与机器人任务同测的设计有辨识度，但成功率仍限于该基准协议，不能直接外推到真实机器人部署。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "f331ad184d10474e194789ef17eb1693c68f126a282cfeae131aa2580da77c6d",
+        "title": "黄仁勋披露Megaspeed停止供货经过",
+        "verdict": "补充",
+        "comment": "停止供货时间、拒检与芯片转移疑虑的核心叙述准确。不过，黄仁勋还称决定由通用法律顾问推动，且无法确认何时通知美国商务部；这一程序边界应保留，避免把背景疑虑写成已查实结论。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "4f8a693b41b307f353df97841e9268230464e5f6dd7136956b0cd3465767b630",
+        "title": "Google发布MedGemma 2医疗健康开放模型",
+        "verdict": "补充",
+        "comment": "版本关系、采用规模与衍生模型数量吻合。需要补充的是，下载、用户和衍生模型反映生态采用，不等于临床有效性或监管可用性；来源未披露具体机构、部署规模和临床指标。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "a73abe3981877eed8bb60ea4d51e015d237d8280c33ebf4126a24b9d96e192d9",
+        "title": "DeepSeek-V4.1加装循环适配器的测试",
+        "verdict": "准确",
+        "comment": "冻结权重、约135MB适配器、12层循环及LiveCodeBench v6各项数字均对应材料，尤其正确率提升与生成token下降的关系表述准确。结论目前仍限于单一来源和该测试集，尚不能视为已获独立复现的通用能力。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "ba6603b52dc7b085eda432db0483eca8a079aa55fcb321b08fa0ab9a9fb7bc9f",
+        "title": "LibTV桌面端正式发布并开放下载",
+        "verdict": "需修正",
+        "comment": "现有材料只能确认LibTV桌面端已发布并提供公开下载入口，未列出“5000节点画布”、接管多款专业软件或工程文件导出等能力。文稿应补齐对应来源，或将功能描述明确标注为待核验。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "2742369c384cdf20beb896f1a4b2baed0b3bccf47665bb7bdb1b481ec7abe146",
+        "title": "腾讯优图提出 Loop-PP 流水线并行系统",
+        "verdict": "准确",
+        "comment": "编译器解耦逻辑循环与物理权重、8B至60B MoE范围、显存与吞吐增益，以及GLM-5.4的28层两轮设置均与材料一致。文中将模型结构与系统优化并置合理，但外部适用性仍需更多并行配置和独立验证。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 56 个数字均可在事实底稿核对"
+    ]
+  },
+  "sources": {
+    "total_all": 15,
+    "total_main": 1,
+    "shown": 15,
+    "role_filter": "all",
+    "groups": [
+      {
+        "publisher": "科技媒体",
+        "group": "科技媒体",
+        "count": 14
+      },
+      {
+        "publisher": "NVIDIA",
+        "group": "NVIDIA",
+        "count": 1
+      }
+    ],
+    "items": [
+      {
+        "rank": 1,
+        "role": "main",
+        "role_label": "核心信源",
+        "publisher": "雷峰网",
+        "group": "科技媒体",
+        "source_name": "雷峰网",
+        "category": "",
+        "title": "智谱GLM-5.4上架百度词元所",
+        "summary": "12月2日,智谱新一代旗舰模型GLM-5.4已正式上线百度词元所模型市场。据百度智能云官方消息,词元所已与智谱展开深度合作,开发者在词元所上接入GLM原厂供应资源,享受可信、可靠的模型服务。 GLM-5.4是智谱首款采用Loop Transformer架构的旗舰模型,新增视觉理解能力,并将编程拓展到视频制作、游戏开发、3D建模和机械设计。该模型在视觉Coding、视觉复刻和长程任务中表现突出。支持100万tokens(1M)上下文窗口与128K最大输出。 作为开放可信的模型资",
+        "link": "https://www.leiphone.com/category/industrynews/5CS8sYHGwUr85fgi.html",
+        "published_at": "2026-12-03T03:44:00+00:00"
+      },
+      {
+        "rank": 2,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "新智元（公众号）",
+        "group": "科技媒体",
+        "source_name": "新智元（公众号）",
+        "category": "",
+        "title": "成功率仅26%!从屏幕到机器人,Agent从上下文中学会新规则了吗?",
+        "summary": "新智元 2026-12-02 19:27 北京 新智元报道 给Agent看一段示范视频,或者告诉它一条规则,它能学会并照着做吗? 如今,同一批前沿大模型既能操作电脑,也开始操作机器人。用户自然会给它们「立规矩」:标题按特定格式改写、文件按自己的方式归档、物品按指定方式摆放。这类规则往往是自定义的,甚至与常识相反,只能从上下文中习得。 来自清华大学的研究团队提出ICLWorld,一个覆盖数字世界与物理世界的在线基准,系统评测智能体的上下文学习(In-Context Learni",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652746541&idx=3&sn=50f9879d647089341b597a0fd374ac1f",
+        "published_at": "2026-12-02T11:27:00+00:00"
+      },
+      {
+        "rank": 3,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AIBase 新闻",
+        "group": "科技媒体",
+        "source_name": "AIBase 新闻",
+        "category": "",
+        "title": "OpenAI 和 SpaceX 达成协议,Grok Build 可接入 GPT 模型",
+        "summary": "OpenAI 正式宣布与 SpaceX 达成新协议,保留旗下模型在 Grok Build(原 AI 编程工具 Cursor)中的可用性,并扩大 Astra 模型向更多开发者与企业的开放范围。这一决定彻底推翻了 OpenAI 此前计划切断模型供应的安排。 今年 8 月,SpaceX 完成对 Cursor 的收购后,OpenAI 曾因与马斯克的法律纠纷及合规顾虑宣布计划自 11 月 12 日起停止向其提供模型。11 月 12 日到期时,OpenAI 先是延长了断供期限,如今则进一",
+        "link": "https://www.aibase.com/zh/news/32689",
+        "published_at": "2026-12-03T15:15:29+00:00"
+      },
+      {
+        "rank": 4,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "TechCrunch AI",
+        "group": "科技媒体",
+        "source_name": "TechCrunch AI",
+        "category": "",
+        "title": "Huang explains why Nvidia banned Megaspeed in June 2025",
+        "summary": "Nvidia stopped supplying Malaysian data center operator Megaspeed with AI chips in June 2025 after the company resisted efforts to inspect its equipment amid concerns about chip smuggling to China, Nvidia CEO Jensen Huang told lawmakers.",
+        "link": "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/",
+        "published_at": "2026-12-03T16:40:08+00:00"
+      },
+      {
+        "rank": 5,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "Google Research",
+        "group": "科技媒体",
+        "source_name": "Google Research",
+        "category": "",
+        "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+        "summary": "Realizing the promise of AI in healthcare requires collaboration among researchers, developers, clinicians, health systems, and policymakers. In that spirit of collaboration, we released MedGemma in 2025 as an open, compute-efficient founda",
+        "link": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+        "published_at": "2026-12-03T00:00:00+00:00"
+      },
+      {
+        "rank": 6,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "PaperWeekly",
+        "group": "科技媒体",
+        "source_name": "PaperWeekly",
+        "category": "",
+        "title": "DeepSeek加个「外挂」,就能变身Loop Transformer?",
+        "summary": "多算一轮,Token减少27%",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724275&idx=1&sn=b0cdbf05ed31dd6178f647114e238806",
+        "published_at": "2026-12-02T16:01:00+00:00"
+      },
+      {
+        "rank": 7,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "LiblibAI 推出 AI 影视创作应用 LibTV桌面端",
+        "summary": "LiblibAI 正式推出AI影视创作工具 LibTV桌面端 ,可本地素材直连,画布支持5000节点流畅创作;内置Computer Use能力,Agent可接管电脑操作Blender、AE、DaVinci等专业软件;团队进度实时同步,飞书修改意见可交由Agent自动执行;AI生成素材直接进入剪辑流程,支持自动字幕与工程文件导出;另支持一键本地部署MiniMax H3模型,不耗云端积分,可24小时批量生成。 来源:LibTV",
+        "link": "https://mp.weixin.qq.com/s/1j5-DEZlG-oDxmHMlAJ2UA",
+        "published_at": "2026-12-02T16:00:00+00:00"
+      },
+      {
+        "rank": 8,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "PaperWeekly",
+        "group": "科技媒体",
+        "source_name": "PaperWeekly",
+        "category": "",
+        "title": "GLM-5.4引爆Loop架构之后,流水线并行瓶颈怎么破?",
+        "summary": "腾讯优图提出Loop-PP",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724314&idx=2&sn=dd6c3524f03723b5ce879079cbb5acfb",
+        "published_at": "2026-12-03T04:34:00+00:00"
+      },
+      {
+        "rank": 9,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "阿里巴巴中间件",
+        "group": "科技媒体",
+        "source_name": "阿里巴巴中间件",
+        "category": "",
+        "title": "阿里云三大全新发布,加码企业下一程竞争壁垒",
+        "summary": "AutoWonder + Context Lake + AgentCore。",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzcwOTMzMTQyMA==&mid=2247517638&idx=1&sn=254b63244431eb3ec586eaa618fce001",
+        "published_at": "2026-12-02T08:46:00+00:00"
+      },
+      {
+        "rank": 10,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "HuggingFace Blog",
+        "group": "科技媒体",
+        "source_name": "HuggingFace Blog",
+        "category": "",
+        "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+        "summary": "",
+        "link": "https://huggingface.co/blog/allenai/molmo3",
+        "published_at": "2026-12-03T15:55:32+00:00"
+      },
+      {
+        "rank": 11,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "Claude Code Changelog",
+        "group": "科技媒体",
+        "source_name": "Claude Code Changelog",
+        "category": "",
+        "title": "2.1.335",
+        "summary": "Added Added claude mcp add --web to add a remote MCP server as a claude.ai connector from your terminal, on paid plans Added Tab completion for /model , /effort , /mcp , /advisor , /tui and /color arguments; in these and the /plugin and /co",
+        "link": "https://code.claude.com/docs/en/changelog#2-1-335",
+        "published_at": "2026-12-03T00:00:00+00:00"
+      },
+      {
+        "rank": 12,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "“别把 AI 当人”:微软苏莱曼称聊天机器人没有意识,只是在预测下一个词",
+        "summary": "IT之家 12 月 3 日消息,科技媒体 Windows Latest 昨日(12 月 2 日)发布博文,报道称微软 AI 业务负责人穆斯塔法 · 苏莱曼(Mustafa Suleyman)近日表示, 当前的 AI 聊天机器人并不具备意识,也没有真实的感受或痛苦体验。 IT之家附上相关采访视频如下: 他认为,Copilot、ChatGPT 和 Claude 等系统能够流畅、自然且富有情感色彩地表达, 容易让人产生它“似乎拥有意识”的错觉,甚至有些人已经开始把 AI 模型想象成",
+        "link": "https://www.ithome.com/1/036/222.htm",
+        "published_at": "2026-12-03T03:58:51+00:00"
+      },
+      {
+        "rank": 13,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "机器之心（公众号）",
+        "group": "科技媒体",
+        "source_name": "机器之心（公众号）",
+        "category": "",
+        "title": "openPangu首发昇腾950低精度训练,全面解锁国产算力潜力",
+        "summary": "千卡训练 MFU 51%,单 Token 时延 2 毫秒!",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651077612&idx=1&sn=158eb3482f0e91037b23b4ca8b424492",
+        "published_at": "2026-12-02T11:17:00+00:00"
+      },
+      {
+        "rank": 14,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "PaperWeekly",
+        "group": "科技媒体",
+        "source_name": "PaperWeekly",
+        "category": "",
+        "title": "Motubrain 2.0 全家桶开源,把训练机器人的模型与方法全交给社区",
+        "summary": "开放 20B 与 8B 模型多类权重、推理与执行代码,启动千小时真机数据开源计划,同步开放 60 项数据质检算子及配套工具。让开发者既能使用模型,也能检查数据、复测结果,继续开展自己的研究。",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724314&idx=1&sn=1a61ee9f4e6299ad3ab0ce9400503871",
+        "published_at": "2026-12-03T04:34:00+00:00"
+      },
+      {
+        "rank": 15,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "NVIDIA Developer Blog",
+        "group": "NVIDIA",
+        "source_name": "NVIDIA Developer Blog",
+        "category": "",
+        "title": "Run Low-Latency Quantum Workloads on NVIDIA Groq 3 LPX",
+        "summary": "Designed for low-latency AI inference, the language processing units (LPUs) within NVIDIA Groq 3 LPX offer a new approach to quantum error correction decoding. Fast decoding is essential for correcting errors as a quantum computer runs, mak",
+        "link": "https://developer.nvidia.com/blog/run-low-latency-quantum-workloads-on-nvidia-groq-3-lpx/",
+        "published_at": "2026-12-02T15:10:00+00:00"
+      }
+    ],
+    "warnings": []
+  },
+  "radar": {
+    "available": false,
+    "status": "unavailable",
+    "rules": {
+      "min_stars": 500,
+      "created_window_days": 30,
+      "recent_push_days": 21,
+      "repeat_window_days": 30,
+      "probe_limit": 12,
+      "pick_count": 1,
+      "runner_up_count": 2
+    },
+    "pick": null,
+    "runner_ups": [],
+    "yesterday": null,
+    "candidates": {
+      "total": 0,
+      "excluded_recent": 0,
+      "fresh": null,
+      "semantics": "unknown",
+      "detail_available": false,
+      "preview": null
+    },
+    "message": "该日期暂无项目雷达"
+  },
+  "quality": {
+    "mode": "normal",
+    "chars": 4487,
+    "turns": 57,
+    "host_a_chars": 2044,
+    "host_b_chars": 2023,
+    "host_char_ratio": 0.497,
+    "chapters": 6
+  },
+  "meta": {
+    "generated_from": {
+      "brief": "data/briefs/brief_2026-12-04.json",
+      "report": "data/editorial/2026-12-04/daily_report_2026-12-04.md",
+      "radar": "data/gh_radar/radar_2026-12-04.json",
+      "playlist": "site/episodes/2026-12-04/playlist.json",
+      "episodes": "data/episodes.json"
+    },
+    "warnings": [
+      "radar_candidate_detail_unavailable"
+    ]
+  }
+}

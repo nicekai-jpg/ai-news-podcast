@@ -1,0 +1,713 @@
+{
+  "episode_id": "2026-12-28",
+  "chunks": [
+    {
+      "id": 1,
+      "host": "A",
+      "text": "大家好，今天我们把纯代码AI、可编辑科研绘图、自主实验和算力账单放在一张桌上聊，因为这些变化正一起回答AI怎样从演示走向真正可用的工作。",
+      "start": 1.0,
+      "duration": 14.64,
+      "audios": {
+        "lively": "chunk_001_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 2,
+      "host": "B",
+      "text": "我是陈默。今天的线索确实杂，技术路线、工具形态、资本市场都在抢镜，但它们并非互不相干，能力、成本和用途必须放在一起看。",
+      "start": 16.089,
+      "duration": 10.76,
+      "audios": {
+        "professional": "chunk_002_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      },
+      "chapter": "开场与今日线索"
+    },
+    {
+      "id": 3,
+      "host": "A",
+      "text": "我是林夏。纯代码是在问AI能不能换一种底座，科研绘图是在问生成结果能不能真正修改，实验智能体则是在问谁来决定下一步该做什么。",
+      "start": 27.346,
+      "duration": 11.88,
+      "audios": {
+        "lively": "chunk_003_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 4,
+      "host": "B",
+      "text": "另一边，模型公司和芯片公司又被提醒，能跑出结果不等于收入和现金流能跟上。把热闹拆成可验证的问题，新闻才不只剩标题。",
+      "start": 39.679,
+      "duration": 10.12,
+      "audios": {
+        "professional": "chunk_004_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 5,
+      "host": "A",
+      "text": "难得的是，今天的材料能拼出一条完整线索：AI不只是在变聪明，也开始重写工具、研发流程和成本结构。",
+      "start": 50.204,
+      "duration": 8.92,
+      "audios": {
+        "lively": "chunk_005_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 6,
+      "host": "B",
+      "text": "那我们就沿着这条线聊，既看实验跑出了什么，也看哪些结论现在还不能随意外推。",
+      "start": 59.557,
+      "duration": 6.8,
+      "audios": {
+        "professional": "chunk_006_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 7,
+      "host": "A",
+      "text": "OpenAI研究工程师翁家翌发表长文《用代码击败神经网络》，核心判断是，代码既可能是人工智能的起点，也可能成为最终形态。",
+      "start": 66.822,
+      "duration": 10.4,
+      "audios": {
+        "lively": "chunk_007_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "纯代码挑战神经网络"
+    },
+    {
+      "id": 8,
+      "host": "B",
+      "text": "他的6.3 Astra不用神经网络，靠纯代码和“启发式学习”完成图像分类，还用237行代码在mageNet上得到66.0%的准确率，对比AlexNet的56.5%。",
+      "start": 77.684,
+      "duration": 13.39,
+      "audios": {
+        "professional": "chunk_008_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 9,
+      "host": "A",
+      "text": "方法并不神秘，是Fisher向量提取特征加脊回归分类，训练到推理都不使用神经网络。翁家翌还提到，自己六个月前认为纯Python代码解决不了ImageNet难题。",
+      "start": 91.525,
+      "duration": 15.0,
+      "audios": {
+        "lively": "chunk_009_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 10,
+      "host": "B",
+      "text": "对比不只停在分类。它在57款雅达利游戏里取得53 胜2平2负，在MuJoCo连续控制任务中拿到7 胜，还击败了DQN等经典神经网络模型。",
+      "start": 107.025,
+      "duration": 12.92,
+      "audios": {
+        "professional": "chunk_010_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 11,
+      "host": "A",
+      "text": "围棋部分更激进，他把类似AlphaGo架构里的神经网络换成纯代码和决策树，让程序通过自我对弈修改规则；对阵Pachi 500时胜率为75.0%，Elo积分超1290分。",
+      "start": 120.383,
+      "duration": 15.87,
+      "audios": {
+        "lively": "chunk_011_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 12,
+      "host": "B",
+      "text": "这条路线最有意思的地方，是可能形成两层角色：纯代码程序负责解题，更强的大模型负责把经验写成规则。这很像把判断固化下来，再重复执行。",
+      "start": 136.714,
+      "duration": 12.04,
+      "audios": {
+        "professional": "chunk_012_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 13,
+      "host": "A",
+      "text": "翁家翌给出的逻辑也顺着这条路：神经网络是“人类智能稀缺”时的权宜之计，如果大模型足够强，就能直接写出更优规则，再把AGI变成纯代码程序。",
+      "start": 149.199,
+      "duration": 13.16,
+      "audios": {
+        "lively": "chunk_013_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 14,
+      "host": "B",
+      "text": "我愿意把它当成路线信号，不急着把它当成神经网络时代结束。材料给出了亮眼成绩，却没有补齐所有实验条件，结论边界还得等更多讨论。",
+      "start": 162.833,
+      "duration": 9.88,
+      "audios": {
+        "professional": "chunk_014_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 15,
+      "host": "A",
+      "text": "代码还有现实优势，它更容易检查、部署和复制，不必每次推理都背着完整网络。翁家翌也把它和更小体积、更低能耗的终局联系起来。",
+      "start": 173.14,
+      "duration": 12.32,
+      "audios": {
+        "lively": "chunk_015_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 16,
+      "host": "B",
+      "text": "但效率叙事目前更多来自他的长期判断，不是这组材料里的完整部署账单。我们可以讨论潜力，不必把终局提前写成现实。",
+      "start": 185.924,
+      "duration": 9.64,
+      "audios": {
+        "professional": "chunk_016_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 17,
+      "host": "A",
+      "text": "上海人工智能实验室、香港科技大学等机构的研究团队开源了FigArchitect，面向原生可编辑的科研绘图，核心形态是Agent Harness。",
+      "start": 195.981,
+      "duration": 13.32,
+      "audios": {
+        "lively": "chunk_017_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "科研绘图与自主实验"
+    },
+    {
+      "id": 18,
+      "host": "B",
+      "text": "常见做法要么先让文生图模型画整张位图，再用OCR和矢量化重建，要么让大模型一次写完整SVG。前者容易公式错位，后者改一处可能牵动全局。",
+      "start": 209.737,
+      "duration": 12.72,
+      "audios": {
+        "professional": "chunk_018_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 19,
+      "host": "A",
+      "text": "FigArchitect换了工作顺序：先规划模块和关系，再分步画框、箭头、曲线，最后看渲染结果并局部修改。文字、公式、坐标轴和图形从一开始就是可独立寻址的矢量对象。",
+      "start": 222.874,
+      "duration": 15.83,
+      "audios": {
+        "lively": "chunk_019_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 20,
+      "host": "B",
+      "text": "这对研究者很关键。导师指出下标错了、配色要统一或连线要挪动时，能精准改局部，比重新抽一次盲盒可靠得多。",
+      "start": 239.2,
+      "duration": 9.2,
+      "audios": {
+        "professional": "chunk_020_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 21,
+      "host": "A",
+      "text": "团队给出的成本对照也很明确，FigArchitect单图平均模型API成本较Codex–Astra降低约 93%。更轻的模型配上有状态的环境，开始接近可用。",
+      "start": 248.812,
+      "duration": 14.76,
+      "audios": {
+        "lively": "chunk_021_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 22,
+      "host": "B",
+      "text": "另一个相关动作是FrontierAI4S。团队用48小时考察科研智能体能否自主提出假设、写代码、做实验，再根据结果调整研究方向。",
+      "start": 264.051,
+      "duration": 11.12,
+      "audios": {
+        "professional": "chunk_022_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 23,
+      "host": "A",
+      "text": "这套基准覆盖蛋白质折叠、晶体生成、核聚变控制等20项任务，Claude Fable 5.2和GPT-6 Astra两种智能体挑战全部任务，首轮评测共开展40次实验。",
+      "start": 275.603,
+      "duration": 15.75,
+      "audios": {
+        "lively": "chunk_023_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 24,
+      "host": "B",
+      "text": "智能体在开发环境迭代，独立评测程序用隐藏测试集打分，智能体看不到隐藏测试集，也拿不到自己的测试成绩。它测的不是一次答题，而是一轮研究循环。",
+      "start": 291.821,
+      "duration": 13.6,
+      "audios": {
+        "professional": "chunk_024_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 25,
+      "host": "A",
+      "text": "和纯代码那条线接起来很有意思：代码智能体负责写规则，科研智能体负责提出下一轮实验，绘图工作台再把过程变成可编辑结果。",
+      "start": 305.911,
+      "duration": 10.68,
+      "audios": {
+        "lively": "chunk_025_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 26,
+      "host": "B",
+      "text": "自动化不是取消专业判断。量化指标和隐藏测试能防止针对测试集优化，却不能替代领域专家对每个假设的判断。",
+      "start": 317.068,
+      "duration": 10.6,
+      "audios": {
+        "professional": "chunk_026_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 27,
+      "host": "A",
+      "text": "Claude Code之父Boris Cherny认为，随着模型越来越强，Harness会越做越薄，今天精心设计的工具、提示词和工作流会被模型能力逐步吸收。",
+      "start": 328.086,
+      "duration": 11.32,
+      "audios": {
+        "lively": "chunk_027_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "模型变强框架变薄"
+    },
+    {
+      "id": 28,
+      "host": "B",
+      "text": "他的访谈里还有两个醒目说法：Claude Code自己的代码过去一年已经100%由AI编写；AI编程里至少80%的魔法来自基模本身，而不是Harness。",
+      "start": 339.845,
+      "duration": 11.6,
+      "audios": {
+        "professional": "chunk_028_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 29,
+      "host": "A",
+      "text": "他对多Agent也不乐观，认为盲目堆多Agent并不会变聪明，真正的智力增益来自更多有效Token投入和隔离独立的上下文窗口。",
+      "start": 351.857,
+      "duration": 11.32,
+      "audios": {
+        "lively": "chunk_029_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 30,
+      "host": "B",
+      "text": "这适合当强观点听，不适合当定论。FigArchitect恰好说明，环境、状态和可编辑对象对特定任务仍有价值，模型能力不足时，工作台能补上不少东西。",
+      "start": 363.67,
+      "duration": 11.68,
+      "audios": {
+        "professional": "chunk_030_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 31,
+      "host": "A",
+      "text": "两者可以同时成立。通用Harness可能变薄，专业工作环境却未必消失。模型足够强时，人少搭工具；模型还小时，工具就是能力放大器。",
+      "start": 375.759,
+      "duration": 13.0,
+      "audios": {
+        "lively": "chunk_031_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 32,
+      "host": "B",
+      "text": "Harness的价值会从“教模型怎么做”转向“提供模型够不到的上下文和反馈”。Anthropic取消传统编程面试、改测能否与模型协作解决复杂系统，也体现着这种变化。",
+      "start": 389.246,
+      "duration": 13.59,
+      "audios": {
+        "professional": "chunk_032_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 33,
+      "host": "A",
+      "text": "当基模能直接搞定一切，Claude Code甚至可能被创造者亲手下架。这个设想提醒我们，产品价值不能只建立在模型暂时做不到什么之上。",
+      "start": 403.278,
+      "duration": 13.0,
+      "audios": {
+        "lively": "chunk_033_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 34,
+      "host": "A",
+      "text": "转到商业账本。巴克莱估算，Anthropic营收环比增速从三季度的47%掉到四季度的14%，并把四季度称为谷底。",
+      "start": 416.738,
+      "duration": 10.68,
+      "audios": {
+        "lively": "chunk_034_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "增长账本与硬件回声"
+    },
+    {
+      "id": 35,
+      "host": "B",
+      "text": "这仍是估算，首份财报还没出。招股书披露其三季度单季营收169.6亿美元，同比涨了约 1127%；巴克莱预测2027年各季环比增速在20%到29%之间。",
+      "start": 427.889,
+      "duration": 14.36,
+      "audios": {
+        "professional": "chunk_035_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 36,
+      "host": "A",
+      "text": "另一边是固定承诺。Anthropic背着9009亿美元算力承诺，未来12个月到期707亿，2030年底前到期4516亿，几乎全是不可取消的照付不议合同。",
+      "start": 442.661,
+      "duration": 14.52,
+      "audios": {
+        "lively": "chunk_036_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 37,
+      "host": "B",
+      "text": "这就形成了错位：收入随使用量变化，账单却按承诺刚性发生。增速一旦从47%滑到14%，经营压力会立刻放大。对手OpenAI也不轻松，11月企业收入环比仅增1%，年化营收停在约 500亿美元。",
+      "start": 457.626,
+      "duration": 16.55,
+      "audios": {
+        "professional": "chunk_037_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 38,
+      "host": "A",
+      "text": "闪迪的故事则提醒我们，硬件周期也会反噬需求端。股价从去年的30美元涨到今年最高近300美元，如今又比6月份高峰期跌了70%，只剩不到90美元。",
+      "start": 474.631,
+      "duration": 13.16,
+      "audios": {
+        "lively": "chunk_038_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 39,
+      "host": "B",
+      "text": "闪迪只靠NAND闪存，而且更依赖PC和手机。它的8-K文件显示，56.5%的营收来自边缘设备ODM制造商和零售消费级市场，43.5%与超大规模数据中心相关。",
+      "start": 488.231,
+      "duration": 14.64,
+      "audios": {
+        "professional": "chunk_039_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 40,
+      "host": "A",
+      "text": "三星、SK海力士和美光还有内存芯片业务，闪迪没有。底稿提到，HBM需求让内存价格相对坚挺，现货价约20%的跌幅，也比闪存腰斩起步的跌幅小。",
+      "start": 503.349,
+      "duration": 14.36,
+      "audios": {
+        "lively": "chunk_040_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 41,
+      "host": "B",
+      "text": "底稿还判断，PC和手机销量会经历2013年以来最严重的下滑，跌幅双位数，明年还得再跌双位数以上。成本涨上去、需求却缩下来，单一暴露的公司最先难受。",
+      "start": 518.19,
+      "duration": 12.6,
+      "audios": {
+        "professional": "chunk_041_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 42,
+      "host": "A",
+      "text": "另一种回应是把任务搬回本地。一名开发者用华擎老矿板和六张Intel锐炫B580，搭出72GB显存的本地AI推理服务器，整机成本约1600美元。",
+      "start": 531.216,
+      "duration": 14.12,
+      "audios": {
+        "lively": "chunk_042_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 43,
+      "host": "B",
+      "text": "这台机器没有机箱，任务是处理60万封电子邮件，数据不必上传云端。六张卡各12GB显存，分成三组运行量化后的Qwen4-35B-A3B，用来提高并发能力。",
+      "start": 545.806,
+      "duration": 13.56,
+      "audios": {
+        "professional": "chunk_043_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 44,
+      "host": "A",
+      "text": "测试数据也很具体：96路并发纯解码时，总生成速度1646 Token/s，六卡合计功耗约 542W；持续请求批处理约1140 Token/s，单请求约69 Token/s。",
+      "start": 559.827,
+      "duration": 18.43,
+      "audios": {
+        "lively": "chunk_044_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 45,
+      "host": "B",
+      "text": "这并不能说明本地一定比云端便宜，1600美元也只是这套机器的成本。但它展示了另一种思路，让旧硬件承担具体工作负载。纯代码谈效率，自主科研谈扩展，本地服务器谈数据自主，商业端却在谈需求与承诺。",
+      "start": 578.713,
+      "duration": 19.71,
+      "audios": {
+        "professional": "chunk_045_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 46,
+      "host": "A",
+      "text": "快讯里还有几条值得留个记号。全国工业和信息化工作会议在京召开，提出2027年推进“人工智能+制造”，建设高质量数据集和工业可信数据空间。",
+      "start": 598.889,
+      "duration": 12.92,
+      "audios": {
+        "lively": "chunk_046_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "快讯观察与明日看点"
+    },
+    {
+      "id": 47,
+      "host": "B",
+      "text": "Google则为最新Gemini模型增加防护，目标是阻止它们被用于攻破广泛使用的密码方案；多家科技公司也在推动加速转向后量子密码。",
+      "start": 612.242,
+      "duration": 11.2,
+      "audios": {
+        "professional": "chunk_047_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 48,
+      "host": "A",
+      "text": "AI进入芯片设计也在提速。北坡等发布并开源Nex-IC系列模型，在划分的11个半导体工程环节中，智能体任务验证已覆盖其中9个。",
+      "start": 623.849,
+      "duration": 12.52,
+      "audios": {
+        "lively": "chunk_048_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 49,
+      "host": "B",
+      "text": "三维重建方面，R²-PolGS被AAAI 2027录用，用粗糙度引导光照和残差渐进增密处理反光表面，在单张RTX 4090上训练约 10 分钟。",
+      "start": 636.839,
+      "duration": 14.28,
+      "audios": {
+        "professional": "chunk_049_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 50,
+      "host": "A",
+      "text": "消费产品里，Akko的灵犀LINX68会在CES2027展示，屏幕为2.79英寸，支持自定义应用；第三方应用不能通过Wi-Fi读取用户原始按键输入数据。",
+      "start": 651.52,
+      "duration": 14.76,
+      "audios": {
+        "lively": "chunk_050_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 51,
+      "host": "B",
+      "text": "科研侧还有一条朴素消息：美国加州大学圣克鲁斯分校开发出十亿参数级大语言模型，论文发表于《自然·计算科学》，被称为同等规模模型中能效最高的一款。",
+      "start": 666.691,
+      "duration": 13.2,
+      "audios": {
+        "professional": "chunk_051_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 52,
+      "host": "A",
+      "text": "纳德拉最近的提醒也适合放在这里。他把AI热潮类比文艺复兴，却说自己也不确定AI能否真正让人过上更好的生活，技术成就不能自动替代生活改善。",
+      "start": 680.383,
+      "duration": 13.6,
+      "audios": {
+        "lively": "chunk_052_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 53,
+      "host": "B",
+      "text": "明天的看点，我会盯住纯代码实验会不会出现更完整的复现与讨论，也会看科研绘图和自主科研工具能否从一次演示变成可重复流程。",
+      "start": 694.434,
+      "duration": 11.36,
+      "audios": {
+        "professional": "chunk_053_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 54,
+      "host": "A",
+      "text": "至于模型和芯片公司的账本，关键仍是需求能不能覆盖已经签下的算力承诺。把结果和约束同时看清，我们才能既不低估变化，也不替变化提前写结论。",
+      "start": 706.284,
+      "duration": 13.88,
+      "audios": {
+        "lively": "chunk_054_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    }
+  ]
+}

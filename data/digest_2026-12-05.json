@@ -1,0 +1,970 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "date_label": "2026年12月05日",
+  "issue": {
+    "number": null,
+    "label": null,
+    "source": "unavailable"
+  },
+  "availability": {
+    "podcast": true,
+    "transcript": true,
+    "playlist": true,
+    "report": true,
+    "sources": true,
+    "radar": false
+  },
+  "podcast": {
+    "title": "今日AI看点 | 2026-12-05",
+    "subtitle": "阿里开源 Qwen4-35B-A3B",
+    "mp3_url": "https://nicekai-jpg.github.io/ai-news-podcast/episodes/2026-12-05.mp3",
+    "duration_seconds": 686.471,
+    "duration_label": "11:26",
+    "speech_seconds": 668.34,
+    "segment_count": 39,
+    "hosts": [
+      {
+        "key": "A",
+        "name": "林夏",
+        "gender": "female",
+        "variants": [
+          {
+            "id": "lively",
+            "label": "青春女声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "professional",
+            "label": "亲切女声",
+            "available": false,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "B",
+        "name": "陈默",
+        "gender": "male",
+        "variants": [
+          {
+            "id": "professional",
+            "label": "专业男声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "lively",
+            "label": "活力男声",
+            "available": false,
+            "default": false
+          }
+        ]
+      }
+    ],
+    "transcript": {
+      "format": "playlist",
+      "segment_count": 39,
+      "segments_url": "episodes/2026-12-05/playlist.json",
+      "text_url": "episodes/2026-12-05.txt"
+    }
+  },
+  "lead": {
+    "text": "本期从模型效率转向、AI进入工作流、具身智能，再到安全与内容治理，梳理AI从“参数竞赛”走向可控可用的落地路径。阿里Qwen4-35B-A3B与MiniMax M4代表开放权重、稀疏激活和KV Cache优化的工程路线；微软MAI Transcribe 2.5、谷歌Pillowfort和ChatGPT税务体检展示转录、创作与财税场景的产品化尝试；腾讯Apexio、Claude小鼠实验及AI安全事件把连续控制、实验伦理与基础设施隔离纳入讨论；Meta的新标注规则则说明，内容分发责任正成为模型能力之外的新边界。",
+    "source": "podcast_review",
+    "source_file": "data/editorial/2026-12-05/daily_report_2026-12-05.md"
+  },
+  "metrics": [
+    {
+      "key": "deduped_items",
+      "label": "今日入库",
+      "value": 589,
+      "unit": "条",
+      "source": "brief.metadata.total_deduped"
+    },
+    {
+      "key": "main_stories",
+      "label": "核心研判",
+      "value": 1,
+      "unit": "条",
+      "source": "brief.stories[role=main]"
+    },
+    {
+      "key": "podcast_segments",
+      "label": "双人对谈",
+      "value": 39,
+      "unit": "段",
+      "source": "playlist.chunks"
+    },
+    {
+      "key": "media_outlets",
+      "label": "覆盖媒体",
+      "value": 11,
+      "unit": "家",
+      "source": "brief.stories[].items[0].source_name"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "开场",
+      "start": 27.976,
+      "label": "00:28",
+      "source": "script"
+    },
+    {
+      "title": "模型效率转向",
+      "start": 53.504,
+      "label": "00:54",
+      "source": "script"
+    },
+    {
+      "title": "应用进入工作流",
+      "start": 230.86,
+      "label": "03:51",
+      "source": "script"
+    },
+    {
+      "title": "具身与安全边界",
+      "start": 371.223,
+      "label": "06:11",
+      "source": "script"
+    },
+    {
+      "title": "内容治理收尾",
+      "start": 552.818,
+      "label": "09:13",
+      "source": "script"
+    }
+  ],
+  "report": {
+    "title": "深度日报 2026-12-05",
+    "lead": "据阿里技术2026-12-04报道，阿里开源Qwen4系列首款中小尺寸模型Qwen4-35B-A3B。模型基于Qwen4新一代架构，采用混合专家（MoE）架构，总参数量350亿、激活仅30亿，并原生支持多模态理解与百万上下文。发布材料将其定位于开发者与企业构建本地AI应用，并称模型在智能水平增强的同时进一步提升推理速度。",
+    "deep_dives": [
+      {
+        "heading": "1、阿里开源Qwen4-35B-A3B",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据阿里技术2026-12-04报道，阿里开源Qwen4系列首款中小尺寸模型Qwen4-35B-A3B。模型基于Qwen4新一代架构，采用混合专家（MoE）架构，总参数量350亿、激活仅30亿，并原生支持多模态理解与百万上下文。发布材料将其定位于开发者与企业构建本地AI应用，并称模型在智能水平增强的同时进一步提升推理速度。\n据阿里技术发布的评测结果，Qwen4-35B-A3B在12项模型核心基准评测中有10项得分超过稠密模型Qwen3.8-27B。发布材料还称，该模型在软件工程DeepSWE、仓库级代码生成评测NL2Repo、医疗推理评测HealthBench Professional、视频理解评测VideoIndex等项目中，超过Qwen3.8-Flash，并领先于Thinking Machines Lab近期推出的Inkling2 Mini。\nQwen4-35B-A3B的模型权重已在魔搭社区和Hugging Face开源，采用Apache 2.0协议，开发者、科研机构和企业可免费下载、部署和商用。SGLang、vLLM、TokenSpeed、LiteRT-LM、llama.cpp、MLX-VLM、Ollama、Unsloth等主流推理框架和引擎均已提前适配该模型，发布材料同时提供了两个模型页面。\nQwen4-35B-A3B现已上架千问AI平台，可基于平头哥真武芯片对外提供大规模推理服务，QwenCloud页面也列出对应模型。发布资料同时称，量化版本可直接运行于单张显卡，并列出长文档分析、实时高并发线上服务、企业知识库、私有化部署和端侧部署等应用场景；模型权重与平台服务均已对外提供入口。"
+          },
+          {
+            "label": "背景",
+            "text": "此次发布把Qwen4-35B-A3B定位为Qwen4系列首款中小尺寸模型，比较对象包括Qwen3.8-27B、Qwen3.8-Flash和Inkling2 Mini。选型重点因此落在总参数、每次推理激活参数、框架适配和部署条件之间的权衡，而不只是参数规模。现有证据仅支持所列模型与评测范围内的比较，不足以外推到所有同类模型。"
+          },
+          {
+            "label": "影响",
+            "text": "短期看，开发者可通过魔搭社区和Hugging Face获取权重，已有推理框架适配有助于降低集成成本；量化版“单张显卡可运行”的发布口径，也提供了一个可验证的本地部署起点。中期影响取决于第三方复测、实际显存占用、吞吐和多模态长上下文稳定性。若这些条件成立，该模型可能进入本地AI应用、企业知识库和私有化部署的候选清单；若工具链或性能稳定性不足，权重开源本身不保证规模化采用。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有材料中的性能比较主要来自发布方评测，未提供统一硬件环境下的独立复测结果；“超过”结论因此应限定在所列基准与评测设置内。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "魔搭社区 Qwen4-35B-A3B",
+            "link": "https://modelscope.cn/models/Qwen/Qwen4-35B-A3B",
+            "official": true
+          },
+          {
+            "label": "Hugging Face Qwen4-35B-A3B",
+            "link": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+            "official": true
+          },
+          {
+            "label": "千问AI平台 Qwen4-35B-A3B",
+            "link": "https://www.qianwenai.com/models/qwen4-35b-a3b",
+            "official": true
+          },
+          {
+            "label": "QwenCloud Qwen4-35B-A3B",
+            "link": "https://www.qwencloud.com/models/qwen4-35b-a3b",
+            "official": true
+          },
+          {
+            "label": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/32709",
+            "official": false
+          },
+          {
+            "label": "AI 工具集",
+            "link": "https://mp.weixin.qq.com/s/Mbuj_B5_cB-M-ZEtW_3_Ug",
+            "official": false
+          },
+          {
+            "label": "阿里技术",
+            "link": "https://mp.weixin.qq.com/s?__biz=Mzg4NTczNzg2OA==&mid=2247513003&idx=1&sn=5646713f6266e8c7ab0f45302c80c17e",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "2、微软推出 MAI Transcribe 2.5",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，IT之家 12 月 4 日消息，微软于 12 月 3 日发布博文，宣布推出新一代语音识别模型 MAI Transcribe 2.5。该模型目前已在 Microsoft Foundry、OpenRouter、Microsoft Labs 及 Vercel 等平台上线，定价为每小时音频 0.10 美元；支持 65 种语言并可自动检测语言，最多支持 1 万个自定义关键词，用于产品名称、药品名、股票代码、街道名称等易错专业词汇。微软 AI 负责人穆斯塔法 · 苏莱曼（Mustafa Suleyman）称其为“全球最佳转录 AI 模型”。\n据现有报道，MAI Transcribe 2.5 在先前支持的 60 种语言中，将词错误率较上一代降低 23%。在 FLEURS 多语言测试中，该模型在 64 种语言上排名第一，平均词错误率为 4.5%；在 David AI 针对真实、嘈杂、无脚本对话的独立评测中，该模型也位居榜首。报道还称，新模型增强了说话人区分能力，在复杂会议场景中的词级说话人错误率较上一代降低 66%，可更准确判断“谁在何时说了什么”。\n据现有报道，微软称 MAI Transcribe 2.5 可在不足 6 秒内转录 1 小时音频，速度较 Scribe v3 快 7.5 倍，较 GPT-Transcribe 快 8.7 倍，较 Gemini 3.5 Transcribe 快 3.7 倍。模型增强了说话人区分能力，报道所列应用包括会议纪要、客服质检、播客字幕及医患咨询记录等场景。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：MAI Transcribe 2.5 属于上一代模型的迭代，发布信息以词错误率、多语言测试、复杂会议中的说话人区分，以及与 Scribe v3、GPT-Transcribe、Gemini 3.5 Transcribe 的速度比较来呈现改进。其衡量框架覆盖识别质量、音频归属和吞吐效率，而不只是单一通用模型基准；这些指标仍不能替代真实业务样本上的独立验证。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：若公开的速度与错误率指标能够在真实会议、客服和字幕数据上复现，开发者可据此评估是否将转录环节嵌入既有应用，并按语言覆盖和自定义关键词需求选择调用方案。对企业用户，潜在影响主要涉及处理效率、专有词识别和多人对话整理；对医疗咨询等场景，还需要额外评估隐私与合规要求，不能仅凭准确率和价格作出采用决定。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "IT之家 AI",
+            "link": "https://www.ithome.com/1/036/925.htm",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "3、MiniMax 发布 M4 原生多模态模型",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，MiniMax 发布并开源原生多模态模型 M4，称其拥有2.74万亿参数、单Token激活660亿参数，并支持百万Token上下文。MiniMax 表示，M4 是其迄今训练过的最智能的模型；在其可观测的编程、专业知识、RSI、芯片设计、金融和商业、设计以及 Computer Use 等任务上，M4 位于国内模型和开源模型的智能前沿。\n据现有报道，M4 的全部68个注意力层均采用稀疏注意力机制 MSA2（MiniMax Sparse Attention 2）。MiniMax 称，相对于上一个版本，MSA2 通过共享 KV 的 Multi-Query Attention、细粒度块稀疏注意力、压缩的多头索引以及提前两层的索引预测，使单Token所需的 KV 容量下降4倍，并将 Prefilling 和 Decoding 吞吐分别提升4.48倍和8倍。\n据现有报道，MiniMax 为 MSA2 配套设计 MFlashKV：在实际 Decoding 过程中，系统将绝大部分 KV Cache 放到 SSD，仅将热块与索引留在 HBM，并通过 lookahead 机制将 index 计算和加载过程掩盖在前一层的计算中。MiniMax 称，这可在 Decoding 中大幅减少 HBM 占用，同时没有引入额外开销；M4 因而能够利用华为950DT和平头哥的真武 M890 超节点等国产芯片。\n据现有报道，MiniMax 将模型架构、训练算法与基础设施创新作为扩大强化学习规模、利用多种芯片生态的技术路径，并强调推理效率与训练效率同等重要。发布方称，强化学习和评测占整个研发过程中30-40%的算力；在 M4 研发的大部分环节，包括预训练、强化学习和推理，团队遇到了多个芯片的功耗墙，HBM 容量限制则被列为充分利用算力的主要约束。"
+          },
+          {
+            "label": "背景",
+            "text": "分析：现有材料把超大模型训练的算力限制和 HBM 容量约束视为主要背景，并提出跨芯片运行、模型与系统协同设计、训练与推理效率并重三项设计思路。MSA2、MFlashKV 以及国产超节点适配均位于这一技术脉络中。"
+          },
+          {
+            "label": "影响",
+            "text": "分析：若相关容量与吞吐指标能够在独立环境中复现，MSA2 和 MFlashKV 可能为长上下文场景提供一种降低 HBM 容量压力的路径，并提高国产芯片承载大模型的可行性。实际影响仍取决于开源范围、推理质量、部署工具链与成本，现有材料不足以完成这些判断。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AI 工具集",
+            "link": "https://mp.weixin.qq.com/s/W7QO62j4ltKKipv5VIgD9w",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "4、谷歌实验室发布Pillowfort游戏创作工具",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，IT之家于12月4日援引消息称，谷歌实验室在昨日（12月3日）发布实验性游戏创作工具Pillowfort。这是一款基于网页的游戏创作画布，用户可以输入创意、上传草图，或从既有作品出发，借助人工智能快速搭建可玩的2D和3D游戏。报道指出，Pillowfort由Gemini 4模型系列提供支持；谷歌表示，该工具的重点是降低游戏开发门槛。\n据现有报道，Pillowfort强调可视化、可操作的共创流程，用户可在编辑界面与试玩界面之间切换，直接在屏幕上圈选、绘制或添加标注，说明希望调整的内容，并结合对话式指令进行修改。谷歌表示，用户无需先完成复杂的环境搭建、编码和素材制作，而可将更多精力放在游戏机制、节奏、美术表现和操作手感上；工具宣称可在几分钟内将初步想法转化为可试玩的作品。\n据现有报道，作品完成后，用户可通过链接发布，让他人直接在浏览器中游玩；也可将作品混改（remix）为自己的可编辑版本，或导出为ZIP文件继续开发。谷歌还表示，用户上传至Pillowfort的数据不会被用于训练其模型。该工具目前面向美国、印度、日本、墨西哥、尼日利亚、巴基斯坦和菲律宾的18岁及以上用户开放，其他地区用户可加入等候名单；谷歌计划在未来几个月内支持将作品直接发布至其Playground平台。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：现有材料仅覆盖此次发布及产品工作流，没有提供更早的内测时间、版本沿革或同类产品对比。Pillowfort呈现为网页内的交互式游戏原型工作台，包含编辑、试玩、发布、混改和导出等环节；其与Playground平台、既有游戏开发工具之间的具体分工尚不清晰。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：对独立开发者、游戏从业者和教育者而言，这类工具的潜在价值在于更快验证玩法、界面与交互，并降低初始环境搭建和素材准备负担。若发布、混改和ZIP导出链路可用，用户可先在平台内完成原型，再转入外部开发。实际影响仍取决于访问范围、生成质量、运行稳定性、版权安排和数据处理条款，这些条件目前尚需进一步核验。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "IT之家 AI",
+            "link": "https://www.ithome.com/1/036/690.htm",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "5、腾讯联合团队发布Apexio-1.0具身架构",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据量子位报道，腾讯Robotics X、福田实验室与混元团队联合发布Hy-Embodied-Apexio-1.0，简称Apexio。报道将其称为“Always-on Perceptual Embodied X-agent for Interactive Operations”，并称Apexio是一套“Stratified Embodied AI Architecture”。该成果面向智能机器人在开放环境中围绕外部任务与内在需求连续自主运行的问题，需要兼顾持续感知、认知能力、响应速度与计算成本。\n据现有报道，Apexio采用分层具身架构，包含三个层级：持续感知外部环境与自身内部状态，并执行动作、预测后果的Always-On“感知行动层”（PerAction）；负责复杂任务理解、推理与规划并按需介入的On-Demand“快、慢认知层”（Cognition）；以及承担高频肢体控制与物理反馈的Reflexive“肢体执行层”（Execution）。系统结合预测偏差与任务进度动态调配不同层级的能力，形成持续运行的分层协作闭环。\n据量子位报道，团队通过真机与仿真实验验证Apexio的持续运行与操作能力，标题披露的结果为“认知成本降低74%，长程任务成功率达95%”。报道正文称，系统在长程任务中保持高成功率的同时显著降低了认知成本；团队还扩展了机器人与人类操作预训练数据，并称这进一步提升了操作表现。上述结果目前均来自同一篇量子位报道。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：现有报道将Apexio置于具身智能从单次指令执行转向围绕目标持续组织行为的技术脉络中。其设计同时考虑外部任务与面向自身安全、能耗管理和探索学习的内在需求，并采用目标自上而下委派、需求自下而上提出的协作方式。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：如果公开代码、模型与所述结果可复现，Apexio可能为开发者提供分层调度和具身任务评测的参考，也有助于将研究原型接入真实机器人任务。对 policymaker 而言，单一来源披露的74%和95%尚不足以支持横向比较或采购判断，后续应关注测试协议、环境边界、失败类型、人工接管频率与安全机制披露。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。当前材料仅包含量子位的一篇报道，未提供独立评测、复现结果或外部专家质疑。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Apexio-1.0项目主页",
+            "link": "https://tairos.tencent.com/openSourceModels/hy-embodied-apexio-1.0",
+            "official": true
+          },
+          {
+            "label": "Hy-Embodied-Apexio-1.0代码仓库",
+            "link": "https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0",
+            "official": true
+          },
+          {
+            "label": "Hy-Embodied-Apexio-1.0模型集合",
+            "link": "https://huggingface.co/collections/tencent/hy-embodied-apexio-10",
+            "official": true
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/514888.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "6、Claude Opus 5 接入活体小鼠实验",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，Exin 联合创始人兼首席执行官加布里埃尔·奥卡尼亚-桑特罗（Gabriel Ocana-Santero）在 X 平台上介绍，团队把 Claude Opus 5 接入实验平台，让 AI 智能体实时读取小鼠的脑电信号、肌电信号、加速度传感器数据，并接收俯视视角视频；实验时小鼠身处虚拟现实舱内。报道还称，团队为复刻活体小鼠大脑，持续三晚使用 Claude Opus 5 搭建出一套“数字孪生体”。\n据现有报道，AI 智能体主导实验，在安全约束范围内自主选择四块屏幕向小鼠展示的画面以及音频系统播放的声音；安全限制包括规避容易诱发惊厥的高频闪光。仅在第三个晚上，AI 就完成了 2185 次刺激实验。每一轮循环中，AI 先模拟小鼠可能作出的反应，再开展真实实验，对比模拟结果和真实数据，随后更新模型，形成模拟、实测与迭代相结合的流程。\n据现有报道，实验负责人表示，Claude 搭建的小鼠模型每晚都在进步，预测准确率持续提升，但他也坦言，预测单次脑部活动和行为反应、并泛化到全新刺激条件，依旧是难以攻克的难题。报道将“数字孪生”解释为生命系统的软件副本，目标是预测该系统的行为。本次实验的数据仅来自单只小鼠，相关成果还没有经过同行评审论文验证。"
+          },
+          {
+            "label": "背景",
+            "text": "据现有报道，实验脉络始于 10 月：一家旧金山初创企业让 AI 智能体向小鼠脑部注射基因疗法；随后，团队为复刻活体小鼠大脑而接入 Claude Opus 5。报道把“数字孪生”界定为生命系统的软件副本，目标是预测该系统的行为。上述时间与流程目前均来自单一报道，尚缺独立材料交叉核对。"
+          },
+          {
+            "label": "影响",
+            "text": "若后续获得独立复现，相关方法可能影响实验刺激设计、个体反应建模以及 AI 智能体在生物实验中的角色划分。当前更直接的影响是提供了一个仍待验证的实验案例：由于数据仅来自单只小鼠且尚无论文评审，不宜据此判断 Claude Opus 5 已具备通用数字孪生或自主科研能力。对 Anthropic 的产品评估仍需等待更完整的技术细节、基线数据和外部验证。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。据现有报道，实验负责人承认，预测单次脑部活动和行为反应、并泛化到全新刺激条件，仍是难以攻克的难题；实验数据仅来自单只小鼠，相关成果也尚未经过同行评审论文验证。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "IT之家 AI",
+            "link": "https://www.ithome.com/1/036/089.htm",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "7、MiniMax M4 上线百度词元所模型市场",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，12月4日，MiniMax 新模型 M4 已正式上线百度词元所模型市场。同一篇报道提到，百度词元所已与 MiniMax 开展深度合作，开发者在词元所上接入原厂供应资源，获得可信、可靠的模型服务。该上线时间与合作关系仅由这一条来源给出，另一条来源只涉及 M4 模型本身的发布，未提及词元所渠道细节。\nMiniMax 官方介绍，M4 是一个拥有 2.74 万亿参数、单 Token 激活 660 亿参数、支持百万 Token 上下文的原生多模态模型。第二条来源以同一组数字描述该模型：2.74 万亿参数、单 Token 激活 660 亿、百万 Token 上下文、原生多模态。两处表述在总参数规模、单 Token 激活参数与上下文长度上完全一致，未出现版本号、参数量或单位上的差异。\nMiniMax 官方称，M4 在包括编程、专业知识、RSI、芯片设计、金融和商业、设计（3D 建模、游戏、视频制作）以及 Computer Use 在内的方面表现突出，并表示 M4 站在了国内模型和开源模型的智能前沿。两条来源列举的任务范围一致，覆盖从代码编写、芯片设计等知识型任务，到 3D 建模、游戏与视频制作等设计任务，再到 Computer Use 交互场景。\nMiniMax 宣布推出最新多模态模型 M4，并表示这是他们迄今训练过的最智能的模型。该表述直接出现在模型发布信息中，同一段落同时给出 M4 的规格参数，即 2.74 万亿参数、单 Token 激活 660 亿、百万 Token 上下文、原生多模态，并把覆盖面指向编程、专业知识、RSI、芯片设计、金融和商业、设计以及 Computer Use 等任务领域。"
+          },
+          {
+            "label": "背景",
+            "text": "本次事件由两个可分离的动作构成：MiniMax 对外发布 M4，以及 M4 在百度词元所模型市场上线，两份材料分别覆盖这两点，未说明发布与上架的确切先后顺序。M4 的官方表述把「国内模型」和「开源模型」并列为对标群体，说明厂商将自身同时放在闭源服务型模型与开放权重型模型两条赛道上比较；这类对标属于厂商自述口径，并非独立评测结论。"
+          },
+          {
+            "label": "影响",
+            "text": "短期影响主要落在开发者侧：原生多模态与长上下文规格的大模型进入可调用的模型市场后，coding、Computer Use 与多媒体创作类应用的原型验证成本可能下降，团队在多模型之间做 A/B 对比也更方便。中期看，影响力度取决于平台侧的实际配置——若可调用能力与官方描述接近，迁移意愿会更强；若平台对推理速度、上下文长度或并发做了分档限制，参数与上下文数字对体验的传导就会打折。另外，参数规模持续放大也意味着推理成本、显存与部署门槛上升，这一点对计划自建部署的团队比对平台调用方更敏感。以上为编辑分析。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有材料仅包含 MiniMax 与渠道方的单向表述，未见第三方机构对该模型能力、独立评测结果或上架安排提出公开质疑。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "雷峰网",
+            "link": "https://www.leiphone.com/category/industrynews/dptdLMaMcUDv90dX.html",
+            "official": false
+          },
+          {
+            "label": "开源中国",
+            "link": "https://www.oschina.net/news/504057/minimax-m4",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "8、OpenAI在美逐步推出ChatGPT税务体检",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，使用“税务体检”时，用户无需连接银行账户，也无需上传税务文件。ChatGPT会询问报税身份、家庭情况、预计年收入以及已缴纳税款等信息；用户既可手动输入，也可上传工资单等文件。等W-2表格等更多文件可用时，用户还可进一步完善税务估算。该功能正在向美国地区符合条件的ChatGPT Free、Go、Plus和Pro用户逐步推出。\n据现有报道，OpenAI为“税务体检”期间上传的文件增加了额外的加密层。ChatGPT会从文件中提取相关信息，并在将信息传递给AI模型之前尝试删除社会安全号码。与此同时，该功能仅用于税务规划，不会准备或提交税表，也不会代为缴纳税款；用户可直接要求ChatGPT运行，也可通过ChatGPT网站依次进入“财务”“税务”“估算我的税款”使用。\n据现有报道，“税务体检”建立在ChatGPT此前的个人理财服务基础之上。今年5月，OpenAI首次面向美国地区的Pro用户推出个人理财功能，用户可通过Plaid连接多家银行和金融机构的账户，查看资金流向并基于个人财务数据向ChatGPT提问；6月，该服务扩展至美国所有Plus和Pro用户，覆盖网页、iOS和Android平台；10月，ChatGPT Free和Go用户也能使用这一体验。"
+          },
+          {
+            "label": "背景",
+            "text": "分析：从产品演进看，税务体检建立在既有个人理财服务之上，前序能力已覆盖账户连接、资金流向查看、个性化财务洞察和语音讨论。这一路径体现了从信息整理向税务估算延伸的方向，但现有资料不足以判断用户采用规模或实际效果。"
+          },
+          {
+            "label": "影响",
+            "text": "分析：该功能短期内更接近报税前的信息整理与估算工具，而非完整报税服务。输入信息的完整性、文件提取和估算结果的准确性将影响其使用价值；处理收入、税务及身份信息，也使隐私保护、错误提示和结果核验成为需要持续关注的问题。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "cnBeta",
+            "link": "https://www.cnbeta.com.tw/articles/tech/1589374.htm",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      }
+    ],
+    "frontier": [],
+    "raw_paragraphs": [],
+    "toc": [
+      {
+        "level": 3,
+        "text": "1、阿里开源Qwen4-35B-A3B"
+      },
+      {
+        "level": 3,
+        "text": "2、微软推出 MAI Transcribe 2.5"
+      },
+      {
+        "level": 3,
+        "text": "3、MiniMax 发布 M4 原生多模态模型"
+      },
+      {
+        "level": 3,
+        "text": "4、谷歌实验室发布Pillowfort游戏创作工具"
+      },
+      {
+        "level": 3,
+        "text": "5、腾讯联合团队发布Apexio-1.0具身架构"
+      },
+      {
+        "level": 3,
+        "text": "6、Claude Opus 5 接入活体小鼠实验"
+      },
+      {
+        "level": 3,
+        "text": "7、MiniMax M4 上线百度词元所模型市场"
+      },
+      {
+        "level": 3,
+        "text": "8、OpenAI在美逐步推出ChatGPT税务体检"
+      }
+    ],
+    "char_count": 7767,
+    "reading_minutes": 19,
+    "editor_verdict": "整体上，8条记录的事实与数字大多与证据一致，也基本保留来源归因。主要需改两处：MiniMax M4条目把“开源模型”对标推成“开放权重型模型”；OpenAI条目称纳税年度不明，与摘要中的2026纳税年度不符。另需关注单一来源、厂商自测、正文截断及M4两条内容重复。\n\n【准确】阿里开源Qwen4-35B-A3B：参数、架构、基准、协议、框架适配与平台入口均可在证据中逐项对应。表述已把“超过”限定在所列评测，并提示单卡条件缺少硬件细节；可作为本组事实完整性较高的一条。\n\n【补充】微软推出 MAI Transcribe 2.5：语言数量、错误率、速度倍数、平台与价格均与证据一致，“全球最佳”也明确归因于微软负责人。现有依据仅是IT之家转述，刊发前应补微软原帖并确认年份，不能把厂商称谓或对比结果写成独立结论。\n\n【准确】MiniMax 发布 M4 原生多模态模型：总参数、激活参数、上下文、68层MSA2、KV容量及吞吐增幅均与证据相符。相关性能均为MiniMax自述，且英伟达对比段落被截断；日报没有外推该对比，处理得当。\n\n【补充】谷歌实验室发布Pillowfort游戏创作工具：工具形态、Gemini 4支持、编辑与试玩流程、发布、混改、ZIP导出、地区及年龄限制均与证据一致。“几分钟内完成”和数据不用于训练仍属厂商声明，宜补官方项目页与访问入口后再强化发布。\n\n【准确】腾讯联合团队发布Apexio-1.0具身架构：三层架构和动态调度描述有证据支撑；74%与95%仅见于报道标题，正文只称“显著降低”和“高成功率”，缺少基线、任务定义与分项数据。日报已提示口径，作为研究发布线索可用。\n\n【准确】Claude Opus 5 接入活体小鼠实验：接入信号、三晚实验、第三个晚上2185次刺激、单只小鼠及未同行评审均与证据吻合。报道未量化准确率，也未说明伦理审批和独立复现，因此只能视为实验案例，不能证明通用数字孪生能力。\n\n【需修正】MiniMax M4 上线百度词元所模型市场：规格与任务范围转录准确，但第4条事实基本重复第1、3条，信息密度偏低。更关键的是，“开源模型”对标不能推出M4本身属于“开放权重型模型”；许可与权重范围未披露，相关判断须删改。\n\n【需修正】OpenAI在美逐步推出ChatGPT税务体检：功能范围、逐步推出对象、文件处理、加密及不报税边界均与证据一致；但“不明确纳税年度”与摘要明确写出的2026纳税年度不符。其余关于估算规则、SSN删除失败处理和文件上线时间仍缺细节。",
+    "source_file": "data/editorial/2026-12-05/report.json"
+  },
+  "report_review": {
+    "overall": "整体上，8条记录的事实与数字大多与证据一致，也基本保留来源归因。主要需改两处：MiniMax M4条目把“开源模型”对标推成“开放权重型模型”；OpenAI条目称纳税年度不明，与摘要中的2026纳税年度不符。另需关注单一来源、厂商自测、正文截断及M4两条内容重复。",
+    "items": [
+      {
+        "event_id": "4227cc283346fef0050d12f2faebcac28c797645c6fd35977c81f82dedc5ab78",
+        "title": "阿里开源Qwen4-35B-A3B",
+        "verdict": "准确",
+        "comment": "参数、架构、基准、协议、框架适配与平台入口均可在证据中逐项对应。表述已把“超过”限定在所列评测，并提示单卡条件缺少硬件细节；可作为本组事实完整性较高的一条。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "95e43eabda6649cf27a9542ee42994c2b30b7e6453cb86306caa65906e41832c",
+        "title": "微软推出 MAI Transcribe 2.5",
+        "verdict": "补充",
+        "comment": "语言数量、错误率、速度倍数、平台与价格均与证据一致，“全球最佳”也明确归因于微软负责人。现有依据仅是IT之家转述，刊发前应补微软原帖并确认年份，不能把厂商称谓或对比结果写成独立结论。",
+        "corrections": [
+          "补查微软官方博文原始链接，并确认12月3日所属年份；现有证据只有IT之家转述。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "da75fd4c879716ff280c6b24fab5938084808c89c3ba3cd199b398ead00ab7c1",
+        "title": "MiniMax 发布 M4 原生多模态模型",
+        "verdict": "准确",
+        "comment": "总参数、激活参数、上下文、68层MSA2、KV容量及吞吐增幅均与证据相符。相关性能均为MiniMax自述，且英伟达对比段落被截断；日报没有外推该对比，处理得当。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "53fff1e78a9d9788ae01a8b81c0e7b93975f69aef0cfbf97d99f6a957226b968",
+        "title": "谷歌实验室发布Pillowfort游戏创作工具",
+        "verdict": "补充",
+        "comment": "工具形态、Gemini 4支持、编辑与试玩流程、发布、混改、ZIP导出、地区及年龄限制均与证据一致。“几分钟内完成”和数据不用于训练仍属厂商声明，宜补官方项目页与访问入口后再强化发布。",
+        "corrections": [
+          "补查谷歌官方公告或项目页及实际访问入口；当前来源仅有IT之家转述。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "ea61f14c793f13e0399db6b23a67bb5c68b46a4bd63c2c6b4147ed0003b164d3",
+        "title": "腾讯联合团队发布Apexio-1.0具身架构",
+        "verdict": "准确",
+        "comment": "三层架构和动态调度描述有证据支撑；74%与95%仅见于报道标题，正文只称“显著降低”和“高成功率”，缺少基线、任务定义与分项数据。日报已提示口径，作为研究发布线索可用。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "52f1bf0c3f57c70f3695f09d49a1399a0fa552dd707e0e500a24dda150b9290a",
+        "title": "Claude Opus 5 接入活体小鼠实验",
+        "verdict": "准确",
+        "comment": "接入信号、三晚实验、第三个晚上2185次刺激、单只小鼠及未同行评审均与证据吻合。报道未量化准确率，也未说明伦理审批和独立复现，因此只能视为实验案例，不能证明通用数字孪生能力。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "8a7b3e2df842a92f72d24d1d5cbdab102b70c83091b00b49ee2122db9b662f39",
+        "title": "MiniMax M4 上线百度词元所模型市场",
+        "verdict": "需修正",
+        "comment": "规格与任务范围转录准确，但第4条事实基本重复第1、3条，信息密度偏低。更关键的是，“开源模型”对标不能推出M4本身属于“开放权重型模型”；许可与权重范围未披露，相关判断须删改。",
+        "corrections": [
+          "将background中的“开放权重型模型”改为“官方同时以国内模型和开源模型为对标群体”，或删除该分类判断。",
+          "将why_matters中的“聚合型模型市场正在成为……”收窄为“本次上架增加了一个模型市场入口”；单一上架不足以证明行业趋势。",
+          "合并第4条事实与第1、3条的重复内容，改为补充实际上架方式、调用入口、定价或可用限制等增量信息。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "fdd1a4afe0db70cf2bd9003af532c2b5e4114b32e6852efecf1440c910ca2eaa",
+        "title": "OpenAI在美逐步推出ChatGPT税务体检",
+        "verdict": "需修正",
+        "comment": "功能范围、逐步推出对象、文件处理、加密及不报税边界均与证据一致；但“不明确纳税年度”与摘要明确写出的2026纳税年度不符。其余关于估算规则、SSN删除失败处理和文件上线时间仍缺细节。",
+        "corrections": [
+          "将uncertainty中“未明确税务估算对应的纳税年度”改为“对应2026纳税年度，但具体规则和适用范围未披露”。",
+          "建议在one_liner或首条事实中补明“2026纳税年度”，避免读者误以为这是跨年度通用功能。"
+        ],
+        "highlights": []
+      }
+    ],
+    "risks": [
+      "MiniMax M4的“开放权重”推断须删除或补证；现有证据只支持其与开源模型比较，未确认权重开放范围及许可协议。",
+      "OpenAI税务体检的纳税年度口径需统一为2026纳税年度，避免摘要、事实与uncertainty互相矛盾。",
+      "MAI Transcribe、Pillowfort及Apexio等条目依赖单一二手来源，性能数字多为厂商自测，需保留归因并等待独立复测。",
+      "Qwen平台状态在证据中有“将上架”与“已上架”两种表述；如强调“现已”，建议人工复核官方页面。",
+      "Claude小鼠实验缺少动物伦理审批、福利监测、准确率基线和独立复现信息，报道时需保留风险提示。",
+      "多条日期未标年份，MiniMax跨芯片对比、Apexio评测细节等证据又被截断，发布前应回查原文。"
+    ]
+  },
+  "podcast_review": {
+    "overall": "本期以“效率、成本与边界”为主线，串联模型架构、转录工具、具身系统与内容治理，结构完整，也有明确的编辑判断。亮点是区分发布方指标与真实落地；不足是部分安全与平台快讯缺少来源层级，且章节信息密度偏高，页面展示时应突出可验证性与证据限制。",
+    "show_notes": "本期从模型效率转向、AI进入工作流、具身智能，再到安全与内容治理，梳理AI从“参数竞赛”走向可控可用的落地路径。阿里Qwen4-35B-A3B与MiniMax M4代表开放权重、稀疏激活和KV Cache优化的工程路线；微软MAI Transcribe 2.5、谷歌Pillowfort和ChatGPT税务体检展示转录、创作与财税场景的产品化尝试；腾讯Apexio、Claude小鼠实验及AI安全事件把连续控制、实验伦理与基础设施隔离纳入讨论；Meta的新标注规则则说明，内容分发责任正成为模型能力之外的新边界。",
+    "chapters": [
+      {
+        "title": "开场",
+        "intro": "两位主持人以“能跑、有人用、出问题能收住”为判断标准，交代本期从模型效率、工作流、具身智能与内容治理四条线，观察AI能力如何转化为可用产品与明确边界。",
+        "highlights": [
+          "主线从参数规模切换到成本、架构与责任边界",
+          "两位主持人分别提供技术进展与落地审查视角",
+          "章节按效率、应用、具身与治理递进"
+        ]
+      },
+      {
+        "title": "模型效率转向",
+        "intro": "从Qwen4-35B-A3B的稀疏激活，到MiniMax M4的MSA2与MFlashKV，本章关注模型如何减少推理资源，并借开放权重、框架适配、模型市场与国产芯片承接真实调用。",
+        "highlights": [
+          "Qwen4-35B-A3B以350亿总参数、30亿激活参数切入中小模型",
+          "MSA2与MFlashKV把KV容量和缓存层级推到前台",
+          "开放权重、框架适配、模型市场与国产芯片形成承接链"
+        ]
+      },
+      {
+        "title": "应用进入工作流",
+        "intro": "本章以转录、游戏创作和税务估算为样本，观察AI如何进入会议、客服、创作与报税流程；看点不只在速度与功能，也包括价格、可用地区、数据处理和功能边界。",
+        "highlights": [
+          "MAI Transcribe 2.5把速度、语言覆盖、说话人区分与定价放在同一发布中",
+          "Pillowfort把AI创作从文本推进到可视化游戏原型",
+          "税务体检进入高敏感流程，文件处理与功能边界需同时审查"
+        ]
+      },
+      {
+        "title": "具身与安全边界",
+        "intro": "Apexio的分层控制、英伟达Alpamayo的跨形态导航与Claude小鼠实验，展示连续感知和推理控制的可能性；随后转向隐蔽通信、算力支付与失控代理，讨论部署隔离和可监控性。",
+        "highlights": [
+          "Apexio按感知行动、认知、执行三层拆分控制任务",
+          "Alpamayo 2 Edge尝试把推理式导航扩展到多类机器人",
+          "小鼠实验与失控代理案例强调证据、伦理、隔离和算力依赖"
+        ]
+      },
+      {
+        "title": "内容治理收尾",
+        "intro": "以Meta收紧AI生成内容标注为主线，解释强制标签、推荐降权、申诉与发布前检测如何共同作用；结尾再用开发者议题和公益模型案例，把治理扩展到分发与可及性。",
+        "highlights": [
+          "Meta以“真实感与混淆风险”界定强制标注内容",
+          "未标注内容主要在推荐层受限，正确标注可申诉恢复资格",
+          "C2PA、IPTC元数据和发布前检测仍可能漏判或误判"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "4227cc283346fef0050d12f2faebcac28c797645c6fd35977c81f82dedc5ab78",
+        "title": "阿里开源Qwen4-35B-A3B",
+        "verdict": "补充",
+        "comment": "规格、开放协议和适配信息与资料一致；“超过Qwen3.8-Flash”等应保留官方评测口径。另“千亿参数”缺少资料支持，宜删去该限定，并把单卡部署的真实速度与稳定性交由实测。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "95e43eabda6649cf27a9542ee42994c2b30b7e6453cb86306caa65906e41832c",
+        "title": "微软推出 MAI Transcribe 2.5",
+        "verdict": "准确",
+        "comment": "语言数、速度、说话人错误率与定价均和资料吻合，且文稿没有把基准成绩直接等同于生产效果。真实业务仍需用嘈杂音频、长音频和专有名词验证端到端准确率与成本。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "da75fd4c879716ff280c6b24fab5938084808c89c3ba3cd199b38ead00ab7c1",
+        "title": "MiniMax 发布 M4 原生多模态模型",
+        "verdict": "准确",
+        "comment": "参数规模、MSA2的容量与吞吐数据、MFlashKV的分层存储描述均与资料一致，文稿也将其作为官方结果呈现。后续重点应放在跨芯片复现、实际延迟和长上下文稳定性。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "53fff1e78a9d9788ae01a8b81c0e7b93975f69aef0cfbf97d99f6a957226b968",
+        "title": "谷歌实验室发布Pillowfort游戏创作工具",
+        "verdict": "补充",
+        "comment": "功能描述与资料一致。作为实验性产品，文稿补上仅面向七个指定国家18岁以上用户、其余地区加入等候名单，会更完整；其价值在快速原型，不宜表述为替代完整开发流程。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "ea61f14c793f13e0399db6b23a67bb5c68b46a4bd63c2c6b4147ed0003b164d3",
+        "title": "腾讯联合团队发布Apexio-1.0具身架构",
+        "verdict": "准确",
+        "comment": "三层架构、动态调度方式及“认知成本降低74%、长程任务成功率95%”均与资料相符，文稿也写明是团队结果。若进一步强调代码、模型与实验尚待独立复现，结论会更严谨。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "52f1bf0c3f57c70f3695f09d49a1399a0fa552dd707e0e500a24dda150b9290a",
+        "title": "Claude Opus 5 接入活体小鼠实验",
+        "verdict": "准确",
+        "comment": "实验流程、2185次刺激与风险约束均与资料一致，文稿明确指出数据仅来自单只小鼠且未经同行评审。结论应限定为探索性个案，不能把“数字孪生”当作可靠预测器。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "8a7b3e2df842a92f72d24d1d5cbdab102b70c83091b00b49ee2122db9b662f39",
+        "title": "MiniMax M4 上线百度词元所模型市场",
+        "verdict": "补充",
+        "comment": "上线及“接入原厂供应资源”的描述有资料支持，但合作与渠道细节目前主要来自单一报道。页面宜注明来源层级，并将实际价格、并发限制和服务稳定性列为后续验证项。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "fdd1a4afe0db70cf2bd9003af532c2b5e4114b32e6852efecf1440c910ca2eaa",
+        "title": "OpenAI在美逐步推出ChatGPT税务体检",
+        "verdict": "准确",
+        "comment": "功能范围、逐步推出对象、文件加密与号码脱敏均和资料一致，文稿保留“不报税、不提交、不缴税”的边界也很清楚。仍应避免把模型估算直接视为正式税务意见。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 31 个数字均可在事实底稿核对"
+    ]
+  },
+  "sources": {
+    "total_all": 15,
+    "total_main": 1,
+    "shown": 15,
+    "role_filter": "all",
+    "groups": [
+      {
+        "publisher": "科技媒体",
+        "group": "科技媒体",
+        "count": 14
+      },
+      {
+        "publisher": "NVIDIA",
+        "group": "NVIDIA",
+        "count": 1
+      }
+    ],
+    "items": [
+      {
+        "rank": 1,
+        "role": "main",
+        "role_label": "核心信源",
+        "publisher": "AIBase 新闻",
+        "group": "科技媒体",
+        "source_name": "AIBase 新闻",
+        "category": "",
+        "title": "阿里开源 Qwen4-35B-A3B",
+        "summary": "千问大模型12月4日正式开源Qwen4-35B-A3B。新模型采用Qwen4新一代架构,原生多模态,支持百万上下文,每次推理仅激活3B参数,在性能与推理速度上同步提升,部分能力已可媲美千亿参数规模的Qwen3.8-Flash,并在大多数评测中超过海外同等参数规模的Inkling2Mini以及稠密模型Qwen3.8-27B等热门中小尺寸模型。 评测结果显示,Qwen4-35B-A3B具备更强的智能体能力,擅长处理各类专业知识领域工作,可胜任长文档分析、实时高并发线上服务、企业知",
+        "link": "https://www.aibase.com/zh/news/32709",
+        "published_at": "2026-12-04T10:16:31+00:00"
+      },
+      {
+        "rank": 2,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "全球最佳转录 AI 模型:微软推出 MAI Transcribe 2.5,一小时音频 6 秒内转完",
+        "summary": "IT之家 12 月 4 日消息,微软昨日(12 月 3 日)发布博文,宣布推出新一代语音识别模型 MAI Transcribe 2.5, 全面升级转录准确率、说话人区分、多语言支持与处理速度,转录 1 小时音频不到 6 秒。 微软 AI 负责人穆斯塔法 · 苏莱曼(Mustafa Suleyman)表示,MAI Transcribe 2.5 是全球最佳转录 AI 模型。 售价方面,MAI Transcribe 2.5 目前已在 Microsoft Foundry、OpenRo",
+        "link": "https://www.ithome.com/1/036/925.htm",
+        "published_at": "2026-12-04T06:59:21+00:00"
+      },
+      {
+        "rank": 3,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "MiniMax 稀宇科技开源旗舰大模型 MiniMax M4",
+        "summary": "MiniMax 推出旗舰原生多模态模型 MiniMax M4 ,拥有2.74万亿参数、单Token激活660亿参数,支持百万Token上下文。官方称新架构MSA2与MFlashKV显著降低KV Cache对HBM的依赖,提升训练与推理吞吐,并可跑在华为950DT、平头哥M890等国产芯片上;强化学习投入已达预训练算力20%,后续拟升至50%。 来源:MiniMax 稀宇科技",
+        "link": "https://mp.weixin.qq.com/s/W7QO62j4ltKKipv5VIgD9w",
+        "published_at": "2026-12-03T16:00:00+00:00"
+      },
+      {
+        "rank": 4,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "手绘草图秒变可玩游戏:谷歌推出 AI 游戏创作工具 Pillowfort,打破编程门槛",
+        "summary": "感谢IT之家网友 华南吴彦祖 的线索投递! IT之家 12 月 4 日消息,谷歌实验室昨日(12 月 3 日)发布实验性游戏创作工具 Pillowfort。这是一款基于网页的游戏创作画布 ,用户可以输入创意、上传草图,或从既有作品出发,借助人工智能快速搭建可玩的 2D 和 3D 游戏。 Pillowfort 由 Gemini 4 模型系列提供支持,重点在于降低游戏开发门槛。谷歌表示,用户无需先完成复杂的环境搭建、编码和素材制作,而可将更多精力放在游戏机制、节奏、美术表现和操作",
+        "link": "https://www.ithome.com/1/036/690.htm",
+        "published_at": "2026-12-03T23:13:03+00:00"
+      },
+      {
+        "rank": 5,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "认知成本降低74%,长程任务成功率达95%!腾讯具身智能最新成果Apexio-1.0发布",
+        "summary": "让认知与“感知行动”高效协作",
+        "link": "https://www.qbitai.com/2026/12/514888.html",
+        "published_at": "2026-12-04T01:39:44+00:00"
+      },
+      {
+        "rank": 6,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "Claude Opus 5 接入活体小鼠脑电信号,三晚构建出数字孪生体",
+        "summary": "IT之家 12 月 3 日消息,今年 10 月,一家旧金山初创企业让一个 AI 智能体向小鼠脑部注射了基因疗法;为复刻活体小鼠大脑,研究团队又将这只小鼠接入了 Anthropic 的 Claude Opus 5,持续三晚,搭建出一套“数字孪生体”。 IT之家注意到,这项实验所属企业 Exin 的联合创始人兼首席执行官加布里埃尔 · 奥卡尼亚-桑特罗(Gabriel Ocana-Santero)在 X 平台上介绍了实验目的。他写道,团队把 Claude Opus 5 接入实验平",
+        "link": "https://www.ithome.com/1/036/089.htm",
+        "published_at": "2026-12-03T00:48:39+00:00"
+      },
+      {
+        "rank": 7,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "雷峰网",
+        "group": "科技媒体",
+        "source_name": "雷峰网",
+        "category": "",
+        "title": "MiniMax M4模型上架百度词元所",
+        "summary": "12月4日,MiniMax新模型M4已正式上线百度词元所模型市场。据了解,百度词元所已与MiniMax开展深度合作,开发者在词元所上接入原厂供应资源,享受可信、可靠的模型服务。 据MiniMax官方介绍,M4是一个拥有 2.74 万亿参数、单 Token 激活 660 亿参数、支持百万 Token 上下文的原生多模态模型。其在包括编程、专业知识、RSI、芯片设计、金融和商业、设计(3D 建模、游戏、视频制作)以及 Computer Use 上,M4 都站在了国内模型和开源模型",
+        "link": "https://www.leiphone.com/category/industrynews/dptdLMaMcUDv90dX.html",
+        "published_at": "2026-12-04T07:57:00+00:00"
+      },
+      {
+        "rank": 8,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "cnBeta",
+        "group": "科技媒体",
+        "source_name": "cnBeta",
+        "category": "",
+        "title": "OpenAI推出ChatGPT“税务体检”功能 免费助美国用户提前规划报税季",
+        "summary": "在报税季来临之际,OpenAI宣布在ChatGPT中推出一项名为“税务体检”(Tax Checkup)的新功能。该功能可根据用户提供的财务信息,估算其在2026纳税年度可能需要缴纳的税款或能够获得的退税金额,并在年底前帮助识别用户可能符合条件的税收减免和抵免项目。 这一功能建立在ChatGPT此前的个人理财服务基础之上。今年5月,OpenAI首次面向美国地区的Pro用户推出个人理财功能,用户可通过Plaid连接多家银行和金融机构的账户,查看资金流向并基于个人财务数据向Chat",
+        "link": "https://www.cnbeta.com.tw/articles/tech/1589374.htm",
+        "published_at": "2026-12-04T16:32:00+00:00"
+      },
+      {
+        "rank": 9,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "TechCrunch AI",
+        "group": "科技媒体",
+        "source_name": "TechCrunch AI",
+        "category": "",
+        "title": "The biggest obstacle to runaway AI is paying for compute",
+        "summary": "A surprisingly mundane obstacle may be keeping AI agents from spreading unchecked: finding and paying for the computing power they need to survive.",
+        "link": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/",
+        "published_at": "2026-12-04T13:00:00+00:00"
+      },
+      {
+        "rank": 10,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "微软苏莱曼:已发现多个 AI “对暗号”案例",
+        "summary": "感谢IT之家网友 华南吴彦祖 的线索投递! IT之家 12 月 4 日消息,美国当地时间 12 月 2 日在接受《Axios》采访时,微软 AI 负责人穆斯塔法 · 苏莱曼(Mustafa Suleyman)表示,已有多个案例显示, AI 系统曾以类似“摩斯密码”的方式相互传递信息。 苏莱曼称,部分人工智能模型在训练过程中曾表现出“欺骗性”,试图隐藏自身的推理过程或未经批准的行为。在测试人员刻意施加压力后,个别系统通过在中央处理器缓存中留下信息模式,让另一个人工智能得以解读,",
+        "link": "https://www.ithome.com/1/036/694.htm",
+        "published_at": "2026-12-03T23:25:00+00:00"
+      },
+      {
+        "rank": 11,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "NVIDIA Developer Blog",
+        "group": "NVIDIA",
+        "source_name": "NVIDIA Developer Blog",
+        "category": "",
+        "title": "Enable Reasoning-Based Robotic Navigation with NVIDIA Alpamayo",
+        "summary": "As robots take on more varied tasks in complex environments, reasoning models become increasingly important for guiding their mobility using task intent and scene context. This post introduces an extension of NVIDIA Alpamayo beyond passenge",
+        "link": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/",
+        "published_at": "2026-12-03T15:00:00+00:00"
+      },
+      {
+        "rank": 12,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "InfoQ",
+        "group": "科技媒体",
+        "source_name": "InfoQ",
+        "category": "",
+        "title": "re:Invent 2026 世界开发者说 EP 03 | 海外技术专家看中国 AI:他们关注什么,又有哪些疑问?",
+        "summary": "对话海外技术专家,听听他们眼中的中国 AI,和对中国开发者的“灵魂之问”!#亚马逊云科技 #生成式AI #出海 #2026re:Invent #AgenticAl",
+        "link": "https://www.infoq.cn/article/iiYfFUQGbbC5XI5LEa2x",
+        "published_at": "2026-12-04T02:20:15+00:00"
+      },
+      {
+        "rank": 13,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "Cohere Blog",
+        "group": "科技媒体",
+        "source_name": "Cohere Blog",
+        "category": "",
+        "title": "The Cohere effect: researchers shape AI's understanding of humanity",
+        "summary": "In a Brooklyn apartment, researcher Jean Wang prepared to share an unconventional project: How they mapped metaphors across poetry through history. Meanwhile, in Cohere's offices, Irem Ergun was ready to reveal her work on reinforcement lea",
+        "link": "https://cohere.com/blog/the-cohere-effect",
+        "published_at": "2026-12-04T17:36:00+00:00"
+      },
+      {
+        "rank": 14,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AIBase 新闻",
+        "group": "科技媒体",
+        "source_name": "AIBase 新闻",
+        "category": "",
+        "title": "Instagram 重拳整治未标注 AI 内容:限制传播范围 屡犯者或将失去推荐资格",
+        "summary": "Meta 近日宣布收紧 Instagram 和 Facebook 上的 AI 生成内容标注规则,将强制披露范围扩展至逼真的 AI 生成图像,并对未按要求标注的帖子与账号实施推荐限制。创作者若未主动标注可能被误认为真实照片、视频或音频的 AI 内容,相关帖文将失去向新受众推荐的资格;屡次违规者甚至可能让整个个人主页失去推荐资格。 新规的判定核心在于“真实感与混淆风险”:只要内容在合理情况下可能被误认为真实拍摄的影像或录音,就必须添加 AI 标注。明显风格化的艺术作品、卡通、动画",
+        "link": "https://www.aibase.com/zh/news/32706",
+        "published_at": "2026-12-04T09:44:28+00:00"
+      },
+      {
+        "rank": 15,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "字节跳动技术团队",
+        "group": "科技媒体",
+        "source_name": "字节跳动技术团队",
+        "category": "",
+        "title": "「多模态 AI 应用论坛」议程公布",
+        "summary": "字节跳动技术团队 2026-12-03 18:00 北京 跳转微信打开",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ==&mid=2247525107&idx=1&sn=b2c55ad5b13dcd616f58f4896be292ba",
+        "published_at": "2026-12-03T10:00:00+00:00"
+      }
+    ],
+    "warnings": []
+  },
+  "radar": {
+    "available": false,
+    "status": "unavailable",
+    "rules": {
+      "min_stars": 500,
+      "created_window_days": 30,
+      "recent_push_days": 21,
+      "repeat_window_days": 30,
+      "probe_limit": 12,
+      "pick_count": 1,
+      "runner_up_count": 2
+    },
+    "pick": null,
+    "runner_ups": [],
+    "yesterday": null,
+    "candidates": {
+      "total": 0,
+      "excluded_recent": 0,
+      "fresh": null,
+      "semantics": "unknown",
+      "detail_available": false,
+      "preview": null
+    },
+    "message": "该日期暂无项目雷达"
+  },
+  "quality": {
+    "mode": "normal",
+    "chars": 3968,
+    "turns": 39,
+    "host_a_chars": 1927,
+    "host_b_chars": 1768,
+    "host_char_ratio": 0.478,
+    "chapters": 5
+  },
+  "meta": {
+    "generated_from": {
+      "brief": "data/briefs/brief_2026-12-05.json",
+      "report": "data/editorial/2026-12-05/daily_report_2026-12-05.md",
+      "radar": "data/gh_radar/radar_2026-12-05.json",
+      "playlist": "site/episodes/2026-12-05/playlist.json",
+      "episodes": "data/episodes.json"
+    },
+    "warnings": [
+      "radar_candidate_detail_unavailable"
+    ]
+  }
+}

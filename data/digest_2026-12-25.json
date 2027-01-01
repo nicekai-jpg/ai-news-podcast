@@ -1,0 +1,897 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-25",
+  "date_label": "2026年12月25日",
+  "issue": {
+    "number": null,
+    "label": null,
+    "source": "unavailable"
+  },
+  "availability": {
+    "podcast": true,
+    "transcript": true,
+    "playlist": true,
+    "report": true,
+    "sources": true,
+    "radar": false
+  },
+  "podcast": {
+    "title": "今日AI看点 | 2026-12-25",
+    "subtitle": "Intel Mac 告别官方支持!ChatGPT 明年 1 月起不再兜底",
+    "mp3_url": "https://nicekai-jpg.github.io/ai-news-podcast/episodes/2026-12-25.mp3",
+    "duration_seconds": 761.386,
+    "duration_label": "12:41",
+    "speech_seconds": 741.87,
+    "segment_count": 42,
+    "hosts": [
+      {
+        "key": "A",
+        "name": "林夏",
+        "gender": "female",
+        "variants": [
+          {
+            "id": "lively",
+            "label": "青春女声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "professional",
+            "label": "亲切女声",
+            "available": false,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "B",
+        "name": "陈默",
+        "gender": "male",
+        "variants": [
+          {
+            "id": "professional",
+            "label": "专业男声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "lively",
+            "label": "活力男声",
+            "available": false,
+            "default": false
+          }
+        ]
+      }
+    ],
+    "transcript": {
+      "format": "playlist",
+      "segment_count": 42,
+      "segments_url": "episodes/2026-12-25/playlist.json",
+      "text_url": "episodes/2026-12-25.txt"
+    }
+  },
+  "lead": {
+    "text": "《今日AI看点》本期追踪开放模型、低价推理与智能体落地的真实成本。GLM-5.4与Hy4.1 flash的权重开放，被放进参数量、量化、Token效率、定价和失败模式中审视；科研线关注Claude批量生成生物学猜想后的验证落差，以及从主动科研到空间智能的新工具。系统部分复盘谷歌训练管线、视频云的Agent化与阿里云故障库；规则与硬件部分讨论TRACE、先进AI监管、Intel Mac支持终点及AI PC新品。明日继续追踪法案进展、社区部署反馈与科研验证。",
+    "source": "podcast_review",
+    "source_file": "data/editorial/2026-12-25/daily_report_2026-12-25.md"
+  },
+  "metrics": [
+    {
+      "key": "deduped_items",
+      "label": "今日入库",
+      "value": 505,
+      "unit": "条",
+      "source": "brief.metadata.total_deduped"
+    },
+    {
+      "key": "main_stories",
+      "label": "核心研判",
+      "value": 1,
+      "unit": "条",
+      "source": "brief.stories[role=main]"
+    },
+    {
+      "key": "podcast_segments",
+      "label": "双人对谈",
+      "value": 42,
+      "unit": "段",
+      "source": "playlist.chunks"
+    },
+    {
+      "key": "media_outlets",
+      "label": "覆盖媒体",
+      "value": 11,
+      "unit": "家",
+      "source": "brief.stories[].items[0].source_name"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "开放与成本",
+      "start": 31.159,
+      "label": "00:31",
+      "source": "script"
+    },
+    {
+      "title": "科研闭环",
+      "start": 199.844,
+      "label": "03:20",
+      "source": "script"
+    },
+    {
+      "title": "系统工程",
+      "start": 377.402,
+      "label": "06:17",
+      "source": "script"
+    },
+    {
+      "title": "规则与硬件",
+      "start": 535.38,
+      "label": "08:55",
+      "source": "script"
+    },
+    {
+      "title": "明日看点",
+      "start": 703.571,
+      "label": "11:44",
+      "source": "script"
+    }
+  ],
+  "report": {
+    "title": "深度日报 2026-12-25",
+    "lead": "OpenAI 在 12 月 18 日发布的 ChatGPT 官方版本说明中宣布，对基于英特尔处理器的 Mac 电脑的支持将于 2027 年 1 月 15 日结束。自该日起，ChatGPT 桌面应用程序、Codex 命令行界面（包括 codex exec）以及 Codex IDE 扩展将停止获得官方支持，涉及桌面端、命令行和 IDE 扩展三类使用场景。",
+    "deep_dives": [
+      {
+        "heading": "1、OpenAI 将结束英特尔芯片 Mac 官方支持",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "OpenAI 在 12 月 18 日发布的 ChatGPT 官方版本说明中宣布，对基于英特尔处理器的 Mac 电脑的支持将于 2027 年 1 月 15 日结束。自该日起，ChatGPT 桌面应用程序、Codex 命令行界面（包括 codex exec）以及 Codex IDE 扩展将停止获得官方支持，涉及桌面端、命令行和 IDE 扩展三类使用场景。\n官方说明称，截止日期过后，现有安装不会被禁用，OpenAI 后续仍可能发布更新版本，但不再“保证兼容性或修复”。也就是说，停止官方支持后，已安装版本仍可保留并可能获得更新，而兼容性问题及修复不再由官方提供保证。现有材料将其描述为：Intel 芯片 Mac 用户若继续使用相关工具，需要自行承担潜在故障风险。\n对于使用 Apple 芯片 Mac、却运行 Intel 版本应用的用户，OpenAI 建议在同一台电脑上安装原生版本，以获得更好体验。官方给出的检查方式是：在访达（Finder）中选中 ChatGPT 应用，依次点击“文件”和“获取信息”，查看“类型”一栏；如果显示“应用程序（Intel）”，则需要安装 Apple 芯片版本。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：此次调整同时覆盖消费端 ChatGPT 桌面应用和开发工具场景，并明确区分了“停止官方支持”与“禁用现有安装”。对于 Apple 芯片 Mac 误装 Intel 版本应用的情况，官方提供的是安装原生版本的建议，并非要求所有 Apple 芯片用户更换硬件。"
+          },
+          {
+            "label": "影响",
+            "text": "分析：短期影响主要是官方支持承诺发生变化，而不是截止日当天立即停服。个人用户需要检查 ChatGPT 的安装架构；开发者和企业 IT 部门还需评估 Codex 命令行界面（含 codex exec）及 IDE 扩展的更新可用性、未修复问题和内部工具链依赖。后续虽仍可能发布更新，但实际使用连续性将取决于设备、应用版本及具体功能。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。官方说明同时限定，截止日期后现有安装不会被禁用，后续仍可能发布更新版本，因此“停止官方支持”与“停止运行”需要区分。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "IT之家 AI",
+            "link": "https://www.ithome.com/1/046/611.htm",
+            "official": false
+          },
+          {
+            "label": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/33087",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "2、腾讯混元开源 Hy4.1 flash",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "腾讯混元发布并开源 Hy4.1 flash，将 WorkBuddy Harness 引入强化学习训练，并持续扩充覆盖典型日常工作场景的训练数据。发布材料称，相比 Hy4 flash，Hy4.1 flash 在 PPT 编辑、Word 文档处理和表格处理等任务上的完成能力有所提升；前端生成方面，其在 SVG、2D 动画、Code2Img 和视觉设计等任务上的表现超过 Hy4。模型还支持长上下文、多模态理解，以及日常问答、任务规划和 Agent 工具调用。\nHy4.1 flash 的自动电脑操作能力已在 WorkBuddy 正式上线。发布材料称，该模型在 OSWorld 2.1 上的任务成功率达到 74.9%，相比 Hy4 flash 提升 6.8 个百分点。材料列举的能力包括网页操作、表单填写和文件整理，同时指出其在跨应用协作、精细化专业任务上仍有进步空间。\n发布材料转述的企业伙伴测试显示，Hy4.1 flash 在 OpenCode 上完成了 30 个真实 GitHub PR 任务中的 26 个，其中最难的 5 个完成了 4 个。该测试记录称，与上一代相比完成率持平，工具调用稳定，token 用量少了约 18%。这些数字反映的是该企业伙伴测试中的编码与工具调用表现。\n腾讯混元已静默更新 Hy4，以缓解“过度思考”问题并提升 token 效率。定价方面，Hy4.1 flash 维持 Hy4 flash 定价，Hy4 价格也保持不变。发布材料还称，Hy4.1 flash 已应用于蔚来内部的业务 Agent 与问答助手，并用于降低 Token 成本；相关表述未附具体成本数值或对照数据。"
+          },
+          {
+            "label": "背景",
+            "text": "从产品脉络看，Hy4.1 flash 以 Hy4 flash 为主要对比版本，同次发布还包含 Hy4 的静默更新。现有披露的重心分别是：Hy4.1 flash 扩大后训练规模并强化办公与电脑操作，Hy4 则处理“过度思考”并改善 token 效率。材料未提供参数量，因此无法从所给信息判断模型规模变化与性能提升之间的具体关系。"
+          },
+          {
+            "label": "影响",
+            "text": "潜在影响集中在开发和企业工作流：编码 Agent 的 token 效率、办公软件自动化和跨界面操作是本次披露的主要应用方向。OpenCode 测试中完成率持平而 token 用量减少，可能使成本敏感的重复性任务更易评估；在许可与部署条件明确后，开源属性也便于团队使用自身工作负载复测。跨应用协作、精细专业任务和外部基准复现仍是采用前需要单独验证的环节。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有材料没有独立来源对模型提出直接反对意见；发布方自身则指出，Hy4.1 flash 与全球顶尖模型仍有一定差距，跨应用协作和精细化专业任务仍有进步空间。OpenCode 测试里“完成率持平”与“token 用量少了约 18%”并存，也表明效率改善不能直接等同于任务完成能力提升。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AI 工具集",
+            "link": "https://mp.weixin.qq.com/s/ZnBUBrqW7HYNx5DiYKc2cg?scene=1",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "3、智谱开放 GLM-5.4 模型权重",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "智谱正式开放 GLM-5.4 模型权重，在 Hugging Face 上提供 MXFP8 和 BF16 两个版本，支持开发者自行部署、微调和商用。GLM-5.4 于 11 月 23 日正式发布，智谱当时表示，计划在完成必要的安全加固后，以负责任的方式开放模型权重。此次开放对应了此前公布的权重开放计划，该模型也是智谱首个采用 Loop Transformer 架构的旗舰模型。\nGLM-5.4 拥有 7540 亿参数，是智谱首个采用 Loop Transformer（循环 Transformer）架构的旗舰模型。智谱将底座中间的 28 层网络循环运行两遍，使等效计算深度从 78 层提升至 106 层。报道还列出三项配套改造：门控渐进式更新用于控制每轮计算中每个 Token 的更新幅度，混合 KV Cache 让两轮计算共享全局缓存并在第二轮保留局部滑动窗口，稀疏注意力索引复用则用于沿用第一轮生成的注意力索引。\n据智谱团队成员 Zixuan Li 介绍，GLM-5.4 目前已支持通过 SGLang、vLLM、TokenSpeed 和 Transformers 部署，后续还将适配更多推理框架。权重开放后的数小时内，第三方团队 RadixArk 已发布 MXFP4-FP8 量化版；据该团队公布的测试结果，量化后模型权重体积缩小 45.5%，HumanEval 编程测试成绩保持不变，均为 98.78%。"
+          },
+          {
+            "label": "背景",
+            "text": "背景（分析口径）：GLM-5.4 于 11 月 23 日发布时，智谱已预告将在完成必要安全加固后开放权重。此次动作连接了模型发布与后续开放计划，也使 Loop Transformer 从模型设计层面进入社区部署和量化测试阶段。"
+          },
+          {
+            "label": "影响",
+            "text": "影响（分析口径）：现有信号显示，框架适配和社区量化可能缩短从权重获取到可用部署之间的路径，尤其便于拥有自有基础设施的团队开展推理调优。不过，7540 亿参数规模仍可能带来显存、存储和运维要求；在缺少许可证细节、硬件实测和独立复测的情况下，不宜直接判断实际部署成本或生产可用性。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AI 工具集",
+            "link": "https://mp.weixin.qq.com/s/hdayzUpKolgRpptMDXWcfQ",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "4、19家机构联合发布空间智能手册",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "12月18日，来自牛津大学、新加坡国立大学、南洋理工大学、斯坦福大学、麻省理工学院、剑桥大学、哈佛大学、帝国理工学院、微软研究院等19家机构的39位学者，联合发布662页手册《Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges》。项目由牛津大学Hao Fei牵头，第一作者为牛津大学Shengqiong Wu。\n手册全书分为5个部分、17章，包含163张图、78张表，引用3000多篇参考文献，并梳理570多个数据集与基准。其讨论范围包括SLAM与状态估计、三维视觉与神经渲染、空间语言理解、地理信息科学、具身导航与操作，以及研究空间认知的心理学和神经科学。\n该成果以arXiv论文形式发布，并配有可在线阅读全文的项目网站与GitHub资源列表，相关资料全部公开。报道将其阅读对象概括为计算机视觉、机器人、多模态方向研究者和研究生，以及从事具身智能、仿真、空间计算系统的工程师，并覆盖关注AI认知科学、地理学等领域的学者。"
+          },
+          {
+            "label": "背景",
+            "text": "背景分析：现有空间智能研究长期分布在不同子领域，各方向的表征方式、评测基准和术语并不统一。视觉语言模型、3D/4D感知、生成模型和可交互世界模型的发展，使空间感知、推理与行动逐渐成为共同关注的问题。"
+          },
+          {
+            "label": "影响",
+            "text": "影响分析：跨学科综述可能帮助研究者和工程师建立统一的问题地图，并识别数据集、评测方法及应用之间的关联；其对实际研究项目和产品开发的指导程度，仍取决于内容准确性、后续更新以及学术界的采用情况。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "论文（arXiv）",
+            "link": "https://arxiv.org/abs/2612.31362",
+            "official": true
+          },
+          {
+            "label": "项目主页",
+            "link": "https://spatial-agi.github.io",
+            "official": true
+          },
+          {
+            "label": "GitHub资源列表",
+            "link": "https://github.com/spatial-agi/awesome-spatial-intelligence",
+            "official": true
+          },
+          {
+            "label": "我爱计算机视觉",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668699&idx=1&sn=cce14077a0dfdd947625e2393f947550",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "5、DeepSeek V4.1 Flash基准表现与成本",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "Fireworks AI 发布研究称，在部分复杂任务中，DeepSeek V4.1 Flash 1214 的表现已接近前沿闭源模型，推理成本最高可降 98%。在软件工程测试 DeepSWE 中，该模型完成率为 80%，高于 GPT-6.3 Astra 的 77.8%；单次成本仅约 0.16 美元，约为 GPT-6.3 Astra 的四十四分之一。\n同一研究显示，在网络安全测试 PWNBench 中，DeepSeek V4.1 Flash 1214 排名第三，平均 5.28 美元识别 42% 已知漏洞；在 1000 美元预算的代码排查中，该模型挖出 34 个潜在漏洞。研究将这组结果用于讨论开源模型对 AI 智能体成本结构的影响。\n同一研究中，12 月版较 10 月版全面提分、单价减半，并且更擅长并行调用工具，以减少交互轮数。但同一材料也记录了稳定性问题：在银行业务测试中，该模型曾误调不存在工具 284 次，表格任务中也出现过度验算卡死。材料据此提示，企业落地时仍需结合自身框架进行实测与后训练调优。这些表现差异均出现在 Fireworks AI 发布的同一份研究材料中。"
+          },
+          {
+            "label": "背景",
+            "text": "分析：现有材料以 10 月版与 12 月版的对比为版本背景，并把评估维度从软件工程跑分延伸到网络安全、工具调用、银行业务与表格任务。后续判断的关键应是成本与稳定性结果能否在其他工作流和独立环境中得到重复验证。"
+          },
+          {
+            "label": "影响",
+            "text": "分析：若测试结果可在目标环境中复现，开源模型可能扩大智能体应用的模型选择范围，并提高企业按任务分层调度模型的可操作性。是否会影响闭源模型供应商的定价与产品策略，目前证据不足；生产部署仍需评估误调用、任务卡死及后训练调优带来的影响。"
+          },
+          {
+            "label": "反方",
+            "text": "不同评估视角：同一研究同时记录了银行业务测试中误调不存在工具 284 次、表格任务过度验算卡死。因此，跑分和成本数据不能单独代表生产环境中的稳定性，企业还需评估工具调用错误、任务卡死及后训练调优需求。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/33096",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "6、月之暗面取消Kimi新老套餐周额度限制",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "月之暗面发布公告称，由于此前对老套餐设置周额度的设计考虑不周，并根据用户反馈，决定取消该限制。调整后，新老套餐均不再设置每周额度限制，但仍保留每 5 小时滚动频率窗口和每月总额度。现有说明同时指出，若用户在短时间内请求过多，仍可能触发限流，需等待窗口滚动后恢复额度。公告所称变化针对的是周额度，而短时调用和月度总量限制继续存在。\n按照公告，所有订阅用户将获得 1 次额度回退：从当前已使用额度中扣除相当于月额度 25% 的用量；如果当前已使用额度不足月额度 25%，则回退至零。公告给出的计算示例是：已使用月额度的 60% 时，回退后用量为 35%，剩余月额度为 65%；此前已使用 10% 时，回退后用量清零，剩余月额度恢复成 100%。该规则覆盖所有订阅用户，老套餐用户并非唯一适用对象。\nKimi Code 官方文档显示，Kimi Code 与 Kimi 会员共享每月总额度，使用 CLI、VS Code、桌面版以及其他工具发起的请求都计入总额度。如果月额度用尽，Kimi Code 使用额度将被冻结，需等待月额度重置或者升级订阅。由此，取消周额度并未改变跨工具共用月度余额的机制，用户的 CLI、VS Code 与桌面版调用仍会共同消耗同一总额度。\n月之暗面在公告中表示，新老套餐长期将朝着统一方向调整，具体方式是逐步增加新用户额度，而非减少老用户额度。对于 K3.2 Flash，新老套餐使用该模型时获得的用量都有所提升。公司称将继续优化模型架构和推理效率，让新老用户获得更多用量；现有材料没有给出这项调整的完成时间，也没有列出各订阅档位的绝对额度或价格。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：现有材料将此次调整描述为对老套餐周额度设计的修正，月之暗面给出的理由是此前设计考虑不周并参考用户反馈。争议的具体起因、涉及用户范围及最初周额度规则未在现有证据中展开，因而无法判断争议规模或原规则对不同套餐的实际差异。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：短期看，1 次回退将提高现有订阅用户的可用余额，新老用户也都不再受周额度约束，可能减少月度周期内因周上限造成的使用中断。5 小时滚动窗口仍可能限制短时密集请求，Kimi Code 与会员共享月额度也意味着多端、多工具使用会共同消耗余额；中长期影响则取决于后续套餐额度调整。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "现有报道（含月之暗面公告及 Kimi Code 官方文档引述）",
+            "link": "https://ourl.co/156543",
+            "official": false
+          },
+          {
+            "label": "蓝点网",
+            "link": "https://www.landian.news/archives/156543.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "7、OSI反对TRACE法案身份登记要求",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，开放源代码促进会（OSI）日前公开发文反对美国国会众议院提出的TRACE法案。OSI认为，法案提案中的上传者与下载者身份登记要求会提高开放权重模型的使用门槛，并给依赖模型托管平台的独立开发者、小型企业和行业研究人员带来隐私及合规负担；如果开放模型更难获取，市场可能向少数闭源AI公司集中。\n据现有报道，TRACE法案文本拟要求受监管平台的模型下载者提供姓名、所在国家、所属机构，以及经过验证的电子邮箱和电话号码等个人信息；上传者还需提供政府签发的身份证件、机构成立或注册证明、实际受益人姓名和身份信息。按法案文本，上传者的身份材料要求严于下载者。平台还须保留上传和下载记录，包括时间、IP地址和模型身份。\n据现有报道，TRACE法案把通过网页、命令行工具或API向用户传输模型权重或文件都纳入“下载”范围。提案议员主要将微软旗下的代码托管平台GitHub和英伟达旗下的Hugging Face列为监管对象，要求这些平台核验用户身份并记录模型上传、下载行为。相关要求目前属于法案提案内容，并非已经生效的义务。"
+          },
+          {
+            "label": "背景",
+            "text": "编辑背景梳理：争议位于开放权重分发与模型安全监管的交叉处。现有材料将重点放在平台的身份核验、受益人信息披露和活动记录留存，未展开监管目标、技术实现或例外机制，因此不宜据此推断法案的最终执行方式。"
+          },
+          {
+            "label": "影响",
+            "text": "编辑分析：若按提案要求执行，GitHub、Hugging Face等平台需要增加身份核验、记录保存和隐私保护流程，独立开发者与小型机构获取模型的摩擦可能上升，开放模型的传播速度及可用性可能受到影响。闭源AI厂商是否因此获得优势，仍取决于替代渠道、合规成本和最终规则；市场集中属于OSI提出的判断。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "事件资料所附报道（OSI发文及TRACE法案内容）",
+            "link": "https://ourl.co/156542",
+            "official": false
+          },
+          {
+            "label": "蓝点网",
+            "link": "https://www.landian.news/archives/156542.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      }
+    ],
+    "frontier": [],
+    "raw_paragraphs": [],
+    "toc": [
+      {
+        "level": 3,
+        "text": "1、OpenAI 将结束英特尔芯片 Mac 官方支持"
+      },
+      {
+        "level": 3,
+        "text": "2、腾讯混元开源 Hy4.1 flash"
+      },
+      {
+        "level": 3,
+        "text": "3、智谱开放 GLM-5.4 模型权重"
+      },
+      {
+        "level": 3,
+        "text": "4、19家机构联合发布空间智能手册"
+      },
+      {
+        "level": 3,
+        "text": "5、DeepSeek V4.1 Flash基准表现与成本"
+      },
+      {
+        "level": 3,
+        "text": "6、月之暗面取消Kimi新老套餐周额度限制"
+      },
+      {
+        "level": 3,
+        "text": "7、OSI反对TRACE法案身份登记要求"
+      }
+    ],
+    "char_count": 6057,
+    "reading_minutes": 15,
+    "editor_verdict": "整体数字与证据正文基本一致，叙事普遍克制，未见明显硬性数值冲突。主要问题是多条仍依赖二次转载或发布方单方测试，来源直链、测试口径、许可证和生效信息不足；“开源”“支持商用”等结论需以实际条款为限，法案事项也待官方文本核实。\n\n【补充】OpenAI 将结束英特尔芯片 Mac 官方支持：核心事实与两段证据一致，且正确区分了“停止官方支持”和“禁用现有安装”。需要补官方版本说明直链及“12月18日”的年份；当前来源均为转述，公告日期不能据报道日期倒推。\n\n【补充】腾讯混元开源 Hy4.1 flash：各项任务表述和74.9%、提升6.8个百分点、26/30、约18%等数字均与证据一致，也保留了发布方自报及能力边界。当前缺口是“开源”的具体范围、仓库与许可证，基准结果也待独立复现。\n\n【需修正】智谱开放 GLM-5.4 模型权重：参数规模、循环层数、等效深度、适配框架及量化测试数字均吻合证据。主要编辑错误是来源署名不一致：证据正文来自量子位，日报却列“AI工具集”；另需补首次发布年份与许可证。\n\n【准确】19家机构联合发布空间智能手册：662页、19家机构、39位学者及5部分、17章、163图、78表、3000余篇文献、570余项数据集均准确，一手链接也齐全。当前宜将其定位为公开综述和资源索引，实际采用价值仍待后续反馈。\n\n【补充】DeepSeek V4.1 Flash基准表现与成本：DeepSWE、PWNBench及故障案例的数字均与证据一致，正文也没有把单一研究包装成普遍结论。仍应补Fireworks原报告、测试样本与计费口径，并明确“降98%”对应的任务和对照模型。\n\n【补充】月之暗面取消Kimi新老套餐周额度限制：取消周额度、一次回退25%月额度、保留5小时窗口和跨工具共享月总额度均核对无误，示例计算也正确。证据未给出到账时间，不能确认所有账户即时生效，需补官方原文和实施时间。\n\n【补充】OSI反对TRACE法案身份登记要求：身份信息、受益人材料、日志留存及下载定义均与证据一致，也明确标为提案而非现行义务。主要缺口是法案编号、官方条文和OSI原文；市场集中属于OSI判断，不宜写成确定结果。",
+    "source_file": "data/editorial/2026-12-25/report.json"
+  },
+  "report_review": {
+    "overall": "整体数字与证据正文基本一致，叙事普遍克制，未见明显硬性数值冲突。主要问题是多条仍依赖二次转载或发布方单方测试，来源直链、测试口径、许可证和生效信息不足；“开源”“支持商用”等结论需以实际条款为限，法案事项也待官方文本核实。",
+    "items": [
+      {
+        "event_id": "5a98fe598850e9171da2ba45a6bee9827eb320ae7e71c4c7228c0e77e4a9b347",
+        "title": "OpenAI 将结束英特尔芯片 Mac 官方支持",
+        "verdict": "补充",
+        "comment": "核心事实与两段证据一致，且正确区分了“停止官方支持”和“禁用现有安装”。需要补官方版本说明直链及“12月18日”的年份；当前来源均为转述，公告日期不能据报道日期倒推。",
+        "corrections": [
+          "补充“12月18日”所属年份及 OpenAI 官方版本说明直链。",
+          "标题建议补明范围为 ChatGPT 桌面端和 Codex 工具，避免被读作停止对所有 Intel Mac 产品的支持。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "b3c1f7ca069a6629b3c7f777a9660ffcafda87a4a686cd03c86e04ac40e1952c",
+        "title": "腾讯混元开源 Hy4.1 flash",
+        "verdict": "补充",
+        "comment": "各项任务表述和74.9%、提升6.8个百分点、26/30、约18%等数字均与证据一致，也保留了发布方自报及能力边界。当前缺口是“开源”的具体范围、仓库与许可证，基准结果也待独立复现。",
+        "corrections": [
+          "补充模型仓库、许可证，以及代码、权重和训练数据分别是否开放；现有材料不足以构成完整的开源发布说明。",
+          "继续将 OSWorld 2.1、OpenCode 和企业应用效果标注为发布方披露，避免写成已获独立验证的行业结论。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "13714a3d0d7b1567a443c806e3cece01dc5ed2ad8968fa3698da372cbfae56d0",
+        "title": "智谱开放 GLM-5.4 模型权重",
+        "verdict": "需修正",
+        "comment": "参数规模、循环层数、等效深度、适配框架及量化测试数字均吻合证据。主要编辑错误是来源署名不一致：证据正文来自量子位，日报却列“AI工具集”；另需补首次发布年份与许可证。",
+        "corrections": [
+          "将来源标注与证据正文统一为“量子位（QbitAI）”，并核对所列公众号链接是否确为该文。",
+          "补充 GLM-5.4 首次发布日“11月23日”的年份、Hugging Face 模型仓库链接及许可证文本；“支持商用”应与实际许可证表述绑定。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "0263a3ec90efe18ba5b9cfce6aeae1c76d9d12c8020cdf14a4ca5fb872924720",
+        "title": "19家机构联合发布空间智能手册",
+        "verdict": "准确",
+        "comment": "662页、19家机构、39位学者及5部分、17章、163图、78表、3000余篇文献、570余项数据集均准确，一手链接也齐全。当前宜将其定位为公开综述和资源索引，实际采用价值仍待后续反馈。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "ba30f76beabe07b76c484e0a2d16070298faa2b013621040b71901155335afcc",
+        "title": "DeepSeek V4.1 Flash基准表现与成本",
+        "verdict": "补充",
+        "comment": "DeepSWE、PWNBench及故障案例的数字均与证据一致，正文也没有把单一研究包装成普遍结论。仍应补Fireworks原报告、测试样本与计费口径，并明确“降98%”对应的任务和对照模型。",
+        "corrections": [
+          "补充 Fireworks AI 原始研究链接，以及 DeepSWE、PWNBench 的样本量、重复实验和成本计算口径。",
+          "为“推理成本最高可降98%”补明对照模型与适用任务；证据不足时保留“其研究称”和“最高”等限定。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "6e36b43404606634a5eb4ad9caaf09b1ae31b5ac2cc9c51d534ee6b30529ec6b",
+        "title": "月之暗面取消Kimi新老套餐周额度限制",
+        "verdict": "补充",
+        "comment": "取消周额度、一次回退25%月额度、保留5小时窗口和跨工具共享月总额度均核对无误，示例计算也正确。证据未给出到账时间，不能确认所有账户即时生效，需补官方原文和实施时间。",
+        "corrections": [
+          "补充月之暗面公告直链、发布日期和规则生效时间；当前仅写“日前”和“宣布”，无法确认各账户何时到账。",
+          "如保留现标题，建议写成“月之暗面宣布取消……”，避免把政策宣布直接写成已经全面生效。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "abc32973eba6c8150b6966ed4ce52bfad294c410d52af352042af01221931db0",
+        "title": "OSI反对TRACE法案身份登记要求",
+        "verdict": "补充",
+        "comment": "身份信息、受益人材料、日志留存及下载定义均与证据一致，也明确标为提案而非现行义务。主要缺口是法案编号、官方条文和OSI原文；市场集中属于OSI判断，不宜写成确定结果。",
+        "corrections": [
+          "补充 TRACE 法案编号、官方条文链接、提案议员及当前审议阶段。",
+          "补充 OSI 原始声明链接，并继续将隐私合规负担和市场集中明确归于 OSI 的观点。"
+        ],
+        "highlights": []
+      }
+    ],
+    "risks": [
+      "事件1的两条证据均转述同一份 OpenAI 版本说明，来源数量不等于公告事实得到两次独立验证。",
+      "Hy4.1 flash、GLM-5.4、空间智能手册、DeepSeek、Kimi及TRACE等条目存在单一来源或二次转载依赖，应补原始公告、论文和研究报告。",
+      "自报基准、量化结果及生产稳定性不宜直接外推，尤其需要补足样本量、对照条件、硬件配置和计费口径。",
+      "模型仓库、许可证及政策生效日期尚未明确，会直接影响“开源”“支持商用”和“已取消限制”等表述的准确理解。"
+    ]
+  },
+  "podcast_review": {
+    "overall": "本期以“开放权重能否进入真实工作”为主线，把模型成本、科研验证、智能体工程、监管与硬件支持放在同一张账上。结构清晰，数据来源意识较强，也多次区分单项测试与企业落地。不足是部分基准和厂商结论仍需注明测试边界，个别用户决策信息可再补全。",
+    "show_notes": "《今日AI看点》本期追踪开放模型、低价推理与智能体落地的真实成本。GLM-5.4与Hy4.1 flash的权重开放，被放进参数量、量化、Token效率、定价和失败模式中审视；科研线关注Claude批量生成生物学猜想后的验证落差，以及从主动科研到空间智能的新工具。系统部分复盘谷歌训练管线、视频云的Agent化与阿里云故障库；规则与硬件部分讨论TRACE、先进AI监管、Intel Mac支持终点及AI PC新品。明日继续追踪法案进展、社区部署反馈与科研验证。",
+    "chapters": [
+      {
+        "title": "开放与成本",
+        "intro": "本节把开放权重与真实成本放在一张账上：既看GLM-5.4的循环架构和社区量化，也比较低价模型、办公智能体与订阅限额。判断标准不是谁更便宜，而是部署、调用和失败后谁兜底。",
+        "highlights": [
+          "GLM-5.4开放7540亿参数权重，社区称MXFP4-FP8量化可缩小45.5%体积并保持98.78%的HumanEval成绩",
+          "DeepSeek V4.1 Flash单次成本约0.16美元，但工具误调和过度验算等失败仍需企业实测",
+          "Hy4.1 flash与Kimi调整把模型能力、Token用量和订阅限额拉回用户账本"
+        ]
+      },
+      {
+        "title": "科研闭环",
+        "intro": "科研AI从“会找线索”走向“能完成验证”。本章把Claude生物猜想、Fili主动科研、RSI4S-Bench与空间智能手册放在同一条闭环上，区分研究产出、工具执行和实验证实。",
+        "highlights": [
+          "270条公开生物学猜想中仅4条由Anthropic亲手跑通，验证落差成为核心问题",
+          "Fili接入专业软件与实验设备，RSI4S-Bench则检验科研方法能否依据反馈自我改进",
+          "19家机构发布662页空间智能手册，为三维视觉、机器人等方向提供统一参考图谱"
+        ]
+      },
+      {
+        "title": "系统工程",
+        "intro": "模型能力之外，智能体上线依赖数据、评估、工具与观测。谷歌的内部反馈闭环、字节视频云的关键帧选择，以及阿里云AgentCore的问题库，共同指向持续运维。",
+        "highlights": [
+          "谷歌以小模型验证后训练、再迁移至新预训练底座，并建立超10万工程师参与的反馈闭环",
+          "视频云从逐帧处理转向筛选有效帧、补充上下文和任务约束",
+          "AgentCore把无限循环、Memory退化和上线偏差整理为可复现的排查路径"
+        ]
+      },
+      {
+        "title": "规则与硬件",
+        "intro": "本章把治理与终端放在一起：TRACE争夺开放模型访问门槛，联邦机构提案讨论前沿系统约束；Intel Mac的支持截止日期，则把AI工具的硬件生命周期落到用户眼前。",
+        "highlights": [
+          "TRACE拟要求模型上传者和下载者身份登记，并保留IP与模型访问记录，提案尚未生效",
+          "Sam Altman提议设立联邦机构，把能力上限、安全论证与检查机制纳入监管",
+          "2027年1月15日后，Intel Mac相关工具不再获得官方兼容与修复保证"
+        ]
+      },
+      {
+        "title": "明日看点",
+        "intro": "收尾列出三条跟踪线：TRACE的条文进展、GLM与Hy4.1的社区反馈，以及科研猜想的实验验证。Intel Mac用户应关注支持边界，硬件端则等待CES新品信息。",
+        "highlights": [
+          "重点跟踪TRACE法案是否出现更明确的条文变化",
+          "等待GLM-5.4部署、Hy4.1 flash使用反馈，以及270条生物猜想的验证消息",
+          "CES于2027年1月5日举行，可继续观察AI PC新品及兼容性信息"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "5a98fe598850e9171da2ba45a6bee9827eb320ae7e71c4c7228c0e77e4a9b347",
+        "title": "OpenAI 将结束英特尔芯片 Mac 官方支持",
+        "verdict": "准确",
+        "comment": "截止日期、受影响产品和“现有安装不禁用但不再保证兼容与修复”的边界表述准确。导语也补上了Apple芯片用户检查版本的方法，可行动性强。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "b3c1f7ca069a6629b3c7f777a9660ffcafda87a4a686cd03c86e04ac40e1952c",
+        "title": "腾讯混元开源 Hy4.1 flash",
+        "verdict": "补充",
+        "comment": "任务完成率、Token降幅和定价变化与发布材料一致；但OpenCode结果来自企业伙伴测试，宜补明这一来源，不能直接外推到所有办公与编码场景。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "13714a3d0d7b1567a443c806e3cece01dc5ed2ad8968fa3698da372cbfae56d0",
+        "title": "智谱开放 GLM-5.4 模型权重",
+        "verdict": "准确",
+        "comment": "参数量、权重版本、Loop Transformer改动和RadixArk量化结果均与资料一致，且稿件使用了“公布的测试结果”，没有把社区单测泛化为普遍结论。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "0263a3ec90efe18ba5b9cfce6aeae1c76d9d12c8020cdf14a4ca5fb872924720",
+        "title": "19家机构联合发布空间智能手册",
+        "verdict": "准确",
+        "comment": "手册的页数、章节、图表、文献与数据集规模均与资料一致，跨领域范围也概括准确。它更适合作为研究地图与检索入口，而非性能评测结论。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "ba30f76beabe07b76c484e0a2d16070298faa2b013621040b71901155335afcc",
+        "title": "DeepSeek V4.1 Flash基准表现与成本",
+        "verdict": "准确",
+        "comment": "跑分、单次成本和漏洞排查数据均来自Fireworks AI同一研究，稿件也保留了误调工具与过度验算的失败案例。结论仍应限定在对应测试环境。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "6e36b43404606634a5eb4ad9caaf09b1ae31b5ac2cc9c51d534ee6b30529ec6b",
+        "title": "月之暗面取消Kimi新老套餐周额度限制",
+        "verdict": "补充",
+        "comment": "取消周额度、保留5小时窗口与月度总额度，以及25%额度回退的描述准确。导读宜补充CLI、VS Code和桌面端共享月额度，避免被理解成无限使用。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "abc32973eba6c8150b6966ed4ce52bfad294c410d52af352042af01221931db0",
+        "title": "OSI反对TRACE法案身份登记要求",
+        "verdict": "补充",
+        "comment": "身份登记、受益人材料和IP日志要求与提案文本一致，且稿件没有把它写成已生效规则。可补充网页、命令行与API传输权重也可能被计入下载。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 50 个数字均可在事实底稿核对"
+    ]
+  },
+  "sources": {
+    "total_all": 15,
+    "total_main": 1,
+    "shown": 15,
+    "role_filter": "all",
+    "groups": [
+      {
+        "publisher": "科技媒体",
+        "group": "科技媒体",
+        "count": 15
+      }
+    ],
+    "items": [
+      {
+        "rank": 1,
+        "role": "main",
+        "role_label": "核心信源",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "Intel Mac 告别官方支持!ChatGPT 明年 1 月起不再兜底",
+        "summary": "IT之家 12 月 24 日消息,OpenAI 宣布将于 2027 年 1 月 15 日开始, 旗下 ChatGPT 应用和多款 Codex 工具将停止支持 Intel 芯片的 Mac 设备。 在 12 月 18 日发布的 ChatGPT 官方版本说明中,OpenAI 针对 Intel Mac 用户发布重要通知,IT之家翻译如下: 对基于英特尔处理器的 Mac 电脑的支持将于 2027 年 1 月 15 日结束 2027 年 1 月 15 日开始,OpenAI 将停止对基于 ",
+        "link": "https://www.ithome.com/1/046/611.htm",
+        "published_at": "2026-12-23T22:51:15+00:00"
+      },
+      {
+        "rank": 2,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "腾讯混元开源轻量化生产力大模型 Hy4.1 flash",
+        "summary": "腾讯混元发布并开源 Hy4.1 flash ,通过扩大后训练规模,提升日常办公、前端生成和自动电脑操作能力,PPT、Word、表格处理及视觉设计等任务表现均有进步。Hy4.1 flash在OSWorld 2.1上的任务成功率达74.9%,并优化Token效率,维持原定价。 来源:腾讯混元",
+        "link": "https://mp.weixin.qq.com/s/ZnBUBrqW7HYNx5DiYKc2cg?scene=1",
+        "published_at": "2026-12-23T16:00:00+00:00"
+      },
+      {
+        "rank": 3,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "新智元（公众号）",
+        "group": "科技媒体",
+        "source_name": "新智元（公众号）",
+        "category": "",
+        "title": "Anthropic砸1亿刀悬赏,意外截胡!中国黑马已抢先揭榜",
+        "summary": "ASI启示录 2026-12-24 11:37 美国 新智元报道 12月17日,Anthropic再次让人震惊。 这次不是封号潮,也不是更强的Claude。 他们用数千个Claude智能体扫过超过 150亿条 蛋白数据,从 230万条 原始线索中凝练出 270条 公开生物学猜想,并附带最高 1亿美元 的探索资助计划 Claude Conjectures(Catalog I: Genome Gazing) ,悬赏全球实验室下场验证。 从微观世界的细菌,到海洋中的鲨鱼,再到人类自",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652751527&idx=2&sn=6fb6979f25c9d8e3da7312224ab477e9",
+        "published_at": "2026-12-24T03:37:00+00:00"
+      },
+      {
+        "rank": 4,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "智谱正式开放 GLM-5.4 权重",
+        "summary": "智谱正式开放 GLM-5.4 模型权重,提供MXFP8和BF16版本,支持开发者部署、微调及商用。GLM-5.4拥有7540亿参数,采用Loop Transformer架构,通过循环复用中间28层网络,将等效计算深度由78层提升至106层。目前,GLM-5.4已适配SGLang、vLLM等推理框架。社区团队迅速推出量化版,权重体积缩小45.5%,编程测试成绩保持不变。 来源:量子位",
+        "link": "https://mp.weixin.qq.com/s/hdayzUpKolgRpptMDXWcfQ",
+        "published_at": "2026-12-23T16:00:00+00:00"
+      },
+      {
+        "rank": 5,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "我爱计算机视觉",
+        "group": "科技媒体",
+        "source_name": "我爱计算机视觉",
+        "category": "",
+        "title": "662页「空间智能」手册来了!牛津、NUS、NTU、斯坦福、MIT等19家机构、39位学者联合发布",
+        "summary": "原创 52CV 2026-12-24 22:45 江苏 今天的 AI 可以把一间客厅描述得很细:灰色沙发,圆形木桌,桌上有一只白色杯子。换两个问题,它往往就答不稳了。这张沙发搬得进那扇门吗?把杯子往桌边推一下,接下来会发生什么? 回答这类问题所需要的能力,如今被称为空间智能。相关研究很多,却长期分散在三维视觉、机器人、空间语言、地理信息和认知科学等不同的圈子里,缺少一个能把它们放在一起看的框架。 12月18日,来自牛津大学、新加坡国立大学、南洋理工大学、斯坦福大学、麻省理工学",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668699&idx=1&sn=cce14077a0dfdd947625e2393f947550",
+        "published_at": "2026-12-24T14:45:00+00:00"
+      },
+      {
+        "rank": 6,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AIBase 新闻",
+        "group": "科技媒体",
+        "source_name": "AIBase 新闻",
+        "category": "",
+        "title": "成本砍掉 98%!DeepSeek V4.1 Flash 逼近前沿闭源模型",
+        "summary": "Fireworks AI 发布研究显示,开源模型正重塑 AI 智能体成本结构。在部分复杂任务中,DeepSeek V4.1 Flash 1214 表现已接近前沿闭源模型,推理成本 最高 可降 98%。 跑分亮眼、漏洞挖掘更省钱 在软件工程测试 DeepSWE 中,该模型完成率达 80%,高于 GPT-6.3 Astra 的 77.8%,单次成本仅约 0.16 美元,约为后者的四十四分之一。网络安全测试 PWNBench 里它排第三,平均 5.28 美元识别 42% 已知漏洞,",
+        "link": "https://www.aibase.com/zh/news/33096",
+        "published_at": "2026-12-24T08:05:19+00:00"
+      },
+      {
+        "rank": 7,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "蓝点网",
+        "group": "科技媒体",
+        "source_name": "蓝点网",
+        "category": "",
+        "title": "引起争议后Kimi宣布取消老套餐周额度限制 新老订阅用户回退25%月额度",
+        "summary": "月之暗面日前发布公告宣布取消 Kimi 老套餐周额度限制,月之暗面表示此前对老套餐设置周额度的设计考虑不周,决定根据用户反馈取消该限制。现在新老套餐都不再设置每周额度限制,但继续保留 5 小时滚动频率窗口和每月总额度。 临时补偿是回退用量,相当于每月额度的 25%: 根据月之暗面发布的公告,所有订阅用户都将获得 1 次额度回退:从当前已使用额度里扣除相当于月额度 25% 的用量;如果用户当前用量不足月额度的 25%,则回退至零。 例如用户当前已使用月额度的 60%,回退后已使",
+        "link": "https://www.landian.news/archives/156543.html",
+        "published_at": "2026-12-24T03:00:00+00:00"
+      },
+      {
+        "rank": 8,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "蓝点网",
+        "group": "科技媒体",
+        "source_name": "蓝点网",
+        "category": "",
+        "title": "开源促进会反对美国TRACE法案 限制开源模型可能会强化少数闭源AI公司的地位",
+        "summary": "行业知名组织开放源代码促进会 (OSI) 日前公开发文反对美国国会众议院提出的 TRACE 法案。 该法案要求模型托管平台登记部分 AI 模型的上传者和下载者信息 。 若该法案最终通过,未来用户从受监管的平台下载开放权重模型前,可能需要提供姓名、所在国家、所属机构以及经过验证的电子邮箱和电话号码等私密信息。 TRACE 法案旨在限制开放模型传播: 根据法案文本,受监管模型的下载者必须提供个人信息,而上传者要求更加严格:要提供政府签发的身份证件、机构成立或注册证明、实际受益人姓",
+        "link": "https://www.landian.news/archives/156542.html",
+        "published_at": "2026-12-24T02:30:00+00:00"
+      },
+      {
+        "rank": 9,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "元空 AI 推出主动式个人科研 AI 智能体 Fili",
+        "summary": "北大系团队元空AI推出主动式个人科研智能体 Fili ,可结合研究记录主动追踪论文、提醒项目进度,并通过科研平台E2Sci调用专业软件、科学计算及实验设备,打通仿真与实验验证的干湿闭环。 来源:元空AI",
+        "link": "https://mp.weixin.qq.com/s/_VNwcailXSxpLVrOKbeDKQ",
+        "published_at": "2026-12-23T16:00:00+00:00"
+      },
+      {
+        "rank": 10,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "The Decoder",
+        "group": "科技媒体",
+        "source_name": "The Decoder",
+        "category": "",
+        "title": "OpenAI is pushing for a federal agency to oversee the world's most powerful AI",
+        "summary": "OpenAI CEO Sam Altman wants a new US federal agency to oversee advanced AI systems. He's not the only AI executive pushing for one. In a post on X , Altman said the agency would have two jobs: protecting people from the serious harm AI coul",
+        "link": "https://the-decoder.com/openai-is-pushing-for-a-federal-agency-to-oversee-the-worlds-most-powerful-ai/",
+        "published_at": "2026-12-24T09:55:58+00:00"
+      },
+      {
+        "rank": 11,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "谷歌亲自复盘Gemini上桌之路:拿到大结果我们做对了什么?",
+        "summary": "",
+        "link": "https://www.qbitai.com/2026/12/519214.html",
+        "published_at": "2026-12-24T06:45:06+00:00"
+      },
+      {
+        "rank": 12,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "字节跳动技术团队",
+        "group": "科技媒体",
+        "source_name": "字节跳动技术团队",
+        "category": "",
+        "title": "模型之上:拆解视频 AI 落地的三重技术跃迁",
+        "summary": "火山引擎 FORCE 大会上,字节视频架构负责人王悦提出:模型决定智能上限,多模态能力决定 AI 落地边界。视频 AI 正经历能力、交互、传输三重跃迁,从工具交付、实时协同到生成式交互流,推动视频 AI 从模型验证走向生产级生产力。",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ==&mid=2247525889&idx=1&sn=33156dae47e295accd73fff65476c705",
+        "published_at": "2026-12-24T03:30:00+00:00"
+      },
+      {
+        "rank": 13,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "阿里巴巴中间件",
+        "group": "科技媒体",
+        "source_name": "阿里巴巴中间件",
+        "category": "",
+        "title": "阿里云 Agent Handbook 开源工程问题库,随查随调,持续更新",
+        "summary": "解决实际工程问题。",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzcwOTMzMTQyMA==&mid=2247517877&idx=1&sn=2e0471f96640267b467dcd6557ad139d",
+        "published_at": "2026-12-24T08:47:00+00:00"
+      },
+      {
+        "rank": 14,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "告别文档苦力!智能体接手用例编写,工程师回归实车测试",
+        "summary": "通用AI的工业化改造",
+        "link": "https://www.qbitai.com/2026/12/519077.html",
+        "published_at": "2026-12-24T04:05:53+00:00"
+      },
+      {
+        "rank": 15,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "快科技（AI/智能）",
+        "group": "科技媒体",
+        "source_name": "快科技（AI/智能）",
+        "category": "",
+        "title": "标价约2.35万元!AMD首款锐龙AI 500笔记本曝光:搭载10核Zen 6处理器",
+        "summary": "快科技12月24日消息, 阿塞拜疆零售商Eratech提前上架了首款搭载AMD下一代锐龙AI 500系列处理器的笔记本电脑,预计为华硕灵耀S16 2027款。 该笔记本型号为UM5606ZA-SS064W,搭载代号为Medusa Point的AMD锐龙AI 9系列处理器, 预计采用新一代Zen 6架构,拥有10核心20线程。 其他配置方面,新机配备16英寸OLED显示屏,分辨率为2560×1600, 搭载32GB LPDDR5X内存及1TB存储空间, 预装Windows 11",
+        "link": "https://m.mydrivers.com/newsview/1175857.html",
+        "published_at": "2026-12-24T08:55:00+00:00"
+      }
+    ],
+    "warnings": []
+  },
+  "radar": {
+    "available": false,
+    "status": "unavailable",
+    "rules": {
+      "min_stars": 500,
+      "created_window_days": 30,
+      "recent_push_days": 21,
+      "repeat_window_days": 30,
+      "probe_limit": 12,
+      "pick_count": 1,
+      "runner_up_count": 2
+    },
+    "pick": null,
+    "runner_ups": [],
+    "yesterday": null,
+    "candidates": {
+      "total": 0,
+      "excluded_recent": 0,
+      "fresh": null,
+      "semantics": "unknown",
+      "detail_available": false,
+      "preview": null
+    },
+    "message": "该日期暂无项目雷达"
+  },
+  "quality": {
+    "mode": "normal",
+    "chars": 4334,
+    "turns": 42,
+    "host_a_chars": 2201,
+    "host_b_chars": 1839,
+    "host_char_ratio": 0.455,
+    "chapters": 5
+  },
+  "meta": {
+    "generated_from": {
+      "brief": "data/briefs/brief_2026-12-25.json",
+      "report": "data/editorial/2026-12-25/daily_report_2026-12-25.md",
+      "radar": "data/gh_radar/radar_2026-12-25.json",
+      "playlist": "site/episodes/2026-12-25/playlist.json",
+      "episodes": "data/episodes.json"
+    },
+    "warnings": [
+      "radar_candidate_detail_unavailable"
+    ]
+  }
+}

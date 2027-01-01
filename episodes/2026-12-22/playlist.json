@@ -1,0 +1,778 @@
+{
+  "episode_id": "2026-12-22",
+  "chunks": [
+    {
+      "id": 1,
+      "host": "A",
+      "text": "大家好，我是林夏；今天这期AI看点值得听，因为AI竞争正同时改写模型调用、研发效率和实体产业，几个新闻刚好把三层变化放在同一张图上。",
+      "start": 1.0,
+      "duration": 12.32,
+      "audios": {
+        "lively": "chunk_001_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 2,
+      "host": "B",
+      "text": "我是陈默。今天不跟着热闹走，我们把调用量、价格、基准和落地进展拆开看，听完至少能分清热闹背后的产品选择。",
+      "start": 13.769,
+      "duration": 9.76,
+      "audios": {
+        "professional": "chunk_002_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 3,
+      "host": "A",
+      "text": "先说我的直觉：模型榜单越来越醒目，但真正决定开发者会不会留下的，往往不是发布会上的最高分，而是同样效果要花多少钱、占多少上下文、能不能稳定接进工作流。",
+      "start": 24.026,
+      "duration": 14.88,
+      "audios": {
+        "lively": "chunk_003_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "开场"
+    },
+    {
+      "id": 4,
+      "host": "B",
+      "text": "没错，而且还有一层，模型不是只活在聊天框里。科研、安全、芯片封装、机器人和办公智能体，都在把AI从回答问题推向执行任务。",
+      "start": 39.359,
+      "duration": 10.64,
+      "audios": {
+        "professional": "chunk_004_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 5,
+      "host": "A",
+      "text": "这期我会从DeepSeek新版本带动调用迁移聊起，再看Gemini Helium怎样同时处理降价和提速，也会留意AI从科研工具走向实体设备。你想先听哪条？",
+      "start": 50.404,
+      "duration": 12.96,
+      "audios": {
+        "lively": "chunk_005_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 6,
+      "host": "B",
+      "text": "我更想从调用榜单开始，因为它最直观，也最容易把平台数据误读成整个行业的定论。我们把证据范围说清楚，讨论才有意义。",
+      "start": 63.797,
+      "duration": 9.44,
+      "audios": {
+        "professional": "chunk_006_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 7,
+      "host": "A",
+      "text": "好，先看那组很显眼的数字。不过在听数字前，我们先把数据的口径放在桌面上，这比直接下结论更重要。",
+      "start": 73.702,
+      "duration": 8.12,
+      "audios": {
+        "lively": "chunk_007_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 8,
+      "host": "B",
+      "text": "今天的新闻有个共同节奏：模型本身越来越快，真正稀缺的却变成验证、成本和承载能力。把这几件事放在一起，比逐条念发布消息更有意思。",
+      "start": 82.284,
+      "duration": 11.24,
+      "audios": {
+        "professional": "chunk_008_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 9,
+      "host": "A",
+      "text": "对，而且来源口径不能混。公司测试、第三方评测和平台测算各自回答不同问题，数字不能硬拼成一个“全面胜利”。",
+      "start": 93.975,
+      "duration": 9.68,
+      "audios": {
+        "lively": "chunk_009_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 10,
+      "host": "B",
+      "text": "先看事实。DeepSeek新版本V4.1Flash1214于12月14日发布，上线首周以110万亿Token的周调用量位居第一，DeepSeek旗下三款模型包揽全球调用量前三。",
+      "start": 104.155,
+      "duration": 14.23,
+      "audios": {
+        "professional": "chunk_010_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      },
+      "chapter": "模型调用榜"
+    },
+    {
+      "id": 11,
+      "host": "A",
+      "text": "全球总量来自OpenRouter最新数据测算。12月14日至20日，全球AI大模型总调用量达到308万亿Token，环比增长23.20%。",
+      "start": 118.823,
+      "duration": 13.08,
+      "audios": {
+        "lively": "chunk_011_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 12,
+      "host": "B",
+      "text": "中国AI大模型周调用量达到192.63万亿Token，环比增长47.21%；美国AI大模型周调用量为26.88万亿Token，环比下降22.09%。",
+      "start": 132.364,
+      "duration": 13.96,
+      "audios": {
+        "professional": "chunk_012_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 13,
+      "host": "A",
+      "text": "因此中国模型调用量继续位居全球首位，整体规模超过美国模型的7倍。不过，这是OpenRouter数据呈现的情况，不能直接替代所有场景的统计。",
+      "start": 146.769,
+      "duration": 11.6,
+      "audios": {
+        "lively": "chunk_013_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 14,
+      "host": "B",
+      "text": "榜单里更有意思的是迁移。V4.1Flash1017周调用量为50.7万亿Token，环比下降40%；V4.1Flash为11.6万亿Token，环比下降7%，需求明显转向新版本。",
+      "start": 158.843,
+      "duration": 16.99,
+      "audios": {
+        "professional": "chunk_014_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 15,
+      "host": "A",
+      "text": "这其实很像一张用户迁移地图：一个新版本直接拿到第一，旧版调用量同时回落。全球调用量前五的模型中，中国模型占据四席。",
+      "start": 176.26,
+      "duration": 11.64,
+      "audios": {
+        "lively": "chunk_015_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 16,
+      "host": "B",
+      "text": "旧版回落不等于竞争力消失，更可能说明需求集中到了新入口。对平台来说，版本切换既证明产品吸引力，也会把容量压力一起带过来。",
+      "start": 188.364,
+      "duration": 11.96,
+      "audios": {
+        "professional": "chunk_016_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 17,
+      "host": "A",
+      "text": "我的问题也在这里。榜单是结果，不是原因；我们不能只看谁第一，还得问这种调用是稳定使用，还是被发布后的短期注意力推高。",
+      "start": 200.741,
+      "duration": 11.28,
+      "audios": {
+        "lively": "chunk_017_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 18,
+      "host": "B",
+      "text": "我会把结论收窄一点：这份数据能说明DeepSeek在这次测算中竞争力很强，但榜单本身不覆盖所有场景，直接宣布行业结论反而不可靠。",
+      "start": 212.457,
+      "duration": 11.76,
+      "audios": {
+        "professional": "chunk_018_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 19,
+      "host": "A",
+      "text": "再切到谷歌。12月18日发布的Gemini Helium主打更快、更便宜，比较对象是一个多月前推出的Gemini Hydrogen。",
+      "start": 224.634,
+      "duration": 9.64,
+      "audios": {
+        "lively": "chunk_019_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "成本与速度"
+    },
+    {
+      "id": 20,
+      "host": "B",
+      "text": "谷歌内部测试显示，中等推理强度下，Helium可将部分编程任务成本降低20%至30%；最高推理强度下，单轮编程任务速度最快可达Hydrogen的两倍。",
+      "start": 234.77,
+      "duration": 12.84,
+      "audios": {
+        "professional": "chunk_020_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 21,
+      "host": "A",
+      "text": "单价没降，成本为什么还能降？这正是我觉得最值得拆的地方。",
+      "start": 248.022,
+      "duration": 5.36,
+      "audios": {
+        "lively": "chunk_021_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 22,
+      "host": "B",
+      "text": "单价确实没变：Helium每百万个输入token收费1.5美元，每百万个输出token收费7.5美元，与Hydrogen保持一致，支持100万token的上下文窗口。",
+      "start": 253.861,
+      "duration": 11.83,
+      "audios": {
+        "professional": "chunk_022_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 23,
+      "host": "A",
+      "text": "谷歌称，默认推理设置下，Helium的得分可追平Hydrogen最高得分，同时输出token减少40%以上。省钱的关键是少消耗token。",
+      "start": 266.123,
+      "duration": 12.0,
+      "audios": {
+        "lively": "chunk_023_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 24,
+      "host": "B",
+      "text": "横向看，GPT-6.2 Sol和Claude Sonnet 5.5每百万个输入token均收费2美元，每百万个输出token均收费10美元，Helium的两项价格均低了25%。",
+      "start": 278.591,
+      "duration": 14.15,
+      "audios": {
+        "professional": "chunk_024_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 25,
+      "host": "A",
+      "text": "这里仍要保留测试边界：成本降幅和速度来自谷歌内部测试，智能评测得分则是谷歌公布的结果，不能当成所有场景都已验证。",
+      "start": 293.231,
+      "duration": 10.24,
+      "audios": {
+        "lively": "chunk_025_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 26,
+      "host": "B",
+      "text": "它的定位也清楚：做日常主力，让更强的Gemini Neon负责规划和协调。谷歌案例中，Neon调动25个Helium智能体测试3D游戏，修复四处程序错误后重跑测试。",
+      "start": 303.948,
+      "duration": 13.35,
+      "audios": {
+        "professional": "chunk_026_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 27,
+      "host": "A",
+      "text": "Helium还负责修程序错误、审查代码这类具体任务。多智能体的价值不只在于回答变长，而在于能把复杂工作拆给不同角色。",
+      "start": 317.716,
+      "duration": 12.16,
+      "audios": {
+        "lively": "chunk_027_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 28,
+      "host": "B",
+      "text": "产品面也很宽，Helium面向长文档、演示文稿和多步骤办公，并成为新版Gemini智能体的默认模型。谷歌正面向全球开发者、企业及个人用户逐步开放。",
+      "start": 330.315,
+      "duration": 12.76,
+      "audios": {
+        "professional": "chunk_028_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 29,
+      "host": "A",
+      "text": "免费用户也可能由系统自动调用它。谷歌抢的不只是模型分数，而是每天都会发生的工作入口，这一步比一次发布消息更有意思。",
+      "start": 343.487,
+      "duration": 10.84,
+      "audios": {
+        "lively": "chunk_029_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 30,
+      "host": "B",
+      "text": "再把视角转到科研。GPT-Ada是OpenAI Voyager计划中首个可用模型，两篇新预印本记录了物理学家如何借助它推进研究。",
+      "start": 354.82,
+      "duration": 10.48,
+      "audios": {
+        "professional": "chunk_030_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      },
+      "chapter": "科研与安全"
+    },
+    {
+      "id": 31,
+      "host": "A",
+      "text": "宇宙学方向，Eva Silverstein及合作者用它帮助构建M理论中更简洁的加速宇宙模型，并更精确地计算量子涨落带来的作用。",
+      "start": 365.709,
+      "duration": 12.2,
+      "audios": {
+        "lively": "chunk_031_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 32,
+      "host": "B",
+      "text": "粒子物理方向，Nathaniel Craig探索了随时间模拟标准模型基本粒子的新方法，同时防止不需要的粒子扭曲模拟结果。",
+      "start": 378.396,
+      "duration": 9.68,
+      "audios": {
+        "professional": "chunk_032_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 33,
+      "host": "A",
+      "text": "这里要分清：现有描述是物理学家借助模型取得进展，不是AI独立宣布发现。工具参与研究，和替代研究者的提问与验证，不是一回事。",
+      "start": 388.518,
+      "duration": 13.72,
+      "audios": {
+        "lively": "chunk_033_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 34,
+      "host": "B",
+      "text": "Voyager还展示了从提示到复杂产物的能力：团队反复调整提示，整个视频由GPT-Ada一次运行生成；AMD方面还评价它能处理此前模型做不到的复杂硅设计任务。",
+      "start": 402.698,
+      "duration": 13.24,
+      "audios": {
+        "professional": "chunk_034_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 35,
+      "host": "A",
+      "text": "这类应用比单纯聊天更接近“代理”，但提示改了、视频一次运行生成这些细节也提醒我们，效果和交互方式要一起看。",
+      "start": 416.409,
+      "duration": 9.48,
+      "audios": {
+        "lively": "chunk_035_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 36,
+      "host": "B",
+      "text": "安全线也紧跟着。OpenAI推出GPT-6.2 Cyber，用于寻找漏洞、修补关联漏洞，并红队测试自身补丁；选定Daybreak Red客户可通过Amazon Bedrock使用。",
+      "start": 426.301,
+      "duration": 12.55,
+      "audios": {
+        "professional": "chunk_036_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 37,
+      "host": "A",
+      "text": "同时，所有Daybreak Red客户可使用GPT-6.3 Astra，在部分任务上更少拒绝，但它仍保留某些进攻性安全任务限制。边界被按任务和客户拆开。",
+      "start": 439.296,
+      "duration": 12.08,
+      "audios": {
+        "lively": "chunk_037_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 38,
+      "host": "B",
+      "text": "Anthropic联合创始人Jack Clark更大胆：他预言2027年会实现全面递归自我改进，也就是AI自己制造并迭代下一代AI，同时坚持人类必须一直握有控制权。",
+      "start": 451.831,
+      "duration": 14.07,
+      "audios": {
+        "professional": "chunk_038_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 39,
+      "host": "A",
+      "text": "他还说未来一两年内AI造成数千人级别伤亡的可能性存在，最担心生物学领域；而模型推演显示到2030年白领岗位压力巨大，过去一年宏观层面的大规模失业并未出现。",
+      "start": 466.341,
+      "duration": 15.04,
+      "audios": {
+        "lively": "chunk_039_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 40,
+      "host": "B",
+      "text": "所以他的建议不是猜哪个行业会消失，而是把监测体系建起来。网上走红的“大睡理论”更像是焦虑的喜剧版本，技术判断最终仍要落到监测和责任。",
+      "start": 481.859,
+      "duration": 12.2,
+      "audios": {
+        "professional": "chunk_040_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 41,
+      "host": "A",
+      "text": "Gemini Skills补的是另一块短板：模型知识会过期，而开发最佳实践会变化。技能把相关上下文加进智能体，目标就是追上这种变化。",
+      "start": 494.54,
+      "duration": 11.56,
+      "audios": {
+        "lively": "chunk_041_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 42,
+      "host": "B",
+      "text": "谷歌评估显示，加入该技能后，智能体生成符合最佳实践的API代码，正确率在Gemini 3 Flash上达到87%，在Gemini 3.1 Pro上达到96%。",
+      "start": 506.526,
+      "duration": 11.52,
+      "audios": {
+        "professional": "chunk_042_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 43,
+      "host": "A",
+      "text": "宏观层面的述评则提醒，我国网民规模超11亿人、互联网普及率超80%，AI带来新生活方式和潜在隐患，发展与治理需要同时推进。",
+      "start": 518.516,
+      "duration": 13.36,
+      "audios": {
+        "lively": "chunk_043_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 44,
+      "host": "A",
+      "text": "硬件这边，据三星电机官方公告，公司已启动英伟达Rubin GPU先进封装基板样品验证，计划2027年下半年在韩国世宗工厂量产。",
+      "start": 532.337,
+      "duration": 13.12,
+      "audios": {
+        "lively": "chunk_044_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "落地现场"
+    },
+    {
+      "id": 45,
+      "host": "B",
+      "text": "ABF、FC-BGA基板承担高密度布线和高速信号传输。双方将共同扩建世宗和釜山产线，供英伟达AI GPU及高速网络交换机使用。",
+      "start": 545.913,
+      "duration": 12.6,
+      "audios": {
+        "professional": "chunk_045_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 46,
+      "host": "A",
+      "text": "产能也在提前铺开。三星电机今年9月宣布投资6.78万亿韩元扩大韩国世宗及越南工厂的FC-BGA产能，其中越南新工厂计划于2030年6月投入运营。",
+      "start": 558.979,
+      "duration": 15.4,
+      "audios": {
+        "lively": "chunk_046_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 47,
+      "host": "B",
+      "text": "机器人也值得听。NVIDIA Isaac Sim已支持Microduck原生API，模拟机和实体机器人能用同一接口接收运动指令，也能读取图像、传感数据和状态。",
+      "start": 574.812,
+      "duration": 14.24,
+      "audios": {
+        "professional": "chunk_047_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 48,
+      "host": "A",
+      "text": "Jetson Orin Nano运行智能体和控制器，GPU工作站用Isaac Sim与Newton Physics Engine模拟，形成硬件在环测试。统一接口比外形相似更重要。",
+      "start": 589.459,
+      "duration": 13.79,
+      "audios": {
+        "lively": "chunk_048_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 49,
+      "host": "B",
+      "text": "快讯看模型端：Meta开源Muse Glimmer 1.5，300亿参数，支持超过100万Token上下文，量化后可装进32GB内存的兼容设备，并开放多种权重版本。",
+      "start": 603.719,
+      "duration": 13.59,
+      "audios": {
+        "professional": "chunk_049_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 50,
+      "host": "A",
+      "text": "Anthropic开源Rattle，沿用Rust的语法、类型系统和借用检查思路，Debug构建目标约快10倍、增量构建低于100毫秒，还把形式化验证延伸到x86机器码。",
+      "start": 617.71,
+      "duration": 14.15,
+      "audios": {
+        "lively": "chunk_050_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 51,
+      "host": "B",
+      "text": "声音创作方面，云上曲率ViiTor-Resona能生成完整声景，直接处理和生成长达30分钟的音频，也能编辑已有视频里的声音。",
+      "start": 632.271,
+      "duration": 10.84,
+      "audios": {
+        "professional": "chunk_051_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 52,
+      "host": "A",
+      "text": "它还加入视觉理解，把画面、语言和声音放进统一框架，这比单纯合成台词更接近视频创作工作流。",
+      "start": 643.603,
+      "duration": 8.48,
+      "audios": {
+        "lively": "chunk_052_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 53,
+      "host": "B",
+      "text": "办公侧，百度搭子11月月活达到1229.79万，环比增长50.18%，位列国内AI办公智能体增速榜第一；腾讯WorkBuddy以1779.66万位列月活规模第一。",
+      "start": 652.534,
+      "duration": 15.07,
+      "audios": {
+        "professional": "chunk_053_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 54,
+      "host": "A",
+      "text": "小团子也上线了。安卓版已上架，群里只有你是人类，AI可写代码、做研究，还会在你下线后继续商量任务和复盘，组合方式来自小样本认知模型和大语言模型。",
+      "start": 668.094,
+      "duration": 15.56,
+      "audios": {
+        "lively": "chunk_054_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 55,
+      "host": "B",
+      "text": "把这些消息放在一起，方向很清楚：调用量验证注意力，价格影响使用，科研和安全检验边界，而封装、机器人、办公与社交应用决定它能否进入真实流程。",
+      "start": 684.154,
+      "duration": 12.92,
+      "audios": {
+        "professional": "chunk_055_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 56,
+      "host": "A",
+      "text": "总结一下，今天真正值得带走的不是“AI又赢了”，而是竞争单位变了：榜单看谁被调用，Helium看任务成本，科研项目看能否推进验证，硬件项目看能否交付。",
+      "start": 697.559,
+      "duration": 13.8,
+      "audios": {
+        "lively": "chunk_056_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "收尾"
+    },
+    {
+      "id": 57,
+      "host": "B",
+      "text": "能力、成本、边界和落地缺一不可。模型更聪明只是起点，能稳定工作、算清成本、说清权限，再进入真实系统，才决定热度会不会留下。",
+      "start": 711.839,
+      "duration": 10.72,
+      "audios": {
+        "professional": "chunk_057_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 58,
+      "host": "A",
+      "text": "明天的看点，我会盯Helium逐步开放后的使用反馈、Rubin样品验证进展，以及GPT-Ada相关预印本引发的讨论。你最想看哪条线？",
+      "start": 722.959,
+      "duration": 11.88,
+      "audios": {
+        "lively": "chunk_058_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 59,
+      "host": "B",
+      "text": "我会继续看AI怎样从回答问题变成执行任务，尤其留意安全模型在真实工作流里怎样被使用。我们明天见。",
+      "start": 735.317,
+      "duration": 8.28,
+      "audios": {
+        "professional": "chunk_059_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    }
+  ]
+}

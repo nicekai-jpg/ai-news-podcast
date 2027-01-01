@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>今日AI看点 | 2026-11-30</title>
+  <style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.6}li{margin:12px 0}small{color:#555}</style>
+</head>
+<body>
+<h1>今日AI看点 | 2026-11-30</h1>
+<p>2026年11月30日</p>
+<p>本期从三个问题切入AI落地：已有专家模型能否低成本拼接，机器复核能否把大型证明变成可重复检查的工程，Agent能否从演示走向持续使用。节目以SCF-RKL稀疏互补融合、黎曼猜想Lean证明复核和腾讯WorkBuddy放量为主线，串起Rosetta、DriveFoundry、安全训练、机器人与存储等快讯，并标注收入年化、公司口径和预测的不确定性。结尾给出三个观察方向：论文方法能否进入真实部署，Lean复核能否覆盖更多声明，WorkBuddy的用量、收入与行业落地能否彼此印证。</p>
+<h2>本期章节</h2>
+<ol>
+<li><strong>开场</strong>: 以能力、信任和商业化为三组主镜头，先提出三个追问：模型融合是否真的比重训便宜，形式化复核究竟验证了什么，以及产品增长是长期需求还是短期热度，并预告机器人、车端AI、安全与存储快讯。<ul><li>SCF-RKL、Lean证明复核、WorkBuddy构成能力、信任与商业化三条主线</li><li>区分低训练成本与低总成本，以及代码通过与社区认可</li><li>把机器人、车端AI、安全训练和存储放回同一条问题链</li></ul></li>
+<li><strong>稀疏融合</strong>: 围绕SCF-RKL展开：它在融合阶段免去训练数据、采样和梯度更新，以少量参数替换组合专家能力，同时用反向KL约束选择。Rosetta则从多模态侧讨论新增生图能力时如何缓解灾难性遗忘。<ul><li>融合阶段无需训练数据、模型采样或梯度更新</li><li>Mistral-7B实验中，来自互补模型的参数约占5.43%</li><li>GSM8K的14B、32B设置中，部分基线失调率超97%，SCF-RKL四组模型对均低于1%</li></ul></li>
+<li><strong>证明复核</strong>: 把“AI证明黎曼猜想”拆成可审计的工程流程：重新构建源码、比对题面与公理依赖，再交由多套Lean内核和检查器复核。讨论同时区分代码可运行、命题被证明与数学共同体认可，强调结论应克制。<ul><li>MIT在两台机器上断网隔离构建，导出的约5.17GB证明文件逐字节一致</li><li>滑铁卢大学794个模块全部编译成功，并逐个通过Lean内核复核</li><li>Comparator匹配五项定理，六种内核或检查器均完成复核</li></ul></li>
+<li><strong>产品竞速</strong>: 以WorkBuddy的收入、用户和Token消耗为主轴，解释其从CodeBuddy底座走向办公Agent的路径；再把千问AI Arena、Kimi科研支持计划与AI投资长信放到真实入口和产业预期的框架中比较。<ul><li>WorkBuddy最近7天毛收入按年化折算超5亿美元，并非已实现全年收入</li><li>日活超1000万、每日消耗超100万亿Token，均属于腾讯披露的增长指标</li><li>AI Arena与Kimi计划分别押注应用分发和科研供给</li></ul></li>
+<li><strong>收尾观察</strong>: 用安全强化学习、车端因果框架、机器人评测、存储调度与模型研发争议等快讯补齐产业链，并回到就业与治理议题。最后以“可组合、可验证、可落地”总结，列出下一期应追踪的部署、复核和增长指标。<ul><li>TriPlay-RL将攻击者、防御者和评估者纳入强化学习闭环</li><li>DriveFoundry连接因果数据、决策规划、未来预演与后果评价</li><li>下一期关注真实部署、证明声明覆盖，以及WorkBuddy增长口径的一致性</li></ul></li>
+</ol>
+<h2>本期提到</h2>
+<ol>
+<li>🔴 <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247949614&idx=3&sn=ae83524ba1b3e762e320080938cd7e81">合并模型不用重训了!360×北大直接改权重,5.43%参数融出互补能力|NeurIPS'26</a> <small>(量子位（公众号）)</small></li>
+<li>⚪ <a href="https://hub.baai.ac.cn/view/60179">最新:黎曼猜想证明通过独立验证!</a> <small>(智源 BAAI Hub)</small></li>
+<li>⚪ <a href="https://www.qbitai.com/2026/11/513721.html">腾讯AI赛马:WorkBuddy已立</a> <small>(量子位)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652745684&idx=1&sn=fcf954f91ebc3b78892d1222b18075a6">Anthropic将成全球最赚钱公司!25岁AI股神167页绝密信刷屏</a> <small>(新智元（公众号）)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzIzOTU0NTQ0MA==&mid=2247562833&idx=1&sn=b17256dfcccf44941af611df251f29e3">千问 AI Arena:让你的智能体走进支付宝</a> <small>(阿里云开发者)</small></li>
+<li>⚪ <a href="https://m.mydrivers.com/newsview/1169390.html">端侧AI再突破!江波龙存储产品进入头部厂商供应链</a> <small>(快科技（AI/智能）)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247949691&idx=1&sn=b92629e215f2a0d5e76d596b454d6cb6">刚刚,A社否认「投毒AI研究」:恩...Claude会犯错</a> <small>(量子位（公众号）)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzUxMDQxMDMyNg==&mid=2247520896&idx=2&sn=292ee4d22f81613714c8e8f8c5799eff">小米 DriveFoundry:以认知驱动驾驶,让数据与模型共同进化</a> <small>(小米技术)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651076720&idx=2&sn=d375259d0dfaea462ea23093a9ae08bd">NeurIPS 2026|基模告别重训!港科大、混元开源Rosetta:终结基模「学新忘旧」</a> <small>(机器之心（公众号）)</small></li>
+<li>⚪ <a href="https://www.aibase.com/zh/news/32570">月之暗面开放 Kimi 科研支持计划:面向自然科学与工程学科,送 API 额度和技术支持</a> <small>(AIBase 新闻)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668068&idx=1&sn=5f63e7185730e527820d0215dbaebb5a">瓶子送到了,机器人走对路了吗?上海交大与同济推出 RoboInF</a> <small>(我爱计算机视觉)</small></li>
+<li>⚪ <a href="https://www.cnbeta.com.tw/articles/tech/1588438.htm">胡锡进:警惕AI变成“人类之癌”,保护工作岗位刻不容缓</a> <small>(cnBeta)</small></li>
+<li>⚪ <a href="https://www.qbitai.com/2026/11/513642.html">98.2%成功率暴降至0.2%!360×北大点破安全训练“刷分”现状|ACL’26</a> <small>(量子位)</small></li>
+<li>⚪ <a href="https://hub.baai.ac.cn/view/60183">2026生物计算大会完整议程发布!直击国际技术前沿,专业观众招募中</a> <small>(智源 BAAI Hub)</small></li>
+<li>⚪ <a href="https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ==&mid=2247524727&idx=1&sn=5fd1623144dd5847582c8391d3dec46d">让 SSD 读懂业务优先级——NeoHint 的设计与实践</a> <small>(字节跳动技术团队)</small></li>
+</ol>
+</body>
+</html>

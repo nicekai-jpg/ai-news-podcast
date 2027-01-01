@@ -1,0 +1,699 @@
+{
+  "episode_id": "2026-12-21",
+  "chunks": [
+    {
+      "id": 1,
+      "host": "A",
+      "text": "大家好，我是林夏。今天我们不追AI榜单，也不把几个模型放在一起排座次。我想聊的是，当AI走进表格、镜头、机房和机器人，真正决定它能不能用的，是它接住了什么任务，又带来了什么风险。",
+      "start": 1.0,
+      "duration": 17.07,
+      "audios": {
+        "lively": "chunk_001_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "开场：把热闹放回工程现场"
+    },
+    {
+      "id": 2,
+      "host": "B",
+      "text": "我是陈默。可以把今天的标准定得简单一点：一条消息如果只说能力更强，却说不清工程问题和使用边界，那就像一张剪影，看着热闹，却看不出能不能承重。",
+      "start": 18.519,
+      "duration": 11.56,
+      "audios": {
+        "professional": "chunk_002_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 3,
+      "host": "A",
+      "text": "所以这期更像给AI热点拍一张X光片。我们会从一张没有历史答案的贷款表出发，沿着零样本、少样本和跨数据集迁移往下追，再把视线放到世界模型、文件系统和Agent进入游戏时遇到的麻烦。",
+      "start": 30.576,
+      "duration": 16.23,
+      "audios": {
+        "lively": "chunk_003_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 4,
+      "host": "B",
+      "text": "前面出现的数字，是为了帮助我们理解任务条件，不是为了替任何模型宣布胜负。更值得追问的是，当标签稀缺、场景变化和目标不完全一致时，知识究竟怎样被组织起来。",
+      "start": 47.259,
+      "duration": 14.4,
+      "audios": {
+        "professional": "chunk_004_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 5,
+      "host": "A",
+      "text": "我最关心一个区别：会答题和能工作不是一回事。会答题，可以在一道固定题目上给出答案；能工作，还要处理数据条件、输出形式、错误代价，以及模型上线后的持续维护。",
+      "start": 62.064,
+      "duration": 14.48,
+      "audios": {
+        "lively": "chunk_005_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 6,
+      "host": "B",
+      "text": "这也是为什么不能拿一次惊艳演示概括全部结论。一次表现只能说明某个条件下的表现，接下来还得看模型怎样接受评测，又怎样进入真实流程。",
+      "start": 76.977,
+      "duration": 11.36,
+      "audios": {
+        "professional": "chunk_006_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 7,
+      "host": "A",
+      "text": "我们可以把“更强”拆成几个问题：知识从哪里来，新任务的信息怎样进入模型，结果又靠什么检验，出现错误时由谁承担最后的责任。",
+      "start": 88.802,
+      "duration": 12.0,
+      "audios": {
+        "lively": "chunk_007_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 8,
+      "host": "B",
+      "text": "听起来像技术杂谈，其实关系到我们每个人如何判断AI新闻。先从一张新贷款产品申请表开始，因为那里几乎没有历史答案，却仍然需要得到一个可以行动的初步结果。",
+      "start": 101.264,
+      "duration": 13.04,
+      "audios": {
+        "professional": "chunk_008_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 9,
+      "host": "A",
+      "text": "设想银行上线一款全新贷款产品。申请人年收入12万美元、负债3.5万美元、本次申请4万美元，银行还掌握就业状态和资产信息。数字已经不少，但最关键的条件是：这款产品没有历史违约数据。",
+      "start": 114.755,
+      "duration": 16.79,
+      "audios": {
+        "lively": "chunk_009_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "第一张表：没有历史答案"
+    },
+    {
+      "id": 10,
+      "host": "B",
+      "text": "这时传统XGBoost之类的模型就卡住了。监督学习依赖目标标签，没有过去谁违约、谁没违约的记录，模型就缺少针对这项新任务的直接训练信号。表格里的字段再多，也不能把缺失的答案凭空补出来。",
+      "start": 132.045,
+      "duration": 17.15,
+      "audios": {
+        "professional": "chunk_010_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 11,
+      "host": "A",
+      "text": "这并不代表表格模型没有价值，它只说明训练条件发生了变化。零样本推理的思路是，先把表格特征和预测目标交给模型，让它利用已有知识给出初步结果，而不是等新任务标注齐全后才开始工作。",
+      "start": 149.633,
+      "duration": 18.59,
+      "audios": {
+        "lively": "chunk_011_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 12,
+      "host": "B",
+      "text": "对应到刚才的例子，就是先让模型尝试判断违约风险，或者完成表格任务中的分类与回归。注意，这是先得到初步结果，不是已经证明结果可靠，更不是把模型输出直接当成审批命令。",
+      "start": 168.684,
+      "duration": 16.11,
+      "audios": {
+        "professional": "chunk_012_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 13,
+      "host": "A",
+      "text": "零样本路径不要求为新任务补充标注，不重新训练，也不调参数。这几个“不”很重要，因为它们把快速试用与模型适配拆开了：我们能够很快开始，但不能因此跳过验证。",
+      "start": 185.239,
+      "duration": 14.76,
+      "audios": {
+        "lively": "chunk_013_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 14,
+      "host": "B",
+      "text": "几个月后，团队得到一批已知结果，底稿中的例子是32条案例。这时可以做少样本上下文推理，把少量已知结果作为当前任务的信息交给模型，再让它结合新表格继续预测。",
+      "start": 200.473,
+      "duration": 13.8,
+      "audios": {
+        "professional": "chunk_014_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 15,
+      "host": "A",
+      "text": "32条不是一个可以无限外推的安全保证，它展示的是标签条件如何改变。样本依然有限，所以评价重点不能只是看几个个案猜得顺不顺，而要看方法换一张表、换一个任务之后是否仍然有用。",
+      "start": 214.7,
+      "duration": 16.87,
+      "audios": {
+        "lively": "chunk_015_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 16,
+      "host": "B",
+      "text": "到这里，问题已经不只是“让大模型算一下”。它至少包含三层：怎样表示列与行，怎样让预训练知识对准当前任务，以及怎样在缺少充分标签时判断输出是否值得相信。",
+      "start": 232.034,
+      "duration": 14.96,
+      "audios": {
+        "professional": "chunk_016_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 17,
+      "host": "A",
+      "text": "这也解释了为什么不能只盯着参数规模。更大的模型可能带来更多通用能力，但表格任务最终关心的是数值关系、字段语义和任务边界有没有被正确理解。",
+      "start": 247.411,
+      "duration": 13.36,
+      "audios": {
+        "lively": "chunk_017_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 18,
+      "host": "B",
+      "text": "更重要的是，理解语义和可靠完成数值预测不是同一回事。能读懂收入、负债或者疾病指标的含义，不代表模型就自动掌握了这些变量之间的复杂关系。",
+      "start": 261.207,
+      "duration": 11.12,
+      "audios": {
+        "professional": "chunk_018_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 19,
+      "host": "A",
+      "text": "所以这张表真正考验的是迁移能力。已有知识能不能跨数据集、跨任务复用，在标签很少时还能不能保持作用，同时让使用者清楚它什么时候需要额外信息。",
+      "start": 272.744,
+      "duration": 13.8,
+      "audios": {
+        "lively": "chunk_019_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 20,
+      "host": "B",
+      "text": "香港科技大学（广州）团队的TabXLLM，是一个基于大语言模型、80亿参数的表格预测基础模型，任务覆盖结构化数据的分类和回归。它瞄准的正是表格任务里知识与数据之间的衔接。",
+      "start": 287.04,
+      "duration": 15.55,
+      "audios": {
+        "professional": "chunk_020_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      },
+      "chapter": "TabXLLM：迁移知识，而不是替代数据"
+    },
+    {
+      "id": 21,
+      "host": "A",
+      "text": "它的核心可以概括成两个词：结构先验和强化学习。团队把表格本身的结构先验引入训练，希望模型不仅记住文字里的常见概念，也理解列与列、样本与样本之间组织起来的方式。",
+      "start": 303.002,
+      "duration": 15.56,
+      "audios": {
+        "lively": "chunk_021_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 22,
+      "host": "B",
+      "text": "这里的关键不是把大模型当成万能表格计算器。预训练能够帮助它理解疾病指标、财务特征等语义，但语义理解只是基础，不自动等于稳定而准确的数值预测。",
+      "start": 319.041,
+      "duration": 11.92,
+      "audios": {
+        "professional": "chunk_022_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 23,
+      "host": "A",
+      "text": "因此，TabXLLM真正想迁移的是跨数据集学到的知识，让这些知识能够进入新任务。遇到新表时，模型不必完全从零开始，而是带着预训练阶段形成的通用理解来面对当前数据。",
+      "start": 331.393,
+      "duration": 16.31,
+      "audios": {
+        "lively": "chunk_023_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 24,
+      "host": "B",
+      "text": "这有点像一位跨部门工作的员工。他不会因为换了项目就失去所有经验，但过去项目的经验能不能直接用于新项目，仍然要看两边的工作内容是否真正匹配。",
+      "start": 348.171,
+      "duration": 11.6,
+      "audios": {
+        "professional": "chunk_024_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 25,
+      "host": "A",
+      "text": "所以跨数据集迁移不是一句“通用所以好用”。它要经过基准检验，也要接受一个现实：预训练知识能降低冷启动难度，却不能替代目标任务本身提供的标注和验证。",
+      "start": 360.261,
+      "duration": 15.64,
+      "audios": {
+        "lively": "chunk_025_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 26,
+      "host": "B",
+      "text": "这里还要把零样本和少样本分清楚。零样本是在没有当前任务已知答案时先做预测；少样本则是把少量已知答案放进上下文，让模型据此理解这次任务需要怎样输出。",
+      "start": 376.378,
+      "duration": 13.6,
+      "audios": {
+        "professional": "chunk_026_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 27,
+      "host": "A",
+      "text": "两者都没有把模型重新训练一遍，但它们掌握任务信息的方式不同。前者主要依靠模型已有知识和任务描述，后者又加入了几条现场反馈，因此评估时不能把条件混在一起比较。",
+      "start": 390.396,
+      "duration": 14.96,
+      "audios": {
+        "lively": "chunk_027_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 28,
+      "host": "B",
+      "text": "这也是理解TabXLLM的关键。它展示了基础模型在表格预测中的迁移路线，却没有宣告传统模型已经失去位置，更没有把数据的重要性删掉。",
+      "start": 405.795,
+      "duration": 11.72,
+      "audios": {
+        "professional": "chunk_028_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 29,
+      "host": "A",
+      "text": "底稿给出的比较对象包括XGBoost、LightGBM、CatBoost和TabPFN。它们通常仍然需要目标任务标注数据来训练或适配，所以公平的问题不是谁先进，而是每种方法在什么条件下更有优势。",
+      "start": 417.927,
+      "duration": 17.19,
+      "audios": {
+        "lively": "chunk_029_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 30,
+      "host": "B",
+      "text": "一个成熟系统应该知道什么时候用预训练模型快速起步，什么时候积累标签并调整传统方法。把所有问题都交给同一种工具，看起来统一，实际上可能忽略了任务最关键的约束。",
+      "start": 435.61,
+      "duration": 13.2,
+      "audios": {
+        "professional": "chunk_030_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 31,
+      "host": "A",
+      "text": "为了检验这些问题，团队搭建了ZeroTabBench和FewTabBench，分别考察无标签和少标签条件下的跨数据集预测。这两个基准的重要性，在于它们不只问一道题答得好不好。",
+      "start": 449.219,
+      "duration": 15.07,
+      "audios": {
+        "lively": "chunk_031_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "基准与比较：一次高分远远不够"
+    },
+    {
+      "id": 32,
+      "host": "B",
+      "text": "如果只在熟悉的数据分布里测试，我们很容易把记忆当成能力。换成另一张表、另一个预测任务以后，模型还能不能保持效果，才能更清楚地暴露它究竟学到了什么。",
+      "start": 464.776,
+      "duration": 11.84,
+      "audios": {
+        "professional": "chunk_032_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 33,
+      "host": "A",
+      "text": "无标签条件对应零样本，少标签条件对应少样本。基准不只是给出一个总分，它还把数据条件明确下来，让我们看到方法之间的比较究竟发生在什么前提下。",
+      "start": 477.058,
+      "duration": 16.64,
+      "audios": {
+        "lively": "chunk_033_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 34,
+      "host": "B",
+      "text": "这也能避免一个常见误区，就是把不同标签条件下的结果直接摆在一起，然后宣布某个方法赢了。一个没有使用任务标注，一个已经看过现场示例，比较时必须先说明条件差异。",
+      "start": 494.158,
+      "duration": 13.88,
+      "audios": {
+        "professional": "chunk_034_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 35,
+      "host": "A",
+      "text": "对表格模型来说，评测不能停在最终数字。列的含义是否被正确理解，缺失信息怎样处理，输出能不能保持稳定，不同任务之间是否出现明显偏向，这些都属于模型是否可用的组成部分。",
+      "start": 508.509,
+      "duration": 15.63,
+      "audios": {
+        "lively": "chunk_035_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 36,
+      "host": "B",
+      "text": "尤其在贷款场景里，一次错误判断的代价可能并不对称。把低风险样本判断得更安全，与把高风险样本判断得更安全，并不是同一种错误，后果也不能用一个平均值轻轻带过。",
+      "start": 524.551,
+      "duration": 12.76,
+      "audios": {
+        "professional": "chunk_036_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 37,
+      "host": "A",
+      "text": "所以真正进入流程之前，还需要一组最低限度的检查：先确认输入字段与训练时一致，再看模型在当前数据上的表现，最后根据错误代价设置复核、兜底和回退机制。",
+      "start": 537.756,
+      "duration": 15.04,
+      "audios": {
+        "lively": "chunk_037_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 38,
+      "host": "B",
+      "text": "这里没有哪个基准分数可以替我们完成这些决定。基准负责提供可比较的证据，工程团队负责把证据转成上线条件，两者缺一不可。",
+      "start": 553.251,
+      "duration": 9.6,
+      "audios": {
+        "professional": "chunk_038_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 39,
+      "host": "A",
+      "text": "还有一个容易被忽略的问题是变化。模型刚上线时能够工作，并不代表业务规则、样本结构或者输入分布一直不变。持续评测的意义，就是让变化能够被及时发现。",
+      "start": 563.291,
+      "duration": 14.64,
+      "audios": {
+        "lively": "chunk_039_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 40,
+      "host": "B",
+      "text": "因此，ZeroTabBench和FewTabBench更像一张检查清单，而不是终点。它们告诉我们该在哪些条件下比较，也提醒我们，比较结果必须连同标签数量和任务差异一起解释。",
+      "start": 578.409,
+      "duration": 12.71,
+      "audios": {
+        "professional": "chunk_040_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 41,
+      "host": "A",
+      "text": "最后把镜头拉远一点。我们谈电影一样的生成世界，谈文件系统，也谈Agent会不会被游戏带偏，表面上是三类话题，背后其实都在追问同一件事：模型怎样保持状态，又怎样让行动围绕真正的目标展开。",
+      "start": 591.6,
+      "duration": 17.07,
+      "audios": {
+        "lively": "chunk_041_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "从表格到真实系统：记住、寻找与不跑偏"
+    },
+    {
+      "id": 42,
+      "host": "B",
+      "text": "一个世界要能被记住，就不能只保证单个画面看起来合理。人物、物体和环境状态要在连续互动中保持一致，否则画面可能很惊艳，前后却像来自不同故事。",
+      "start": 609.096,
+      "duration": 12.0,
+      "audios": {
+        "professional": "chunk_042_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 43,
+      "host": "A",
+      "text": "文件系统也是类似的工程问题。价值不只是把内容存下来，还要能命名、组织、找到和取回，并且知道什么时候该写、什么时候只读。生成得出来，不等于管理得清楚。",
+      "start": 621.566,
+      "duration": 15.88,
+      "audios": {
+        "lively": "chunk_043_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 44,
+      "host": "B",
+      "text": "当Agent进入游戏，考验又会多一层。它必须看懂环境、选择动作、读取反馈，还要区分眼前分数和任务目标。否则，一个擅长追逐即时奖励的系统，就可能表现得越来越聪明，却越来越偏离原本要完成的事情。",
+      "start": 637.907,
+      "duration": 16.47,
+      "audios": {
+        "professional": "chunk_044_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 45,
+      "host": "A",
+      "text": "这和表格模型面对的困境是相通的。模型可以调用已有知识完成任务，但环境会变化，奖励可能不完整，目标也可能需要重新确认。真正可靠的方案不能只建立一次，而要允许观察、纠错和调整。",
+      "start": 654.833,
+      "duration": 17.19,
+      "audios": {
+        "lively": "chunk_045_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 46,
+      "host": "B",
+      "text": "所以回头看TabXLLM和ZeroTabBench、FewTabBench，意义不只是多了几个名字。它们把一个很朴素的问题摆到我们面前：标签不足时，知识可以帮忙，但怎样帮助、帮助到哪里、什么时候必须重新确认，都需要说清楚。",
+      "start": 672.489,
+      "duration": 16.79,
+      "audios": {
+        "professional": "chunk_046_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 47,
+      "host": "A",
+      "text": "对普通使用者来说，判断一项AI能力也可以沿用这条线索。先看它接住的任务，再看它使用的条件，然后看结果怎样被验证，最后看出现错误时有没有清晰的退出路径。",
+      "start": 689.712,
+      "duration": 15.2,
+      "audios": {
+        "lively": "chunk_047_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 48,
+      "host": "B",
+      "text": "对技术团队来说，这条路径还要再往前一步。零样本可以作为快速获得初步信号的入口，少样本可以利用少量上下文补充任务信息，传统模型则可能在标签和适配条件合适时继续发挥作用。",
+      "start": 705.319,
+      "duration": 15.51,
+      "audios": {
+        "professional": "chunk_048_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 49,
+      "host": "A",
+      "text": "没有必要把哪一类方法神化。基础模型擅长带来迁移的可能，基准负责揭示适用边界，实际系统则要用数据、验证和人的责任把两者连接起来。",
+      "start": 721.299,
+      "duration": 12.32,
+      "audios": {
+        "lively": "chunk_049_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 50,
+      "host": "B",
+      "text": "今天的贷款表格只是一个入口。它真正提醒我们的是，AI从“会不会答题”走向真实工作以后，最重要的能力不是永远给出一个答案，而是知道答案来自哪里、证据有多强，以及何时不该独自做决定。",
+      "start": 734.02,
+      "duration": 15.19,
+      "audios": {
+        "professional": "chunk_050_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 51,
+      "host": "A",
+      "text": "我们下次再看到一条更强的模型消息，不妨先别问它排第几。先问三件事：它解决了哪个工程问题，需要什么数据才能成立，又把哪一种新风险带进了流程。",
+      "start": 749.621,
+      "duration": 12.44,
+      "audios": {
+        "lively": "chunk_051_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 52,
+      "host": "B",
+      "text": "能把这些问题问清楚，我们才算从看热闹走到了看能力。我是陈默。",
+      "start": 762.553,
+      "duration": 5.24,
+      "audios": {
+        "professional": "chunk_052_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 53,
+      "host": "A",
+      "text": "我是林夏。下期再见。",
+      "start": 768.244,
+      "duration": 2.16,
+      "audios": {
+        "lively": "chunk_053_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    }
+  ]
+}

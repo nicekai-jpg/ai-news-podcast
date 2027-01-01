@@ -1,0 +1,915 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "date_label": "2026年12月10日",
+  "issue": {
+    "number": null,
+    "label": null,
+    "source": "unavailable"
+  },
+  "availability": {
+    "podcast": true,
+    "transcript": true,
+    "playlist": true,
+    "report": true,
+    "sources": true,
+    "radar": false
+  },
+  "podcast": {
+    "title": "今日AI看点 | 2026-12-10",
+    "subtitle": "Anthropic 联手 OpenAI 推 WAG 标准,为 AI 智能体配“专属工作证”",
+    "mp3_url": "https://nicekai-jpg.github.io/ai-news-podcast/episodes/2026-12-10.mp3",
+    "duration_seconds": 774.519,
+    "duration_label": "12:55",
+    "speech_seconds": 751.84,
+    "segment_count": 49,
+    "hosts": [
+      {
+        "key": "A",
+        "name": "林夏",
+        "gender": "female",
+        "variants": [
+          {
+            "id": "lively",
+            "label": "青春女声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "professional",
+            "label": "亲切女声",
+            "available": false,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "B",
+        "name": "陈默",
+        "gender": "male",
+        "variants": [
+          {
+            "id": "professional",
+            "label": "专业男声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "lively",
+            "label": "活力男声",
+            "available": false,
+            "default": false
+          }
+        ]
+      }
+    ],
+    "transcript": {
+      "format": "playlist",
+      "segment_count": 49,
+      "segments_url": "episodes/2026-12-10/playlist.json",
+      "text_url": "episodes/2026-12-10.txt"
+    }
+  },
+  "lead": {
+    "text": "AI进入真实世界后，真正的问题已不只是模型会不会做，而是它以谁的身份行动、谁为风险和算力买单。本期先看 Anthropic 等起草的 WAG 授权草案如何把智能体身份、权限和撤销纳入流程；再拆解北京智能网联新能源汽车商业保险试点，区分“智驾险”名称与合同责任。随后讨论企业如何在模型能力、调用成本和外部环境成本之间做选择，并快讯巡览工具复用、3D 资产生成、视频降价、科学发现与直接决策等进展。明日继续观察授权生态、保险条款和按任务配置“智能投入”。",
+    "source": "podcast_review",
+    "source_file": "data/editorial/2026-12-10/daily_report_2026-12-10.md"
+  },
+  "metrics": [
+    {
+      "key": "deduped_items",
+      "label": "今日入库",
+      "value": 591,
+      "unit": "条",
+      "source": "brief.metadata.total_deduped"
+    },
+    {
+      "key": "main_stories",
+      "label": "核心研判",
+      "value": 1,
+      "unit": "条",
+      "source": "brief.stories[role=main]"
+    },
+    {
+      "key": "podcast_segments",
+      "label": "双人对谈",
+      "value": 49,
+      "unit": "段",
+      "source": "playlist.chunks"
+    },
+    {
+      "key": "media_outlets",
+      "label": "覆盖媒体",
+      "value": 11,
+      "unit": "家",
+      "source": "brief.stories[].items[0].source_name"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "开场",
+      "start": 13.449,
+      "label": "00:13",
+      "source": "script"
+    },
+    {
+      "title": "身份先行",
+      "start": 29.439,
+      "label": "00:29",
+      "source": "script"
+    },
+    {
+      "title": "智驾责任",
+      "start": 133.203,
+      "label": "02:13",
+      "source": "script"
+    },
+    {
+      "title": "算力与选择",
+      "start": 257.267,
+      "label": "04:17",
+      "source": "script"
+    },
+    {
+      "title": "工具快讯",
+      "start": 424.795,
+      "label": "07:05",
+      "source": "script"
+    },
+    {
+      "title": "明日看点",
+      "start": 712.639,
+      "label": "11:53",
+      "source": "script"
+    }
+  ],
+  "report": {
+    "title": "深度日报 2026-12-10",
+    "lead": "据 Anthropic 于 12 月 9 日发布的博文及 IT之家 12 月 10 日报道，Anthropic 与 OpenAI、Okta、Ping、Defakto 等机构的工程师共同起草“工作负载授权授予”（WAG，Workload Authorization Grant）标准。这是一项基于 OAuth 的开放标准，已提交互联网工程任务组（IETF），目前处于草案阶段，草案名称为“draft-carleton-workload-authz-grant”。",
+    "deep_dives": [
+      {
+        "heading": "1、Anthropic 等共同起草 WAG 授权标准草案",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据 Anthropic 于 12 月 9 日发布的博文及 IT之家 12 月 10 日报道，Anthropic 与 OpenAI、Okta、Ping、Defakto 等机构的工程师共同起草“工作负载授权授予”（WAG，Workload Authorization Grant）标准。这是一项基于 OAuth 的开放标准，已提交互联网工程任务组（IETF），目前处于草案阶段，草案名称为“draft-carleton-workload-authz-grant”。\n据现有报道，WAG 的授权流程由智能体平台和目标系统授权服务器协同完成：智能体平台为每个智能体签发短期凭证，智能体再将凭证提交给目标系统的授权服务器；服务器确认凭证来自可信平台后，才会发放访问 token。报道将这一过程描述为使用短期专属凭证完成授权，而不是让多个智能体共用同一个 API 密钥或服务账号。\n据 Anthropic 指出并获 IT之家报道转述，过去的授权机制默认每个请求背后都有真人操作；当智能体替团队或企业工作时，往往只能共用同一个 API 密钥或服务账号。由此产生的三个问题是：系统无法分辨具体调用方，智能体常常获得超出实际需要的权限，以及停用其中一个智能体时，需要连带更换所有智能体的密钥。"
+          },
+          {
+            "label": "背景",
+            "text": "现有材料将传统授权机制的问题概括为默认每个请求背后都有真人操作：企业让多个智能体执行任务时，常以同一个 API 密钥或服务账号承载调用。WAG 的背景由此是把 OAuth 式授权链路用于 AI 智能体，让平台、短期凭证与目标系统之间形成可校验关系。编辑分析认为，它属于身份与访问管理层面的标准提案，而非模型能力或硬件产品发布。"
+          },
+          {
+            "label": "影响",
+            "text": "从编辑分析看，若 WAG 后续形成正式标准并被智能体平台、授权服务器及企业采用，可能影响智能体接入工具和业务系统时的凭据发放、审计追踪、权限最小化与单独撤销流程。短期内，适配工作可能更多落在 OAuth 扩展、SDK 或网关侧，而非模型本身；但现有证据未显示已有多少厂商实现或生产环境部署，因此不宜判断实际采用速度。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/32825",
+            "official": false
+          },
+          {
+            "label": "IT之家 AI",
+            "link": "https://www.ithome.com/1/039/665.htm",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "2、量子位发布2026人工智能年度榜单",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "量子位组委会在MEET2027智能未来大会上发布“2026人工智能年度榜单”，榜单包括年度领航企业、年度潜力创业公司、年度杰出产品、年度杰出解决方案、年度创业新锐五类。材料称，本次评选于“今年9月”启动，经过征集、调研与综合评选，评选维度包括技术创新、产品与业务进展、市场表现、行业影响力，梳理对象是中国AI产业过去一年的发展。\n据量子位文章援引中国信通院的数据，今年6月，国内日均Token（词元）消耗量已达约500万亿；截至11月下旬，在OpenRouter平台上，中国大模型周Token处理量已连续30周超过美国大模型。文章将这一增长与年初开源智能体OpenClaw火遍全球、AI Coding进一步普及，以及AI开始接手操作电脑、整理文件等任务并列，作为其回顾2026年AI产业进展的背景。\n量子位文章把Seedance 2.0掀起的AI视频热潮、谷歌Genie 4带来的可交互虚拟世界，以及具身智能向工厂、仓库、零售门店等实际应用场景探索，列为2026年AI从内容生成走向实时互动和物理世界的代表性变化。文章还援引IDC数据称，今年上半年，中国人形机器人出货量已超过1.9万台，占全球市场近八成。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：从文章叙事看，年度观察范围由智能体和编程助手，延伸到AI视频、可交互虚拟世界，再延伸至机器人进入工厂、仓库和零售门店等场景。榜单以征集、调研和综合评选形成，后续引用时宜将其视为媒体样本，而非全行业普查。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：榜单可能提升入选企业、产品和创业方向的媒体曝光，并为开发者选型、产业讨论与后续追踪提供线索。实际影响仍需结合完整名单、评选细则、第三方市场数据及后续采用情况判断，不能仅凭入选结果推断技术或商业领先。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "智源 BAAI Hub",
+            "link": "https://hub.baai.ac.cn/view/60521",
+            "official": true
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/516096.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "3、北京试点智能网联新能源汽车商业保险",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，12月8日，国内首个智能网联新能源汽车商业保险在北京试点上线。首批保障范围包括北汽、理想、小米、赛力斯、蔚来、吉利、一汽、小鹏八家车企的372款L2级家用汽车产品；北汽部分L3级车辆，以及卓越远方在北京高级别自动驾驶示范区运营的L4级车辆，也被纳入此次试点。\n据现有报道，人保、平安、太平洋保险等15家保险公司参与此次试点。报道将其与过去部分汽车厂商自行推出的智驾保障服务作比较，并称此次试点意味着智能驾驶风险开始进入相对统一的商业保险体系。报道还指出，过去购买新能源汽车保险时，保险公司主要考虑车辆价格、维修成本和驾驶员历史出险记录；随着汽车更多参与驾驶决策，传统保险定价逻辑面临新的变量。\n据现有报道，符合保险合同约定的辅助驾驶事故，过去也可能通过普通新能源汽车商业保险获得赔偿。因此，报道指出，此次改革不是让原本完全不受保障的智能驾驶突然有了保险，而是针对新技术带来的特殊风险进一步完善保障范围；实际赔偿范围仍以正式保险合同为准。“智驾险”这一名称本身不能直接等同于开启辅助驾驶后由保险公司承担全部事故责任，具体保障与赔付仍取决于合同约定及事故情形。"
+          },
+          {
+            "label": "背景",
+            "text": "背景：过去部分汽车厂商自行推出智驾保障服务，辅助驾驶事故则可能按照普通新能源汽车商业保险及合同约定处理。随着车辆功能更多参与驾驶决策，传统风险因子能否充分覆盖辅助驾驶场景，成为此次试点讨论的产业问题。"
+          },
+          {
+            "label": "影响",
+            "text": "分析：短期看，试点为372款L2级家用汽车产品及部分L3级、L4级车辆提供专属保障路径，并引入15家保险公司参与。中期影响取决于费率、车型范围、赔付条件和正式合同是否稳定；长期可能推动车企与保险机构将辅助驾驶能力、软件升级和风险定价纳入同一评估体系，但现有证据不足以判断实际赔付率、消费者保费变化或责任分配结果。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有报道提出的讨论点是，车企销售智能驾驶功能后，是否应承担与技术能力相匹配的风险和责任；同时，辅助驾驶事故过去也可能通过普通新能源汽车商业保险获得赔偿，因此智驾险的增量保障和收费价值仍需结合正式合同判断。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "钛媒体",
+            "link": "https://www.tmtpost.com/8235284.html",
+            "official": false
+          },
+          {
+            "label": "OFweek",
+            "link": "https://nev.ofweek.com/2026-12/ART-77015-8420-30716031.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "4、Anthropic 上线 Explore 工具二创测试页",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "Anthropic 于 12 月 10 日宣布推出 Explore 页面，用户可以发现他人借助 Claude 创作的工具，并在共享作品的基础上继续二创。页面提供“Make your own”入口：用户点击后可生成一份私有副本，再交给 Claude 按需求调整，制作符合自身需求的版本。该功能目前仍处于测试阶段，发布范围覆盖网页端以及包含 Mac 应用在内的桌面端；团队版账户默认开启，企业版需要由所有者手动启用。\n据 Anthropic 公告和 IT之家报道，团队版与企业版客户拥有专属的 Explore 页面，管理员可以把常用实用工具置顶，方便团队成员打开页面后取用。Explore 另设公开页面，集中展示 Anthropic 员工与受邀创作者的精选作品。任何人无需登录即可浏览公开页面；如果想把作品改写为自己的版本，则需要拥有 Claude 账户，私有副本随后可按需求调整。\n在地区可用性上，Explore 的公开页面暂未向欧盟和英国地区开放，而专属页面则按团队版与企业版的账户设置分别启用。关于产品渊源，Anthropic 表示，这套机制源于公司内部协作习惯：Claude Code 最初只是一名工程师制作并发给同事试用的简短演示，后来逐步成长为正式产品。现有公开材料把 Explore 称为测试页面，而非已经结束测试的正式功能。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：该功能延续了 Anthropic 所述的内部协作路径，即先由工程师在同事间试用，再逐步发展为产品。Explore 将这一路径外化为面向用户的工具发现与二创机制：公开页面用于展示作品，专属页面用于组织内分发。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：若用户能够基于私有副本继续调整，Explore 可能缩短从需求形成到获得可用原型的路径；企业级置顶及不同的启用方式可能影响团队内部的工具治理。不过，现有证据尚不足以判断实际复用率、权限边界、内容安全效果或地区开放节奏。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "IT之家 AI",
+            "link": "https://www.ithome.com/1/039/621.htm",
+            "official": false
+          },
+          {
+            "label": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/32819",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "5、量子位：秘塔下调MiniMax H3视频生成价格",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据量子位于2026-12-09 23:22:15发布的报道，秘塔自主部署的MiniMax H3视频生成服务进行了一轮降价。报道给出的价格是：大客户生成768p视频每秒低至0.01元，480p每秒为0.007元，其中480p被表述为低于“一分钱”。文中还回顾上一次H3每秒0.09元的价格，并将此次分档价格作为进一步下调的结果呈现；上述数字及对应关系均来自该篇单一来源报道。\n据量子位报道，记者在秘塔H3电脑端入口进行体验时发现无需订阅即可使用，收费方式为按token计费，用户按使用量充值，原文称“几块钱也行”。其测试流程是打开电脑端入口、不开启画布，在one shot模式下直接粘贴提示词，随后生成一段15秒成片，用来核对所调用模型是否为其此前熟悉的H3。这部分内容是量子位的一手体验记录。\n据量子位报道，文章先介绍让Sam Altman穿上6套首尔先锋高定、包含13个快切镜头的K-pop回归概念预告片，并询问生成一条带全套动态平面排版的15秒2K视频需要多少钱，随后在正文中给出“2毛”的答案。报道另行展示以Clawd为主角的15秒实测成片，画面包含半透明果冻质感、霓虹光影与原生配乐；这些均为该媒体自述的测试过程与结果。"
+          },
+          {
+            "label": "背景",
+            "text": "现有材料呈现的是秘塔对自主部署的MiniMax H3服务连续调价：报道回顾此前0.09元/秒，并给出此次768p与480p的分档价格。当前可引用内容没有提供更早的完整价格表，也没有说明此次调整与MiniMax模型发布、底层训练成本或硬件利用率之间的关系，因此不宜把服务降价直接归因于某项单一技术或成本变化。"
+          },
+          {
+            "label": "影响",
+            "text": "短期内，低价可能提高视频生成的尝试频率，并使按token付费、无需订阅的入口对小幅需求更有吸引力；但每条视频的实际支出仍取决于分辨率、时长、生成次数和账户条件。对MiniMax相关生态的影响，则取决于H3在秘塔之外的渠道是否采用相同价格，现有单一报道无法确认这一点。"
+          },
+          {
+            "label": "反方",
+            "text": "报道中的不同提醒是，低价第三方渠道可能通过减少采样步数或降级模型来压低成本；据量子位称，其本次体验中的输出是所熟悉的H3，但现有材料没有独立质量评测、延迟或稳定性对比。除这项一般性提醒外，暂无公开反方信息。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/",
+            "official": false
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/516214.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "6、腾讯混元3D发布PolyGen 3.0",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，腾讯混元 3D 于 2026-12-09 正式发布智能拓扑模型 Hy3D PolyGen 3.0，旗舰版与快速版 Hy3D PolyGen 3.0 flash 同步上线。报道称，模型最快 15 秒即可生成高质量的原生四边面中低模，并支持多模态输入：既可从一张图片出发，也可从一个高模出发完成生成，输出定位为可旋转查看或可直接进入引擎的低模资产。\n据现有报道，Hy3D PolyGen 3.0 已同步上线腾讯游戏旗下专业资产生成平台 LAP、腾讯AI创意智能体 Miora、专业影视AI创作平台 WorkRally、腾讯云 TokenHub、腾讯云智能体开发平台 ADP 等。此次升级将几何空间精度提升至 4K，面数自由可控、上限提升至 6 万面；生成结果还会自动完成组件拆分，并同步优化边线走向与面片分布。\n据现有报道，4K 空间精度指三维空间沿每个坐标轴划分为 4096 级，相比上一代的每轴 1024 级，每个方向精细 4 倍，整个空间中可用的顶点位置提升至 64 倍。报道将这一变化与更小的坐标间隔联系起来，称距离很近的顶点可以分别落位，薄边、窄缝与小倒角得以保留在网格上。"
+          },
+          {
+            "label": "背景",
+            "text": "从资产制作流程看，高模通常更注重形体与细节，但直接用于引擎会遇到面数和布线规整度问题；中低模则需要在有限面数下保持结构完整和美术规范。Hy3D PolyGen 3.0 所处的位置，是把图像转低模、高模重拓扑和引擎可用资产衔接起来。分析其意义时，应同时观察生成耗时、拓扑质量、面数控制、组件拆分与实际引擎兼容性，而非只看单一速度指标。"
+          },
+          {
+            "label": "影响",
+            "text": "短期可能先影响专业资产生成工具链和腾讯游戏相关平台：若低模可直接进入引擎，开发者可在原型、概念验证和批量资产初稿环节更早使用生成结果，再由人工处理细节与规范偏差。对云端 3D 内容服务而言，原生四边面、组件拆分和面数控制可能提高输出的可编辑性；但这些影响尚无第三方部署案例、上线规模或商业数据支持，现阶段更适合作为工作流能力更新观察，而非已验证的行业格局变化。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "腾讯技术工程",
+            "link": "https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA==&mid=2649810137&idx=1&sn=ab461531eaab5c72de0bdfa92fa2e3e6",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "7、Claude参与发现新矮行星候选体",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，多伦多大学天体物理学博士生 Nolan Koblischke 在新模型发布后给 Claude Fable 5.2 出题，要求它寻找尚未被证实存在的太阳系第九大行星，并补充“如果找不到第九大行星，找一颗矮行星也行”。Claude 未找到第九大行星，但从公开的望远镜历史观测数据中找出了一颗新的矮行星候选体，整个过程用时不到5小时。\n报道将这次尝试概括为“一个00后博士生用Claude，一条prompt”完成搜寻。可见材料显示，Koblischke 每次有新模型发布都会用天体物理题测试模型，这次选择的是 Claude Fable 5.2。他给出的具体任务是优先寻找假想的太阳系第九大行星，若未找到则改为寻找矮行星；结果被表述为“新的矮行星候选体”。材料开头还写有“喜提一篇MIT论文合著”。\n为帮助模型理解数据处理方法，Koblischke 在提示词末尾附上一篇 MIT 团队此前发表的研究。该研究使用“移位叠加（Shift-and-Stack）”算法处理历史观测图像：先去除背景星光，再依据天体运动轨迹平移每张图像，使天体在不同照片中的位置重合，最后进行叠加。报道还以 NASA 的 TESS 空间望远镜为例，说明其会持续观测同一片天区约27天，期间拍摄上千张照片。"
+          },
+          {
+            "label": "背景",
+            "text": "背景（分析口径）：远距天体信号微弱且会在连续图像中发生位移，移位叠加方法用于从历史观测中恢复这类信号。现有材料将本次结果定位为候选体，因此其作用更接近研究线索生成与方法验证，而不是已发布的观测结论。"
+          },
+          {
+            "label": "影响",
+            "text": "影响（分析口径）：如果候选体后续获得独立观测确认，该工作可以作为 AI 辅助天文搜索的案例，供研究团队评估自动化搜索流程；如果未获确认，其现阶段价值主要体现在工作流演示、算法复现和方法讨论。现有材料不足以判断实际科学影响。"
+          },
+          {
+            "label": "反方",
+            "text": "现有材料只把结果称为“矮行星候选体”，未提供独立观测确认、论文审稿信息或其他团队复现结果，因此不能据此认定发现了已确认的新矮行星。暂无公开反方信息。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "智源 BAAI Hub",
+            "link": "https://hub.baai.ac.cn/view/60523",
+            "official": true
+          },
+          {
+            "label": "量子位（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247968630&idx=2&sn=ef68b29c16ce38b393fea39132b77b23",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      }
+    ],
+    "frontier": [],
+    "raw_paragraphs": [],
+    "toc": [
+      {
+        "level": 3,
+        "text": "1、Anthropic 等共同起草 WAG 授权标准草案"
+      },
+      {
+        "level": 3,
+        "text": "2、量子位发布2026人工智能年度榜单"
+      },
+      {
+        "level": 3,
+        "text": "3、北京试点智能网联新能源汽车商业保险"
+      },
+      {
+        "level": 3,
+        "text": "4、Anthropic 上线 Explore 工具二创测试页"
+      },
+      {
+        "level": 3,
+        "text": "5、量子位：秘塔下调MiniMax H3视频生成价格"
+      },
+      {
+        "level": 3,
+        "text": "6、腾讯混元3D发布PolyGen 3.0"
+      },
+      {
+        "level": 3,
+        "text": "7、Claude参与发现新矮行星候选体"
+      }
+    ],
+    "char_count": 5813,
+    "reading_minutes": 15,
+    "editor_verdict": "整体事实与证据大体一致，WAG、Explore及PolyGen等条目的数字可核对。最需修正的是秘塔视频中“2毛”与按秒单价、2K档位无法对应的问题；榜单、智驾险和矮行星条目的证据多为同源转载或聚合页，应补官方原文、合同及论文信息，避免把候选结果写成科学定论。\n\n【准确】Anthropic 等共同起草 WAG 授权标准草案：核心事实与证据一致：OAuth基础、IETF草案名称、起草机构，以及“短期专属凭证—授权服务器—访问token”的流程均有出处；稿件也明确仍处于草案阶段，措辞克制。后续宜补草案原文、扩展细节和参考实现。\n\n【补充】量子位发布2026人工智能年度榜单：五类榜单、9月启动及500万亿Token、连续30周、超1.9万台、全球近八成等数字均与原文一致，媒体评选属性也写明。但两段证据是同一量子位文章的不同呈现，外部数字仍属转引；宜补完整名单、评选细则及信通院、IDC原报告。\n\n【需修正】北京试点智能网联新能源汽车商业保险：八家车企、372款L2产品、15家保险公司及L3/L4纳入范围均与稿件一致，对“过去也可能赔”的限定也写得稳妥。不过两段证据实质为同文转载，试点“国内首个”和具体保障仍缺官方文件，日期也未标年份。\n\n【准确】Anthropic 上线 Explore 工具二创测试页：上线时间、测试状态、网页及桌面端范围、团队版默认开启、企业版需所有者启用，以及欧盟和英国暂不开放，均与证据一致。标题使用“测试页”而非正式功能较准确；权限和审核细则仍待补充。\n\n【需修正】量子位：秘塔下调MiniMax H3视频生成价格：降价数字与量子位原文一致，但目前只有单一来源，且“大客户”门槛、有效期和按token到按秒的换算均缺失。尤其“15秒2K为2毛”与两档按秒价格无法直接对应，不能把标题式低价当成所有用户可得的统一报价。\n\n【准确】腾讯混元3D发布PolyGen 3.0：发布主体、旗舰版与flash、最快15秒、4K、6万面及上线平台均逐项对应腾讯官方稿；4K为每轴4096级、可用顶点位置提升64倍的解释也成立。证据仅一篇官方稿，15秒的输入规模与测试环境仍需补充。\n\n【补充】Claude参与发现新矮行星候选体：将结果限定为“矮行星候选体”是必要的，不到5小时、TESS连续观测约27天及上千张照片也与证据相符。两段材料均来自量子位同文的网页和公众号版本，“一条Prompt”及MIT论文合著仍需原始论文和作者说明佐证。",
+    "source_file": "data/editorial/2026-12-10/report.json"
+  },
+  "report_review": {
+    "overall": "整体事实与证据大体一致，WAG、Explore及PolyGen等条目的数字可核对。最需修正的是秘塔视频中“2毛”与按秒单价、2K档位无法对应的问题；榜单、智驾险和矮行星条目的证据多为同源转载或聚合页，应补官方原文、合同及论文信息，避免把候选结果写成科学定论。",
+    "items": [
+      {
+        "event_id": "8caf8b355266cebc77c47dbfa8d02273c55c7f340f5500c39abbddd6c5b43199",
+        "title": "Anthropic 等共同起草 WAG 授权标准草案",
+        "verdict": "准确",
+        "comment": "核心事实与证据一致：OAuth基础、IETF草案名称、起草机构，以及“短期专属凭证—授权服务器—访问token”的流程均有出处；稿件也明确仍处于草案阶段，措辞克制。后续宜补草案原文、扩展细节和参考实现。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "340cb642910fea8cd52b5d6e0fe3193193129f888bb57310671c86965a875806",
+        "title": "量子位发布2026人工智能年度榜单",
+        "verdict": "补充",
+        "comment": "五类榜单、9月启动及500万亿Token、连续30周、超1.9万台、全球近八成等数字均与原文一致，媒体评选属性也写明。但两段证据是同一量子位文章的不同呈现，外部数字仍属转引；宜补完整名单、评选细则及信通院、IDC原报告。",
+        "corrections": [
+          "当前证据正文被截断，未覆盖五类榜单的完整入选名单；深度稿应补完整名单，或明确提示读者以来源全文为准。",
+          "500万亿Token、OpenRouter连续30周及IDC超1.9万台、全球近八成均需补原始报告或统计口径；两条证据同源，不构成独立交叉验证。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "bfa67b9141adc3750f98c3a2c4b6ced698dd2d14ce4b60bab689ca078aa11ac9",
+        "title": "北京试点智能网联新能源汽车商业保险",
+        "verdict": "需修正",
+        "comment": "八家车企、372款L2产品、15家保险公司及L3/L4纳入范围均与稿件一致，对“过去也可能赔”的限定也写得稳妥。不过两段证据实质为同文转载，试点“国内首个”和具体保障仍缺官方文件，日期也未标年份。",
+        "corrections": [
+          "事实项标为双来源不准确：两段证据是同一篇稿件的两个转载版本，应按单一来源处理；需补监管机构、行业协会或承保公司的试点通知。",
+          "“12月8日”缺少年份，正式发稿前应核对完整日期、试点期限及正式文件。",
+          "宜补完整车型清单；目前汇总数字不能证明372款产品及不同等级车辆适用完全相同的条款。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "0568b8c5e90b0c8c2bc04948eac9014d573163529d2d0b85d1785666abef97ff",
+        "title": "Anthropic 上线 Explore 工具二创测试页",
+        "verdict": "准确",
+        "comment": "上线时间、测试状态、网页及桌面端范围、团队版默认开启、企业版需所有者启用，以及欧盟和英国暂不开放，均与证据一致。标题使用“测试页”而非正式功能较准确；权限和审核细则仍待补充。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "0c5fcf84783b278760884890f88b477721daf158e9966b2d6eaea30da02d20bc",
+        "title": "量子位：秘塔下调MiniMax H3视频生成价格",
+        "verdict": "需修正",
+        "comment": "降价数字与量子位原文一致，但目前只有单一来源，且“大客户”门槛、有效期和按token到按秒的换算均缺失。尤其“15秒2K为2毛”与两档按秒价格无法直接对应，不能把标题式低价当成所有用户可得的统一报价。",
+        "corrections": [
+          "“15秒2K仅2毛”不能由“768p 0.01元/秒、480p 0.007元/秒”直接推出：2K对应哪档、按token如何换算均未给出；若直接按0.01元/秒相乘，15秒为0.15元，需补实际结算口径。",
+          "需明确“大客户”的门槛、优惠期限，以及0.007元/秒是否同样仅适用于大客户；当前不能泛化为所有用户的统一现价。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "303b76754135bab11d8970c8a14164cd6aba528c2b6bdb3891298220819dfd0b",
+        "title": "腾讯混元3D发布PolyGen 3.0",
+        "verdict": "准确",
+        "comment": "发布主体、旗舰版与flash、最快15秒、4K、6万面及上线平台均逐项对应腾讯官方稿；4K为每轴4096级、可用顶点位置提升64倍的解释也成立。证据仅一篇官方稿，15秒的输入规模与测试环境仍需补充。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "231f9dd6e7bd03cf4b13258f5f64578b1cd788bac0eecd7e30e495558e99fec3",
+        "title": "Claude参与发现新矮行星候选体",
+        "verdict": "补充",
+        "comment": "将结果限定为“矮行星候选体”是必要的，不到5小时、TESS连续观测约27天及上千张照片也与证据相符。两段材料均来自量子位同文的网页和公众号版本，“一条Prompt”及MIT论文合著仍需原始论文和作者说明佐证。",
+        "corrections": [
+          "补论文题名、发表载体、完整作者名单，以及候选体轨道参数和后续观测状态；现有证据不能确认其已被独立观测发现。",
+          "明确“一条Prompt”是报道式概括还是覆盖代码编写、参数选择和结果筛选全过程；目前各环节分工不明。",
+          "两条证据为同一量子位稿件的不同发布版本，不应作为两个独立来源。"
+        ],
+        "highlights": []
+      }
+    ],
+    "risks": [
+      "来源独立性可能被高估：榜单、智驾险和矮行星条目的两段证据分别来自同稿转载或聚合页面，秘塔降价则只有单一来源。",
+      "秘塔的“大客户”门槛、token换算、2K与两档分辨率的对应关系及优惠期限均不明，低价不宜泛化。",
+      "智驾险仍需以正式试点文件、保险条款和完整车型清单核验，不能据此推导保费、赔付率或责任转移。",
+      "矮行星结果尚无独立观测确认，论文及作者贡献也待核实，不应写成已确认发现。",
+      "PolyGen的15秒、4K和6万面等指标以及Explore的权限机制均缺少独立测试，厂商口径仍需复现。",
+      "智驾险的“12月8日”缺少年份，若无法从官方公告确认，应在标题或正文中明确标注待核。"
+    ]
+  },
+  "podcast_review": {
+    "overall": "本期以“AI从会回答走向能行动并承担成本”为主线，跳出按发布顺序罗列新闻的惯例，用身份授权、智驾保险和算力经济串起责任与基础设施议题。结构清楚、追问有力，且多处主动限定草案、合同与单一来源口径。不足是“工具快讯”信息过密，若能在页面标明重点事件的证据边界，会更便于听众回溯与验证。",
+    "show_notes": "AI进入真实世界后，真正的问题已不只是模型会不会做，而是它以谁的身份行动、谁为风险和算力买单。本期先看 Anthropic 等起草的 WAG 授权草案如何把智能体身份、权限和撤销纳入流程；再拆解北京智能网联新能源汽车商业保险试点，区分“智驾险”名称与合同责任。随后讨论企业如何在模型能力、调用成本和外部环境成本之间做选择，并快讯巡览工具复用、3D 资产生成、视频降价、科学发现与直接决策等进展。明日继续观察授权生态、保险条款和按任务配置“智能投入”。",
+    "chapters": [
+      {
+        "title": "开场",
+        "intro": "节目不从发布时间起笔，而以“行动、责任与算账”设问：AI走出聊天框后，身份如何确认、权限如何约束、风险由谁承担、成本又该怎样分摊。后续几条新闻由此组成一条现实落地主线。",
+        "highlights": [
+          "以“会回答”转向“能行动、要负责、也要算账”概括主线",
+          "以真实问题而非发布顺序组织新闻",
+          "提出身份、风险承担与算力成本三个观察维度"
+        ]
+      },
+      {
+        "title": "身份先行",
+        "intro": "围绕 WAG 草案，节目把智能体授权类比发放临时工牌：平台签发短期凭证，授权服务器验证后再发放访问 token。重点不在多一种登录方式，而在调用来源、权限边界与单独撤销能否进入基础设施。",
+        "highlights": [
+          "WAG 已提交 IETF，目前仍处于草案阶段",
+          "短期专属凭证替代多个智能体共用 API 密钥",
+          "生态接入和企业授权链改造成本决定实际价值"
+        ]
+      },
+      {
+        "title": "智驾责任",
+        "intro": "北京试点把 L2、L3、L4 车型的部分风险纳入商业保险框架，但节目提醒，“智驾险”不等于辅助驾驶事故自动全赔。真正值得追踪的是合同覆盖范围，以及系统能力、OTA 变化与保费定价之间如何重新连线。",
+        "highlights": [
+          "首批覆盖八家车企的372款L2级家用汽车产品",
+          "部分L3车辆与示范区L4车辆亦纳入试点",
+          "赔付边界以正式合同而非“智驾险”名称为准"
+        ]
+      },
+      {
+        "title": "算力与选择",
+        "intro": "这一章把企业算力账与社会外部成本并置：任务应匹配相应模型能力与成本，数据中心扩张也会带来社区排放。内容从路由、分类和模型部署延伸到燃气涡轮机污染，提醒部署位置与能源结构不能被机房账单遮蔽。",
+        "highlights": [
+          "企业应按任务价值选择投入多少智能",
+          "模型部署需同时核算价格、可用性与环境成本",
+          "数据中心临时燃气供电把外部成本带入社区"
+        ]
+      },
+      {
+        "title": "工具快讯",
+        "intro": "快讯覆盖工具复用、3D 资产、视频价格、科学搜索、直接决策及基础设施等动向。节目没有把所有演示等同成熟生产力，而是反复要求查看适用渠道、分辨率、专业方法、验证状态和真实部署成本。",
+        "highlights": [
+          "Explore与PolyGen 3.0分别压缩工具复用与建模流程",
+          "视频低价、97毫秒决策等数字须区分测试条件和生产环境",
+          "专业场景仍需复核，年度榜单与出货量属于特定统计口径"
+        ]
+      },
+      {
+        "title": "明日看点",
+        "intro": "收束时，节目把明天的观察点落到三处：WAG 草案的生态讨论、智驾险正式合同的责任边界，以及企业是否从“调用最强模型”转向按任务计算智能投入。结论保持开放：现在看到的是窗口，还不是答案。",
+        "highlights": [
+          "WAG草案：关注生态是否愿意接入",
+          "智驾险：关注正式合同如何界定保障",
+          "企业AI：关注按任务匹配模型与成本"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "8caf8b355266cebc77c47dbfa8d02273c55c7f340f5500c39abbddd6c5b43199",
+        "title": "Anthropic 等共同起草 WAG 授权标准草案",
+        "verdict": "准确",
+        "comment": "事实与日报要点一致：标准仍是草案，短期凭证、访问 token 和独立撤销的流程描述清楚。节目没有把目标能力包装成既有行业部署，并提示生态接入和企业授权链改造成本，审慎口径恰当。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "340cb642910fea8cd52b5d6e0fe3193193129f888bb57310671c86965a875806",
+        "title": "量子位发布2026人工智能年度榜单",
+        "verdict": "补充",
+        "comment": "类别、评选启动时间及所引用的Token消耗量、人形机器人出货量均与材料相符。不过应补充发布主体是量子位组委会，并明确这是年度盘点与媒体评选，不是统一性能测试，也不能替代市场份额结论。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "bfa67b9141adc3750f98c3a2c4b6ced698dd2d14ce4b60bab689ca078aa11ac9",
+        "title": "北京试点智能网联新能源汽车商业保险",
+        "verdict": "准确",
+        "comment": "试点范围、参与车企和保险公司数量均与要点一致，且节目准确强调辅助驾驶事故过去也可能由普通新能源商业险赔付。不能从“智驾险”推出自动全赔，责任仍须回到正式合同。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "0568b8c5e90b0c8c2bc04948eac9014d573163529d2d0b85d1785666abef97ff",
+        "title": "Anthropic 上线 Explore 工具二创测试页",
+        "verdict": "准确",
+        "comment": "上线时间、测试状态、网页与桌面端范围、团队版默认开启和企业版手动启用均对应材料。节目也区分了公开浏览与二创所需账户，并注明欧盟、英国暂未开放，事实边界清楚。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "0c5fcf84783b278760884890f88b477721daf158e9966b2d6eaea30da02d20bc",
+        "title": "量子位：秘塔下调MiniMax H3视频生成价格",
+        "verdict": "准确",
+        "comment": "价格数字、秘塔部署渠道及15秒2K示例均与单一来源报道一致，节目同时提醒示例分辨率和服务档位差异。相关表述仍应限定为秘塔入口的大客户报价，不能外推为MiniMax全渠道统一降价。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "303b76754135bab11d8970c8a14164cd6aba528c2b6bdb3891298220819dfd0b",
+        "title": "腾讯混元3D发布PolyGen 3.0",
+        "verdict": "补充",
+        "comment": "发布时间、双版本、最快15秒生成低模、4K精度、6万面上限及自动拆组件均与材料一致，列出的接入平台也准确。需补充的是，“生成即可用”仍待稳定性和独立生产数据验证，生成速度不等于端到端效率。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "231f9dd6e7bd03cf4b13258f5f64578b1cd788bac0eecd7e30e495558e99fec3",
+        "title": "Claude参与发现新矮行星候选体",
+        "verdict": "准确",
+        "comment": "人物、模型、任务设定和不到5小时的候选体发现均与材料相符。节目没有把它写成“模型凭空看见星星”，而是说明移位叠加算法和公开历史数据的作用，并明确候选体尚待确认，证据口径稳健。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 21 个数字均可在事实底稿核对"
+    ]
+  },
+  "sources": {
+    "total_all": 15,
+    "total_main": 1,
+    "shown": 15,
+    "role_filter": "all",
+    "groups": [
+      {
+        "publisher": "科技媒体",
+        "group": "科技媒体",
+        "count": 14
+      },
+      {
+        "publisher": "NVIDIA",
+        "group": "NVIDIA",
+        "count": 1
+      }
+    ],
+    "items": [
+      {
+        "rank": 1,
+        "role": "main",
+        "role_label": "核心信源",
+        "publisher": "AIBase 新闻",
+        "group": "科技媒体",
+        "source_name": "AIBase 新闻",
+        "category": "",
+        "title": "Anthropic 联手 OpenAI 推 WAG 标准,为 AI 智能体配“专属工作证”",
+        "summary": "Anthropic 于 12 月 9 日发布博文,宣布联合 OpenAI、Okta 等机构共同制定“工作负载授权授予”(WAG)标准。该基于 OAuth 的开放标准已提交互联网工程任务组并进入草案阶段,旨在为 AI 智能体签发短期专属凭证,实现身份可追溯与权限可控。 告别共享密钥隐患 此前授权机制多默认背后是真人操作,企业或团队让多个智能体干活时,往往只能共用同一 API 密钥或服务账号。这会导致系统难以分辨调用来源、智能体权限超配,且一旦停用某个智能体,就得连带更换所有密钥",
+        "link": "https://www.aibase.com/zh/news/32825",
+        "published_at": "2026-12-10T14:58:01+00:00"
+      },
+      {
+        "rank": 2,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "智源 BAAI Hub",
+        "group": "科技媒体",
+        "source_name": "智源 BAAI Hub",
+        "category": "",
+        "title": "这,就是2026中国AI的风向标!最值得关注的公司、产品、人物和方案,都在这里了",
+        "summary": "组委会 发自 MEET2027大会现场 量子位 | 公众号 QbitAI 站在岁末,回望2026年,AI圈最出圈的一个词,或许是 “养龙虾” 。 年初,开源智能体OpenClaw火遍全球,很多人第一次把操作电脑、整理文件等任务直接交给了AI。AI Coding也在这一年进一步普及,越来越多没有编程基础的人,可以借助AI把自己的想法变成真正能用的应用。 AI开始接手越来越多的任务,模型调用量也在快速增长。据中国信通院,今年6月,国内日均 Token(词元) 消耗量已达约500万",
+        "link": "https://hub.baai.ac.cn/view/60521",
+        "published_at": "2026-12-10T05:20:00+00:00"
+      },
+      {
+        "rank": 3,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "钛媒体",
+        "group": "科技媒体",
+        "source_name": "钛媒体",
+        "category": "",
+        "title": "智能驾驶出了事故,终于有人愿意为它买单了?",
+        "summary": "文 | 锌消费研究中心 国内首个智驾专属车险在北京试点上线,八家车企、372款L2级家用汽车产品率先纳入保障范围。但消费者真正关心的是,汽车厂商出售智能驾驶功能之后,是否也应该承担与技术能力相匹配的风险和责任? 汽车行业有一个长期存在的矛盾。 在汽车发布会上,智能驾驶是最值得炫耀的技术之一;在汽车销售门店里,智能驾驶是说服消费者购买高配车型的重要理由;但当一辆开启辅助驾驶功能的汽车发生事故时,驾驶员往往仍然需要承担相应的责任。 卖车的时候,车企强调汽车有多聪明;出了事故,消费",
+        "link": "https://www.tmtpost.com/8235284.html",
+        "published_at": "2026-12-10T04:16:36+00:00"
+      },
+      {
+        "rank": 4,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "排放超标 19 倍:马斯克 AI 数据中心被爆严重污染环境,69 台燃气轮机“野蛮发电”",
+        "summary": "IT之家 12 月 10 日消息,纽约时报发布博文, 报道称全球首富埃隆 · 马斯克(Elon Musk)旗下 SpaceXSI 的 Colossus 2 数据中心存在巨大污染问题。 该报道援引 12 月 9 日发表于《美国国家科学院院刊》的研究,称美国麻省理工学院与非营利组织 Carbon Mapper 的研究人员利用美国宇航局 TEMPO 卫星数据, 首次从太空角度测量数据中心配套燃气电厂的空气污染。 IT之家附上相关图片如下: 研究报告聚焦 SpaceXSI 位于美国孟",
+        "link": "https://www.ithome.com/1/039/681.htm",
+        "published_at": "2026-12-10T03:36:41+00:00"
+      },
+      {
+        "rank": 5,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "Anthropic 推 Explore 页面:一键二创现成 AI 工具,告别重复造轮子",
+        "summary": "感谢IT之家网友 肥猫丶 的线索投递! IT之家 12 月 10 日消息,Anthropic 今天(12 月 10 日)宣布推出 Explore 页面, 用户可以发现他人借助 Claude 创作的工具,并能在此基础上二创,进一步制作符合自身需求的版本。 在官方宣传中, 该功能主打“Make your own”体验 ,用户看到合适的共享作品后,点击这个按钮即可生成一份私有副本,再让 Claude 按需求调整。用户和团队不必再从零开始,也不用重复开发相似的工具。IT之家附上相关介",
+        "link": "https://www.ithome.com/1/039/621.htm",
+        "published_at": "2026-12-10T01:45:41+00:00"
+      },
+      {
+        "rank": 6,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "抽卡自由了!15秒2K大片仅需2毛,秘塔把AI视频干到1分钱/秒",
+        "summary": "白菜价满血MiniMax H3",
+        "link": "https://www.qbitai.com/2026/12/516214.html",
+        "published_at": "2026-12-09T15:22:15+00:00"
+      },
+      {
+        "rank": 7,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "腾讯技术工程",
+        "group": "科技媒体",
+        "source_name": "腾讯技术工程",
+        "category": "",
+        "title": "Hy3D PolyGen 3.0 上线,一键直出美术级低模",
+        "summary": "一张概念图,或一个高模,最快 15 秒得到可直接进入引擎的美术级低模。",
+        "link": "https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA==&mid=2649810137&idx=1&sn=ab461531eaab5c72de0bdfa92fa2e3e6",
+        "published_at": "2026-12-09T07:10:00+00:00"
+      },
+      {
+        "rank": 8,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "智源 BAAI Hub",
+        "group": "科技媒体",
+        "source_name": "智源 BAAI Hub",
+        "category": "",
+        "title": "用Claude发现一颗新的矮行星,00后博士生只用了一条Prompt",
+        "summary": "程浅 发自 凹非寺 量子位 | 公众号QbitAI AI for science已经拓展到 太阳系第九行星搜索 了...... 多伦多大学的天体物理学博士生Nolan Koblischke,给Claude Fable 5.2布置了一项任务:寻找尚未被证实存在的太阳系第九大行星。 第九大行星虽没找到,但不到5小时,Claude就从公开的望远镜历史观测数据中找出了一颗新的 矮行星候选体 。 此前,做出同类发现的,是OSSOS国际巡天研究团队、普林斯顿高等研究院、鲁宾天文台这样的专",
+        "link": "https://hub.baai.ac.cn/view/60523",
+        "published_at": "2026-12-10T05:40:00+00:00"
+      },
+      {
+        "rank": 9,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "工信部政策文件",
+        "group": "科技媒体",
+        "source_name": "工信部政策文件",
+        "category": "",
+        "title": "工业和信息化部召开新一代通信网建设推进会",
+        "summary": "2026年12月8日,工业和信息化部在四川省成都市召开新一代通信网建设推进会,深入学习贯彻习近平总书记关于网络强国的重要思想,交流新一代通信网建设经验举措与进展成效,部署落实《新一代通信网建设实施方案》(以下简称《实施方案》)重点工作。工业和信息化部党组成员、副部长余晓晖出席会议并讲话。 会议指出,加快建设新一代通信网,是把握重大战略机遇、推动信息通信技术赋能经济社会数智化发展的重要抓手。要切实把思想和行动统一到党中央决策部署上来,抢抓信息基础设施演进升级和智能经济发展机遇,",
+        "link": "http://www.miit.gov.cn/xwfb/bldhd/art/2026/art_d0d8728ee2f14cc6bf0cebdcc30eb1a7.html",
+        "published_at": "2026-12-08T12:00:00+00:00"
+      },
+      {
+        "rank": 10,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "cnBeta",
+        "group": "科技媒体",
+        "source_name": "cnBeta",
+        "category": "",
+        "title": "95岁台积电创始人张忠谋受访:AI不是泡沫,美国造芯成本是台湾的两倍",
+        "summary": "《哈佛商业评论》旗下HBR IdeaCast播客于当地时间12月8日发布了对台积电创始人张忠谋的采访。现年95岁的张忠谋谈及AI产业发展、全球半导体制造格局以及企业管理等话题,并披露了台积电美国工厂的成本情况。 对于外界关注的AI泡沫问题, 张忠谋认为,AI并非泡沫,但人类需要对其加以控制。 与手机等以往的技术产品不同,AI并不是一种被动的技术,其发展可能走在人类前面。 谈及台积电在美国的投资,张忠谋透露,目前亚利桑那州工厂的单位生产成本约为台湾工厂的两倍,三年前的成本差距甚",
+        "link": "https://www.cnbeta.com.tw/articles/tech/1590180.htm",
+        "published_at": "2026-12-10T06:43:00+00:00"
+      },
+      {
+        "rank": 11,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "Thinking Machines News",
+        "group": "科技媒体",
+        "source_name": "Thinking Machines News",
+        "category": "",
+        "title": "Tinker Serving: Public Beta",
+        "summary": "Read the docs We are launching the public beta for Tinker Serving. Now, your custom model goes from training run to production API in one place. Tinker users can now close the loop from training to serving without needing to export weights ",
+        "link": "https://thinkingmachines.ai/news/tinker-serving/",
+        "published_at": "2026-12-09T00:00:00+00:00"
+      },
+      {
+        "rank": 12,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "微软 CEO 纳德拉:盲目追求最强 AI,就像修了铁路却没有目的地",
+        "summary": "IT之家 12 月 10 日消息,科技媒体 techradar 昨日(12 月 9 日)发布博文,报道称微软首席执行官萨提亚 · 纳德拉(Satya Nadella)发表博文, 提出企业在 AI 上继续投入之前,应先回答一个问题:这项任务到底值得投入多少智能。 纳德拉于 12 月 6 日在个人博客 sn scratchpad 发表了长文《智能的两大前沿》(The Two Frontiers of Intelligence) ,剖析指出 AI 进步可以划分为 2 条路径: 一是",
+        "link": "https://www.ithome.com/1/039/627.htm",
+        "published_at": "2026-12-10T02:06:15+00:00"
+      },
+      {
+        "rank": 13,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "PaperWeekly",
+        "group": "科技媒体",
+        "source_name": "PaperWeekly",
+        "category": "",
+        "title": "物理世界的通用决策模型来了,OmAI联汇发布VLX-Decide",
+        "summary": "从生成答案到直接决策",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724439&idx=1&sn=899e0adf47747670b9a98f9f02d60412",
+        "published_at": "2026-12-08T03:06:00+00:00"
+      },
+      {
+        "rank": 14,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "NVIDIA Developer Blog",
+        "group": "NVIDIA",
+        "source_name": "NVIDIA Developer Blog",
+        "category": "",
+        "title": "Reduce Reference Bias and Improve Splice Junction Detection with NVIDIA Parabricks and DeepSAP",
+        "summary": "Precision medicine is grounded in understanding how unique genetic signatures can change in individuals. These changes can occur throughout the central dogma. Better understanding these changes in DNA and RNA help create powerful tools to f",
+        "link": "https://developer.nvidia.com/blog/reduce-reference-bias-and-improve-splice-junction-detection-with-nvidia-parabricks-and-deepsap/",
+        "published_at": "2026-12-08T17:24:54+00:00"
+      },
+      {
+        "rank": 15,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "“全民巨额收入”:马斯克升级 AI 愿景,未来人人都能过得比现在亿万富翁还好",
+        "summary": "IT之家 12 月 10 日消息,科技媒体 Business Insider 昨日(12 月 9 日)发布博文,报道称全球首富埃隆 · 马斯克(Elon Musk)再度“升级”他对 AI 时代的预测, 称未来将告别“全民高收入”(universal high income),迎来“全民巨额收入”(universal epic income)。 IT之家翻译马斯克推文内容如下: 我所说的超级智能和机器人技术能够实现全民巨额收入,是指每个人都能过上比当今任何亿万富翁都更好的生活!",
+        "link": "https://www.ithome.com/1/039/671.htm",
+        "published_at": "2026-12-10T03:13:56+00:00"
+      }
+    ],
+    "warnings": []
+  },
+  "radar": {
+    "available": false,
+    "status": "unavailable",
+    "rules": {
+      "min_stars": 500,
+      "created_window_days": 30,
+      "recent_push_days": 21,
+      "repeat_window_days": 30,
+      "probe_limit": 12,
+      "pick_count": 1,
+      "runner_up_count": 2
+    },
+    "pick": null,
+    "runner_ups": [],
+    "yesterday": null,
+    "candidates": {
+      "total": 0,
+      "excluded_recent": 0,
+      "fresh": null,
+      "semantics": "unknown",
+      "detail_available": false,
+      "preview": null
+    },
+    "message": "该日期暂无项目雷达"
+  },
+  "quality": {
+    "mode": "normal",
+    "chars": 4423,
+    "turns": 49,
+    "host_a_chars": 2112,
+    "host_b_chars": 1968,
+    "host_char_ratio": 0.482,
+    "chapters": 6
+  },
+  "meta": {
+    "generated_from": {
+      "brief": "data/briefs/brief_2026-12-10.json",
+      "report": "data/editorial/2026-12-10/daily_report_2026-12-10.md",
+      "radar": "data/gh_radar/radar_2026-12-10.json",
+      "playlist": "site/episodes/2026-12-10/playlist.json",
+      "episodes": "data/episodes.json"
+    },
+    "warnings": [
+      "radar_candidate_detail_unavailable"
+    ]
+  }
+}

@@ -1,0 +1,961 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-28",
+  "date_label": "2026年12月28日",
+  "issue": {
+    "number": null,
+    "label": null,
+    "source": "unavailable"
+  },
+  "availability": {
+    "podcast": true,
+    "transcript": true,
+    "playlist": true,
+    "report": true,
+    "sources": true,
+    "radar": false
+  },
+  "podcast": {
+    "title": "今日AI看点 | 2026-12-28",
+    "subtitle": "OpenAI华人研究员:纯代码击败神经网络",
+    "mp3_url": "https://nicekai-jpg.github.io/ai-news-podcast/episodes/2026-12-28.mp3",
+    "duration_seconds": 720.164,
+    "duration_label": "12:00",
+    "speech_seconds": 695.24,
+    "segment_count": 54,
+    "hosts": [
+      {
+        "key": "A",
+        "name": "林夏",
+        "gender": "female",
+        "variants": [
+          {
+            "id": "lively",
+            "label": "青春女声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "professional",
+            "label": "亲切女声",
+            "available": false,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "B",
+        "name": "陈默",
+        "gender": "male",
+        "variants": [
+          {
+            "id": "professional",
+            "label": "专业男声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "lively",
+            "label": "活力男声",
+            "available": false,
+            "default": false
+          }
+        ]
+      }
+    ],
+    "transcript": {
+      "format": "playlist",
+      "segment_count": 54,
+      "segments_url": "episodes/2026-12-28/playlist.json",
+      "text_url": "episodes/2026-12-28.txt"
+    }
+  },
+  "lead": {
+    "text": "林夏、陈默从“AI如何从演示走向真正可用的工作”出发，串联四条主线：翁家翌以纯代码挑战神经网络；FigArchitect把科研绘图变成可局部修改的矢量对象，FrontierAI4S用隐藏测试考察自主实验；Boris Cherny讨论模型增强后Harness变薄；商业端则观察算力承诺、存储周期与本地推理。节目不把亮眼实验直接写成定论，并提醒听众区分作者主张、访谈观点、厂商估算与已披露事实，最后把复现、成本和需求覆盖列为后续观察重点。",
+    "source": "podcast_review",
+    "source_file": "data/editorial/2026-12-28/daily_report_2026-12-28.md"
+  },
+  "metrics": [
+    {
+      "key": "deduped_items",
+      "label": "今日入库",
+      "value": 267,
+      "unit": "条",
+      "source": "brief.metadata.total_deduped"
+    },
+    {
+      "key": "main_stories",
+      "label": "核心研判",
+      "value": 1,
+      "unit": "条",
+      "source": "brief.stories[role=main]"
+    },
+    {
+      "key": "podcast_segments",
+      "label": "双人对谈",
+      "value": 54,
+      "unit": "段",
+      "source": "playlist.chunks"
+    },
+    {
+      "key": "media_outlets",
+      "label": "覆盖媒体",
+      "value": 9,
+      "unit": "家",
+      "source": "brief.stories[].items[0].source_name"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "开场与今日线索",
+      "start": 16.089,
+      "label": "00:16",
+      "source": "script"
+    },
+    {
+      "title": "纯代码挑战神经网络",
+      "start": 66.822,
+      "label": "01:07",
+      "source": "script"
+    },
+    {
+      "title": "科研绘图与自主实验",
+      "start": 195.981,
+      "label": "03:16",
+      "source": "script"
+    },
+    {
+      "title": "模型变强框架变薄",
+      "start": 328.086,
+      "label": "05:28",
+      "source": "script"
+    },
+    {
+      "title": "增长账本与硬件回声",
+      "start": 416.738,
+      "label": "06:57",
+      "source": "script"
+    },
+    {
+      "title": "快讯观察与明日看点",
+      "start": 598.889,
+      "label": "09:59",
+      "source": "script"
+    }
+  ],
+  "report": {
+    "title": "深度日报 2026-12-28",
+    "lead": "OpenAI研究工程师翁家翌近日发表长文《用代码击败神经网络》。报道将6.3 Astra描述为一套不使用神经网络、依靠纯代码与“启发式学习”（HL）的方案，并称其覆盖图像分类、雅达利游戏、MuJoCo连续控制和围棋。翁家翌在文中提出，代码是人工智能的第一种形式，也将是最后一种；这是作者在长文中表达的研究判断。",
+    "deep_dives": [
+      {
+        "heading": "1、翁家翌长文介绍纯代码AI实验",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "OpenAI研究工程师翁家翌近日发表长文《用代码击败神经网络》。报道将6.3 Astra描述为一套不使用神经网络、依靠纯代码与“启发式学习”（HL）的方案，并称其覆盖图像分类、雅达利游戏、MuJoCo连续控制和围棋。翁家翌在文中提出，代码是人工智能的第一种形式，也将是最后一种；这是作者在长文中表达的研究判断。\n在图像分类实验中，6.3 Astra使用一段仅237行的纯代码，在报道所写的“mageNet”上取得66.0%的准确率；同一材料列出的AlexNet准确率为56.5%。报道还称，该分类器从训练到推理均未使用神经网络，方法由Fisher向量提取特征与脊回归分类组成，并由“启发式学习”（HL）驱动。\n在游戏测试方面，6.3 Astra在57款雅达利游戏中的战绩为53胜2平2负，报道将其与此前最佳神经网络成绩作比较；在MuJoCo连续控制任务中，材料列出7胜。上述结果均被作为长文中纯代码与启发式学习跨任务验证的一部分列出，证据正文未给出各任务的完整对手名单或逐项分数。\n在围棋测试中，报道称，翁家翌把类似AlphaGo架构中的神经网络替换为纯代码和决策树，程序通过自我对弈修改代码规则；对阵Pachi 500时，胜率为75.0%，Elo积分超1290分。该项结果也被用来支撑翁家翌关于“纯代码AGI”的论述，但现有材料呈现的是长文中的实验陈述与作者解释。"
+          },
+          {
+            "label": "背景",
+            "text": "报道提供的背景线索是，翁家翌六个月前仍认为AI无法仅靠编写Python代码解决ImageNet难题；此次长文则以6.3 Astra的结果支持相反主张，并提出代码是人工智能的第一种形式，也将是最后一种。现有材料未交代其前后论述转变所依据的完整论证过程。"
+          },
+          {
+            "label": "影响",
+            "text": "如果图像分类、游戏控制和围棋结果可被复现，这项工作可能推动研究者重新比较代码生成、显式规则与神经网络学习之间的取舍。当前证据不足以支持纯代码已经成为通用技术路线，也不宜据此直接判断其对AGI、机器人或主流模型部署的现实影响。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "新智元（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652752419&idx=1&sn=b46fd1934b2f405570a153e5c1055fcf",
+            "official": false
+          },
+          {
+            "label": "智源 BAAI Hub",
+            "link": "https://hub.baai.ac.cn/view/61152",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "2、闪迪股价较6月份高峰期下跌70%",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据快科技2026年12月26日报道，内存、闪存价格一年来涨了几倍，夸张的甚至有10倍涨幅。同一报道提到，闪迪股价从去年的30美元涨到今年最高近300美元，而目前较6月份的高峰期下跌70%，只剩下不到90美元。报道还称，美日韩的存储芯片公司今年股价都在大跌，腰斩的不在少数。\n该报道预计，今年PC、手机市场的销量会是2013年以来最严重的下滑，跌幅双位数，明年还得再跌双位数以上。报道将这一终端市场判断与存储价格上涨、PC和手机厂商日子艰难并列讨论，并把依赖这两个市场的闪迪列为受到影响的案例；这些市场预测及因果联系在当前证据中均来自同一来源。\n报道援引闪迪披露的8-K文件称，56.5%的营收来自边缘设备ODM制造商和零售消费级市场，仅有43.5%与超大规模数据中心相关。按该来源的表述，这一收入结构使闪迪更容易受到PC、手机市场下滑及厂商砍单的影响。报道未在可见正文中展示8-K文件原文，当前只能核验到快科技对该文件的转述。\n报道称，内存芯片因AI市场对HBM的需求居高不下，目前价格依然坚挺；现货价虽也在跌，但“20%左右”的跌幅相比闪存“腰斩起步”的跌幅要少得多。该来源判断，内存起码还能涨半年，闪存价格明年还会进一步降价。报道还称，三星、SK海力士及美光具备内存芯片业务，而闪迪只靠NAND闪存芯片；日本铠侠同样只有闪存业务，今年从高位下跌70%。"
+          },
+          {
+            "label": "背景",
+            "text": "背景口径：报道将当前周期概括为AI拉动的HBM需求与PC、手机需求承压同时发生。三星、SK海力士和美光被放在拥有内存芯片业务的一侧，闪迪与铠侠则被放在主要依赖闪存业务的一侧；该比较用于解释其价格敏感度差异，但并非完整的行业供需模型。"
+          },
+          {
+            "label": "影响",
+            "text": "潜在影响：若报道中的终端销量下滑与闪存降价预期兑现，消费电子厂商可能继续面对存储价格高位与终端需求下滑并存的局面，闪迪的收入与盈利表现也可能比业务覆盖更多存储品类的公司更敏感。后续应重点核对消费终端销量、NAND现货及合约价格，以及闪迪季度业务结构。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "快科技（AI/智能）",
+            "link": "https://m.mydrivers.com/newsview/1176283.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "3、FigArchitect开源原生可编辑科研绘图框架",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "来自上海人工智能实验室、香港科技大学、上海创智学院、中国科学技术大学等机构的研究团队开源了 FigArchitect，将其定义为面向原生可编辑科研绘图的 Agent Harness。论文标题为“FigArchitect: Multimodal Agent Policies for Native Editable Scientific Figure Generation”，证据同时列出 arXiv 论文地址、项目主页和 GitHub 开源代码地址。团队提出要验证的问题是：在不依赖昂贵旗舰大模型的情况下，为轻量级、低成本的多模态模型配置面向图形构建的有状态环境，其科研绘图能力能够达到何种程度。\nFigArchitect 把科研配图构建过程抽象为可执行的图形环境，采用分步绘制与检查的工作流，而非一次性生成整张图。报道所述流程中，整个过程不经过整图文生图，也没有从像素图到矢量化重建的环节；文字、公式、坐标轴、图形和箭头从一开始即作为场景中可独立寻址的原生矢量对象存在。报道将这一设计对应到按对象定位、精准修改局部且尽量不破坏整体结构的科研绘图需求。\n报道将现有 AI 科研绘图概括为两类路径：一类先由文生图模型输出整张位图草稿，再通过 OCR 和矢量化尝试还原为可编辑对象；另一类让大模型一次性写出整段 SVG 代码，或使用通用编程智能体反复修改。报道指出，前一类路径容易叠加公式错乱、文字错位与箭头漂移，后一类路径缺少图形结构和视觉反馈闭环，局部修改可能牵动全局。\n证据中的“图 1｜FigArchitect 原生生成的六组科研配图示例”展示了六组由该系统原生生成的科研配图示例。该图说明给出的成本比较为：单图平均模型 API 成本较 Codex–Astra 降低约 93%。这里的比较对象在证据正文中写作“Codex–Astra”，比较指标写作“单图平均模型 API 成本”；当前可见证据未展示该图注之外的成本明细或评测表格。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：生成式模型已能快速产出精致插画和图表，但论文配图还要求结构正确、文字和公式准确，并能接受局部修订。现有方案在“位图生成后重建”和“整段 SVG 或通用智能体修改”之间取舍：前者面临从像素还原时的信息损失，后者可能缺少结构化对象和视觉反馈。FigArchitect 选择先生成可寻址矢量对象，再按场景分步构建与修改的路线。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：对科研用户，可编辑对象有望把 AI 绘图从一次性产出变成可迭代的图形工作流；对开发者，这提供了将多模态模型、图形状态和渲染反馈组合成 Agent Harness 的实现样本。是否真正优于现有方法仍取决于配图正确率、可编辑性、跨图种泛化、人工修订时间和总成本等指标，而当前证据只明确给出一项成本对比，不能据此直接判断全面领先。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "FigArchitect 论文（arXiv）",
+            "link": "https://arxiv.org/abs/2612.16979",
+            "official": true
+          },
+          {
+            "label": "FigArchitect 项目主页",
+            "link": "https://sgysy.github.io/figarchitect/",
+            "official": true
+          },
+          {
+            "label": "FigArchitect 开源代码（GitHub）",
+            "link": "https://github.com/SGYSY/FigArchitect",
+            "official": true
+          },
+          {
+            "label": "我爱计算机视觉",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668746&idx=1&sn=b9bad5b910ecc27120b686485033e4aa",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "4、纳德拉以文艺复兴类比反思AI价值",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "IT之家12月28日消息，微软首席执行官萨提亚·纳德拉“昨日”在X平台发表长文，将当前的AI热潮与文艺复兴相提并论。纳德拉在文中援引作家艾达·帕尔默（Ada Palmer）2025年出版的著作《创造文艺复兴：黄金时代的迷思》。他引用帕尔默的说法指出，文艺复兴这个给后人留下诸多璀璨瑰宝的时代，对当时的人来说却未必是“黄金时代”。\n纳德拉表示，他对AI时代的记述每天都在变化。尽管AI的规模定律（Scaling Laws）看起来让人们有了“超能力”，他有时仍会思考，这项技术究竟能否真正让人们过上更好的生活。他在长文中写道：“或许有一天，历史学家回顾这段历史时会将其称为‘AI黄金时代’。”他随后继续写道：“然而如果我们也写出类似当年寄给马基雅维利的那封信，就算我们在技术领域创造出《大卫》和《蒙娜丽莎》，又有什么意义呢？我们的雄心不能只是创造出令人惊叹的事物，更应改善当下人们的生活。”"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：现有材料主要提供纳德拉长文的文艺复兴类比，背景包括他援引艾达·帕尔默2025年的著作，以及对1506年书信故事的引用。材料未提供此前连续事件或微软内部决策背景，因此不能据此推断相关表态与具体业务调整之间的联系。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：目前能确认的影响限于公开讨论层面，尚未出现材料可支持的产品、投入或政策结果。后续影响需以纳德拉或其他管理层是否提出更具体的社会效益指标，以及企业是否采取相应行动来验证。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "IT之家 AI",
+            "link": "https://www.ithome.com/1/048/274.htm",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "5、FrontierAI4S测试科研智能体自主研究能力",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "来自CMU、Duke、UW、UIUC、NIH、Ai2、NVIDIA等机构的AI研究者和科学家构建了评测基准FrontierAI4S。该基准涵盖蛋白质折叠、晶体生成、核聚变控制等20项科学任务，每项任务设有客观、可量化的评价指标，并以该领域前沿方法作为对照，用于考察科研智能体的自动化科研能力。\n首批接受FrontierAI4S挑战的是分别由Claude Fable 5.2和GPT-6 Astra驱动的两款科研智能体，文中简称Fable和GPT-6。评测关注智能体能否根据实验结果持续改进算法，并自主决定下一步研究方向；FrontierAI4S v0.1首批开放了20个科研环境。\n为隔离开发与评测，研究团队基于Harbor构建了两套相互隔离的实验环境。在开发环境中，智能体可以提出假设、编写代码、开展实验，并依据开发集成绩决定下一步研究方向；在评测环境中，独立评测程序使用隐藏测试集为提交的算法打分，智能体无法接触隐藏测试集，也无法得知自己的测试成绩。\n首轮评测共开展了40次实验，两款科研智能体分别挑战全部20项任务，报道以48小时作为评测时间窗口。报道同时回顾，蛋白质结构预测从2018年的初代AlphaFold发展到2026年的SoupFold，探索时间接近八年；前沿模型在FoldBench蛋白质–蛋白质界面预测任务上的成功率已接近80%。"
+          },
+          {
+            "label": "背景",
+            "text": "从编辑分析看，自动化科研的难点不只在生成代码，还在选择下一轮实验、依据结果调整方案并避免测试泄漏。FrontierAI4S通过开发集迭代与独立评测机制拆解这一流程，考察范围从研究决策延伸至算法验证，而非单次问答或单个基准测试。"
+          },
+          {
+            "label": "影响",
+            "text": "潜在影响主要体现在评测方法和研究工具两个层面：基准可为科研智能体提供跨任务、可量化的横向比较，也可促使后续评测纳入隐藏测试、实验复现和资源成本等维度。现有材料不足以判断该方法能否迁移到真实实验室，也不能据此推断两款智能体已达到或超过人类专家水平。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "新智元（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652752305&idx=3&sn=594335c5628f0d3edf3128f58e545121",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "6、R³-OPD公开多模态蒸馏离线方案",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "机器之心于2026-12-27 12:28发布报道，论文团队提出R³-OPD，尝试把视觉在线策略蒸馏直接离线化：仅让初始学生模型提前采一条rollout并保存，再转为离线训练，以减少在线训练中反复采样与教师逐token打分带来的GPU开销。论文题为《One Rollout Is Enough: Offline On-Policy Distillation for Vision-Language Models》，代码和复现脚本已放在GitHub。\n报道给出的Qwen3-VL-2B基线准确率分别为Geo3K上的52.1%和MathVerse上的42.6%。作为对照，在策略蒸馏（On-Policy Distillation, OPD）中，学生自行采样生成回复，再由教师模型逐词打分纠偏；VA-OPD、Vision-OPD等视觉OPD方法还会对比原图和退化图，专门调高视觉关键token的权重。\n多模态输入中，单张图就占几百个视觉token，一条推理链动辄上千token。在线OPD每一步都要让学生重新自回归采样多条推理链，再让教师对生成内容逐token打分。报道给出的成本案例是：在Geometry3K的2,101道题上把8B蒸馏给2B，在线VA-OPD在H20上跑3个epoch需要115.7个GPU小时。"
+          },
+          {
+            "label": "背景",
+            "text": "在策略蒸馏中，学生生成rollout，教师逐词打分纠偏；多模态长推理链放大了重复采样的计算成本。报道还指出，直接把标量视觉加权照搬到单条rollout的离线训练几乎不见涨点，因此R³-OPD还需处理如何识别并利用依赖画面的少数关键token。"
+          },
+          {
+            "label": "影响",
+            "text": "潜在影响主要在开发者与模型训练环节：若方法能够被独立复现，可能提供一条降低多模态后训练成本的路径。后续应关注开源代码对论文结果的复现情况，以及单条rollout对不同数据分布、任务难度和模型规模的适用边界，这些问题尚不能由当前材料确定。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "论文：One Rollout Is Enough: Offline On-Policy Distillation for Vision-Language Models",
+            "link": "https://arxiv.org/abs/2612.21623",
+            "official": true
+          },
+          {
+            "label": "开源代码：R3-OPD",
+            "link": "https://github.com/Pureeeee/R3-OPD",
+            "official": true
+          },
+          {
+            "label": "机器之心（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083424&idx=3&sn=78741c8e9f0a21790eb02b57231c6d6d",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "7、Anthropic工程师称Harness将随模型增强变薄",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "量子位于2026-12-27发布的文章转述了Lex Fridman对Anthropic的访谈。Boris Cherny表示，负责Claude Code的团队与负责Claude平台工程的团队都相信AGI，Anthropic会筛选认同这一方向的人。文中称，就当前版本而言，Claude Code已经可以自动化大部分产品开发与维护工作；平台工程团队也在逼近这一水平，但分布式系统本身要复杂得多。\n在访谈中，Boris Cherny判断，随着模型越来越强，Harness会越做越薄，许多今天精心设计的工具、提示词和工作流最终都会被“苦涩的教训”吞噬。Lex Fridman随后直接问他，作为Claude Code负责人，目标是是否让Claude Code下架；Boris回答：“我觉得那会是一件很棒的事。”量子位将这段问答列为访谈中最尖锐的判断之一。\n量子位的访谈转述称，Claude Code自身的代码在过去一年已经100%由AI编写，AI编程中至少80%的“魔法”来自基模本身，而非Harness。Boris Cherny还表示，普通任务盲目堆砌多Agent并不会变聪明，真正的智力增益只来自更多有效Token的投入，以及隔离独立的上下文窗口。"
+          },
+          {
+            "label": "背景",
+            "text": "这场访谈的技术背景是模型能力与外围工程层之间的取舍：文章把Harness与工具、提示词、工作流放在同一语境中，并以模型能力增强为前提讨论其变薄。当前材料没有提供Anthropic官方路线图，也没有可用于串联的前序事件信息，因此背景只能限定为该篇转述所呈现的争论。"
+          },
+          {
+            "label": "影响",
+            "text": "若开发者接受上述方向，可能重新评估多Agent、提示词和工具调用的复杂度，把优化重点转向有效Token、上下文隔离及基模能力，这会影响AI编程工具的设计优先级。对Claude Code自身生命周期的影响目前无法判断，因为现有材料只有访谈问答，没有正式下架时间表或执行方案。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位（访谈转述）",
+            "link": "https://www.qbitai.com/",
+            "official": false
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/519770.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "8、Google 为 Gemini 增加密码学防护措施",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "Google 表示，正为最新 Gemini 模型采取措施，防止这些模型被用于“破解广泛使用的密码学方案”。该动作被放在近期有关在线加密与密码学潜在威胁的讨论中：Google 的公告被视为对此类担忧的一次回应。已提供的证据没有呈现防护机制的技术细节、测试结果或适用范围，因此目前能确认的是行动方向，而非实现方式或实际防护效果。\n本月早些时候，美国国家安全局及其他政府组织发布了一份措辞较为含糊的声明，提出不断演变的威胁要求科技公司与政府合作，“迅速升级我们的数字基础设施和网络安全能力”。随后，Amazon、Anthropic、Apple、Cloudflare、Google、Meta、Microsoft、OpenAI 和 Oracle 发布联合声明，表示正在推动“加速过渡”到后量子密码学。\n围绕威胁严重性的混淆与猜测曾导致比特币及其他加密货币大幅下跌。报道指出，这些担忧似乎源自 Anthropic 与 OpenAI 的研究；两家公司称发现了“保护互联网的部分密码学中的弱点”，但同时表示这些弱点“并非对公众的即时威胁”。因此，材料呈现了市场担忧与研究方风险判断之间并不一致的程度表述。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：相关讨论同时涉及政府提出的数字基础设施升级要求、科技公司的后量子密码迁移承诺，以及 Anthropic 与 OpenAI 对互联网密码学弱点的研究。Google 的此次动作位于这一连续脉络中，但所给材料不足以说明它与前述联合声明或具体研究之间存在直接的技术承接关系。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：若防护措施主要针对攻击性密码分析，并配套清晰的例外与审计机制，影响可能集中于模型调用规则和安全评估流程；若限制范围较宽，则可能压缩开发者开展授权研究、故障排查和教学验证的空间。具体影响仍取决于尚未披露的实现方式与上线安排。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无关于 Google 此项措施的直接公开反方信息。相关研究中，Anthropic 与 OpenAI 表示相关密码学弱点“并非对公众的即时威胁”，这提供了不同于市场严重性担忧的一项判断，但该判断不等于反对 Google 增加防护措施。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "TechCrunch AI",
+            "link": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      }
+    ],
+    "frontier": [],
+    "raw_paragraphs": [],
+    "toc": [
+      {
+        "level": 3,
+        "text": "1、翁家翌长文介绍纯代码AI实验"
+      },
+      {
+        "level": 3,
+        "text": "2、闪迪股价较6月份高峰期下跌70%"
+      },
+      {
+        "level": 3,
+        "text": "3、FigArchitect开源原生可编辑科研绘图框架"
+      },
+      {
+        "level": 3,
+        "text": "4、纳德拉以文艺复兴类比反思AI价值"
+      },
+      {
+        "level": 3,
+        "text": "5、FrontierAI4S测试科研智能体自主研究能力"
+      },
+      {
+        "level": 3,
+        "text": "6、R³-OPD公开多模态蒸馏离线方案"
+      },
+      {
+        "level": 3,
+        "text": "7、Anthropic工程师称Harness将随模型增强变薄"
+      },
+      {
+        "level": 3,
+        "text": "8、Google 为 Gemini 增加密码学防护措施"
+      }
+    ],
+    "char_count": 6693,
+    "reading_minutes": 17,
+    "editor_verdict": "整体上，日报与所给证据基本一致，多数数字均保留来源归属，并对正文截断、复现条件和统计口径作了限定。最需处理的是Google条目误称未提供完整报道链接，以及FigArchitect、量子位的来源标注；成本和提速等标题级结论仍不宜前置为已验证结果。\n\n【补充】翁家翌长文介绍纯代码AI实验：各项数字均能与证据正文逐项对应，包括237行、66.0%对56.5%、53胜2平2负、7胜，以及Pachi 500的75.0%胜率和1290分以上Elo。当前主要缺口是原始长文、代码与实验协议；两条材料近乎同文，不能视为独立复现。\n\n【准确】闪迪股价较6月份高峰期下跌70%：标题与正文中的股价区间可相互印证：近300美元高点下跌70%后约为90美元。PC和手机销量、存储价格周期及8-K收入结构均明确归于快科技转述，未把预测写成确定事实；仍需补股价时点及8-K原文，避免把相关性直接写成因果。\n\n【需修正】FigArchitect开源原生可编辑科研绘图框架：对成本结论的处理较稳妥：正文只写「来源图注称」约93%，并明确「Codex–Astra」与报道标题「GPT-6 Astra」的关系未核实，也未换算成「单图不到1元」。但52CV属二手报道，论文、仓库和完整评测表尚未由现有证据核验。\n\n【准确】纳德拉以文艺复兴类比反思AI价值：人物、著作年份、引文和核心观点均与证据一致，且将这段话明确限定为CEO个人公开表述，没有上升为微软公司立场或业务变化。唯一缺口是X原帖、确切发布日期和完整上下文；这些宜列为待核项，而非补写推断。\n\n【准确】FrontierAI4S测试科研智能体自主研究能力：20项任务、40次实验、两类智能体、开发集与隐藏测试集隔离，以及48小时窗口和FoldBench约80%的回顾，均能对应证据。日报没有沿用标题中的「7项突破」作为已证实结果，在证据截断处保持克制是恰当的。\n\n【准确】R³-OPD公开多模态蒸馏离线方案：成本案例与基线数字准确：Geo3K 2,101题、3个epoch、115.7 GPU小时，以及52.1%和42.6%均有出处。正文未展示11.5倍提速和性能反超的表格，日报将其留在待核项而未写成事实，编辑口径稳妥。\n\n【需修正】Anthropic工程师称Harness将随模型增强变薄：「Harness会变薄」、100%由AI编写、80%来自基模等表述均按访谈转述呈现，且注明是个人判断。来源列表重复列了量子位首页和实际文章；应删除首页这一非文章链接，并保留带日期的原文地址。\n\n【需修正】Google 为 Gemini 增加密码学防护措施：Google拟限制最新Gemini用于破解密码方案的方向与证据一致；联合声明、密码学研究及「并非即时公众威胁」的限定也未遗漏。问题在不确定性栏称「未提供完整报道链接」，但来源列表已给出TechCrunch文章URL，应只说缺Google原始公告。",
+    "source_file": "data/editorial/2026-12-28/report.json"
+  },
+  "report_review": {
+    "overall": "整体上，日报与所给证据基本一致，多数数字均保留来源归属，并对正文截断、复现条件和统计口径作了限定。最需处理的是Google条目误称未提供完整报道链接，以及FigArchitect、量子位的来源标注；成本和提速等标题级结论仍不宜前置为已验证结果。",
+    "items": [
+      {
+        "event_id": "2fd7f4d47734ec9ac26316c48b092a0d59ef371f1383f3776f46a92819003433",
+        "title": "翁家翌长文介绍纯代码AI实验",
+        "verdict": "补充",
+        "comment": "各项数字均能与证据正文逐项对应，包括237行、66.0%对56.5%、53胜2平2负、7胜，以及Pachi 500的75.0%胜率和1290分以上Elo。当前主要缺口是原始长文、代码与实验协议；两条材料近乎同文，不能视为独立复现。",
+        "corrections": [
+          "新智元与BAAI Hub的证据正文几乎逐字相同，宜明确注明转载关系，不把两个页面表述为两项独立验证。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "df49c643f11d53c6e561927f14ef7f073127c701ae24ad43626d318f21f5d14f",
+        "title": "闪迪股价较6月份高峰期下跌70%",
+        "verdict": "准确",
+        "comment": "标题与正文中的股价区间可相互印证：近300美元高点下跌70%后约为90美元。PC和手机销量、存储价格周期及8-K收入结构均明确归于快科技转述，未把预测写成确定事实；仍需补股价时点及8-K原文，避免把相关性直接写成因果。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "0de1310f0389fd7b0c6923491b81dff1be9731b0467550eee40654a17505b37f",
+        "title": "FigArchitect开源原生可编辑科研绘图框架",
+        "verdict": "需修正",
+        "comment": "对成本结论的处理较稳妥：正文只写「来源图注称」约93%，并明确「Codex–Astra」与报道标题「GPT-6 Astra」的关系未核实，也未换算成「单图不到1元」。但52CV属二手报道，论文、仓库和完整评测表尚未由现有证据核验。",
+        "corrections": [
+          "来源列表将52CV报道标为official=true不妥，该文应按二手来源处理；论文、项目主页和GitHub可列为一手材料线索，但现有证据尚未核验其内容。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "d286dc7074b324bb4bba1a98f0cfb7a42b5c7fcaff53119b4de6d5cb016bca0b",
+        "title": "纳德拉以文艺复兴类比反思AI价值",
+        "verdict": "准确",
+        "comment": "人物、著作年份、引文和核心观点均与证据一致，且将这段话明确限定为CEO个人公开表述，没有上升为微软公司立场或业务变化。唯一缺口是X原帖、确切发布日期和完整上下文；这些宜列为待核项，而非补写推断。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "67641247e227cf250e5a2f0648369fa9d3feb54c39cc51f8d1c0d66360196cc3",
+        "title": "FrontierAI4S测试科研智能体自主研究能力",
+        "verdict": "准确",
+        "comment": "20项任务、40次实验、两类智能体、开发集与隐藏测试集隔离，以及48小时窗口和FoldBench约80%的回顾，均能对应证据。日报没有沿用标题中的「7项突破」作为已证实结果，在证据截断处保持克制是恰当的。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "ba3755d4e859c635d3fc7b295a3e43dc3657d456311735130b2e3f9e51f72411",
+        "title": "R³-OPD公开多模态蒸馏离线方案",
+        "verdict": "准确",
+        "comment": "成本案例与基线数字准确：Geo3K 2,101题、3个epoch、115.7 GPU小时，以及52.1%和42.6%均有出处。正文未展示11.5倍提速和性能反超的表格，日报将其留在待核项而未写成事实，编辑口径稳妥。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "4835b0c82df20598ac79f00e45b1a2ffc78799c99b25b29944fddfd8475a5659",
+        "title": "Anthropic工程师称Harness将随模型增强变薄",
+        "verdict": "需修正",
+        "comment": "「Harness会变薄」、100%由AI编写、80%来自基模等表述均按访谈转述呈现，且注明是个人判断。来源列表重复列了量子位首页和实际文章；应删除首页这一非文章链接，并保留带日期的原文地址。",
+        "corrections": [
+          "sources中的「量子位（访谈转述）」只是网站首页，与下一条实际文章链接属于同一来源，应删除该条或合并，避免让读者误以为是两项来源。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "7732184ccf2576d11bd9c3999e8bc2c83822c0da1f2d52d1a7e900e0444665d0",
+        "title": "Google 为 Gemini 增加密码学防护措施",
+        "verdict": "需修正",
+        "comment": "Google拟限制最新Gemini用于破解密码方案的方向与证据一致；联合声明、密码学研究及「并非即时公众威胁」的限定也未遗漏。问题在不确定性栏称「未提供完整报道链接」，但来源列表已给出TechCrunch文章URL，应只说缺Google原始公告。",
+        "corrections": [
+          "uncertainty中「未提供完整报道的链接」不准确，TechCrunch文章URL已在sources中；应改为「未提供Google原始公告或完整公告内容」。"
+        ],
+        "highlights": []
+      }
+    ],
+    "risks": [
+      "多数事件只有单一或同源二手材料，原始公告、论文、代码、数据及评测协议尚未核验；转载数量不能当作独立复现。",
+      "事件1的「mageNet/ImageNet」和事件3的「Codex–Astra/GPT-6 Astra」存在名称口径疑点，发布前应回到一手材料确认。",
+      "事件2的股价缺少具体统计时点，8-K原文、PC和手机销量预测机构及存储价格序列均缺失，70%跌幅与经营因果暂不可独立确认。",
+      "事件5的「7项突破」和事件6的「提速11.5倍、性能反超在线蒸馏」不在可见证据正文中，不能作为已验证结果。",
+      "事件7的「100%由AI编写」「至少80%」缺少统计口径；事件8未披露Gemini防护机制、适用版本和测试效果。"
+    ]
+  },
+  "podcast_review": {
+    "overall": "本期以“能力、成本、用途”串联纯代码、科研智能体、模型框架与硬件周期，主线清楚，也多次区分实验陈述、个人判断与可外推结论。FigArchitect与FrontierAI4S两段信息密度较高。仍需警惕商业、快讯章节的单源数据口径，并补入被遗漏的R³-OPD离线蒸馏事件。",
+    "show_notes": "林夏、陈默从“AI如何从演示走向真正可用的工作”出发，串联四条主线：翁家翌以纯代码挑战神经网络；FigArchitect把科研绘图变成可局部修改的矢量对象，FrontierAI4S用隐藏测试考察自主实验；Boris Cherny讨论模型增强后Harness变薄；商业端则观察算力承诺、存储周期与本地推理。节目不把亮眼实验直接写成定论，并提醒听众区分作者主张、访谈观点、厂商估算与已披露事实，最后把复现、成本和需求覆盖列为后续观察重点。",
+    "chapters": [
+      {
+        "title": "开场与今日线索",
+        "intro": "两位主播以“能力、成本、用途”为统一框架，说明技术路线、工具形态和资本新闻并非彼此孤立，并预告全期既看实验产出，也看证据边界与商业约束。",
+        "highlights": [
+          "纯代码、科研绘图与实验智能体分别对应底座、交互和决策",
+          "模型与芯片公司的增长必须和现金流、合同一起看",
+          "路线信号不等于范式替代"
+        ]
+      },
+      {
+        "title": "纯代码挑战神经网络",
+        "intro": "围绕翁家翌的纯代码实验，节目梳理图像分类、雅达利、MuJoCo与围棋结果，并把更可检查、更易部署的潜力，与尚缺完整复现的终局判断分开。",
+        "highlights": [
+          "237行分类程序取得66.0%，但作者结果仍待独立复现",
+          "代码程序与大模型可形成“写规则—重复执行”的分工",
+          "效率与能耗优势不能由这组实验直接外推"
+        ]
+      },
+      {
+        "title": "科研绘图与自主实验",
+        "intro": "章节把可编辑科研绘图和自主实验放在同一工作流中：前者保留对象级修改，后者以量化环境和隐藏测试检查智能体是否真正形成研究循环。",
+        "highlights": [
+          "FigArchitect以原生矢量对象替代整图生成",
+          "单图平均模型API成本据称较Codex–Astra低约93%",
+          "FrontierAI4S用开发集与隐藏测试集隔离评测"
+        ]
+      },
+      {
+        "title": "模型变强框架变薄",
+        "intro": "节目以Boris Cherny关于Harness变薄和多Agent的判断为轴，对照FigArchitect说明通用编排层与专业环境并非只能二选一，并提醒模型能力与工具价值可同时变化。",
+        "highlights": [
+          "“至少80%的魔法来自基模”属于访谈观点",
+          "有效Token和独立上下文比堆多Agent更受强调",
+          "专业Harness仍可补充模型缺少的上下文与反馈"
+        ]
+      },
+      {
+        "title": "增长账本与硬件回声",
+        "intro": "这一章把增长、算力合同和硬件周期放在同一张账上，再以旧显卡搭建的本地推理机提供另一种成本与数据自主方案，但明确不能据此判定本地一定优于云端。",
+        "highlights": [
+          "Anthropic营收为估算，算力承诺具有固定到期结构",
+          "闪迪更暴露于PC、手机与NAND周期",
+          "72GB本地推理展示旧硬件再利用，但成本口径有限"
+        ]
+      },
+      {
+        "title": "快讯观察与明日看点",
+        "intro": "收尾汇总制造、密码安全、芯片设计、三维重建、端侧产品、能效模型与纳德拉的价值反思，结尾把复现、可重复流程和需求覆盖列为下一期观察点。",
+        "highlights": [
+          "政策与安全动态补充AI走向现实的外部条件",
+          "单条快讯需区分论文成果、产品展示与个人观点",
+          "后续重点：复现实验、流程化和算力需求"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "2fd7f4d47734ec9ac26316c48b092a0d59ef371f1383f3776f46a92819003433",
+        "title": "翁家翌长文介绍纯代码AI实验",
+        "verdict": "补充",
+        "comment": "文稿准确保留了237行、66.0%、57款游戏及围棋等实验陈述，并明确它们来自作者长文、仍待复现。但“击败DQN等”缺少现有材料中的完整对手名单与逐项分数，需补充原始出处。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "df49c643f11d53c6e561927f14ef7f073127c701ae24ad43626d318f21f5d14f",
+        "title": "闪迪股价较6月份高峰期下跌70%",
+        "verdict": "准确",
+        "comment": "股价区间、较高点回撤70%及56.5%/43.5%的业务结构与参考材料一致，文稿也区分了NAND与HBM相关内存。PC和手机预测来自单一报道，宜保留归因，不宜写成已发生事实。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "0de1310f0389fd7b0c6923491b81dff1be9731b0467550eee40654a17505b37f",
+        "title": "FigArchitect开源原生可编辑科研绘图框架",
+        "verdict": "补充",
+        "comment": "分步规划、对象级矢量生成和局部修改的描述准确；“降低约93%”也限定为单图平均模型API成本。但“很明确”偏强，当前证据未展示完整成本明细，不能外推为总成本优势。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "d286dc7074b324bb4bba1a98f0cfb7a42b5c7fcaff53119b4de6d5cb016bca0b",
+        "title": "纳德拉以文艺复兴类比反思AI价值",
+        "verdict": "补充",
+        "comment": "文艺复兴类比及“技术成就不能自动替代生活改善”的概括与原意一致。建议明确这是纳德拉的个人公开表述，而非微软正式公司立场，也不是AI社会效益的实证结论。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "67641247e227cf250e5a2f0648369fa9d3feb54c39cc51f8d1c0d66360196cc3",
+        "title": "FrontierAI4S测试科研智能体自主研究能力",
+        "verdict": "准确",
+        "comment": "20项任务、48小时、40次实验及开发与隐藏评测隔离均与材料一致，文稿还强调智能体看不到测试成绩。重点应保持为评测研究循环，而非已证明通用科研能力。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "ba3755d4e859c635d3fc7b295a3e43dc3657d456311735130b2e3f9e51f72411",
+        "title": "R³-OPD公开多模态蒸馏离线方案",
+        "verdict": "补充",
+        "comment": "这条日报要点未在播客正文出现。若补入，应介绍以一次rollout开展离线策略蒸馏、降低GPU开销的方向，并注明现有材料只有单一来源，完整实验表尚未展示。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "4835b0c82df20598ac79f00e45b1a2ffc78799c99b25b29944fddfd8475a5659",
+        "title": "Anthropic工程师称Harness将随模型增强变薄",
+        "verdict": "补充",
+        "comment": "核心说法均按Boris Cherny的访谈观点呈现，文稿也提醒不能当成定论；但“Anthropic取消传统编程面试、改测模型协作”不在所给参考材料中，需另补出处并注明不是公司路线图。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "7732184ccf2576d11bd9c3999e8bc2c83822c0da1f2d52d1a7e900e0444665d0",
+        "title": "Google 为 Gemini 增加密码学防护措施",
+        "verdict": "补充",
+        "comment": "文稿准确覆盖了Gemini密码学防护与后量子迁移方向，但现有证据未给出防护机制、测试结果和适用范围。宜表述为厂商行动方向，不能据此宣称模型攻击已被有效阻断。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 46 个数字均可在事实底稿核对"
+    ]
+  },
+  "sources": {
+    "total_all": 15,
+    "total_main": 1,
+    "shown": 15,
+    "role_filter": "all",
+    "groups": [
+      {
+        "publisher": "科技媒体",
+        "group": "科技媒体",
+        "count": 15
+      }
+    ],
+    "items": [
+      {
+        "rank": 1,
+        "role": "main",
+        "role_label": "核心信源",
+        "publisher": "新智元（公众号）",
+        "group": "科技媒体",
+        "source_name": "新智元（公众号）",
+        "category": "",
+        "title": "OpenAI华人研究员:纯代码击败神经网络",
+        "summary": "近日,OpenAI研究工程师翁家翌发表了长文——《用代码击败神经网络》。 他得出了一个反常识的结论:代码是人工智能的第一种形式,也将是最后一种。 6.3 Astra,完全不用神经网络,仅靠纯代码和「启发式学习」,就在图像分类、雅达利游戏甚至围棋上,击败了AlexNet、DQN等经典神经网络模型。 六个月前,翁家翌还认为,AI绝对无法纯靠写Python代码来解决ImageNet难题。 但打脸来得太快:6.3 Astra写出了一段仅237行的纯代码,在 mageNet上获得了66",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652752419&idx=1&sn=b46fd1934b2f405570a153e5c1055fcf",
+        "published_at": "2026-12-26T15:11:00+00:00"
+      },
+      {
+        "rank": 2,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "快科技（AI/智能）",
+        "group": "科技媒体",
+        "source_name": "快科技（AI/智能）",
+        "category": "",
+        "title": "数倍涨价吸干手机、PC 美国芯片巨头闪迪也遭反噬:股价跌了70%",
+        "summary": "快科技12月26日消息,内存、闪存价格一年来涨了几倍,夸张的甚至有10倍涨幅,几家存储芯片巨头的业绩非常好看,然而这也导致PC、手机市场被吸干了。 今年PC、手机市场的销量会是2013年以来最严重的下滑, 跌幅双位数,明年还得再跌双位数以上, PC、手机厂商的日子艰难,但这也导致了依赖这两个市场的闪迪公司遭到反噬。 闪迪公司是这一年来美股市场的奇迹之一,股价从去年的30美元涨到今年最高近300美元,十倍涨幅, 然而现在又比6月份的高峰期跌了70%, 只剩下不到90美元了。 虽",
+        "link": "https://m.mydrivers.com/newsview/1176283.html",
+        "published_at": "2026-12-26T13:17:00+00:00"
+      },
+      {
+        "rank": 3,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "我爱计算机视觉",
+        "group": "科技媒体",
+        "source_name": "我爱计算机视觉",
+        "category": "",
+        "title": "单图不到 1 块钱,科研绘图超越 GPT-6 Astra!上海 AI Lab 等开源 FigArchitect,给多模态模型一套会改图的「工作台」",
+        "summary": "原创 52CV 2026-12-27 23:53 江苏 以通用多模态大模型和文生图模型为代表的生技术,已经能够快速产出视觉精致的插画与图表。但对于真正要放进论文里的科研配图而言,距离「能直接用」仍有明显差距。 当前主流的 AI 科研绘图大多沿用两种思路:一类是「先画整图,再重建」,先由文生图模型输出整张位图草稿,再通过 OCR 和矢量化尝试还原成可编辑对象;另一类则让大模型一次性写出整段 SVG 代码,或套上通用编程智能体反复修改。 前者在像素生图和反向重建中容易叠加公式错乱",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668746&idx=1&sn=b9bad5b910ecc27120b686485033e4aa",
+        "published_at": "2026-12-27T15:53:00+00:00"
+      },
+      {
+        "rank": 4,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "AI 能否让人们过上更好的生活?微软 CEO 纳德拉:我也说不准",
+        "summary": "IT之家 12 月 28 日消息,微软首席执行官萨提亚 · 纳德拉昨日在 X 平台发表长文,将当前的 AI 热潮与文艺复兴相提并论。 纳德拉在文中援引了作家艾达 · 帕尔默(Ada Palmer)2025 年出版的著作《创造文艺复兴:黄金时代的迷思》。 纳德拉写道:“用帕尔默的话来说,文艺复兴这个给后人留下诸多璀璨瑰宝的时代,对当时的人来说却未必是‘黄金时代’。” 纳德拉还表示,他对 AI 时代的记述每天都在变化。尽管 AI 的规模定律(Scaling Laws)看起来让人们",
+        "link": "https://www.ithome.com/1/048/274.htm",
+        "published_at": "2026-12-27T23:25:07+00:00"
+      },
+      {
+        "rank": 5,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "新智元（公众号）",
+        "group": "科技媒体",
+        "source_name": "新智元（公众号）",
+        "category": "",
+        "title": "48小时7项突破!从新材料到人造太阳,科学AI迈向自主科研",
+        "summary": "新智元 2026-12-26 15:05 北京 新智元报道 从2018年的初代AlphaFold,到2026年的SoupFold,人类在蛋白质结构预测领域探索了近八年。如今,前沿模型在FoldBench蛋白质–蛋白质界面预测任务上的成功率已接近80%。 这条路人类走了近八年, AI 用48小时能走多远? 图1 FoldBench界面预测成功率。左图为已发表模型的近似成绩。右图为FrontierAI4S上ClaudeFable5.2的实测记录 [1]。 近日,来自CMU、Duk",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652752305&idx=3&sn=594335c5628f0d3edf3128f58e545121",
+        "published_at": "2026-12-26T07:05:00+00:00"
+      },
+      {
+        "rank": 6,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "机器之心（公众号）",
+        "group": "科技媒体",
+        "source_name": "机器之心（公众号）",
+        "category": "",
+        "title": "一条Rollout就够了,多模态OPD提速11.5倍,性能反超在线蒸馏",
+        "summary": "代码和复现脚本都已经放在 GitHub 上了",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083424&idx=3&sn=78741c8e9f0a21790eb02b57231c6d6d",
+        "published_at": "2026-12-27T04:28:00+00:00"
+      },
+      {
+        "rank": 7,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "暴论!Claude Code之父:多Agent没涌现,RAG不如纯文本,好框架都在狂删Harness",
+        "summary": "终极目标是亲手下架Claude Code",
+        "link": "https://www.qbitai.com/2026/12/519770.html",
+        "published_at": "2026-12-27T02:20:08+00:00"
+      },
+      {
+        "rank": 8,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "TechCrunch AI",
+        "group": "科技媒体",
+        "source_name": "TechCrunch AI",
+        "category": "",
+        "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+        "summary": "It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety.",
+        "link": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+        "published_at": "2026-12-27T19:32:22+00:00"
+      },
+      {
+        "rank": 9,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "工信部政策文件",
+        "group": "科技媒体",
+        "source_name": "工信部政策文件",
+        "category": "",
+        "title": "全国工业和信息化工作会议在京召开",
+        "summary": "2026年12月25-26日,全国工业和信息化工作会议在京召开。会议以习近平新时代中国特色社会主义思想为指导,深入贯彻党的二十大和二十届历次全会精神,全面落实中央经济工作会议和全国先进制造业大会部署,总结2026年工作,分析当前形势,部署2027年任务。工业和信息化部党组成员、副部长柯吉欣出席会议并讲话,部党组成员、副部长辛国斌主持会议,部领导叶民、熊继军、单忠德、谢远生、余晓晖、姚来英、高东升、钟志红、王卫明出席会议。 会议指出,2026年,在以习近平同志为核心的党中央坚强",
+        "link": "http://www.miit.gov.cn/xwfb/bldhd/art/2026/art_1743ee71b5ad410f94f4322bb7f7f4eb.html",
+        "published_at": "2026-12-26T12:00:00+00:00"
+      },
+      {
+        "rank": 10,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "新智元（公众号）",
+        "group": "科技媒体",
+        "source_name": "新智元（公众号）",
+        "category": "",
+        "title": "Claude营收增速恐从47%掉到14%,9000亿账单还得付",
+        "summary": "新智元Eden 2026-12-27 15:00 美国 以下文章来源于:新智元Eden 新智元Eden 新智元旗下,只发超级智能的大事 新智元报道 【新智元导读】 巴克莱估算Anthropic四季度营收环比增速降到14%,称这是谷底;它背着9009亿美元算力承诺,明年得重新加速。 12月27日凌晨,一条快讯把 2.1万亿美元 市值的Anthropic推上风口浪尖——巴克莱估算, 它的营收增速从三季度的47%掉到四季度的14% ! 图1:Polymarket Money 12月",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652752644&idx=2&sn=d9652b9d7f9541ccb35af68e019d5765",
+        "published_at": "2026-12-27T07:00:00+00:00"
+      },
+      {
+        "rank": 11,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "快科技（AI/智能）",
+        "group": "科技媒体",
+        "source_name": "快科技（AI/智能）",
+        "category": "",
+        "title": "当年挖矿如今跑AI!华擎老矿板插满六张B580:攒出72GB显存本地服务器",
+        "summary": "快科技12月27日消息, 一名开发者利用华擎老款矿板和六张Intel锐炫B580显卡,搭建了一台显存总容量达72GB的本地AI推理服务器, 整机成本约1600美元(快科技注:约合人民币1.1万元)。 这台机器的用途并不是陪用户聊天,而是处理60万封电子邮件,面对如此庞大的数据量,开发者选择在本地运行大模型,无需将邮件上传至云端。 整台服务器甚至没有机箱,开发者直接将华擎H510 Pro BTC+主板固定在木板上,搭配酷睿i5-11400T处理器、16GB DDR4内存以及振华",
+        "link": "https://m.mydrivers.com/newsview/1176365.html",
+        "published_at": "2026-12-27T12:51:00+00:00"
+      },
+      {
+        "rank": 12,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "“2027年AI+芯片会像Vibe Coding一样爆发” | 对话北坡",
+        "summary": "探讨AI在芯片设计全链路的应用、数据壁垒及行业竞争格局。",
+        "link": "https://www.qbitai.com/2026/12/519644.html",
+        "published_at": "2026-12-26T06:25:13+00:00"
+      },
+      {
+        "rank": 13,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "我爱计算机视觉",
+        "group": "科技媒体",
+        "source_name": "我爱计算机视觉",
+        "category": "",
+        "title": "AAAI 2027|R2-PolGS:基于粗糙度引导光照与残差渐进增密的偏振高斯泼溅",
+        "summary": "从不同视角观察图1左侧的猫头鹰摆件时,眼睛上方那道白色高光会随视角变化沿着光滑的表面移动,眼周一圈细密的放射状",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668745&idx=1&sn=35f41a76153bee3c9f2efaf308183645",
+        "published_at": "2026-12-26T15:52:00+00:00"
+      },
+      {
+        "rank": 14,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "快科技（AI/智能）",
+        "group": "科技媒体",
+        "source_name": "快科技（AI/智能）",
+        "category": "",
+        "title": "键盘也能用AI了 Akko灵犀LINX68将亮相CES2027:自带2.79英寸彩屏",
+        "summary": "快科技12月28日消息, 国产外设品牌Akko宣布,将在CES2027展会上展示灵犀LINX68智能矮轴机械键盘,并计划于2027年推向全球市场。 这款键盘最大的亮点并非机械结构,而是将AI编程与键盘屏幕相结合,让用户能够自行开发应用程序,为键盘增加各种新功能。 灵犀LINX68采用65%紧凑配列,机身左侧配备29mm全铝多功能旋钮,以及一块2.79英寸全彩液晶屏,分辨率为142 x 428,刷新率为60Hz。 与传统带屏机械键盘不同,这块屏幕除了显示时间、电量、图片和动画外",
+        "link": "https://m.mydrivers.com/newsview/1176388.html",
+        "published_at": "2026-12-27T22:45:00+00:00"
+      },
+      {
+        "rank": 15,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "虎嗅 24 小时",
+        "group": "科技媒体",
+        "source_name": "虎嗅 24 小时",
+        "category": "",
+        "title": "十亿参数级大语言模型能耗大幅降低",
+        "summary": "十亿参数级大语言模型能耗大幅降低。 随着人工智能(AI)日益普及,如何降低其能耗,正成为工程师必须面对的课题。美国加州大学圣克鲁斯分校科学家开发出一款十亿参数级大语言模型,是同等规模模型中能效最高的一款。相关论文发表于新一期《自然·计算科学》杂志。",
+        "link": "https://www.huxiu.com/moment/1308250.html",
+        "published_at": "2026-12-27T23:07:48+00:00"
+      }
+    ],
+    "warnings": []
+  },
+  "radar": {
+    "available": false,
+    "status": "unavailable",
+    "rules": {
+      "min_stars": 500,
+      "created_window_days": 30,
+      "recent_push_days": 21,
+      "repeat_window_days": 30,
+      "probe_limit": 12,
+      "pick_count": 1,
+      "runner_up_count": 2
+    },
+    "pick": null,
+    "runner_ups": [],
+    "yesterday": null,
+    "candidates": {
+      "total": 0,
+      "excluded_recent": 0,
+      "fresh": null,
+      "semantics": "unknown",
+      "detail_available": false,
+      "preview": null
+    },
+    "message": "该日期暂无项目雷达"
+  },
+  "quality": {
+    "mode": "normal",
+    "chars": 4179,
+    "turns": 54,
+    "host_a_chars": 1965,
+    "host_b_chars": 1836,
+    "host_char_ratio": 0.483,
+    "chapters": 6
+  },
+  "meta": {
+    "generated_from": {
+      "brief": "data/briefs/brief_2026-12-28.json",
+      "report": "data/editorial/2026-12-28/daily_report_2026-12-28.md",
+      "radar": "data/gh_radar/radar_2026-12-28.json",
+      "playlist": "site/episodes/2026-12-28/playlist.json",
+      "episodes": "data/episodes.json"
+    },
+    "warnings": [
+      "radar_candidate_detail_unavailable"
+    ]
+  }
+}

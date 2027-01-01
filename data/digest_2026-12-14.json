@@ -1,0 +1,912 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "date_label": "2026年12月14日",
+  "issue": {
+    "number": null,
+    "label": null,
+    "source": "unavailable"
+  },
+  "availability": {
+    "podcast": true,
+    "transcript": true,
+    "playlist": true,
+    "report": true,
+    "sources": true,
+    "radar": false
+  },
+  "podcast": {
+    "title": "今日AI看点 | 2026-12-14",
+    "subtitle": "OpenAI再出黎曼猜想与abc猜想新证明!连发12篇论文向数学皇冠发起总攻",
+    "mp3_url": "https://nicekai-jpg.github.io/ai-news-podcast/episodes/2026-12-14.mp3",
+    "duration_seconds": 732.346,
+    "duration_label": "12:12",
+    "speech_seconds": 712.36,
+    "segment_count": 43,
+    "hosts": [
+      {
+        "key": "A",
+        "name": "林夏",
+        "gender": "female",
+        "variants": [
+          {
+            "id": "lively",
+            "label": "青春女声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "professional",
+            "label": "亲切女声",
+            "available": false,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "B",
+        "name": "陈默",
+        "gender": "male",
+        "variants": [
+          {
+            "id": "professional",
+            "label": "专业男声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "lively",
+            "label": "活力男声",
+            "available": false,
+            "default": false
+          }
+        ]
+      }
+    ],
+    "transcript": {
+      "format": "playlist",
+      "segment_count": 43,
+      "segments_url": "episodes/2026-12-14/playlist.json",
+      "text_url": "episodes/2026-12-14.txt"
+    }
+  },
+  "lead": {
+    "text": "本期从数学手稿、模型协作和真实产品三个切面，观察AI从“会做”走向“可验证、可验收”。节目介绍OpenAI的12篇数学手稿与Lean形式化材料，分析MiniMax以M4规划、DeepSeek Flash执行的混合路由，也借FrontierVideo的空间与运动错误、豆包手机助手的权限收缩，讨论Agent交付中的验收标准和授权边界。结论是：发布节奏不是学术结论，Demo完成也不等于专业交付；下一步应关注独立复核、真实任务收益和用户迁移。",
+    "source": "podcast_review",
+    "source_file": "data/editorial/2026-12-14/daily_report_2026-12-14.md"
+  },
+  "metrics": [
+    {
+      "key": "deduped_items",
+      "label": "今日入库",
+      "value": 437,
+      "unit": "条",
+      "source": "brief.metadata.total_deduped"
+    },
+    {
+      "key": "main_stories",
+      "label": "核心研判",
+      "value": 1,
+      "unit": "条",
+      "source": "brief.stories[role=main]"
+    },
+    {
+      "key": "podcast_segments",
+      "label": "双人对谈",
+      "value": 43,
+      "unit": "段",
+      "source": "playlist.chunks"
+    },
+    {
+      "key": "media_outlets",
+      "label": "覆盖媒体",
+      "value": 11,
+      "unit": "家",
+      "source": "brief.stories[].items[0].source_name"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "开场",
+      "start": 15.769,
+      "label": "00:16",
+      "source": "script"
+    },
+    {
+      "title": "证明与验证",
+      "start": 51.274,
+      "label": "00:51",
+      "source": "script"
+    },
+    {
+      "title": "模型路由",
+      "start": 222.8,
+      "label": "03:43",
+      "source": "script"
+    },
+    {
+      "title": "落地边界",
+      "start": 338.551,
+      "label": "05:39",
+      "source": "script"
+    },
+    {
+      "title": "快讯速览",
+      "start": 467.67,
+      "label": "07:48",
+      "source": "script"
+    },
+    {
+      "title": "明日看点",
+      "start": 682.39,
+      "label": "11:22",
+      "source": "script"
+    }
+  ],
+  "report": {
+    "title": "深度日报 2026-12-14",
+    "lead": "据现有报道，OpenAI在GitHub的一个math仓库中一次公开12篇数学手稿，均标注日期为12月11日，分为三个编号系列：382系列共8篇，主题包括算术张量几何、Schanuel猜想、Mumford–Tate猜想、奇数ζ值的代数独立性以及Leopoldt和Gross–Kuz’min猜想；383系列共3篇，涉及abc猜想、Vojta猜想、强Bombieri–Lang猜想和混合Shimura簇上的有效Zilber–Pink猜想相关结果；384系列共1篇。",
+    "deep_dives": [
+      {
+        "heading": "1、OpenAI公开12篇数学手稿，成果待验证",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，OpenAI在GitHub的一个math仓库中一次公开12篇数学手稿，均标注日期为12月11日，分为三个编号系列：382系列共8篇，主题包括算术张量几何、Schanuel猜想、Mumford–Tate猜想、奇数ζ值的代数独立性以及Leopoldt和Gross–Kuz’min猜想；383系列共3篇，涉及abc猜想、Vojta猜想、强Bombieri–Lang猜想和混合Shimura簇上的有效Zilber–Pink猜想相关结果；384系列共1篇。\n据现有报道，三个系列的手稿页面均附有Lean形式化链接。编号384的唯一手稿题为《戴德金ζ函数的扩展黎曼假设》，篇幅为145页；页面称Lean证明了经典黎曼猜想，以及本原Dirichlet特征的广义黎曼猜想。报道同时称，OpenAI所主张的更一般命题是：对每一个数域，其戴德金ζ函数的所有非平凡零点都位于临界线上；当数域取有理数域时，即回到经典黎曼猜想。\n据现有报道，OpenAI宣称，一款尚未发布的模型已为其中多项难题找到证明；OpenAI前沿研究负责人Dan Roberts对外宣布此事，Sam Altman随后转发并称“好好享受”。报道还称，在此次公开手稿的5天前，Anthropic数学家曾宣布借助Claude在同批数学猜想上取得阶段性进展。这些成果仍处于不同验证阶段，部分结果附有Lean形式化材料，因此现有材料不能支持“所有猜想已被数学界正式攻克”的结论。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：这批手稿覆盖超越数论、丢番图问题以及数域上的ζ函数零点分布，并引入Lean形式化链接。其值得关注之处在于，模型生成的研究主张与可供检查的形式化材料被放在同一事件中观察，但这并不等于已经形成数学界共识。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：相关影响可能首先体现在AI数学工具链、证明形式化和人机协作研究流程上，而不是立即改变现有数学教材或研究共识。是否构成实际突破，仍需经过同行评审、形式化系统验证及后续复现。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有报道本身指出，各项成果仍处于不同验证阶段，部分结果仅附有Lean形式化材料，尚不能宣布所有猜想已被数学界正式攻克；附有形式化链接本身也不足以单独证明相关主张已经通过完整验证。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "新智元（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652748569&idx=1&sn=84fb3ff349d83fa38449733703b3f4ec",
+            "official": false
+          },
+          {
+            "label": "智源 BAAI Hub",
+            "link": "https://hub.baai.ac.cn/view/60650",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "2、M Plan订阅接入DeepSeek Flash",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据报道，稀宇科技日前宣布，MiniMax订阅套餐M Plan即日起提供其通过自有服务器部署的DeepSeek-V4.1-Flash模型，实际使用消耗M Plan订阅配额，无需提供深度求索API。该模型的按量计费API价格与深度求索官方相同，并提供相同的峰谷定价；M Plan订阅则额外提供数倍用量倍率，但具体可完成任务量取决于订阅层级和实际使用方式。MiniMax Code用户登录M Plan账号后，可在模型选择器中直接使用，无需配置API KEY；如需在其他智能体中使用，可在开放平台申请M Plan API KEY，所有工具共享M Plan配额。\n据现有报道，近期部分用户反馈M Plan中的MiniMax M4消耗速度较快。稀宇科技表示，解决这一问题的实质是提供不同价格档位的模型选择，同时需要避免过多选择造成效果割裂。在具体编排上，对于高度依赖全局状态一致性的复杂任务，由M4单模型端到端执行；对于可拆解的多任务流，由M4负责方案规划与把关，DeepSeek Flash承担高频检索、编码和测试执行。\n据稀宇科技测试，在常见基础研发任务中，让MiniMax M4负责方案规划与把关、DeepSeek Flash承担高频检索、编码和测试执行的协作方式，整体效果接近M4独立运行；在此口径下，Token成本降低72%，M Plan完成的任务量约为原来的3x。MiniMax Code用户既可单独使用DeepSeek Flash，也可采用上述协作方式；M4单独端到端执行主要用于高度依赖全局状态一致性的复杂任务。\n稀宇科技称，其自部署方案建立在DeepSeek开源推理引擎DeepInfer基础上，针对业务负载优化了投机解码、底层算子和运行时开销，并自研Dynamic Verify算法，依据请求分布、并发规模和硬件运行状态动态调整每轮验证Token Budget。按照稀宇科技团队测试，在相同计算卡型号和请求负载下，其方案相较开源实现的Prefill吞吐量提升5%，Decode吞吐量提升15%。"
+          },
+          {
+            "label": "背景",
+            "text": "此次方案源于部分用户对M4额度消耗较快的反馈，并同时保留M4独立执行与M4、Flash协作两条路径：前者面向需要全局状态一致性的复杂任务，后者把检索、编码和测试等可拆解环节交给Flash处理。"
+          },
+          {
+            "label": "影响",
+            "text": "如果公司披露的效率数据能够在实际开发负载中复现，M Plan用户可能获得更灵活的模型组合和更低的任务执行成本；统一配额与自部署也有助于减少多模型管理成本。但现有数据主要来自厂商测试，尚不足以判断不同任务、硬件条件和跨工具调用下的稳定收益。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有报道中的Token成本降低72%、任务量约为原来的3x、Prefill吞吐量提升5%和Decode吞吐量提升15%均来自稀宇科技或其测试口径，材料未提供独立复现或第三方评估。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "MiniMax Code: Harness Engineering for Agent Efficiency",
+            "link": "https://arxiv.org/abs/2612.13801",
+            "official": false
+          },
+          {
+            "label": "AI 工具集",
+            "link": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw",
+            "official": false
+          },
+          {
+            "label": "蓝点网",
+            "link": "https://www.landian.news/archives/155819.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "3、豆包手机助手将下线两款机型系统级智能体服务",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "豆包手机助手团队发布公告称，因功能调整，将于2026年12月14日22时正式下线系统级智能体服务，包括图形界面智能体等功能。本次调整涉及努比亚M153与努比亚NaviXUltra两款机型。公告同时表示，服务下线后，上述两款机型上的豆包 APP、语音助手等基础功能仍可正常使用，不受此次调整影响。\n在此前时间线中，豆包手机助手推出屏幕自动化操作声明协议（SAEP，Screen Automation Execution Protocol），并同步启动为期30天的规则公示。该协议允许第三方应用自主声明操作边界，明确允许或拒绝AI助手在应用内进行屏幕自动化操作；豆包方面表示，对明确拒绝相关操作的第三方应用不会进行自动化操作。\n10月14日，豆包手机助手宣布《屏幕自动化操作声明协议》30天公示期已于2026年10月14日结束，并将逐步放开第三方应用的屏幕自动化操作权限；开发者仍可随时声明拒绝，助手会及时关闭相关操作。最新拒绝操作应用清单共涉及155款应用，其中腾讯及关联生态应用共计66款。10月21日，官网还显示其主动限制金融类应用的操作能力，范围包括但不限于银行、信托服务、支付、互联网金融、信贷类等领域。"
+          },
+          {
+            "label": "背景",
+            "text": "此前，系统级智能体通过调用手机界面、识别屏幕内容和执行操作，尝试处理跨应用任务，并以SAEP让第三方应用声明自动化边界。现有报道回顾了手机助手上线、消费者版本发布、规则公示结束及金融类应用限制等推进过程。此次公告明确了系统级智能体服务的下线时间和保留的基础功能，但未交代SAEP及相关权限规则的后续安排。"
+          },
+          {
+            "label": "影响",
+            "text": "对两款机型的用户而言，依赖图形界面智能体完成跨应用操作的任务预计将失去原有服务路径，需要改用基础功能或其他工具。对开发者而言，应用是否继续声明自动化权限、拒绝操作清单是否仍有效，仍需等待后续说明。对行业观察者而言，这一事件目前更适合被视为系统级手机智能体的一次服务收缩，而非已有证据支持的整个“豆包手机”业务终止。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "cnBeta",
+            "link": "https://www.cnbeta.com.tw/articles/tech/1590664.htm",
+            "official": false
+          },
+          {
+            "label": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/32875",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "4、OpenAI论文声称证明扩展黎曼猜想",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "量子位于2026-12-13 11:54:26发布的文章称，OpenAI公开了一篇145页论文及近20万行Lean形式化证明代码，并同时公开12篇论文，议题还包括abc猜想、Schanuel猜想和Mumford–Tate猜想。报道将这套工作描述为一套由AI自行发展的新数学理论，研究路径从矩阵乘法计算复杂度延伸到黎曼猜想，并称论文与形式化代码均已公开。\n据量子位报道，MIT数学家使用一台192核CPU的云服务器检查OpenAI所给的Lean形式化证明，验证结果被概括为“全绿”。报道将这一过程作为论文公开后的验证环节叙述。所提供的证据片段未显示验证者姓名、测试日志、Lean版本、代码提交哈希、警告数量或验证覆盖范围，因此该条仅记录媒体报道的验证方式与结果，不将其扩写为完整同行评审结论。\n量子位介绍的核心定理称：对任意数域K，其Dedekind ζ函数在临界带内的所有零点实部都等于1/2；当K取有理数域时，Dedekind ζ函数退化为经典黎曼ζ函数，因而对应经典黎曼猜想。报道还称论文给出Dirichlet L函数、Hecke L函数和Artin L函数的相关结果，并引入位置化张量（Placed Tensors）、几何张量泛函（Geometric Tensor Functionals）和Dwork分裂函数（Dwork’s Splitting Function）三项工具。\n据量子位报道，OpenAI的证明路线以反证法为框架，将Stepanov方法以及Bombieri关于有限域上曲线的证明思想推广到数域；报道将其概括为构造特殊的非零辅助函数，使其在目标点高阶消失，再借助零点与极点数量约束目标点数量。作为方法对照，报道提到Anthropic数学家Levent Alpöge与Claude此前采用一系列θ提升（Theta Lifts）完成相关证明，称两条路线所用数学工具不同。"
+          },
+          {
+            "label": "背景",
+            "text": "分析背景：量子位所述工作的对象不止经典黎曼ζ函数，还包括推广到数域上的Dedekind ζ函数，并涉及Dirichlet L函数、Hecke L函数和Artin L函数。其方法与报道提到的Anthropic/Claude路线不同：报道分别将其概括为Stepanov方法及Bombieri有限域曲线思想的推广，以及θ提升。两条路线的关系及各自结论的认可状态，仍需原始材料与学界核验支持。"
+          },
+          {
+            "label": "影响",
+            "text": "分析：直接价值在于公开145页论文、近20万行Lean代码及一组新的证明工具，使研究者和开发者在原稿、验证环境与评审状态明确后能够检查其可用性和复现成本。若形式化验证覆盖关键定理及其依赖，可能提升AI辅助数学研究的可信度；若覆盖不完整或学界提出问题，其影响则可能主要停留在方法参考层面。现阶段不宜把媒体标题等同于数学界的最终认定。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有材料提供的是方法路线对照：量子位称Anthropic数学家Levent Alpöge与Claude此前使用θ提升（Theta Lifts），OpenAI则使用Stepanov方法及Bombieri证明思想的推广；现有证据没有给出对OpenAI结论的反驳、复现失败或正式评审否定意见。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "智源 BAAI Hub",
+            "link": "https://hub.baai.ac.cn/view/60652",
+            "official": true
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/516751.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "5、微信视觉团队开源全模态向量模型系列",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，腾讯微信视觉团队开源了全模态向量模型系列 WeMM-Embedding-Omni，提供 0.9B/3B/5B/9B/35B-A3B 五种规模。报道将其定位为可把文字、图片、音频、视频统一编码到同一向量空间的模型系列，支持跨模态检索、视觉文档理解与音视频联合编码，并可在文字、图像、音频、视频之间任意组合检索。\n据现有报道，WeMM-Embedding-Omni 采用共享向量空间的 Bi-Encoder 架构，查询端和文档端分别独立编码，最后映射到同一向量空间，并通过余弦相似度衡量语义关联。全部五个模型均经过统一的三阶段训练：第一阶段进行大规模全模态对齐，第二阶段采用多教师蒸馏，第三阶段把闭集决策类任务并入同一个 Bi-Encoder 联合训练，使检索和判断共享一套表示。\n据现有报道，35B-A3B 采用 MoE 架构，总参数约350亿，但每个 token 只激活约30亿参数。该系列还支持 Matryoshka 弹性维度：训练时向量采用前缀嵌套结构，短向量是长向量的前缀且独立有效；推理时可按存储预算输出 128/256/1024/2048 等不同维度，以权衡检索质量、索引体积与计算开销。\n据现有报道，WeMM-Embedding-Omni 基于 WeMM-Video 构建，视频帧与音轨被原生编码进同一表示，而非事后拼接。报道给出的结果是，带声音的视频检索（MVEB）相比仅用画面提升近10分；模型还支持独立音频检索、带音轨视频检索，以及在一次输入中按阅读顺序组合文字、图片、音频等多种信息并生成统一表示。"
+          },
+          {
+            "label": "背景",
+            "text": "从技术路线看，该系列采用共享向量空间的 Bi-Encoder，将跨模态对齐、多教师蒸馏和闭集决策训练纳入同一框架，并以 WeMM-Video 为基础处理音视频联合编码。其定位更接近面向检索和表示学习的编码器，而非面向文本或媒体生成的内容模型；后续比较重点应放在不同规模之间的质量与资源开销表现，而非只看参数规模。"
+          },
+          {
+            "label": "影响",
+            "text": "对开发者与检索系统团队，可能的影响主要体现在多模态知识库、RAG 和媒体素材检索等场景：统一表示有机会简化索引与查询侧的模态适配，MoE 和弹性维度提供不同的部署取舍。不过，现有材料没有给出完整评测表、端到端吞吐、延迟、显存占用或许可证信息，因此目前更适合将其视为一项有待验证的开源选择，而不是已经得到广泛验证的性能结论。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AI 工具集",
+            "link": "https://ai-bot.cn/wemm-embedding-omni/",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "6、Anthropic调查：32%受访者选择安全开发AI",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，Anthropic发布了一项用户调查的结果，调查涉及490,074名Claude和Claude Code用户，受访者被问及AI对其生活产生了什么影响，以及他们希望公司做什么。Anthropic将这项研究称为“the largest qualitative study ever conducted”；这一表述是公司对研究规模的自我描述，而非独立机构对该结论的确认。\n据现有报道，Anthropic承认，这项研究只能从其平台上的用户中抽取样本，因此受访者并非公众的代表性样本；公司还指出，Claude用户可能更倾向于认为AI有帮助，或对技术持积极体验。参与者还须主动选择参加一场“15-minute interview”，Anthropic称这会引入自我选择偏差，例如有更多时间或对AI有更强感受的人可能更愿意参加。\n据现有报道，在询问受访者“what they want from Anthropic, including what theywe should change”时，最常见的回答是更安全地开发AI，占受访者的32%。该比例来自这项平台用户调查及主动接受访谈的样本；现有证据未显示它来自面向一般人口的代表性调查，也未提供独立来源对该结果的复核。"
+          },
+          {
+            "label": "背景",
+            "text": "分析：这项研究采用平台内用户样本和自愿参加的访谈形式。Anthropic主动披露了样本代表性不足、自我选择偏差，以及Claude用户可能更正面看待AI等限制，因此更合适的背景定位是“平台用户意向研究”，而不是面向一般人口的民意调查。"
+          },
+          {
+            "label": "影响",
+            "text": "分析：调查可能为Anthropic确定需求排序和对外沟通提供参考，但现有材料只证明调查结果发布及32%的选择，未显示公司已据此作出具体政策、研发或产品调整。其行业参考价值主要是提供用户侧样本，而非确立AI安全投入的统一优先级。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有报道中可核验的限制性说明来自Anthropic自身：样本不代表公众，且自愿参加“15-minute interview”会带来自我选择偏差，这些限制了该结果的外推范围。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "TechCrunch AI",
+            "link": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "7、方汉在MEET2027讨论AI短剧生产",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "2026-12-13，量子位刊发对MEET2027智能未来大会演讲的整理稿。昆仑万维董事长兼CEO方汉以《重构内容生产，打造AI版奈飞》为主题发表演讲，并提出：随着制作、翻译、配音门槛降低，短剧有望继好莱坞电影、日本动画、韩剧之后成为全球第四大视听形态；他同时认为AI正以数量级的速度降低创作成本。这属于方汉在现场提出的判断。\n方汉在现场透露，昆仑万维的短剧月产量已经从去年的20部左右提升至今年的200部以上，最新单月流水接近1亿美元，AI原生化率达到95%。量子位将这些数字写为“他在现场透露”的企业披露信息，并以“昆仑万维的短剧月产量”“最新单月流水”“AI原生化率”表述其对应范围；材料没有附统计明细或第三方核验材料。\n在演讲中，方汉介绍昆仑万维2008年成立至今基本聚焦出海赛道，公司去年海外收入占比是94%，今年已经达到了99%。他把“AI版奈飞”与传统奈飞的主要区别概括为发行和制片从第一天就长在一起，并以此说明内容全球发行的组织方式；这部分内容来自其本人在MEET2027的演讲。\n量子位整理称，昆仑万维的AI工作台已打通剧本、分镜、生成到多语言本地化质检的流程，可让剧本直达成片，内容流水线的Agent化正在压缩试错成本。MEET2027智能未来大会由量子位主办，20余位产业代表与会讨论；线下参会观众近1200人，线上直播观众300万+。这些工作流与参会数据均见于主办方整理稿。"
+          },
+          {
+            "label": "背景",
+            "text": "方汉把中国产品出海概括为从“卖商品、卖制造”到“卖故事”，并将AI视为内容供给侧的新变量。其论述以短视频对用户注意力的重塑为前提，进一步讨论制作、翻译和本地化门槛下降后，短剧作为跨语言内容的商业可能性。"
+          },
+          {
+            "label": "影响",
+            "text": "潜在影响首先体现在内容生产链条：剧本、分镜、生成和质检若被工作台串联，内容公司的组织方式可能更多围绕流程效率、试错速度和全球发行节奏展开。后续可观察短剧月产量、单月流水、AI原生化率及海外收入结构是否持续变化；这属于分析框架，不代表对行业规模或排名的预测。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有材料只呈现方汉的正向判断；“全球第四大视听形态”属于其展望，证据中没有第三方排名、统一统计口径或竞争形态对照。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位《昆仑万维方汉：中国短剧正在成为全球第四大视听形态 | MEET2027》",
+            "link": "https://www.qbitai.com",
+            "official": false
+          },
+          {
+            "label": "智源 BAAI Hub",
+            "link": "https://hub.baai.ac.cn/view/60654",
+            "official": true
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/516815.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      }
+    ],
+    "frontier": [],
+    "raw_paragraphs": [],
+    "toc": [
+      {
+        "level": 3,
+        "text": "1、OpenAI公开12篇数学手稿，成果待验证"
+      },
+      {
+        "level": 3,
+        "text": "2、M Plan订阅接入DeepSeek Flash"
+      },
+      {
+        "level": 3,
+        "text": "3、豆包手机助手将下线两款机型系统级智能体服务"
+      },
+      {
+        "level": 3,
+        "text": "4、OpenAI论文声称证明扩展黎曼猜想"
+      },
+      {
+        "level": 3,
+        "text": "5、微信视觉团队开源全模态向量模型系列"
+      },
+      {
+        "level": 3,
+        "text": "6、Anthropic调查：32%受访者选择安全开发AI"
+      },
+      {
+        "level": 3,
+        "text": "7、方汉在MEET2027讨论AI短剧生产"
+      }
+    ],
+    "char_count": 6937,
+    "reading_minutes": 17,
+    "editor_verdict": "整体判断克制，较充分地区分了媒体转述、厂商测试与待核结论。最需处理的是事件1与4重复计入同一事件，且同源转载不宜呈现为双源印证；另有个别术语、引语误写，以及“全绿”等强表述需要就地补足验证边界。\n\n【补充】OpenAI公开12篇数学手稿，成果待验证：12篇、382/383/384的8/3/1分布、12月11日、145页及Lean链接均与证据一致，也没有把“附有链接”等同于学界认证。两条证据实际来自同一篇新智元稿，来源呈现应避免造成双源印证印象。\n\n【需修正】M Plan订阅接入DeepSeek Flash：接入范围、配额方式以及72%、约3倍、Prefill 5%和Decode 15%等数字均有依据，且已归因于厂商测试。需修正不确定性部分的算法名，并继续避免把内部测试外推为普遍收益。\n\n【准确】豆包手机助手将下线两款机型系统级智能体服务：下线时间、机型、保留功能，以及SAEP、155款拒绝清单、66款腾讯系应用和金融类限制均与证据一致。日报把事件限定为相关机型的系统级服务收缩，并明确不能推断整体退出，口径稳妥。\n\n【补充】OpenAI论文声称证明扩展黎曼猜想：145页、近20万行、12篇、192核CPU和“全绿”均有量子位原文支撑，标题也使用了“声称”。但两条证据实为同一篇文章，且与事件1是同一事件；宜注明同源并合并，或清楚区分报道角度。\n\n【准确】微信视觉团队开源全模态向量模型系列：五档参数、MoE约30亿激活参数、三阶段训练、弹性维度及MVEB提升近10分均与证据一致，未见越界推断。日报已明确单一来源、缺少仓库与许可证及完整评测，适合作为待验证项目呈现。\n\n【需修正】Anthropic调查：32%受访者选择安全开发AI：32%、490,074及平台用户自愿访谈造成的偏差均与证据一致，样本边界交代充分。正文引语出现明显拼接错误，应恢复完整问句；标题或摘要最好补明这是主动参加访谈的样本。\n\n【准确】方汉在MEET2027讨论AI短剧生产：产量、流水、AI原生化率、海外收入占比及大会规模均准确转述，并保留了“方汉披露”“有望”等归因边界。日报已指出两条证据来自同一场演讲整理稿，不能视为两份独立披露，当前定性恰当。",
+    "source_file": "data/editorial/2026-12-14/report.json"
+  },
+  "report_review": {
+    "overall": "整体判断克制，较充分地区分了媒体转述、厂商测试与待核结论。最需处理的是事件1与4重复计入同一事件，且同源转载不宜呈现为双源印证；另有个别术语、引语误写，以及“全绿”等强表述需要就地补足验证边界。",
+    "items": [
+      {
+        "event_id": "3fc5f13132fefd4ccff351fe4cc1186a6867ff0e00985fdcf811093dbd81a750",
+        "title": "OpenAI公开12篇数学手稿，成果待验证",
+        "verdict": "补充",
+        "comment": "12篇、382/383/384的8/3/1分布、12月11日、145页及Lean链接均与证据一致，也没有把“附有链接”等同于学界认证。两条证据实际来自同一篇新智元稿，来源呈现应避免造成双源印证印象。",
+        "corrections": [
+          "两条 evidence 均指同一篇新智元文章，来源列表应注明同源关系，不应让两个条目看起来像两项独立佐证。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "58fcde981371b4d4d6ec12a0de2c6dc2f0d52f11d10f489a8c54fc199fef86cc",
+        "title": "M Plan订阅接入DeepSeek Flash",
+        "verdict": "需修正",
+        "comment": "接入范围、配额方式以及72%、约3倍、Prefill 5%和Decode 15%等数字均有依据，且已归因于厂商测试。需修正不确定性部分的算法名，并继续避免把内部测试外推为普遍收益。",
+        "corrections": [
+          "将“Dynamic Validate算法”改为证据中的“Dynamic Verify算法”。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "abe50e47337e72daba37eea1816edb49e12c493798c26fbee1a29e2a9febe207",
+        "title": "豆包手机助手将下线两款机型系统级智能体服务",
+        "verdict": "准确",
+        "comment": "下线时间、机型、保留功能，以及SAEP、155款拒绝清单、66款腾讯系应用和金融类限制均与证据一致。日报把事件限定为相关机型的系统级服务收缩，并明确不能推断整体退出，口径稳妥。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "75d4ce1a24bd3231b9fa8d95996df36b1a4320633a57b1ec88e3d6e3bcbe57dd",
+        "title": "OpenAI论文声称证明扩展黎曼猜想",
+        "verdict": "补充",
+        "comment": "145页、近20万行、12篇、192核CPU和“全绿”均有量子位原文支撑，标题也使用了“声称”。但两条证据实为同一篇文章，且与事件1是同一事件；宜注明同源并合并，或清楚区分报道角度。",
+        "corrections": [
+          "两条 evidence 均指量子位同一篇文章，来源列表需注明同源关系。",
+          "事件4与事件1均围绕OpenAI同一批12篇手稿及384号145页手稿，宜合并为一条或明确标注为同一事件的后续报道，避免重复呈现。",
+          "one_liner在“全绿”后补明“报道未披露验证覆盖范围”，避免被理解为整篇证明已经完成验证。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "b0e6aa3dfa609a86c491d21a24e12af886ec94148b8cd0c6f46b54c4f9532b8e",
+        "title": "微信视觉团队开源全模态向量模型系列",
+        "verdict": "准确",
+        "comment": "五档参数、MoE约30亿激活参数、三阶段训练、弹性维度及MVEB提升近10分均与证据一致，未见越界推断。日报已明确单一来源、缺少仓库与许可证及完整评测，适合作为待验证项目呈现。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "053b9a3d42bf33388fe786218644d221882a8f1d5d8d17d7ee330183245a9fd8",
+        "title": "Anthropic调查：32%受访者选择安全开发AI",
+        "verdict": "需修正",
+        "comment": "32%、490,074及平台用户自愿访谈造成的偏差均与证据一致，样本边界交代充分。正文引语出现明显拼接错误，应恢复完整问句；标题或摘要最好补明这是主动参加访谈的样本。",
+        "corrections": [
+          "将“what theywe should change”改为证据中的“what they want from Anthropic, including what theywe should change”。",
+          "标题或one_liner补明这是主动选择参加15分钟访谈的自愿样本，避免将32%外推为平台全体用户或公众偏好。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "f78b3f75d8ef3535dc08a05155202ae937b5b78aac03ab1cfc1bb69367fc627d",
+        "title": "方汉在MEET2027讨论AI短剧生产",
+        "verdict": "准确",
+        "comment": "产量、流水、AI原生化率、海外收入占比及大会规模均准确转述，并保留了“方汉披露”“有望”等归因边界。日报已指出两条证据来自同一场演讲整理稿，不能视为两份独立披露，当前定性恰当。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "risks": [
+      "事件1与事件4对应同一批OpenAI手稿，若分别计数会夸大事件数量并制造交叉验证感。",
+      "Lean链接、近20万行代码及媒体转述的“全绿”均不能替代验证日志、覆盖范围、版本信息和同行评审。",
+      "MiniMax的72%、约3倍、Prefill 5%和Decode 15%均为厂商口径，缺少样本、基线及第三方复现。",
+      "WeMM-Embedding-Omni目前只有单一二手来源，仓库、许可证和完整评测均待补充。",
+      "Anthropic的32%仅代表自愿参加访谈的平台用户样本，不宜外推至一般公众。",
+      "昆仑万维的产量、流水、AI原生化率及海外收入占比均为方汉披露；豆包下线原因及SAEP后续也未说明。"
+    ]
+  },
+  "podcast_review": {
+    "overall": "本期以“数学证明、模型路由、交付验收”三条线，拆解AI能力外延与落地边界。核心判断克制且有价值：公开手稿不等于学界定论，Lean验证不等于同行评审，能生成也不等于可交付。结构完整，但快讯部分信息密度偏高，若保留更多出处与口径限定，会更利于页面阅读与复核。",
+    "show_notes": "本期从数学手稿、模型协作和真实产品三个切面，观察AI从“会做”走向“可验证、可验收”。节目介绍OpenAI的12篇数学手稿与Lean形式化材料，分析MiniMax以M4规划、DeepSeek Flash执行的混合路由，也借FrontierVideo的空间与运动错误、豆包手机助手的权限收缩，讨论Agent交付中的验收标准和授权边界。结论是：发布节奏不是学术结论，Demo完成也不等于专业交付；下一步应关注独立复核、真实任务收益和用户迁移。",
+    "chapters": [
+      {
+        "title": "开场",
+        "intro": "从能力清单与产品下线之间补上工程账：模型做了什么、验证到哪一步、进入工作流节省了什么，以及交付为何卡住。两位主持人以“宣布”和“完成”的区分建立本期主线。",
+        "highlights": [
+          "主线：能力外延与落地边界同时前移",
+          "方法：把模型输出、验证、工作流与交付拆开审视",
+          "判断：标题热度不能替代完成度"
+        ]
+      },
+      {
+        "title": "证明与验证",
+        "intro": "围绕OpenAI公开的12篇数学手稿，解释编号结构、扩展黎曼猜想主张及Lean形式化材料的角色。重点不是宣布“攻克猜想”，而是区分机器可核验的证明账本、媒体报道的验证结果与数学共同体的同行审查。",
+        "highlights": [
+          "12篇手稿按382、383、384三个系列公开",
+          "Lean可检查形式化陈述，但不能替代同行评议",
+          "OpenAI与Anthropic采用不同数学路线，仍待独立复核"
+        ]
+      },
+      {
+        "title": "模型路由",
+        "intro": "从M Plan接入自部署DeepSeek-V4.1-Flash切入，说明按任务结构分工：复杂且需全局一致的任务由M4端到端完成，可拆解流程则由M4规划把关、Flash负责检索、编码和测试。",
+        "highlights": [
+          "厂商测试称协作效果接近M4独立执行，Token成本降低72%",
+          "相同硬件与负载下，Prefill和Decode吞吐分别提升5%与15%",
+          "路由的价值在成本控制与质量兜底，而非增加模型菜单"
+        ]
+      },
+      {
+        "title": "落地边界",
+        "intro": "以视频生成、手机智能体两个现场说明交付瓶颈：前者会因空间关系、运动连续性和细节语义出错而无法验收，后者则受第三方授权与应用拒绝清单制约。能力、权限与验收缺一不可。",
+        "highlights": [
+          "FrontierVideo分数暴露空间理解、运动融合与细节语义短板",
+          "能渲染不等于能交付，专业场景需要逐项验收",
+          "豆包系统级服务下线凸显跨应用自动化授权边界"
+        ]
+      },
+      {
+        "title": "快讯速览",
+        "intro": "快速扫过多模态嵌入、用户态度、AI短剧、硬件、三维生成综述、异构算力与Agent安全等动态，并补充空间智能和国际治理信息。篇幅紧凑，但不少数据来自团队披露，宜与主事件区分阅读。",
+        "highlights": [
+          "WeMM-Embedding-Omni将多种模态映射到统一向量空间",
+          "推理优化同时关注Prefill、Decode、传输与KV Cache占用",
+          "安全实验提醒Agent会受诱饵干扰，也有模型能识别干扰"
+        ]
+      },
+      {
+        "title": "明日看点",
+        "intro": "收束到三项后续观察：数学手稿能否获得更多独立复核，MiniMax混合路由能否在不同任务中保持接近M4的效果，以及系统级Agent入口与视频生成能力如何继续演进。",
+        "highlights": [
+          "数学：等待更广泛的独立复核",
+          "开发：验证跨任务稳定性与真实收益",
+          "产品：观察权限收缩后的入口迁移与验收改进"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "3fc5f13132fefd4ccff351fe4cc1186a6867ff0e00985fdcf811093dbd81a750",
+        "title": "OpenAI公开12篇数学手稿，成果待验证",
+        "verdict": "需修正",
+        "comment": "12篇、三组编号及待验证边界与资料一致。需把“全部署名12月11日”改为“手稿页面均标注12月11日”，避免误解为作者署名日期；“数学暗战”也宜改为中性的发布节奏比较。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "58fcde981371b4d4d6ec12a0de2c6dc2f0d52f11d10f489a8c54fc199fef86cc",
+        "title": "M Plan订阅接入DeepSeek Flash",
+        "verdict": "准确",
+        "comment": "模型分工、共享配额、自部署与无需另备DeepSeek API等要点与资料一致。72%降本、3倍任务量及吞吐提升均保留为厂商测试口径，未写成普遍结果。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "abe50e47337e72daba37eea1816edb49e12c493798c26fbee1a29e2a9febe207",
+        "title": "豆包手机助手将下线两款机型系统级智能体服务",
+        "verdict": "准确",
+        "comment": "文稿清楚区分系统级智能体服务与豆包App、语音助手，并交代155款拒绝清单及腾讯生态、金融类限制，足以说明授权边界；未据此推断豆包整体退出，表述稳妥。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "75d4ce1a24bd3231b9fa8d95996df36b1a4320633a57b1ec88e3d6e3bcbe57dd",
+        "title": "OpenAI论文声称证明扩展黎曼猜想",
+        "verdict": "补充",
+        "comment": "145页、近20万行Lean及192核CPU“全绿”均来自材料转述，文稿没有写成学界定论。还应补充Lean版本、提交哈希、日志与覆盖范围未见于证据，并限定Anthropic手稿的公开状态。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "b0e6aa3dfa609a86c491d21a24e12af886ec94148b8cd0c6f46b54c4f9532b8e",
+        "title": "微信视觉团队开源全模态向量模型系列",
+        "verdict": "准确",
+        "comment": "文稿准确概括统一向量空间、五档规模、MoE激活量与弹性维度。“带音轨视频检索提升近10分”来自报道，宜继续保留这一来源属性，实际部署效果仍需独立基准验证。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "053b9a3d42bf33388fe786218644d221882a8f1d5d8d17d7ee330183245a9fd8",
+        "title": "Anthropic调查：32%受访者选择安全开发AI",
+        "verdict": "准确",
+        "comment": "文稿保留490,074名、32%及15分钟自愿访谈等口径，也明确样本来自平台用户、代表性有限。结论可用于观察用户态度，但不宜外推为社会公众意见。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "f78b3f75d8ef3535dc08a05155202ae937b5b78aac03ab1cfc1bb69367fc627d",
+        "title": "方汉在MEET2027讨论AI短剧生产",
+        "verdict": "补充",
+        "comment": "短剧产量、流水和AI原生化率与资料一致，但这些是方汉现场披露的企业数据。文稿应再提示缺少统计明细与第三方核验，避免被听作已独立验证的经营事实。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 55 个数字均可在事实底稿核对"
+    ]
+  },
+  "sources": {
+    "total_all": 15,
+    "total_main": 1,
+    "shown": 15,
+    "role_filter": "all",
+    "groups": [
+      {
+        "publisher": "科技媒体",
+        "group": "科技媒体",
+        "count": 15
+      }
+    ],
+    "items": [
+      {
+        "rank": 1,
+        "role": "main",
+        "role_label": "核心信源",
+        "publisher": "新智元（公众号）",
+        "group": "科技媒体",
+        "source_name": "新智元（公众号）",
+        "category": "",
+        "title": "OpenAI再出黎曼猜想与abc猜想新证明!连发12篇论文向数学皇冠发起总攻",
+        "summary": "ASI启示录 2026-12-13 07:18 北京 新智元报道 数学界,又迎来一个不眠之夜! 刚刚,OpenAI在GitHub上一个math的仓库里, 一口气挂出了 12篇数学手稿 ,剑指人类数学史上难题。 黎曼猜想、abc猜想、Schanuel猜想、Vojta猜想...... 任何一个单拎出来,都足以让顶尖数学家耗费数十年心血。 而这一次,OpenAI宣称,一款尚未发布的神秘模型,已为其中多项难题找到了证明。 其中,甚至包括悬而未决167年、悬赏100万美元的 黎曼猜想的",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652748569&idx=1&sn=84fb3ff349d83fa38449733703b3f4ec",
+        "published_at": "2026-12-12T23:18:00+00:00"
+      },
+      {
+        "rank": 2,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "MiniMax 订阅正式接入 DeepSeek Flash",
+        "summary": "MiniMax订阅(M Plan)正式接入DeepSeek Flash,回应 MiniMax M4 消耗过快的反馈,为用户提供多价位模型选择。其思路是让合适的模型做合适的任务:复杂任务由M4端到端执行,可拆解任务则由M4做Coordinator、Flash做Worker,Token成本降低72%,任务量扩大约3倍。 来源:MiniMax 稀宇科技",
+        "link": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw",
+        "published_at": "2026-12-13T16:00:00+00:00"
+      },
+      {
+        "rank": 3,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "cnBeta",
+        "group": "科技媒体",
+        "source_name": "cnBeta",
+        "category": "",
+        "title": "豆包手机助手团队:今日22时下线系统级智能体服务",
+        "summary": "曾经一度轰轰烈烈的“豆包手机”即将告别市场?豆包手机助手团队发布公告称,因功能调整,将于2026年12月14日22时正式下线系统级智能体服务,包括图形界面智能体等功能。本次调整涉及努比亚M153与努比亚NaviXUltra两款机型。公告表示,服务下线后,上述两款机型上的豆包APP、语音助手等基础功能仍可正常使用,不受此次调整影响。 这也意味着豆包手机助手相关智能体服务正在收缩,也代表此前广受关注的“豆包手机”或即将告别市场。 去年12月1日,字节跳动旗下AI大模型“豆包”宣布",
+        "link": "https://www.cnbeta.com.tw/articles/tech/1590664.htm",
+        "published_at": "2026-12-14T06:15:00+00:00"
+      },
+      {
+        "rank": 4,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "智源 BAAI Hub",
+        "group": "科技媒体",
+        "source_name": "智源 BAAI Hub",
+        "category": "",
+        "title": "仅145页论文!黎曼猜想被OpenAI用全新方法证明",
+        "summary": "闻乐 发自 凹非寺 量子位 | 公众号 QbitAI 太魔幻了,谁懂啊!!! 人类苦苦研究了167年的 黎曼猜想 ,被AI一题多解了...... OpenAI也带着自己的证明杀过来了,走的还是一条不同的证明路线。 祭出了一套AI自己发展出来的新数学理论,从研究矩阵乘法的计算复杂度,一路干到了黎曼猜想。 145页论文、近20万行Lean形式化证明代码,统统公开。 MIT数学家火速下场验货,直接动用了一台192核CPU的云服务器。 一通验证下来, 全绿! 而且,OpenAI这次给",
+        "link": "https://hub.baai.ac.cn/view/60652",
+        "published_at": "2026-12-14T05:00:00+00:00"
+      },
+      {
+        "rank": 5,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "新智元（公众号）",
+        "group": "科技媒体",
+        "source_name": "新智元（公众号）",
+        "category": "",
+        "title": "Opus 5.5用代码生成视频仅60.9分!港科广新基准揭开视频交付盲区",
+        "summary": "新智元 2026-12-13 07:18 北京 新智元报道 让Claude Opus 5.5写代码,制作一条8秒多的3D无人机竞速短片。每一个切镜时间点它都踩中了,可镜头推过去,对准的却是旁边的机器外壳,主角无人机出了画(Zero-Day Drone Race,8.36秒)。 图1|三维运镜任务Zero-Day Drone Race在8.36秒处的配对画面:左为参考视频,右为Claude Opus 5.5的输出。来源:FrontierVideo技术报告 Figure 10 另",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652748569&idx=3&sn=7471acf26e508f16fa10dc81a7a60e21",
+        "published_at": "2026-12-12T23:18:00+00:00"
+      },
+      {
+        "rank": 6,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "微信开源全模态向量模型系列 WeMM-Embedding-Omni",
+        "summary": "腾讯微信视觉团队开源全模态向量模型系列 WeMM-Embedding-Omni ,含 0.9B 至 35B-A3B 五档规模,旗舰采用 MoE 架构。WeMM-Embedding-Omni可将文字、图片、音频、视频统一编码到同一向量空间,支持跨模态检索、视觉文档理解与音视频联合编码;经三阶段训练与 Matryoshka 弹性维度优化。 来源:AI工具集",
+        "link": "https://ai-bot.cn/wemm-embedding-omni/",
+        "published_at": "2026-12-13T16:00:00+00:00"
+      },
+      {
+        "rank": 7,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "TechCrunch AI",
+        "group": "科技媒体",
+        "source_name": "TechCrunch AI",
+        "category": "",
+        "title": "Claude users’ biggest request is AI safety",
+        "summary": "Anthropic asked 490,074 Claude and Claude Code users about how AI has affected their lives and what they want from the company.",
+        "link": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+        "published_at": "2026-12-13T19:33:17+00:00"
+      },
+      {
+        "rank": 8,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "智源 BAAI Hub",
+        "group": "科技媒体",
+        "source_name": "智源 BAAI Hub",
+        "category": "",
+        "title": "昆仑万维方汉:中国短剧正在成为全球第四大视听形态 | MEET2027",
+        "summary": "编辑部 整理自 MEET2027凹非寺 量子位 | 公众号QbitAI 从卖商品、卖制造,到卖故事,中国出海正在进入3.0时代。 而这一次,内容生产迎来了一个前所未有的变量: AI正在以数量级的速度降低创作成本。 在昆仑万维董事长兼CEO方汉看来,短视频已经完成了对全球用户注意力的重塑,AI则进一步解决了内容供给的问题。当制作、翻译、配音的门槛被大幅拉低,短剧有望继好莱坞电影、日本动画、韩剧之后,成为全球第四大视听形态。 在量子位MEET2027智能未来大会上,方汉以 《重构",
+        "link": "https://hub.baai.ac.cn/view/60654",
+        "published_at": "2026-12-14T05:20:00+00:00"
+      },
+      {
+        "rank": 9,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "快科技（AI/智能）",
+        "group": "科技媒体",
+        "source_name": "快科技（AI/智能）",
+        "category": "",
+        "title": "蓝戟B70 MXM显卡首次亮相:适配小型整机 最高367 TOPS峰值算力",
+        "summary": "快科技12月14日消息,蓝戟携多款产品亮相2026英特尔AI与工作站年度创新发展大会。 其中包括基于Arc Pro B系列的MXM模块化显卡,以及小型AI工作站方案,集中展现了蓝戟在端侧算力领域的布局与落地能力。 蓝戟展出的MXM显卡涵盖B50/B60/B70三款芯片,采用标准化模块化设计,摆脱传统PCIe独立显卡的空间限制, 适配小型整机、嵌入式设备、便携工作站、工业一体机等空间受限场景。 B70 MXM显卡属于首次亮相,该设计便于整机厂商快速集成,灵活打造差异化的紧凑算力",
+        "link": "https://m.mydrivers.com/newsview/1173085.html",
+        "published_at": "2026-12-14T03:06:00+00:00"
+      },
+      {
+        "rank": 10,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "我爱计算机视觉",
+        "group": "科技媒体",
+        "source_name": "我爱计算机视觉",
+        "category": "",
+        "title": "清华、港理工、北大等 21 家机构联合发布首篇 3D Coding 专题综述,梳理 500 余项工作",
+        "summary": "用可执行的程序描述三维物体和场景。",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668420&idx=1&sn=81a3d3be48d69cf5655d1ef8b279d27b",
+        "published_at": "2026-12-13T14:58:00+00:00"
+      },
+      {
+        "rank": 11,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "爱范儿",
+        "group": "科技媒体",
+        "source_name": "爱范儿",
+        "category": "",
+        "title": "「豆包手机」官宣下线智能体服务,这是 2026 年最可惜的 AI 硬件",
+        "summary": "AI 手机的先行者退场 #欢迎关注爱范儿官方微信公众号:爱范儿(微信号:ifanr),更多精彩内容第一时间为您奉上。",
+        "link": "https://www.ifanr.com/1700857?utm_source=rss&utm_medium=rss&utm_campaign",
+        "published_at": "2026-12-14T04:12:13+00:00"
+      },
+      {
+        "rank": 12,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "采用异构混推方案,性价比最高能达到海外主流算力方案的3倍|商汤大装置宣善明@MEET2027",
+        "summary": "大模型竞争的主战场上,算力供给的底层逻辑正在发生偏移。",
+        "link": "https://www.qbitai.com/2026/12/516849.html",
+        "published_at": "2026-12-13T06:52:53+00:00"
+      },
+      {
+        "rank": 13,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "TechCrunch AI",
+        "group": "科技媒体",
+        "source_name": "TechCrunch AI",
+        "category": "",
+        "title": "Researchers found that video games like Tetris can hinder AI cyberattacks",
+        "summary": "Researchers identified an unusual tool that could help combat the growing threat of AI-powered cyberattacks.",
+        "link": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+        "published_at": "2026-12-13T15:00:00+00:00"
+      },
+      {
+        "rank": 14,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "网信办政策法规",
+        "group": "科技媒体",
+        "source_name": "网信办政策法规",
+        "category": "",
+        "title": "习近平会见欧洲理事会主席科斯塔、欧盟委员会主席冯德莱恩",
+        "summary": "当地时间12月13日晚,国家主席习近平在迈阿密出席二十国集团峰会期间会见欧洲理事会主席科斯塔和欧盟委员会主席冯德莱恩。新华社记者 谢环驰 摄 新华社美国迈阿密12月13日电(记者杨依军 高山)当地时间12月13日晚,国家主席习近平在迈阿密出席二十国集团峰会期间会见欧洲理事会主席科斯塔和欧盟委员会主席冯德莱恩。 习近平指出,中方一贯高度重视中欧关系,对欧政策保持连续性,始终视欧盟为伙伴,支持欧盟战略自主。中欧合作大于竞争、共识大于分歧,一时的困难和矛盾不会阻碍中欧关系向前发展大",
+        "link": "https://www.cac.gov.cn/2026-12/14/c_1799005436892077.htm",
+        "published_at": "2026-12-14T12:00:00+00:00"
+      },
+      {
+        "rank": 15,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "PaperWeekly",
+        "group": "科技媒体",
+        "source_name": "PaperWeekly",
+        "category": "",
+        "title": "AAAI 2027 | 空间智能再进一步,SPIRE让AI读懂人类视线",
+        "summary": "一张照片就能锁定视线落点",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724545&idx=2&sn=b9946ae5f087cf3fd407228cce16c319",
+        "published_at": "2026-12-12T09:32:00+00:00"
+      }
+    ],
+    "warnings": []
+  },
+  "radar": {
+    "available": false,
+    "status": "unavailable",
+    "rules": {
+      "min_stars": 500,
+      "created_window_days": 30,
+      "recent_push_days": 21,
+      "repeat_window_days": 30,
+      "probe_limit": 12,
+      "pick_count": 1,
+      "runner_up_count": 2
+    },
+    "pick": null,
+    "runner_ups": [],
+    "yesterday": null,
+    "candidates": {
+      "total": 0,
+      "excluded_recent": 0,
+      "fresh": null,
+      "semantics": "unknown",
+      "detail_available": false,
+      "preview": null
+    },
+    "message": "该日期暂无项目雷达"
+  },
+  "quality": {
+    "mode": "broken",
+    "chars": 4423,
+    "turns": 44,
+    "host_a_chars": 1952,
+    "host_b_chars": 2163,
+    "host_char_ratio": 0.474,
+    "chapters": 6
+  },
+  "meta": {
+    "generated_from": {
+      "brief": "data/briefs/brief_2026-12-14.json",
+      "report": "data/editorial/2026-12-14/daily_report_2026-12-14.md",
+      "radar": "data/gh_radar/radar_2026-12-14.json",
+      "playlist": "site/episodes/2026-12-14/playlist.json",
+      "episodes": "data/episodes.json"
+    },
+    "warnings": [
+      "radar_candidate_detail_unavailable"
+    ]
+  }
+}

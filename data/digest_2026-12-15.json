@@ -1,0 +1,919 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-15",
+  "date_label": "2026年12月15日",
+  "issue": {
+    "number": null,
+    "label": null,
+    "source": "unavailable"
+  },
+  "availability": {
+    "podcast": true,
+    "transcript": true,
+    "playlist": true,
+    "report": true,
+    "sources": true,
+    "radar": false
+  },
+  "podcast": {
+    "title": "今日AI看点 | 2026-12-15",
+    "subtitle": "商汤科技推出多模态模型 SenseNova 6.9 Flash",
+    "mp3_url": "https://nicekai-jpg.github.io/ai-news-podcast/episodes/2026-12-15.mp3",
+    "duration_seconds": 711.119,
+    "duration_label": "11:51",
+    "speech_seconds": 689.75,
+    "segment_count": 46,
+    "hosts": [
+      {
+        "key": "A",
+        "name": "林夏",
+        "gender": "female",
+        "variants": [
+          {
+            "id": "lively",
+            "label": "青春女声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "professional",
+            "label": "亲切女声",
+            "available": false,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "B",
+        "name": "陈默",
+        "gender": "male",
+        "variants": [
+          {
+            "id": "professional",
+            "label": "专业男声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "lively",
+            "label": "活力男声",
+            "available": false,
+            "default": false
+          }
+        ]
+      }
+    ],
+    "transcript": {
+      "format": "playlist",
+      "segment_count": 46,
+      "segments_url": "episodes/2026-12-15/playlist.json",
+      "text_url": "episodes/2026-12-15.txt"
+    }
+  },
+  "lead": {
+    "text": "模型正在从文本生成走向空间理解、声音与长时任务，也开始直接控制机械臂。本期从商汤SenseNova 6.9 Flash看三维场景与国产推理适配，以GPT-6.3 Astra和具身大脑融资讨论估值重算，再拆解国产芯片上的有效Token账本。应用端关注TRAE多智能体协作、手机端Claude与平台入口争夺，最后回到AI短剧和用户依赖：技术门槛下降后，真正稀缺的是判断、组织协作与使用边界。",
+    "source": "podcast_review",
+    "source_file": "data/editorial/2026-12-15/daily_report_2026-12-15.md"
+  },
+  "metrics": [
+    {
+      "key": "deduped_items",
+      "label": "今日入库",
+      "value": 555,
+      "unit": "条",
+      "source": "brief.metadata.total_deduped"
+    },
+    {
+      "key": "main_stories",
+      "label": "核心研判",
+      "value": 1,
+      "unit": "条",
+      "source": "brief.stories[role=main]"
+    },
+    {
+      "key": "podcast_segments",
+      "label": "双人对谈",
+      "value": 46,
+      "unit": "段",
+      "source": "playlist.chunks"
+    },
+    {
+      "key": "media_outlets",
+      "label": "覆盖媒体",
+      "value": 11,
+      "unit": "家",
+      "source": "brief.stories[].items[0].source_name"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "今日AI看点",
+      "start": 14.729,
+      "label": "00:15",
+      "source": "script"
+    },
+    {
+      "title": "空间智能展开",
+      "start": 48.564,
+      "label": "00:49",
+      "source": "script"
+    },
+    {
+      "title": "机器人估值重算",
+      "start": 164.589,
+      "label": "02:45",
+      "source": "script"
+    },
+    {
+      "title": "算力账本翻开",
+      "start": 285.402,
+      "label": "04:45",
+      "source": "script"
+    },
+    {
+      "title": "智能体争夺入口",
+      "start": 466.646,
+      "label": "07:47",
+      "source": "script"
+    },
+    {
+      "title": "人与创作边界",
+      "start": 599.619,
+      "label": "10:00",
+      "source": "script"
+    }
+  ],
+  "report": {
+    "title": "深度日报 2026-12-15",
+    "lead": "12月14日，商汤科技正式发布日日新 SenseNova 6.9 Flash。模型采用理解与生成统一架构，覆盖从空间结构、动态演进理解到可交互内容生成的链路；在与 Blender 协同时，可按描述构建三维场景并处理建筑结构、空间关系、物体运动与视角变化，同时支持通过代码生成视频（Code2Video）。",
+    "deep_dives": [
+      {
+        "heading": "1、商汤发布 SenseNova 6.9 Flash",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "12月14日，商汤科技正式发布日日新 SenseNova 6.9 Flash。模型采用理解与生成统一架构，覆盖从空间结构、动态演进理解到可交互内容生成的链路；在与 Blender 协同时，可按描述构建三维场景并处理建筑结构、空间关系、物体运动与视角变化，同时支持通过代码生成视频（Code2Video）。\nSenseNova 6.9 Flash 可构建支持抓取、搬运、导航的具身虚拟训练场。Seko 已接入该模型，通过 Three.js 与内测版3D 导演台将剧本动作描述转为三维白模动画；城市方舟巡飞智控平台接入自部署模型，用于三维仿真地图航线规划校验、烟雾识别后的火情风险提示及巡飞报告生成。小浣熊教育版、金融版、如影与 SenseNova Realita 亦已接入。\n发布材料显示，在 DeepSWE、AutomationBench、WorkbuddyBench 等评测中，SenseNova 6.9 Flash 领先1T 以内参数模型，部分评测超过约3T 参数规模模型；其数据分析、办公与复杂工作流处理能力比肩 3T 参数旗舰模型。另一份发布材料将其表述为“在 Flash 级模型中保持全面领先”。\n算力侧，递归自我改进（RSI）机制使 Agent 端到端训练速度达优化前10倍，基于 PD 分离异构混推与动态调度的集群 Token 吞吐达基准5倍。摩尔线程 MTT S5000、寒武纪 MLU590、沐曦 C500 完成适配。材料还称，国产芯片承接日均万亿级 Token 推理，约30% 训练时长来自推理闲置算力，目标2027上半年国产芯片承载至少80% 推理服务；API 每百万 Token 输入1元、输出4元，缓存命中输入0.1元。"
+          },
+          {
+            "label": "背景",
+            "text": "从事件连续性看，本次发布延续“日日新”系列在多模态与空间智能方向的推进，将模型能力、Blender与Three.js等工具链以及国产算力适配纳入同一发布框架。现有材料未给出该系列更早版本的完整演进时间线，也未说明相关接入案例的规模化程度。"
+          },
+          {
+            "label": "影响",
+            "text": "短期影响可能集中在 3D 资产制作、动态叙事、企业工作流和国产异构算力部署等场景：若模型能按描述稳定生成可编辑场景，并按已披露的 API 定价提供服务，相关原型的接入成本或有所下降。长期影响则取决于基准测试能否被独立复现、实际项目中的成功率与成本，以及芯片适配能否从完成验证转向规模化承载。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AI 工具集",
+            "link": "https://mp.weixin.qq.com/s/X_durbkP1CiayU9YZeIGjA",
+            "official": false
+          },
+          {
+            "label": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/32900",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "2、大模型推进机器人控制，具身大脑估值逻辑受审视",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "报道记载，12月10日，宇树科技创始人王兴兴再次谈及具身智能的“GPT时刻”，称“我觉得会是非常快的一件事情，其实基本上已经接近临界点”。报道把这一判断与海外大模型公司在机器人制造、海量数据采集和大语言模型真机试验上的投入联系起来，并称国内大模型公司也在跟进；一天后，OpenAI发布GPT-6.3 Astra。\n在GPT-6.3 Astra发布后，Artificial Analysis让该模型直接控制一台六轴机械臂，完成倒水、写字、测量盒子等8项任务，最终得分96分；GPT-6.2得分为79分。报道将这一结果作为大语言模型从理解任务走向操控真实机器的案例，并认为它增加了独立具身模型公司所面对的边界压力。\n按照中泰证券的统计，报道所述今年上半年，国内以具身大脑为核心业务的公司融资222.53亿元，占具身智能融资总额的50.8%；同期，本体整机企业融资56亿元，两者相差接近四倍。报道还指出，过去两年机器人大脑是具身智能中最受资本欢迎的一层，其估值逻辑之一，是同一套大脑软件可复用于机械臂、轮式机器人、人形机器人和机器狗。\n报道提到，9月，OpenAI工程师Thijs Simonian把GPT-6 Astra接到一台开源机械臂上，给它一支画笔和摄像头，让它在现实中画金门大桥。报道描述，模型自行摸索机械臂和相机的控制方式，并在几轮尝试中不断调整动作、校准位置；奥特曼转发视频后表示“我想要一个”，第二天Simonian将那幅画送到了他手里，并晒出了两人的合影。"
+          },
+          {
+            "label": "背景",
+            "text": "行业背景是，具身大脑位于大模型与机器人本体之间，其融资叙事依赖软件向多种本体和场景复用；今年上半年相关融资占比和金额高于本体整机企业。与此同时，GPT-6 Astra和GPT-6.3 Astra的机器人案例，显示通用大模型的能力边界正向机械臂控制延伸。这里呈现的是报道梳理的产业脉络，并非对商业化结果的确认。"
+          },
+          {
+            "label": "影响",
+            "text": "对相关创业公司和投资判断而言，后续关键不是仅比较模型在演示中的得分，而是验证专用模型在大模型能力增强后能否形成独立产品价值，包括客户是否继续采购独立大脑、部署能否规模化，以及收入能否覆盖持续研发。若通用大模型覆盖更多控制层任务，独立公司的估值叙事可能弱化；若机器人专用能力仍不可替代，其价值仍可能来自专门训练与场景适配。"
+          },
+          {
+            "label": "反方",
+            "text": "报道中的限制性观点是，机器人仍需要专门训练的模型，“需要机器人模型”和“需要一家独立的机器人大脑供应商”并非同一件事；相关演示距离规模化部署仍有距离。另一方面，宇树科技王兴兴认为具身智能的“GPT时刻”会非常快到来，并已接近临界点。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "钛媒体",
+            "link": "https://www.tmtpost.com/8241462.html",
+            "official": false
+          },
+          {
+            "label": "OFweek",
+            "link": "https://robot.ofweek.com/2026-12/ART-8321205-8420-30716862.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "3、TRAE上线Agent Team多智能体协作功能",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "字节跳动旗下 TRAE 正式上线「Agent Team」。个人开发者可按项目定制包含产品、设计、研发、测试等角色的专属智能体团队；企业用户可一键为团队配置专属职能 Agent，并由成员充当 Mentor，指导自己的智能体执行任务。用户可在界面左上角切换到团队模式并创建团队。文章把该功能描述为面向个人开发者与企业用户的两种使用路径；新功能上线后，会员用户限免一周。\n创建团队后，系统会分配一名团队助理（Super Agent），作为团队的初始成员和唯一交互入口，由其统筹所有子 Agent。用户描述需求后，如已有 GitHub 仓库，可将仓库提供给团队助理，系统会依据项目上下文组建成员。Super Agent 会整理子 Agent 的执行过程，以类似 IM 消息的精简卡片呈现关键结论；需要决定采用哪个方案时，用户可直接点击卡片确认推进。\n在量子位作者的实测中，他向 Super Agent 提供一个内部效率工具的 GitHub 仓库，最终组建了一个 5人定制小组，成员包括产品经理、研发、测试、运营，以及专门研究模型与提示词的 Harness 工程师。正式开工前，他还按工种为各成员配置专属 Skill，由 Super Agent 按岗位职责分发，以减少全局 Skill 被自动误触调用的情况。该案例是单个作者围绕一个项目进行的体验记录。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：TRAE此次更新延续了AI编程工具从单次问答、代码生成，向仓库级任务执行和多角色协作扩展的产品方向。与单 Agent 相比，多智能体方案需要额外处理成员选择、职责边界、上下文隔离、结果汇总和人工确认；这些环节决定了其是实际工作流入口，还是主要停留在交互包装层面。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：短期可能影响个人开发者和企业团队评估 AI 编程工具的方式，使用者会从向一个模型提问转向配置一组角色并审核协作结果。若 Super Agent 的任务拆解与子 Agent 调度可靠，团队或能减少重复分工；若出现误调用、上下文污染或责任归属不清，协作层也可能增加复核负担。现有材料没有提供跨项目基准、故障率或成本数据。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位（Jay 发自 凹非寺）",
+            "link": "https://www.qbitai.com/",
+            "official": false
+          },
+          {
+            "label": "智源 BAAI Hub",
+            "link": "https://hub.baai.ac.cn/view/60687",
+            "official": true
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/517110.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "4、清程极智发布昇腾950DT推理方案",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "2026-12-15，清程极智发布基于华为昇腾 950DT 的 DeepSeek 超高速推理方案。该方案的底座包括华为昇腾 950DT、清程极智自研的「赤兔」推理引擎和 DeepSeek-V4.1-Flash 开源模型；清程极智同时发布了可运行的镜像文件，机器之心称现已开放下载，读者可通过文末链接了解并体验。\n在测试配置上，清程极智使用一台搭载 8 张昇腾 950DT 加速卡的服务器，部署 DeepSeek-V4.1-Flash，为单用户提供单请求推理服务。在文本生成场景下，方案输出速度最高可达 1321 Token/s；在面向智能体任务的 AgentX 测试中，平均输出速度为 843 Token/s。\n以 AgentX 测试结果为参考，机器之心报道该方案相比 DeepInfer 加速 2.6 倍，相比 vLLM-Ascend 加速 5.3 倍。报道同时称，这一结果刷新了行业基于国产算力运行数千亿参数的旗舰大模型达到的单请求生成速度记录；上述比较口径和纪录表述均来自该篇报道。"
+          },
+          {
+            "label": "背景",
+            "text": "从技术脉络看，报道将此次发布置于国产算力承担 Decode 服务的讨论中：此前大部分 Decode 解码性能优化工作基于海外高端算力，国产算力的优化更多集中于 Prefill 阶段。报道还把单请求生成速度与智能体多轮调用、实时语音对话等场景的等待时间联系起来。"
+          },
+          {
+            "label": "影响",
+            "text": "对开发者而言，本次发布提供了一套可下载的昇腾部署样例，以及与 DeepInfer、vLLM-Ascend 的对照数据。其实际采用价值还取决于镜像兼容性、硬件可得性、并发吞吐、端到端时延、成本和长期稳定性，现有材料尚未覆盖这些维度。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "机器之心（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080768&idx=1&sn=14f7d9ba9ce2e2abde68f0630247962a",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "5、无问芯穹披露Agentic Infra优化进展",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "在量子位MEET2027智能未来大会上，无问芯穹首席执行官夏立雪提出，算力基础设施不能只停留在增加硬件供给，还应引入RSI（递归自我改进）思路，形成“用智能自身推动计算进化”的反向闭环。报道援引的数据称，今年大模型平均每15.8天迭代一个新版本，OpenRouter上Agent的模型调用量首次超过人类调用量；他据此提出，基础设施优化需从GPU Maxxing转向Token Maxxing。\n在MEET2027现场，无问芯穹披露了Agentic Infra方向的“增量”进展：依托“多元异构、软硬协同”路径，其线上生产系统的推理成本已降低到原来的1/20。其中，自研PDD（Prefill-Relay Decode-Main Decode）异构混合推理架构与基于单一芯片集群的方案相比，可让整体推理成本降低10%到15%。\n在“提速”方向，无问芯穹披露，算子优化智能体HIKER基于国产模型组合，在多类算子上实现2.4—4.35倍的加速。报道还称，相关优化Agent在英伟达SOL-ExecBench四大赛道先后拿下世界第一；应用于海光BW1100平台后，GLM-5.3-Flash的单并发解码速度达到原实现的3.21倍。\n在生态合作方面，无问芯穹披露已与天翼云合资成立“北京翼芯智能科技有限公司”，目标是打通“国产芯片+国产模型”的生态闭环。该合资安排与公司提出的“规模×效率”供给增量路径并行，后者同时强调扩大可用算力资源，并把算力用于产出更多有效Token。上述进展均由企业在MEET2027现场披露。"
+          },
+          {
+            "label": "背景",
+            "text": "现有材料以量子位对MEET2027演讲的整理为主体，内容沿“增量”和“提速”两条线展开：“增量”包括多元异构、软硬协同、合资生态与算力供给；“提速”包括由模型Agent参与算子优化。它属于企业技术路线和阶段性案例披露，并非统一测试条件下、覆盖多家厂商的行业基准。"
+          },
+          {
+            "label": "影响",
+            "text": "分析：短期可能受益的是异构算力集成、推理服务和算子调优工具链；若HIKER、PDD等方案在更多模型与生产负载上成立，云厂商和模型团队可获得更多部署选择。中长期影响取决于测试可复现性、工具链开放程度、跨芯片稳定性及合资平台的商业化进度，现阶段不宜直接把会议披露的性能数字视为通用行业结论。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有材料未附独立第三方测试、完整基准方法、成本核算口径或客户侧复现数据，因而相关降本与加速结果对不同模型、芯片和生产负载的适用性仍需验证。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "智源 BAAI Hub",
+            "link": "https://hub.baai.ac.cn/view/60688",
+            "official": true
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/517135.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "6、OpenAI发布GPT-6.3 Astra",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "OpenAI正式发布新一代旗舰模型GPT-6.3 Astra，定位聚焦编程、视觉设计和专业工作。模型首次把声音直接编码成Token，并可对连续视频帧进行联合编码；Codex与Responses API新增“持续模式”（Persistent mode），用于让单个请求持续处理复杂任务。模型遇到短暂出现的关键细节时，可挑选相应片段以更高帧率回看，或重听一小段对话，以辅助判断。\n在智能体编程基准测试Terminal-Bench 4.1中，GPT-6.3 Astra得分为67.3%。同一材料列出的对照结果为Gemini 4 Neon 61.2%、Claude Opus 5.5 65.8%、Claude Fable 5.2 65.8%。按该来源给出的数据，Astra得分高于三个对照模型。\n新模型已进入ChatGPT和Codex，面向Plus、Pro、Business、Enterprise和Edu用户推出。API标准定价与上一代GPT-6.2 Astra保持完全一致；Plus、Pro和Business用户在相同套餐下的使用量配额直接翻了3倍。按材料给出的估算，Astra完成每项任务的估计成本为Opus的三分之一，约为Fable 5.2的十分之一。"
+          },
+          {
+            "label": "背景",
+            "text": "背景分析：从产品连续性看，GPT-6.3 Astra承接了上一代GPT-6.2 Astra的定价体系，并将迭代重点推进到原生音视频输入、Token化处理和持续模式。相关能力分别落在ChatGPT、Codex与Responses API等使用路径上，覆盖交互产品、编程工具和开发者接口。"
+          },
+          {
+            "label": "影响",
+            "text": "影响分析：对开发者而言，音视频联合编码和持续模式扩展了可处理的任务类型；对企业用户而言，配额与定价变化可能影响批量调用和成本测算；对消费者而言，ChatGPT与Codex的多档用户覆盖可能扩大功能触达。实际效果仍取决于长时任务的稳定性、延迟与资源消耗，现有材料未提供这些运行数据。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位（微信公众号 QbitAI）",
+            "link": "https://www.qbitai.com/",
+            "official": false
+          },
+          {
+            "label": "AI 工具集",
+            "link": "https://mp.weixin.qq.com/s/-Gl7lxEwg40jZHN93tjE7Q",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "7、Anthropic调查聚焦用户AI依赖担忧",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "Anthropic于当地时间12月10日发布一项调查，覆盖180个国家共490,074名Claude用户。共有215,038名参与者在没有被直接问及的情况下，主动提出了AI依赖问题。在这部分人群中，62%表示已经观察到过度依赖迹象：30%仅在自身看到，22%仅在他人身上看到，10%表示自己和他人都有；其余38%担心这种情况可能会发生。\n报道援引Anthropic的说法称，许多受访者最担心的是丧失独立思考能力，也有人担心AI依赖会影响自己与他人的关系。一名来自日本的受访者称，起初在把问题交给AI前还会自行思考并梳理关键要点，近期则“直接张嘴就问”。报道还提到，有人即使在处理简单的日常琐事或回复私人信息时，也会不假思索地求助AI。"
+          },
+          {
+            "label": "背景",
+            "text": "现有材料聚焦Anthropic自有用户的一次调查，没有提供同类产品或其他AI服务的对照数据。调查由AI公司开展，样本构成、问题措辞和结果解释方式因而需要结合独立研究进一步核验；现有结果也尚不足以说明这些反馈是否代表长期行为变化。"
+          },
+          {
+            "label": "影响",
+            "text": "如果Anthropic后续披露调查方法与更完整的数据，结果可能用于评估Claude产品中的依赖提示、功能边界和用户教育措施。在这些信息缺失的情况下，不宜据此推断长期认知变化、依赖成因或全体用户比例；其现阶段影响主要是为行业讨论提供一组具体的用户反馈。"
+          },
+          {
+            "label": "反方",
+            "text": "报道提出一种批判性看法：AI公司有加深用户经济依赖的经济动机，但所给材料没有为该判断提供进一步数据或具体案例。除此之外，暂无公开反方信息，也未见独立来源对该调查方法提出质疑。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "IT之家 AI",
+            "link": "https://www.ithome.com/1/041/275.htm",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      }
+    ],
+    "frontier": [],
+    "raw_paragraphs": [],
+    "toc": [
+      {
+        "level": 3,
+        "text": "1、商汤发布 SenseNova 6.9 Flash"
+      },
+      {
+        "level": 3,
+        "text": "2、大模型推进机器人控制，具身大脑估值逻辑受审视"
+      },
+      {
+        "level": 3,
+        "text": "3、TRAE上线Agent Team多智能体协作功能"
+      },
+      {
+        "level": 3,
+        "text": "4、清程极智发布昇腾950DT推理方案"
+      },
+      {
+        "level": 3,
+        "text": "5、无问芯穹披露Agentic Infra优化进展"
+      },
+      {
+        "level": 3,
+        "text": "6、OpenAI发布GPT-6.3 Astra"
+      },
+      {
+        "level": 3,
+        "text": "7、Anthropic调查聚焦用户AI依赖担忧"
+      }
+    ],
+    "char_count": 6099,
+    "reading_minutes": 15,
+    "editor_verdict": "七条日报的核心事实与数字总体均能与证据正文对应，未见明显硬伤，且大多区分了报道口径与已验证结果。最需处理的是来源独立性：机器人融资稿及TRAE、无问芯穹条目存在同文转载，不能按多源印证呈现；GPT-6.3、昇腾推理和商汤性能数字也应持续标注厂商披露及测试边界。\n\n【补充】商汤发布 SenseNova 6.9 Flash：三维能力、接入案例、10倍/5倍、价格和2027年目标均与发布材料一致，事实层无明显错配。建议把商汤官方发布补为主来源，并在数字旁注明评测、基线与芯片口径；国产芯片承载率和限免条件仍属厂商目标，不能写成已兑现结果。\n\n【需修正】大模型推进机器人控制，具身大脑估值逻辑受审视：机器人演示与融资数字均与报道吻合，日报也没有把融资占比直接当成估值结论。需要修正来源属性：两段证据正文是同一篇“具身商业前哨”稿件的转载，不能用single_source:false表示独立印证；一手出处也应另列。\n\n【补充】TRAE上线Agent Team多智能体协作功能：功能描述、Super Agent流程和“5人小组”均与原文一致，且日报没有把作者实测误写成固定规格。来源层面需整理：两条证据实为同一量子位文章，首页链接应换成具体文章直链；BAAI Hub也不宜直接标作TRAE官方来源。\n\n【补充】清程极智发布昇腾950DT推理方案：1321与843 Token/s、8卡单用户单请求及2.6/5.3倍对照均准确，且没有把单请求峰值偷换成并发吞吐。当前仅一篇机器之心报道，建议补镜像直链与批大小、精度、输入输出长度、采样参数；“行业纪录”也应继续保留为发布方说法。\n\n【补充】无问芯穹披露Agentic Infra优化进展：降本、提速、HIKER与合资信息均忠实于材料，分析段也没有把会议披露外推成行业基准。需整理来源：两条证据是同一量子位文章的转载或抓取，BAAI Hub亦不宜作为企业官方发布；所有性能数字应继续注明为企业现场披露。\n\n【补充】OpenAI发布GPT-6.3 Astra：原生声音、连续视频帧、持续模式、67.3%基准、三倍配额及任务成本估算均与证据一致，未见数字错配。当前结论完全依赖量子位转述，仍应补OpenAI官方公告或模型卡，并明确Terminal-Bench设置、持续模式时长边界及各套餐实际限额。\n\n【准确】Anthropic调查聚焦用户AI依赖担忧：180个国家、490,074人与215,038名主动发言者，以及62%的拆分均准确；日报也明确把比例限定在主动发言者，未误写成全体用户依赖率。编辑上应继续强调这是用户担忧与自报行为信号，不能推出长期依赖、因果关系或全体用户比例。",
+    "source_file": "data/editorial/2026-12-15/report.json"
+  },
+  "report_review": {
+    "overall": "七条日报的核心事实与数字总体均能与证据正文对应，未见明显硬伤，且大多区分了报道口径与已验证结果。最需处理的是来源独立性：机器人融资稿及TRAE、无问芯穹条目存在同文转载，不能按多源印证呈现；GPT-6.3、昇腾推理和商汤性能数字也应持续标注厂商披露及测试边界。",
+    "items": [
+      {
+        "event_id": "3c3879ea469046f42d64ef7f054dca34dae9cf9616d4017c52ac712febfd8a7e",
+        "title": "商汤发布 SenseNova 6.9 Flash",
+        "verdict": "补充",
+        "comment": "三维能力、接入案例、10倍/5倍、价格和2027年目标均与发布材料一致，事实层无明显错配。建议把商汤官方发布补为主来源，并在数字旁注明评测、基线与芯片口径；国产芯片承载率和限免条件仍属厂商目标，不能写成已兑现结果。",
+        "corrections": [
+          "来源列表应补商汤官方发布页作为主来源；现有AI工具集与AIBase均为二手转述。",
+          "10倍训练提速、5倍吞吐及3T参数对比的完整测试基线未给出，当前只能按商汤发布口径呈现。",
+          "发布日期仅写12月14日，年份仍需确认。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "f264abec9f59cb015685126a6fb5cb3f05bbbc018137348ba2d22c8bc03a9f80",
+        "title": "大模型推进机器人控制，具身大脑估值逻辑受审视",
+        "verdict": "需修正",
+        "comment": "机器人演示与融资数字均与报道吻合，日报也没有把融资占比直接当成估值结论。需要修正来源属性：两段证据正文是同一篇“具身商业前哨”稿件的转载，不能用single_source:false表示独立印证；一手出处也应另列。",
+        "corrections": [
+          "两个链接的证据正文高度一致，均为“具身商业前哨”同一篇稿件；若OFweek页面为转载，facts中的single_source:false应改为true，并将二者标为同源转载而非独立印证。",
+          "Artificial Analysis机械臂测试及中泰证券融资统计宜补原始测试页和统计报告链接。",
+          "12月10日、12月11日及“今年上半年”对应的年份仍需确认。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "53ef1e0ba2dc4a60edf0d119367562652a9f8ea8c7499cff8b83438f05380d15",
+        "title": "TRAE上线Agent Team多智能体协作功能",
+        "verdict": "补充",
+        "comment": "功能描述、Super Agent流程和“5人小组”均与原文一致，且日报没有把作者实测误写成固定规格。来源层面需整理：两条证据实为同一量子位文章，首页链接应换成具体文章直链；BAAI Hub也不宜直接标作TRAE官方来源。",
+        "corrections": [
+          "量子位来源中的首页链接应替换为具体文章直链。",
+          "若official指事件官方来源，BAAI Hub不应直接标为true，需核验其与TRAEE发布主体的关系。",
+          "两条证据来自同一量子位文章，事件级来源计数不应将其视为两项独立来源；facts中的single_source:true可保留。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "aa1f647cc6a43ddca63b083e5b9f690a47e94aa8221145d3c3f087fd031f11af",
+        "title": "清程极智发布昇腾950DT推理方案",
+        "verdict": "补充",
+        "comment": "1321与843 Token/s、8卡单用户单请求及2.6/5.3倍对照均准确，且没有把单请求峰值偷换成并发吞吐。当前仅一篇机器之心报道，建议补镜像直链与批大小、精度、输入输出长度、采样参数；“行业纪录”也应继续保留为发布方说法。",
+        "corrections": [
+          "补充可运行镜像的实际下载链接；现有来源为报道页，所给证据未包含镜像地址。",
+          "补充批大小、模型精度、输入输出长度、采样参数及DeepInfer、vLLM-Ascend的基线版本。",
+          "one_liner中的“文本生成最高速度”宜明确为“输出速度（Decode）”，避免与端到端吞吐混淆。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "b8bbe4b1be8c4c551730cb31ae86e9f5d91106f40ae48895a0ff4d2fbdb9aa8a",
+        "title": "无问芯穹披露Agentic Infra优化进展",
+        "verdict": "补充",
+        "comment": "降本、提速、HIKER与合资信息均忠实于材料，分析段也没有把会议披露外推成行业基准。需整理来源：两条证据是同一量子位文章的转载或抓取，BAAI Hub亦不宜作为企业官方发布；所有性能数字应继续注明为企业现场披露。",
+        "corrections": [
+          "两条证据来自同一量子位文章，不应计作两项独立来源；facts中的single_source:true应保留。",
+          "BAAI Hub的official:true需核验或调整，优先补无问芯穹原始发布、演讲材料或技术说明。",
+          "建议为1/20、10%—15%、2.4—4.35倍和3.21倍补测试基线、生产负载及统计周期。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "8a0f97b5c718a2ed8402235155fba79f1c9ba8082319c0257efcdf8d82230cfc",
+        "title": "OpenAI发布GPT-6.3 Astra",
+        "verdict": "补充",
+        "comment": "原生声音、连续视频帧、持续模式、67.3%基准、三倍配额及任务成本估算均与证据一致，未见数字错配。当前结论完全依赖量子位转述，仍应补OpenAI官方公告或模型卡，并明确Terminal-Bench设置、持续模式时长边界及各套餐实际限额。",
+        "corrections": [
+          "补OpenAI官方发布页、模型卡或API文档；目前只有量子位来源，官方性与完整功能边界未核验。",
+          "为Terminal-Bench 4.1的67.3%补评测设置与原始来源。",
+          "“单任务成本为Opus三分之一、Fable十分之一”需补任务集、工作负载和测算假设。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "f617514f14f4916a08d8fc0f8086499ab66ec8fe4e648b7fa0581576b6db492d",
+        "title": "Anthropic调查聚焦用户AI依赖担忧",
+        "verdict": "准确",
+        "comment": "180个国家、490,074人与215,038名主动发言者，以及62%的拆分均准确；日报也明确把比例限定在主动发言者，未误写成全体用户依赖率。编辑上应继续强调这是用户担忧与自报行为信号，不能推出长期依赖、因果关系或全体用户比例。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "risks": [
+      "机器人融资统计缺少中泰证券原始报告，222.53亿元、50.8%和56亿元的样本边界需核验。",
+      "GPT-6.3 Astra、SenseNova 6.9 Flash及昇腾推理的速度、排名和成本数据缺少统一测试条件或第三方复现，不宜直接横向比较。",
+      "部分条目仅写12月日期而未确认年份，版本连续性与发布排期需人工确认。",
+      "Anthropic调查的抽样、提问、去重方式及“依赖”定义未公开，62%不可外推为全体用户发生率。",
+      "转载、聚合页与官方页的身份需统一清洗，避免single_source和official标签造成多源印证错觉。"
+    ]
+  },
+  "podcast_review": {
+    "overall": "本期以“模型能力—真机控制—算力成本—智能体入口—人的判断”串起五条线，结构清晰且有反方校正。多数关键数字与给定材料一致；主要问题是持续模式“24小时”缺少所给资料支撑，TRAE的“上下文硬隔离”表述偏强，部分扩展新闻还需补齐来源。",
+    "show_notes": "模型正在从文本生成走向空间理解、声音与长时任务，也开始直接控制机械臂。本期从商汤SenseNova 6.9 Flash看三维场景与国产推理适配，以GPT-6.3 Astra和具身大脑融资讨论估值重算，再拆解国产芯片上的有效Token账本。应用端关注TRAE多智能体协作、手机端Claude与平台入口争夺，最后回到AI短剧和用户依赖：技术门槛下降后，真正稀缺的是判断、组织协作与使用边界。",
+    "chapters": [
+      {
+        "title": "今日AI看点",
+        "intro": "这一章先交代本期视角：不追逐单点跑分，而是把空间模型、真机控制、国产算力与智能体入口放进同一条产业链，看技术变化如何传导到产品、成本和商业判断。",
+        "highlights": [
+          "从“会生成”转向“理解空间、执行长任务”",
+          "以有效Token产出重算模型与算力价值",
+          "用反方问题校正技术乐观叙事"
+        ]
+      },
+      {
+        "title": "空间智能展开",
+        "intro": "商汤将三维结构、动态理解和可交互内容生成接入统一模型，并以Blender、Code2Video和虚拟训练场展示空间智能；旁及CogACT2，讨论“小模型加好数据”的机器人路线。",
+        "highlights": [
+          "SenseNova 6.9 Flash打通理解—生成链路",
+          "API价格与国产芯片适配同步披露",
+          "机器人模型不一定只能依靠扩大参数规模"
+        ]
+      },
+      {
+        "title": "机器人估值重算",
+        "intro": "GPT-6.3 Astra被放进真实机械臂测试后，通用模型与独立机器人大脑公司的边界成为焦点；融资结构支持“偏好大脑”的判断，但演示和半年统计不足以证明替代已经发生。",
+        "highlights": [
+          "Astra完成8项机械臂任务，测试得分96",
+          "具身大脑融资额约为本体整机企业的近四倍",
+          "独立供应商的中间层溢价可能先受压"
+        ]
+      },
+      {
+        "title": "算力账本翻开",
+        "intro": "本章把推理速度放回真实任务链：单请求解码越快，智能体多轮调用越短的等待；同时关注引擎、互连和异构调度，并追问供应链波动为何要求硬件冗余。",
+        "highlights": [
+          "8卡昇腾950DT方案披露1321 Token/s峰值",
+          "RSI、PDD与HIKER把优化对象推向系统成本",
+          "国产算力价值不只在单卡替代"
+        ]
+      },
+      {
+        "title": "智能体争夺入口",
+        "intro": "TRAE把单会话扩展为多角色团队，Claude把代理带到手机与小组件，腾讯和渠道伙伴则补齐操作与分发；入口越开放，额度、监管和商业关系越成为产品的一部分。",
+        "highlights": [
+          "Super Agent作为唯一入口统筹子Agent",
+          "手机小组件连接应用数据，但更新与额度受限",
+          "CMA调查与经销计划凸显平台治理"
+        ]
+      },
+      {
+        "title": "人与创作边界",
+        "intro": "AI短剧的低门槛案例与Anthropic依赖调查形成对照：工具可以压低制作门槛、接管日常小事，但独立判断、协作组织和人际边界不能一起外包。",
+        "highlights": [
+          "六人异地团队以AI生产短剧并取得高播放量",
+          "调查明确有215,038人主动提出依赖问题",
+          "62%的比例只适用于主动提出问题者"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "3c3879ea469046f42d64ef7f054dca34dae9cf9616d4017c52ac712febfd8a7e",
+        "title": "商汤发布 SenseNova 6.9 Flash",
+        "verdict": "准确",
+        "comment": "三维场景、Code2Video、虚拟训练场及国产芯片适配均与材料一致；Agent端到端训练提速10倍、吞吐5倍和API价格也获支持。后续仍需外部实测验证稳定性与规模化成本。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "f264abec9f59cb015685126a6fb5cb3f05bbbc018137348ba2d22c8bc03a9f80",
+        "title": "大模型推进机器人控制，具身大脑估值逻辑受审视",
+        "verdict": "准确",
+        "comment": "机械臂8项任务、96分对比及两类企业融资数据均有材料支持。将融资偏好解释为估值前提松动合理，但文稿已提醒演示不等于规模化替代，边界较稳。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "53ef1e0ba2dc4a60edf0d119367562652a9f8ea8c7499cff8b83438f05380d15",
+        "title": "TRAE上线Agent Team多智能体协作功能",
+        "verdict": "需修正",
+        "comment": "角色配置、Super Agent和单次实测基本一致；但“上下文硬隔离”强于材料中的“减少全局Skill被误触调用”，“二三十个Session”也未获所给材料支撑，宜弱化表述或补源。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "aa1f647cc6a43ddca63b083e5b9f690a47e94aa8221145d3c3f087fd031f11af",
+        "title": "清程极智发布昇腾950DT推理方案",
+        "verdict": "准确",
+        "comment": "1321 Token/s峰值、843 Token/s均值及2.6倍、5.3倍比较均与材料一致，且文稿保留8卡、单用户单请求和特定AgentX条件，没有外推至并发或生产环境。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "b8bbe4b1be8c4c551730cb31ae86e9f5d91106f40ae48895a0ff4d2fbdb9aa8a",
+        "title": "无问芯穹披露Agentic Infra优化进展",
+        "verdict": "准确",
+        "comment": "1/20推理成本、PDD额外降低10%—15%、HIKER 2.4—4.35倍及海光平台3.21倍均来自企业披露。评述应继续标明为企业口径，尚待跨负载复现。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "8a0f97b5c718a2ed8402235155fba79f1c9ba8082319c0257efcdf8d82230cfc",
+        "title": "OpenAI发布GPT-6.3 Astra",
+        "verdict": "需修正",
+        "comment": "模型定位、Terminal-Bench 4.1得分67.3%及任务成本对比均有依据；但“持续模式单任务最长思考24小时”未见于所给材料，应删除该时长或补充可靠出处。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "f617514f14f4916a08d8fc0f8086499ab66ec8fe4e648b7fa0581576b6db492d",
+        "title": "Anthropic调查聚焦用户AI依赖担忧",
+        "verdict": "补充",
+        "comment": "样本总量、主动提出依赖问题的人数以及62%和38%的分母均表述准确。结论宜限定为用户担忧与自报行为的信号，不能外推为全体Claude用户的依赖发生率。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 55 个数字均可在事实底稿核对"
+    ]
+  },
+  "sources": {
+    "total_all": 15,
+    "total_main": 1,
+    "shown": 15,
+    "role_filter": "all",
+    "groups": [
+      {
+        "publisher": "科技媒体",
+        "group": "科技媒体",
+        "count": 15
+      }
+    ],
+    "items": [
+      {
+        "rank": 1,
+        "role": "main",
+        "role_label": "核心信源",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "商汤科技推出多模态模型 SenseNova 6.9 Flash",
+        "summary": "商汤推出商汤日日新 SenseNova 6.9 Flash :以理解生成统一架构打通三维空间构建与动态视觉叙事,可协同Blender做复杂3D、用Code2Video生成视频;在数据分析、办公与复杂工作流上比肩3T旗舰。依托RSI与PD分离混推,训练提速10倍、吞吐5倍,并完成摩尔线程、寒武纪、沐曦适配。 来源:商汤科技SenseTime",
+        "link": "https://mp.weixin.qq.com/s/X_durbkP1CiayU9YZeIGjA",
+        "published_at": "2026-12-14T16:00:00+00:00"
+      },
+      {
+        "rank": 2,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "钛媒体",
+        "group": "科技媒体",
+        "source_name": "钛媒体",
+        "category": "",
+        "title": "GPT6.3之后,机器人大脑公司还值那么多钱吗?",
+        "summary": "文 | 具身商业前哨 具身智能的“GPT时刻”还有多远? 12月10日,宇树科技创始人王兴兴再次谈起这个问题。“我觉得会是非常快的一件事情,其实基本上已经接近临界点。” 王兴兴之所以越来越乐观,一个重要原因是海外几家大模型公司正在近乎疯狂地投入。自己造机器人,采集海量数据,再把大语言模型接到真机上试,国内的大模型公司也在跟进。 一天后,OpenAI发布GPT-6.3 Astra。大模型公司向机器人世界推进的速度又加快了。 随后,Artificial Analysis让它直接控",
+        "link": "https://www.tmtpost.com/8241462.html",
+        "published_at": "2026-12-15T09:46:42+00:00"
+      },
+      {
+        "rank": 3,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "智源 BAAI Hub",
+        "group": "科技媒体",
+        "source_name": "智源 BAAI Hub",
+        "category": "",
+        "title": "刚刚,TRAE上线Agent Team:打工人的三省六部",
+        "summary": "Jay 发自 凹非寺 量子位 | 公众号 QbitAI 终于,国内最适合做Grok Bot的大厂下场了... 刚刚,字节旗下 TRAE正式上线「Agent Team」 ,专为打工人而生的「三省六部」。 如果你是个人开发者,可按项目定制包含产品、设计、研发、测试的专属智能体团队,武装到脚趾,自此告别单兵作战。 如果你是企业用户,现在可以一键为团队配置专属职能Agent,每个人都是Mentor,手把手教自己的智能体干活。 真·AI Native。 对了,新功能刚上线,已开启 会员",
+        "link": "https://hub.baai.ac.cn/view/60687",
+        "published_at": "2026-12-15T06:30:00+00:00"
+      },
+      {
+        "rank": 4,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "机器之心（公众号）",
+        "group": "科技媒体",
+        "source_name": "机器之心（公众号）",
+        "category": "",
+        "title": "单请求输出 1300 Token/s,清程极智首发华为昇腾 950 + DeepSeek 超高速推理方案",
+        "summary": "现已开放下载,即刻体验",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080768&idx=1&sn=14f7d9ba9ce2e2abde68f0630247962a",
+        "published_at": "2026-12-15T03:34:00+00:00"
+      },
+      {
+        "rank": 5,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "The Decoder",
+        "group": "科技媒体",
+        "source_name": "The Decoder",
+        "category": "",
+        "title": "Nvidia halts shipments of four US-compliant AI chips to China",
+        "summary": "Nvidia has halted shipments of several AI chips to China even though the chips comply with US export rules. The halt affects four products, including the L20, RTX Pro 5000 and RTX Pro 6000D, Reuters reports, citing two people familiar with ",
+        "link": "https://the-decoder.com/nvidia-halts-shipments-of-four-us-compliant-ai-chips-to-china/",
+        "published_at": "2026-12-15T12:10:55+00:00"
+      },
+      {
+        "rank": 6,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "智源 BAAI Hub",
+        "group": "科技媒体",
+        "source_name": "智源 BAAI Hub",
+        "category": "",
+        "title": "RSI不止在模型层:算力底座也要从“人优化系统”走向“系统优化系统”丨无问芯穹@MEET2027",
+        "summary": "编辑部 整理自 MEET2027 量子位 | 公众号 QbitAI 今年,大模型平均每15.8天迭代一个新版本,OpenRouter上Agent的模型调用量首次超过人类调用量,算力基础设施正面对新的供需现实。 一边是Token需求呈指数级爆发、越涨越快;另一边是芯片、电力与数据中心受限于客观的物理建设周期,供给侧很难同步指数扩张。 面对这道持续拉大的缺口, 无问芯穹首席执行官夏立雪 在量子位MEET2027智能未来大会上给出了他的判断: 仅靠“堆硬件”,供给侧追不上需求扩张的",
+        "link": "https://hub.baai.ac.cn/view/60688",
+        "published_at": "2026-12-15T06:40:00+00:00"
+      },
+      {
+        "rank": 7,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "OpenAI 推出最新旗舰大模型 GPT-6.3 Astra",
+        "summary": "OpenAI推出旗舰模型 GPT-6.3 Astra ,主打编程、视觉设计与专业工作流,首次原生支持声音与连续视频帧入Token,Codex/Responses API新增持续模式,单任务可思考最长24小时。Terminal-Bench 4.1达67.3%领先同行;长时推理让数学、算子迁移等硬任务显著提分。 来源:量子位",
+        "link": "https://mp.weixin.qq.com/s/-Gl7lxEwg40jZHN93tjE7Q",
+        "published_at": "2026-12-13T16:00:00+00:00"
+      },
+      {
+        "rank": 8,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "IT之家 AI",
+        "group": "科技媒体",
+        "source_name": "IT之家 AI",
+        "category": "",
+        "title": "Anthropic 调查:用户担忧丧失独立思考能力",
+        "summary": "IT之家 12 月 14 日消息,许多 AI 用户已经发现,自己在日常生活中对这项技术产生了过度依赖。 在 Anthropic 针对 180 个国家共 490,074 名 Claude 用户展开的调查(当地时间 12 月 10 日发布)中,有 215,038 名参与者在没有被直接问及的情况下,主动提出了 AI 依赖问题。IT之家注意到,在这部分人群中,62% 的人表示已经观察到了过度依赖的迹象:其中 30% 仅在自身看到了这种现象,22% 仅在他人身上看到了这种现象,还有 1",
+        "link": "https://www.ithome.com/1/041/275.htm",
+        "published_at": "2026-12-13T23:19:33+00:00"
+      },
+      {
+        "rank": 9,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "机器之心（公众号）",
+        "group": "科技媒体",
+        "source_name": "机器之心（公众号）",
+        "category": "",
+        "title": "仅2.4B参数,也能练出强大的VLA:微软亚研推出CogACT2,让静态图像成为机器人训练教材",
+        "summary": "近2400万张图片变成动作数据",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080622&idx=3&sn=1814b9467b8866a534a0f49f4aa6d152",
+        "published_at": "2026-12-14T06:59:00+00:00"
+      },
+      {
+        "rank": 10,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "Claude Blog",
+        "group": "科技媒体",
+        "source_name": "Claude Blog",
+        "category": "",
+        "title": "Make your own phone widgets with Claude",
+        "summary": "You can now build personal widgets for the things you want to check quickly on your phone, like notes for your next meeting or tasks left before a launch. Tell Claude what you want to see and how it should look. Claude can pull in details f",
+        "link": "https://claude.com/resources/articles/make-widgets",
+        "published_at": "2026-12-14T00:00:00+00:00"
+      },
+      {
+        "rank": 11,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "cnBeta",
+        "group": "科技媒体",
+        "source_name": "cnBeta",
+        "category": "",
+        "title": "海光发布国产高端GPU深算四号(DCU-4G)",
+        "summary": "2026人工智能创新大会(HAIC 2026)上,海光信息发布新一代加速芯片深算四号(DCU-4G),宣布面向前沿大模型训练、高通量推理及多智能体应用,在芯片架构、计算性能、显存及互连能力上实现新突破,为高端GPU市场带来国产新旗舰产品。 大模型参数规模持续扩大,高通量推理、多智能体协作等应用加速发展,对高端GPU的计算、显存及互连能力提出更高要求。 据悉,深算四号采用高性能多芯粒(Chiplet)架构,通过计算、显存与芯粒互连的协同设计,突破单芯粒性能与容量限制。新品引入金",
+        "link": "https://www.cnbeta.com.tw/articles/tech/1590884.htm",
+        "published_at": "2026-12-15T08:31:00+00:00"
+      },
+      {
+        "rank": 12,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "TechCrunch AI",
+        "group": "科技媒体",
+        "source_name": "TechCrunch AI",
+        "category": "",
+        "title": "UK orders Meta to open WhatsApp to third-party AI agents",
+        "summary": "CMA said that Meta has to allow rival agents on WhatsApp while its investigation continues",
+        "link": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
+        "published_at": "2026-12-15T12:41:58+00:00"
+      },
+      {
+        "rank": 13,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "DeepSeek Harness Releases",
+        "group": "科技媒体",
+        "source_name": "DeepSeek Harness Releases",
+        "category": "",
+        "title": "v0.3.0-rc.2",
+        "summary": "中文 | English 作为 0.3.0 系列的首个候选版本,本版本汇总了自 v0.2.2-rc.5 以来的主要用户和开发者相关变更。 新增功能 新增代码审阅页面:可集中查看和处理本人相关的 PR,页面内可打开会话与智能体协作审阅,单个变更请求也可在右侧边栏标签中打开。 @LegGasai , @shigma , @imccyu , @turtle2099 , @ZiyaZhang 新增安装和管理 MCP 与 CLI 连接器能力,提供 Linear、Notion、腾讯文档、",
+        "link": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.1",
+        "published_at": "2026-12-12T12:10:04+00:00"
+      },
+      {
+        "rank": 14,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "极客公园（公众号）",
+        "group": "科技媒体",
+        "source_name": "极客公园（公众号）",
+        "category": "",
+        "title": "从《持械入宋》看 AI 影像这一年:AI 重构了生产,也在重构谁来生产",
+        "summary": "AI 会让技术门槛无限降低,但人脑很难平权。",
+        "link": "https://mp.weixin.qq.com/s?__biz=MTMwNDMwODQ0MQ==&mid=2653118973&idx=1&sn=d110238648d090694e40c492cb1de9b9",
+        "published_at": "2026-12-14T07:23:00+00:00"
+      },
+      {
+        "rank": 15,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "Claude Blog",
+        "group": "科技媒体",
+        "source_name": "Claude Blog",
+        "category": "",
+        "title": "Introducing the reseller program for the Claude Partner Network",
+        "summary": "Businesses have long relied on trusted local partners to help them adopt new technologies. As more businesses move AI into production, they need partners who bring deep technical expertise, with strong support behind them. Today, we’re anno",
+        "link": "https://claude.com/resources/articles/introducing-reseller-program",
+        "published_at": "2026-12-14T00:00:00+00:00"
+      }
+    ],
+    "warnings": []
+  },
+  "radar": {
+    "available": false,
+    "status": "unavailable",
+    "rules": {
+      "min_stars": 500,
+      "created_window_days": 30,
+      "recent_push_days": 21,
+      "repeat_window_days": 30,
+      "probe_limit": 12,
+      "pick_count": 1,
+      "runner_up_count": 2
+    },
+    "pick": null,
+    "runner_ups": [],
+    "yesterday": null,
+    "candidates": {
+      "total": 0,
+      "excluded_recent": 0,
+      "fresh": null,
+      "semantics": "unknown",
+      "detail_available": false,
+      "preview": null
+    },
+    "message": "该日期暂无项目雷达"
+  },
+  "quality": {
+    "mode": "normal",
+    "chars": 4210,
+    "turns": 46,
+    "host_a_chars": 1892,
+    "host_b_chars": 1996,
+    "host_char_ratio": 0.487,
+    "chapters": 6
+  },
+  "meta": {
+    "generated_from": {
+      "brief": "data/briefs/brief_2026-12-15.json",
+      "report": "data/editorial/2026-12-15/daily_report_2026-12-15.md",
+      "radar": "data/gh_radar/radar_2026-12-15.json",
+      "playlist": "site/episodes/2026-12-15/playlist.json",
+      "episodes": "data/episodes.json"
+    },
+    "warnings": [
+      "radar_candidate_detail_unavailable"
+    ]
+  }
+}

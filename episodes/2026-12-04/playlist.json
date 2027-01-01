@@ -1,0 +1,752 @@
+{
+  "episode_id": "2026-12-04",
+  "chunks": [
+    {
+      "id": 1,
+      "host": "A",
+      "text": "今天这期我们不只做发布清单，而是想把三件事连起来看：模型怎样增加内部计算，智能体怎样从上下文里临时学习，企业又怎样把能力接进真实交付。",
+      "start": 1.0,
+      "duration": 13.4,
+      "audios": {
+        "lively": "chunk_001_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "开场：别只盯着更大的模型"
+    },
+    {
+      "id": 2,
+      "host": "B",
+      "text": "热闹仍在，但评价标准已经变了。参数规模和演示效果之外，完成率、生成长度、显存、吞吐、返工和验收，都开始影响技术到底有没有价值。",
+      "start": 14.849,
+      "duration": 11.92,
+      "audios": {
+        "professional": "chunk_002_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 3,
+      "host": "A",
+      "text": "先说Loop Transformer。它最值得追问的地方，是重复计算究竟只是把同一层多跑几遍，还是已经成为可以部署的模型与系统方案。",
+      "start": 27.266,
+      "duration": 10.32,
+      "audios": {
+        "lively": "chunk_003_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 4,
+      "host": "B",
+      "text": "12月2日，智谱GLM-5.4正式上线百度词元所模型市场。它是智谱首款采用Loop Transformer架构的旗舰模型，也新增了视觉理解。",
+      "start": 38.039,
+      "duration": 11.08,
+      "audios": {
+        "professional": "chunk_004_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 5,
+      "host": "A",
+      "text": "编程能力进一步扩展到视频制作、游戏开发、3D建模和机械设计。也就是说，它展示的不只是回答问题，而是把生成能力继续推向内容与工程任务。",
+      "start": 49.524,
+      "duration": 12.8,
+      "audios": {
+        "lively": "chunk_005_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 6,
+      "host": "B",
+      "text": "词元所给它提供了100万tokens，也就是1M上下文窗口，最大输出达到128K，同时提供“验真”“征信”、统一API接入和供应商比较。",
+      "start": 62.757,
+      "duration": 11.56,
+      "audios": {
+        "professional": "chunk_006_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 7,
+      "host": "A",
+      "text": "首周新增申请入驻的供应商已经超过700家，日均新增超过100家。入口和供给一起扩张，选型自然也会从“听说不错”变成“这套方案能否核验”。",
+      "start": 74.782,
+      "duration": 13.0,
+      "audios": {
+        "lively": "chunk_007_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 8,
+      "host": "B",
+      "text": "我更在意“验真”两个字。模型货架越丰富，开发者担心的就不只是选项少，而是自己选的究竟是什么，服务差异又能不能被说明。",
+      "start": 88.244,
+      "duration": 10.88,
+      "audios": {
+        "professional": "chunk_008_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 9,
+      "host": "A",
+      "text": "那Loop到底怎样工作？在552B基础权重完全冻结的前提下，只训练约135MB适配器，让12个中间层重复执行，就能给已经训练完成的DeepSeek-V4.1-Flash-1017增加一轮内部计算。",
+      "start": 99.575,
+      "duration": 16.99,
+      "audios": {
+        "lively": "chunk_009_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "Loop：把计算放进模型内部"
+    },
+    {
+      "id": 10,
+      "host": "B",
+      "text": "这个做法值得注意，因为改动的不是整套基础权重，而是一个很小的适配器。模型已经训练完成，Loop把额外计算加在内部执行过程里。",
+      "start": 117.065,
+      "duration": 9.72,
+      "audios": {
+        "professional": "chunk_010_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 11,
+      "host": "A",
+      "text": "效果可以看LiveCodeBench v6。33道中高难度编程题里，原版解决25道，正确率75.8%；加入适配器后解决28道，正确率达到84.8%，提高9.1个百分点。",
+      "start": 127.223,
+      "duration": 15.63,
+      "audios": {
+        "lively": "chunk_011_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 12,
+      "host": "B",
+      "text": "最难的一批题更能说明问题。在13道最难题上，正确率从61.5%升到84.6%。这说明收益不只是多解了几道题，而是明显出现在更困难的题目上。",
+      "start": 143.314,
+      "duration": 12.28,
+      "audios": {
+        "professional": "chunk_012_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 13,
+      "host": "A",
+      "text": "更意外的是生成token没有一起上涨。平均生成token从16,979个降到12,436个，减少26.8%。内部多算之后，外部推理链反而更短了。",
+      "start": 156.039,
+      "duration": 13.88,
+      "audios": {
+        "lively": "chunk_013_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 14,
+      "host": "B",
+      "text": "所以不能简单把Loop理解成“烧更多算力换更多输出”。这项测试里，它一边增加内部计算，一边缩短平均生成长度，还提高了正确率。",
+      "start": 170.393,
+      "duration": 9.72,
+      "audios": {
+        "professional": "chunk_014_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 15,
+      "host": "A",
+      "text": "成本也要算清楚。两轮循环让每个token的网络层计算从40次增加到52次，增加30%，但单题总层执行次数下降约5%，两者要放在一起看。",
+      "start": 180.54,
+      "duration": 11.96,
+      "audios": {
+        "lively": "chunk_015_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 16,
+      "host": "B",
+      "text": "循环次数也不是越多越好。测试中的三轮版本正确率降到81.8%，低于两轮版本的84.8%，因此两轮才是这次实验里的最佳设置。",
+      "start": 192.964,
+      "duration": 9.68,
+      "audios": {
+        "professional": "chunk_016_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 17,
+      "host": "A",
+      "text": "这就把Loop从模型结构话题拉到了系统话题。模型敢在网络里绕圈，训练框架就得安排好执行，否则跨卡通信和资源调度会把一圈变成堵车。",
+      "start": 203.061,
+      "duration": 12.76,
+      "audios": {
+        "lively": "chunk_017_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 18,
+      "host": "B",
+      "text": "腾讯优图的Loop-PP正是面向这个问题。它通过编译器解耦逻辑循环与物理权重，在8B到60B MoE模型上，最高降低峰值显存32.8%。",
+      "start": 216.257,
+      "duration": 12.64,
+      "audios": {
+        "professional": "chunk_018_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 19,
+      "host": "A",
+      "text": "系统收益也不能只看一张卡。同等32卡资源预算下，它的最佳吞吐提升12.7%，说明逻辑上的多轮循环不必等比例消耗物理资源。",
+      "start": 229.314,
+      "duration": 11.28,
+      "audios": {
+        "lively": "chunk_019_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 20,
+      "host": "B",
+      "text": "另一方面，GLM-5.4在750B规模上让中间28层共享权重，并循环执行两轮。架构选择和工程优化，在这里开始形成呼应。",
+      "start": 241.09,
+      "duration": 12.4,
+      "audios": {
+        "professional": "chunk_020_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 21,
+      "host": "A",
+      "text": "把几条线连起来看，Loop争取的是计算深度，Loop-PP压的是系统成本，词元所补的是接入与选择。但收益能否在更多任务复现，仍要看后续验证。",
+      "start": 253.902,
+      "duration": 13.92,
+      "audios": {
+        "lively": "chunk_021_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 22,
+      "host": "B",
+      "text": "再把镜头转向Agent。现场临时告诉它一条新规则，它能不能从上下文里学会，而不是每次重新训练，是落地时很现实的一关。",
+      "start": 268.301,
+      "duration": 9.8,
+      "audios": {
+        "professional": "chunk_022_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      },
+      "chapter": "上下文：临时规则如何迁移"
+    },
+    {
+      "id": 23,
+      "host": "A",
+      "text": "清华团队提出的ICLWorld就在测这件事。它是在线基准，同时覆盖数字世界和物理世界，专门评测智能体的上下文学习，也就是In-Context Learning。",
+      "start": 278.533,
+      "duration": 13.24,
+      "audios": {
+        "lively": "chunk_023_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 24,
+      "host": "B",
+      "text": "这个基准包含30个自建环境和630段示范视频，总时长超过10小时。环境、规则和示范都由团队自行构建与录制。",
+      "start": 292.241,
+      "duration": 8.92,
+      "audios": {
+        "professional": "chunk_024_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 25,
+      "host": "A",
+      "text": "任务规模也很明确：160个任务中，computer use有110个，robot use有50个。这样就能把屏幕操作与现实动作放进同一套观察框架。",
+      "start": 301.651,
+      "duration": 11.52,
+      "audios": {
+        "lively": "chunk_025_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 26,
+      "host": "B",
+      "text": "每个任务还有目标相同但要求不同的三个规则版本。规则可以用文本或视频给出，并在Replay、Resample、Relocate三个层级接受测试。",
+      "start": 313.648,
+      "duration": 11.24,
+      "audios": {
+        "professional": "chunk_026_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 27,
+      "host": "A",
+      "text": "评测记录也不只看最后是否完成，还包括规则问答、规则校验和过程分。这样可以定位智能体究竟在哪一步理解错了，而不是只得到一个笼统结果。",
+      "start": 325.306,
+      "duration": 14.48,
+      "audios": {
+        "lively": "chunk_027_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 28,
+      "host": "B",
+      "text": "最明显的落差出现在成功率上。Claude Opus 5.5与GPT-6 Astra在computer use上分别是82%和76%，到了robot use却只有27%和26%。",
+      "start": 340.225,
+      "duration": 14.19,
+      "audios": {
+        "professional": "chunk_028_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 29,
+      "host": "A",
+      "text": "会操作屏幕，不代表能把动作搬进现实。这个差距提醒我们，数字环境里的即时反馈，到了物理环境还会遇到位置误差和无法轻易撤回的失败。",
+      "start": 354.827,
+      "duration": 12.72,
+      "audios": {
+        "lively": "chunk_029_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 30,
+      "host": "B",
+      "text": "现有评测大多依赖文本或静态图片，既可能遇到训练数据污染，也很难充分反映真实交互。ICLWorld的价值，就在把规则变化放进连续操作过程。",
+      "start": 368.04,
+      "duration": 11.84,
+      "audios": {
+        "professional": "chunk_030_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 31,
+      "host": "A",
+      "text": "所以规则问答、状态校验和过程分要一起看。只看最终有没有完成，会错过模型是记住了示例，还是真的学会并泛化了这条规则。",
+      "start": 380.289,
+      "duration": 13.92,
+      "audios": {
+        "lively": "chunk_031_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 32,
+      "host": "B",
+      "text": "另一条线是Motubrain 2.0。它开放20B世界动作模型、8B Nano，以及推理和机器人执行代码，还同步开放60项数据质检算子与配套工具。",
+      "start": 394.696,
+      "duration": 11.92,
+      "audios": {
+        "professional": "chunk_032_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 33,
+      "host": "A",
+      "text": "数据侧启动千小时真机数据开源计划，首批开放288.02小时，还分享25天真实直播经验。开发者不只拿到模型，也能检查数据并复测结果。",
+      "start": 407.058,
+      "duration": 12.12,
+      "audios": {
+        "lively": "chunk_033_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 34,
+      "host": "B",
+      "text": "软件端也在靠近。LibTV桌面端支持5000节点画布，Agent能接管Blender、AE、DaVinci等专业软件，处理团队进度、修改意见、自动字幕和工程文件导出。",
+      "start": 419.638,
+      "duration": 13.95,
+      "audios": {
+        "professional": "chunk_034_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 35,
+      "host": "A",
+      "text": "不过，Agent越能动手，企业就越会追问：出错由谁负责，返工怎样沉淀，成功又怎样验收。这比展示一个漂亮界面更接近生产问题。",
+      "start": 434.059,
+      "duration": 11.24,
+      "audios": {
+        "lively": "chunk_035_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "落地：把能力接进交付链路"
+    },
+    {
+      "id": 36,
+      "host": "B",
+      "text": "阿里云这次用AutoWonder、Context Lake和AgentCore，把这些问题装进一套Learning Loop。对应三类企业智能资产：端到端工作流、实时上下文，以及自进化的评估和验收机制。",
+      "start": 445.711,
+      "duration": 13.59,
+      "audios": {
+        "professional": "chunk_036_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 37,
+      "host": "A",
+      "text": "AutoWonder负责把需求、数字人、工单系统、代码仓库、测试和发布流水线连接起来，让一项工作从提出到交付能够连续推进。",
+      "start": 459.746,
+      "duration": 11.24,
+      "audios": {
+        "lively": "chunk_037_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 38,
+      "host": "B",
+      "text": "在这个流程里，数字人负责开发、评审和测试，人保留目标设定、授权、验收和关键决策。自动化没有把人移出责任链，而是重新划分分工。",
+      "start": 471.441,
+      "duration": 12.56,
+      "audios": {
+        "professional": "chunk_038_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 39,
+      "host": "A",
+      "text": "近90天，团队完成525轮工单，约八成由数字人自主完成，平均交付耗时62.7小时。这组数字开始回答企业最关心的效率问题。",
+      "start": 484.441,
+      "duration": 13.16,
+      "audios": {
+        "lively": "chunk_039_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 40,
+      "host": "B",
+      "text": "返工也没有停在一次交付里。经验被沉淀成60个Skill，前后阶段相比，周均交付耗时下降约75%，说明流程能够把修正转化为可复用能力。",
+      "start": 498.079,
+      "duration": 11.32,
+      "audios": {
+        "professional": "chunk_040_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 41,
+      "host": "A",
+      "text": "Context Lake则负责另一端。它把业务数据、知识和执行反馈组织成持续更新、按需调用的上下文，让后续任务能沿着同一份业务状态继续。",
+      "start": 509.88,
+      "duration": 12.68,
+      "audios": {
+        "lively": "chunk_041_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 42,
+      "host": "B",
+      "text": "开放模型也在向行业纵深走。MedGemma 2正式可用，基于Gemma 4，不再局限于问答；此前开放的MedGemma下载超过10 million次，独立用户超过60,000。",
+      "start": 522.986,
+      "duration": 13.19,
+      "audios": {
+        "professional": "chunk_042_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 43,
+      "host": "A",
+      "text": "同一份开放生态还贡献了超过1,000个衍生模型。使用、改造和验证一起发生，说明开放权重带来的不只是直接调用，还有围绕模型形成的扩展。",
+      "start": 536.646,
+      "duration": 14.56,
+      "audios": {
+        "lively": "chunk_043_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 44,
+      "host": "B",
+      "text": "Molmo 3把重点放在空间。它开放权重、数据和代码，组合场景几何、3D定位与空间推理，还能估计距离、判断表面朝向、跨视角定位同一点。",
+      "start": 551.667,
+      "duration": 11.84,
+      "audios": {
+        "professional": "chunk_044_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 45,
+      "host": "A",
+      "text": "算力侧也在补生产验证。openPangu披露昇腾950全栈训练推理系统，在1024 Rank集群上用MXFP8训练openPangu-2.0-Pro 505B MoE。",
+      "start": 563.963,
+      "duration": 14.67,
+      "audios": {
+        "lively": "chunk_045_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 46,
+      "host": "B",
+      "text": "这套系统的整网MFU达到51.0%，吞吐较BF16提升24%。到这里，模型结构、训练系统、数据和行业工具，已经不是几条彼此分开的新闻。",
+      "start": 579.099,
+      "duration": 12.92,
+      "audios": {
+        "professional": "chunk_046_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 47,
+      "host": "A",
+      "text": "真正值得观察的，是这些部分能否组合起来。Loop让计算更深，上下文学习检验规则迁移，企业平台负责交付闭环，开放生态则提供更多验证入口。",
+      "start": 592.452,
+      "duration": 14.4,
+      "audios": {
+        "lively": "chunk_047_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 48,
+      "host": "B",
+      "text": "几条快讯收一下。OpenAI与SpaceX达成协议，包含Astra在内的OpenAI模型会继续留在Grok Build，也就是原Cursor，开发者仍可在该环境中调用OpenAI模型。",
+      "start": 607.259,
+      "duration": 13.51,
+      "audios": {
+        "professional": "chunk_048_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      },
+      "chapter": "快讯：工具、边界与基础设施"
+    },
+    {
+      "id": 49,
+      "host": "A",
+      "text": "协议同时围绕模型及其输出内容的使用设置了更严密的保护机制。这种安排说明，模型进入工作环境之后，访问边界同样需要被认真设计。",
+      "start": 621.239,
+      "duration": 12.52,
+      "audios": {
+        "lively": "chunk_049_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 50,
+      "host": "B",
+      "text": "Nvidia方面，黄仁勋解释公司在2025年6月停止向Megaspeed供应AI芯片。原因是对方抗拒设备检查，背景涉及对芯片走私至中国的担忧。",
+      "start": 634.16,
+      "duration": 13.96,
+      "audios": {
+        "professional": "chunk_050_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 51,
+      "host": "A",
+      "text": "开发工具也在补连接能力。Anthropic的2.1.335支持付费方案在终端用claude mcp add --web添加远程MCP服务器，作为claude.ai连接器。",
+      "start": 648.531,
+      "duration": 14.19,
+      "audios": {
+        "lively": "chunk_051_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 52,
+      "host": "B",
+      "text": "意识议题也很热。微软AI业务负责人苏莱曼认为，Copilot、ChatGPT和Claude没有意识或真实痛苦体验，只是基于大量人类文本预测下一个词元。",
+      "start": 663.213,
+      "duration": 12.48,
+      "audios": {
+        "professional": "chunk_052_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 53,
+      "host": "A",
+      "text": "他的提醒更值得记：开放权重模型发布前，应由技术监管机构测试，开发者也不该独自判断是否安全。目前没有可靠证据表明任何AI拥有意识。",
+      "start": 676.144,
+      "duration": 13.04,
+      "audios": {
+        "lively": "chunk_053_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 54,
+      "host": "B",
+      "text": "硬件侧，NVIDIA Groq 3 LPX含256个Groq 3 LPU，也被用于低延迟量子纠错解码。模型之外，基础设施与硬件的边界也在不断交叉。",
+      "start": 689.674,
+      "duration": 12.4,
+      "audios": {
+        "professional": "chunk_054_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 55,
+      "host": "A",
+      "text": "回头看今天，Loop是在不堆权重的前提下加深计算，ICLWorld是在追问临时规则能否迁移，企业平台是在补流程、上下文和验收。方向不同，却都指向从“会生成”到“能完成任务”。",
+      "start": 702.574,
+      "duration": 16.67,
+      "audios": {
+        "lively": "chunk_055_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "收尾：从会生成到能完成任务"
+    },
+    {
+      "id": 56,
+      "host": "B",
+      "text": "我会继续盯三件事：Loop的收益能否在更多真实任务里复现，机器人Agent的成功率会不会上升，以及企业交付数据能不能继续透明。数字之外，也要看失败和边界如何被公开。",
+      "start": 719.729,
+      "duration": 14.47,
+      "audios": {
+        "professional": "chunk_056_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 57,
+      "host": "A",
+      "text": "真正决定AI影响大小的，是它能否在具体环境里稳定学习、接受监督并通过验收。先把热闹看明白，再决定下一步，才不会被一次发布带着跑。",
+      "start": 734.679,
+      "duration": 12.36,
+      "audios": {
+        "lively": "chunk_057_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    }
+  ]
+}

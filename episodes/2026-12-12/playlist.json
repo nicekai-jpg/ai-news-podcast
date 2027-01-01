@@ -1,0 +1,674 @@
+{
+  "episode_id": "2026-12-12",
+  "chunks": [
+    {
+      "id": 1,
+      "host": "A",
+      "text": "早上好，今天值得听，是因为AI竞争已经不只是比谁更聪明，而是比谁能把任务做完、把成本压低，再把结果放进真实系统；今天这几条消息，正好把这三件事挤在了一起。",
+      "start": 1.0,
+      "duration": 14.92,
+      "audios": {
+        "lively": "chunk_001_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 2,
+      "host": "B",
+      "text": "早。GPT-6.3 Astra把Agent的单题成本压了下来，Anthropic却用一份45页论文把递归改进摆到台面，另一边Qwen-SVG开始把声音也写进代码。",
+      "start": 16.369,
+      "duration": 12.39,
+      "audios": {
+        "professional": "chunk_002_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      },
+      "chapter": "开场"
+    },
+    {
+      "id": 3,
+      "host": "A",
+      "text": "我更关心这些消息会不会改变团队的采购和工作流，而不只是发布台上多了一个看起来不错的演示。",
+      "start": 29.256,
+      "duration": 8.08,
+      "audios": {
+        "lively": "chunk_003_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 4,
+      "host": "B",
+      "text": "对，所以我们会把能力、价格、限制和落地路径放在一起看，不替任何一方提前宣布结局。",
+      "start": 37.789,
+      "duration": 7.28,
+      "audios": {
+        "professional": "chunk_004_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 5,
+      "host": "B",
+      "text": "先说GPT-6.3 Astra。发布不到半小时，就有人展示了一段像真人实拍质感的电影；开发者称自己没有提供素材，模型自行搜索相关照片，再一帧一帧渲染。",
+      "start": 45.474,
+      "duration": 13.16,
+      "audios": {
+        "professional": "chunk_005_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      },
+      "chapter": "模型竞速"
+    },
+    {
+      "id": 6,
+      "host": "A",
+      "text": "更关键的是，它不是只交一条成片。证据说模型在Blender里建模、渲染，输出其实是可编辑的3D资产，还支持原生音频感知。",
+      "start": 59.067,
+      "duration": 11.36,
+      "audios": {
+        "lively": "chunk_006_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 7,
+      "host": "B",
+      "text": "在Agent Terminal-Bench 4.1上，GPT-6.3 Astra是67.3%，Claude Fable 5.2是65.8%。分数之外，做一道题平均只要4.40美元，后者要将近50美元。",
+      "start": 70.892,
+      "duration": 14.23,
+      "audios": {
+        "professional": "chunk_007_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 8,
+      "host": "A",
+      "text": "这就是账：性能更高，成本只有Claude Fable 5.2的十分之一。不过我得提醒一句，榜单和平均成本还不能替真实工作流打包票。",
+      "start": 85.584,
+      "duration": 10.36,
+      "audios": {
+        "lively": "chunk_008_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 9,
+      "host": "B",
+      "text": "OpenAI给出的九项测试里，GPT-6.3 Astra的单任务成本都低于Claude Fable 5.2。API速度提升25%、价格不变，每百万token输入8美元、输出40美元。",
+      "start": 96.395,
+      "duration": 14.51,
+      "audios": {
+        "professional": "chunk_009_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 10,
+      "host": "A",
+      "text": "用户侧也给了信号：ChatGPT Plus、Pro和Business的GPT-6.3 Astra用量提到GPT-6.2 Astra的3倍。不过Every创始人丹·希伯认为，它还没强到让团队从Claude切回来。",
+      "start": 111.405,
+      "duration": 16.23,
+      "audios": {
+        "lively": "chunk_010_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 11,
+      "host": "B",
+      "text": "同一场发布里，评价也很分裂。坐拥45.9万粉的技术主播Theo此前还骂过GPT-6.2 Astra，这次却说GPT-6.3 Astra已经到了“AGI边缘”。",
+      "start": 128.073,
+      "duration": 12.12,
+      "audios": {
+        "professional": "chunk_011_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 12,
+      "host": "A",
+      "text": "换成Anthropic，尺度一下拉大。经济团队挂出45页论文《递归自我改进与AI进步的速度》，用219种推演讨论AGI到来时间，结论指向2028年底。",
+      "start": 140.654,
+      "duration": 13.24,
+      "audios": {
+        "lively": "chunk_012_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 13,
+      "host": "B",
+      "text": "这个结论有前提：如果不采取极端的“刹车”措施，到2028年底，AI在绝大多数脑力劳动上将有超过一半的概率超过人类最强大脑。它首先是情景推演，不是精确预言。",
+      "start": 154.339,
+      "duration": 12.84,
+      "audios": {
+        "professional": "chunk_013_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 14,
+      "host": "A",
+      "text": "论文还给出内部数据：Anthropic代码库每天新增的代码，超过90%由Claude自己写。AECI年增速则从15.3分变成32.3分，2024年到现在从133点到186点。",
+      "start": 167.653,
+      "duration": 15.59,
+      "audios": {
+        "lively": "chunk_014_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 15,
+      "host": "B",
+      "text": "以Opus 5.5的177.4分为基准，Model 2低1.6，Model 4高4.4，Model 6高6.2，Model 7高8.9；论文把300分设为“超人类智能”的生死线。",
+      "start": 183.67,
+      "duration": 13.11,
+      "audios": {
+        "professional": "chunk_015_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 16,
+      "host": "A",
+      "text": "把两边合起来看，GPT-6.3 Astra在回答“今天的Agent怎么更便宜”，Anthropic在讨论“能力增长会不会自己加速”；前者决定今天能否规模化，后者决定窗口期还有多长。",
+      "start": 197.244,
+      "duration": 15.51,
+      "audios": {
+        "lively": "chunk_016_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 17,
+      "host": "B",
+      "text": "Qwen-SVG走的是另一条路线：它用同一份可读代码描述视觉、语言和音频，试图解决不同模态之间语义对齐的问题。",
+      "start": 213.171,
+      "duration": 9.2,
+      "audios": {
+        "professional": "chunk_017_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      },
+      "chapter": "代码成世界"
+    },
+    {
+      "id": 18,
+      "host": "A",
+      "text": "团队把它拆成CodeImage、CodeVideo、CodeLanguage和CodeAudio。喝茶对白案例里，四类代码写进同一份SVG，浏览器负责渲染，JavaScript负责解码声音。",
+      "start": 222.807,
+      "duration": 14.87,
+      "audios": {
+        "lively": "chunk_018_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 19,
+      "host": "B",
+      "text": "CodeImage用path和linearGradient描绘形状、光影与材质，还可用g按部件组织；CodeVideo用animateTransform或CSS关键帧控制平移、旋转和缩放。",
+      "start": 238.094,
+      "duration": 13.91,
+      "audios": {
+        "professional": "chunk_019_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 20,
+      "host": "A",
+      "text": "这比“生成一张图”更关键。图像和视频落到结构化代码后，某个部件能够定位和修改，动作也有时间参数，不再只是一次性的采样结果。",
+      "start": 252.5,
+      "duration": 12.24,
+      "audios": {
+        "lively": "chunk_020_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 21,
+      "host": "B",
+      "text": "CodeAudio更特别，它用cosine记录量化余弦系数，用band描述噪声能量包络，再由JavaScript重建语音、音效和音乐。",
+      "start": 265.152,
+      "duration": 10.4,
+      "audios": {
+        "professional": "chunk_021_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 22,
+      "host": "A",
+      "text": "普通话样例采用16kHz采样率，窗口长64毫秒、步长32毫秒；另一个样例用107行代码重建了73,168个采样点。声音也被拆成了可检查的参数。",
+      "start": 276.031,
+      "duration": 14.28,
+      "audios": {
+        "lively": "chunk_022_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 23,
+      "host": "B",
+      "text": "所以同一句台词换到另一个场景，语调也能变化；音乐、鸟叫和音效也能走同一条代码管线，多模态由此获得了共享的描述语言。",
+      "start": 290.743,
+      "duration": 9.52,
+      "audios": {
+        "professional": "chunk_023_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 24,
+      "host": "A",
+      "text": "但官方也承认，SVG的表达边界还不足以刻画真实世界的复杂性，这只是初步探索。它证明了可编辑、可执行，却还没有证明能包办所有生成任务。",
+      "start": 300.731,
+      "duration": 11.96,
+      "audios": {
+        "lively": "chunk_024_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 25,
+      "host": "B",
+      "text": "MiniMax走的是能力分级。内部模型MiniMax Internal Model向受信任的机构、企业和研究团队小范围开放，保留公开版M4受到限制的部分前沿能力。",
+      "start": 313.181,
+      "duration": 11.95,
+      "audios": {
+        "professional": "chunk_025_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 26,
+      "host": "A",
+      "text": "方向涉及数学、人工智能、芯片设计、计算机网络和密码学安全。内部测试中，模型发现过开源代码漏洞，也在测试环境串联漏洞获得宿主机权限。",
+      "start": 325.608,
+      "duration": 12.72,
+      "audios": {
+        "lively": "chunk_026_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 27,
+      "host": "B",
+      "text": "申请也设了门槛：个人和企业通道目前只接受中国大陆手机号码，申请者必须为中国公民，还要经过审核和身份核验，测试权限不能转售或共享。",
+      "start": 338.746,
+      "duration": 12.04,
+      "audios": {
+        "professional": "chunk_027_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 28,
+      "host": "A",
+      "text": "Inkling 2 Mini Base开放的是另一层入口。它是后训练前的基座检查点，只会逐token续写，方便研究者低成本观察角色和alignment如何被后训练塑造。",
+      "start": 351.225,
+      "duration": 14.95,
+      "audios": {
+        "lively": "chunk_028_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 29,
+      "host": "B",
+      "text": "放在一起看，Qwen-SVG在扩展表示空间，MiniMax在收紧能力开放，Inkling在暴露训练前状态；方向不同，但都让生成和训练更可研究。",
+      "start": 366.587,
+      "duration": 11.4,
+      "audios": {
+        "professional": "chunk_029_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 30,
+      "host": "B",
+      "text": "Claude Duet已经结束研究预览，向Pro、Max、Ultra和Team订阅用户开放。它是独立应用，覆盖iOS、Android、Mac和网页端，默认运行Claude Opus 5.5。",
+      "start": 378.48,
+      "duration": 12.19,
+      "audios": {
+        "professional": "chunk_030_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      },
+      "chapter": "智能体落地"
+    },
+    {
+      "id": 31,
+      "host": "A",
+      "text": "它还有一台云端独立电脑和远程浏览器，会盯邮箱、日历和工作群聊，主动发晨间简报，标出日程冲突，甚至把答应过的进度更新先写成草稿。",
+      "start": 391.079,
+      "duration": 13.04,
+      "audios": {
+        "lively": "chunk_031_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 32,
+      "host": "B",
+      "text": "这比聊天框更像同事，但也带来新问题：它究竟能减少多少沟通成本，会不会又因为过度主动制造新的确认负担，现有信息还回答不了。",
+      "start": 404.606,
+      "duration": 10.84,
+      "audios": {
+        "professional": "chunk_032_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 33,
+      "host": "A",
+      "text": "微软Copilot反而公开说不追求“10亿用户规模的消费产品”，也不希望用户拿它订外卖、叫网约车或查看谁取消关注，想守住财务规划、报税和健康管理。",
+      "start": 415.888,
+      "duration": 14.04,
+      "audios": {
+        "lively": "chunk_033_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 34,
+      "host": "B",
+      "text": "新版应用整合Word、Excel和PowerPoint，安德烈欧说自己几个月前就用Copilot处理过报税事务。入口相较18个月前大幅减少，使用强度却翻了一倍，部分工作日使用量增长至八倍。",
+      "start": 430.388,
+      "duration": 15.07,
+      "audios": {
+        "professional": "chunk_034_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 35,
+      "host": "A",
+      "text": "这两个产品像硬币两面：Duet主动找人，Copilot选择在高价值任务里等人。一个争取持续执行，一个围绕明确需求。",
+      "start": 445.929,
+      "duration": 10.44,
+      "audios": {
+        "lively": "chunk_035_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 36,
+      "host": "B",
+      "text": "背后还有基础设施。火山引擎EFS Workspace把传统文件存储上移成目录空间级编排服务，交付单位从文件系统变成Filespace，业务不用直接面对底层文件系统和可用区分布。",
+      "start": 456.781,
+      "duration": 13.75,
+      "audios": {
+        "professional": "chunk_036_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 37,
+      "host": "A",
+      "text": "Agent要换沙箱、跨会话或重试时还能接住中间结果，也需要标准POSIX语义、共享访问和权限配额管理，存储已经不只是把文件放在哪里。",
+      "start": 470.976,
+      "duration": 13.8,
+      "audios": {
+        "lively": "chunk_037_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 38,
+      "host": "B",
+      "text": "在工程现场，OpenAI和马自达让AI智能体直接参与零部件设计、物理仿真与性能优化。碰撞吸能实验中，新结构在保持相同峰值传递力时，吸能接近初始设计的两倍。",
+      "start": 485.231,
+      "duration": 14.56,
+      "audios": {
+        "professional": "chunk_038_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 39,
+      "host": "A",
+      "text": "空气动力学实验用2017款马自达CX-5做对象，把16个AI智能体分成四组并行探索，反复仿真后，车辆仿真风阻降低约9.3%。",
+      "start": 500.231,
+      "duration": 12.76,
+      "audios": {
+        "lively": "chunk_039_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 40,
+      "host": "B",
+      "text": "但实验强调，仿真不能替代真实测试。零售场景也在算另一笔账，英伟达把商家自有AI助手视为战略资产，同时提醒每轮回答都要付推理成本。",
+      "start": 513.469,
+      "duration": 11.88,
+      "audios": {
+        "professional": "chunk_040_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 41,
+      "host": "A",
+      "text": "政策面还有英伟达芯片管控。黄仁勋出席美国众议院情报委员会闭门听证会，这是他10天内第三次赴国会接受问询，听证持续近3小时。",
+      "start": 525.83,
+      "duration": 13.16,
+      "audios": {
+        "lively": "chunk_041_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "政策快讯"
+    },
+    {
+      "id": 42,
+      "host": "B",
+      "text": "他承诺把海外区域云服务商的模式从卖芯片改成租系统：英伟达在整套集成计算系统整个使用期内保留所有权，云商只有使用权，不能转售。",
+      "start": 539.416,
+      "duration": 10.76,
+      "audios": {
+        "professional": "chunk_042_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 43,
+      "host": "A",
+      "text": "云商还要披露最终用户、申请美国商务部许可，英伟达会定期检查机房，并用2026年5月发布的Fleet Intelligence核实每块GPU的身份和部署位置。",
+      "start": 550.646,
+      "duration": 12.0,
+      "audios": {
+        "lively": "chunk_043_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 44,
+      "host": "B",
+      "text": "平台侧，X也在重新吸引AI圈注意力。Sensor Tower数据显示，截至11月24日，美国用户在X上花费的时间较年初增长近40%；Similarweb统计，11月访问量为44.5亿次，位列全球网站第六。",
+      "start": 563.107,
+      "duration": 18.79,
+      "audios": {
+        "professional": "chunk_044_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 45,
+      "host": "A",
+      "text": "内容溯源工具SynthID Detector也更新了。图片、音频和视频上传后，它除检查SynthID盲水印，还会查找C2PA内容凭证，查看创建工具、签名方和编辑历史。",
+      "start": 582.353,
+      "duration": 15.43,
+      "audios": {
+        "lively": "chunk_045_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 46,
+      "host": "B",
+      "text": "但C2PA也可能出现在真实照片里，水印和凭证还可能因截图、重新编码或删除元数据而丢失，技术上也能去除盲水印，所以检测结果只能参考。",
+      "start": 598.249,
+      "duration": 11.64,
+      "audios": {
+        "professional": "chunk_046_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 47,
+      "host": "A",
+      "text": "产业侧，超聚变在GITEX Global 2026展示FusionServer V9系列、TokenBox本地AI超级工作站等新品，并把基础设施、Token生产、智能体执行和业务价值串成一条价值链。",
+      "start": 610.322,
+      "duration": 18.31,
+      "audios": {
+        "lively": "chunk_047_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 48,
+      "host": "B",
+      "text": "今天串起来看，变化不是某个模型单点变强，而是能力、成本、代码表示、Agent执行和政策控制同时推进，AI正在从回答问题走向交付任务。",
+      "start": 629.039,
+      "duration": 13.08,
+      "audios": {
+        "professional": "chunk_048_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      },
+      "chapter": "明日看点"
+    },
+    {
+      "id": 49,
+      "host": "A",
+      "text": "明天的看点我会盯三处：GPT-6.3 Astra能否在真实工作流里证明成本优势，Anthropic的推演对反馈循环假设有多敏感，以及Qwen-SVG的代码资产在实际编辑里是否顺手。",
+      "start": 642.589,
+      "duration": 16.03,
+      "audios": {
+        "lively": "chunk_049_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 50,
+      "host": "B",
+      "text": "如果这些信号能够互相印证，下一阶段比拼的就不只是模型参数，而是从输入、生成、执行到验证的完整交付系统。",
+      "start": 659.02,
+      "duration": 10.4,
+      "audios": {
+        "professional": "chunk_050_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 51,
+      "host": "A",
+      "text": "好，今天就聊到这里。明天我们继续拆这些变化背后的真实影响。",
+      "start": 669.831,
+      "duration": 5.04,
+      "audios": {
+        "lively": "chunk_051_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    }
+  ]
+}
