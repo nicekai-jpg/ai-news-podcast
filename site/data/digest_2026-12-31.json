@@ -1,0 +1,847 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-31",
+  "date_label": "2026年12月31日",
+  "issue": {
+    "number": null,
+    "label": null,
+    "source": "unavailable"
+  },
+  "availability": {
+    "podcast": true,
+    "transcript": true,
+    "playlist": true,
+    "report": true,
+    "sources": true,
+    "radar": false
+  },
+  "podcast": {
+    "title": "今日AI看点 | 2026-12-31",
+    "subtitle": "200+任务零样本泛化、89倍效率硬刚GPT-Ada!具身模型“支楞”起来了",
+    "mp3_url": "https://nicekai-jpg.github.io/ai-news-podcast/episodes/2026-12-31.mp3",
+    "duration_seconds": 836.419,
+    "duration_label": "13:56",
+    "speech_seconds": 805.56,
+    "segment_count": 67,
+    "hosts": [
+      {
+        "key": "A",
+        "name": "林夏",
+        "gender": "female",
+        "variants": [
+          {
+            "id": "lively",
+            "label": "青春女声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "professional",
+            "label": "亲切女声",
+            "available": false,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "B",
+        "name": "陈默",
+        "gender": "male",
+        "variants": [
+          {
+            "id": "professional",
+            "label": "专业男声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "lively",
+            "label": "活力男声",
+            "available": false,
+            "default": false
+          }
+        ]
+      }
+    ],
+    "transcript": {
+      "format": "playlist",
+      "segment_count": 67,
+      "segments_url": "episodes/2026-12-31/playlist.json",
+      "text_url": "episodes/2026-12-31.txt"
+    }
+  },
+  "lead": {
+    "text": "本期播客聚焦AI能力落地时的五条主线：小米XR-2与高德ABot-Sim 0展示真机执行和仿真数据链路；Qwen-Audio-4与MiniCPM-o 5.5把交互推进到实时全双工和端侧多模态；谷歌代码被盗事件提醒团队区分代码、权重与凭证风险；摩尔线程、腾讯技术梳理与模型侧优化则把算力瓶颈落到内存、缓存和集群系统。节目也讨论模型降级、账号连续性及商业策略评测，提醒听众：演示速度、单项榜单和厂商自报数据，都不能替代复现、稳定性与成本验证。",
+    "source": "podcast_review",
+    "source_file": "data/editorial/2026-12-31/daily_report_2026-12-31.md"
+  },
+  "metrics": [
+    {
+      "key": "deduped_items",
+      "label": "今日入库",
+      "value": 431,
+      "unit": "条",
+      "source": "brief.metadata.total_deduped"
+    },
+    {
+      "key": "main_stories",
+      "label": "核心研判",
+      "value": 1,
+      "unit": "条",
+      "source": "brief.stories[role=main]"
+    },
+    {
+      "key": "podcast_segments",
+      "label": "双人对谈",
+      "value": 67,
+      "unit": "段",
+      "source": "playlist.chunks"
+    },
+    {
+      "key": "media_outlets",
+      "label": "覆盖媒体",
+      "value": 12,
+      "unit": "家",
+      "source": "brief.stories[].items[0].source_name"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "具身智能进入现场",
+      "start": 1.0,
+      "label": "00:01",
+      "source": "script"
+    },
+    {
+      "title": "仿真补上数据链路",
+      "start": 143.339,
+      "label": "02:23",
+      "source": "script"
+    },
+    {
+      "title": "语音开始边聊边办",
+      "start": 267.993,
+      "label": "04:28",
+      "source": "script"
+    },
+    {
+      "title": "安全问题暴露边界",
+      "start": 477.769,
+      "label": "07:58",
+      "source": "script"
+    },
+    {
+      "title": "算力与商业落地",
+      "start": 662.804,
+      "label": "11:03",
+      "source": "script"
+    }
+  ],
+  "report": {
+    "title": "深度日报 2026-12-31",
+    "lead": "小米发布新一代具身基座模型 Xiaomi-Robotics-2（简称 XR-2）。据小米介绍，XR-2 是国内首个“开放场景、开放任务、开箱即用”的具身基座模型，并在开放场景测试的 200多个真实任务中通过零样本泛化验证。GPT-Ada 控制的双臂机器人完成从 3D 打印机取花瓶任务时，58秒加速视频对应实际耗时约 73分钟；小米团队使用 XR-2 完成同类实验用时 49秒，报道据此给出 89倍速度对比。",
+    "deep_dives": [
+      {
+        "heading": "1、小米发布XR-2具身基座模型",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "小米发布新一代具身基座模型 Xiaomi-Robotics-2（简称 XR-2）。据小米介绍，XR-2 是国内首个“开放场景、开放任务、开箱即用”的具身基座模型，并在开放场景测试的 200多个真实任务中通过零样本泛化验证。GPT-Ada 控制的双臂机器人完成从 3D 打印机取花瓶任务时，58秒加速视频对应实际耗时约 73分钟；小米团队使用 XR-2 完成同类实验用时 49秒，报道据此给出 89倍速度对比。\n搭载 XR-2 的机器人完成多项场景演示。报道转述的测试结果显示：机器人在家庭场景用 25分钟完成衣物整理全流程，在小米汽车超级工厂连续 20小时无干预叠料箱，累计完成 3294个料箱折叠；特定新场景最快 1小时即可完成部署。报道同时回顾，雷军此前在 11月 展示的机器人进厂视频中，机器人已能完成连续 8小时全轮班作业。\n在 XR-2 发布后的采访中，小米集团具身智能与应用部负责人孔涛表示，XR-2 已基本达到现阶段具身模型能力的上限。他认为，XR-2 的价值在于模型能力跨越实验室到真实场景，并已具备有条件大规模部署到真实世界的条件，可用于验证数据飞轮闭环。报道还称，执行速度、长时稳定性和部署成本是判断具身模型能否落地的重要因素。"
+          },
+          {
+            "label": "背景",
+            "text": "背景分析：事件材料将 OpenAI、Anthropic 的通用模型进展与具身模型的落地路线放在同一讨论中。XR-2 的测试叙事覆盖家庭与工厂，两类技术路线在执行方式、稳定性和部署成本上的差异，仍需要采用一致条件进行比较。"
+          },
+          {
+            "label": "影响",
+            "text": "分析：如果相关场景结果能够被独立复现，XR-2 可能提升具身模型在工厂和家庭任务中的工程吸引力；短期影响更可能体现为评测维度扩展，而非立即改变机器人产品格局。模型权重、代码许可、硬件适配范围和实际部署成本尚不明确。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位（林方舟）",
+            "link": "https://www.qbitai.com/",
+            "official": false
+          },
+          {
+            "label": "智源 BAAI Hub",
+            "link": "https://hub.baai.ac.cn/view/61301",
+            "official": true
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/520277.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "2、阿里向北大捐赠Qoder万亿级Token资源",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "12月30日，北京大学与阿里巴巴举办捐赠仪式，阿里向北大捐赠Qoder智能体万亿级Token资源，支持教师教研、学生学习与科研创新。材料将其称为阿里巴巴今年9月发起的“AI高校公益支持计划”在北大的正式落地。出席人员包括北京大学党委常委、常务副校长张锦、副校长朴世龙，以及阿里云副总裁刘湘雯等；相关资源此前已在北大先行投入使用。\n今年6月，阿里旗下芯片公司平头哥向北大计算机学院捐赠两台真武810E AI云服务器，北大校内门户随后上线Qoder平台。截至目前，已有近8000名师生开通座席，使用活跃率超过90%；在2 026年秋季学期，北大计算机公共基础课“计算概论”引入Qoder，超过4000名学生借助其实操AI编程。张锦表示，北大将充分发挥获赠资源价值，转化为实实在在的教学科研成果；朴世龙称，北大正加快推进算力基础设施建设，期待双方在人工智能赋能教育、科研等方面持续深化合作。\n该“AI高校公益支持计划”目前已在北京大学、中国科学技术大学、上海交通大学、南京大学等高校落地。材料称，该计划旨在推进校园AI普惠与科学智能，并面向不同学科团队、不同专业学生提供Qoder使用支持。材料同时介绍，Qoder是阿里旗下智能体平台，服务全球800多万用户，并援引IDC今年7月发布的数据，称其在中国AI编程市场份额位列第一。"
+          },
+          {
+            "label": "背景",
+            "text": "从编辑视角看，此次安排把智能体资源与此前的云服务器、校内平台接入及课程使用纳入同一合作框架。高校采用AI编程工具可能不仅需要模型额度，还需要解决算力入口、平台接入和课程嵌入等问题；这一判断不代表已经验证了实际教学效果。"
+          },
+          {
+            "label": "影响",
+            "text": "潜在影响包括扩大学生在基础课程中接触AI编程智能体的机会，并为教师教研和科研提供可调用的工具资源；如果相关部署方式被其他高校采用，还可能形成可参考的合作模式。实际影响仍取决于资源有效期、课程反馈、教学质量评价、算力供给和后续合作安排。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "AIBase 新闻",
+            "link": "https://www.aibase.com/zh/news/43213",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "3、谷歌披露 Gemini 4 两款模型代码被盗",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据现有报道，谷歌发布安全公告，承认 Gemini 4 Hydrogen 和 Gemini 4 Carbon 两款模型的代码被盗。文章称，圣诞节假期，一名黑客利用涉及谷歌员工身份凭证的漏洞，进入部署 Gemini 模型的独立云端测试环境；谷歌安全团队切断黑客访问权限后，发现两款模型的代码已被拷走。报道还称，Hydrogen 是上个月发布的轻量级模型，Carbon 被定位在谷歌网络安全领域，两款模型当时均只发布一个多月。\n据现有报道，谷歌发布安全公告后24分钟内，Alphabet 向美国证监会（SEC）提交8-K文件，将此次入侵列为重大网络安全事件。文章称，谷歌正在配合执法部门调查并追查黑客身份。两份文件在描述被盗内容时均使用“Copies of code”，即代码副本；文章同时指出，两份文件都提到代码被盗，却没有提到模型权重（Model Weights）。\n据现有报道，谷歌的调查结果显示，没有发现客户数据、用户数据及训练数据被非法访问；没有发现模型遭到篡改的迹象；没有发现内部人员参与此次入侵。其他模型，包括尚未发布的下一代模型，暂未发现受到波及。报道还称，谷歌旗下的产品和业务仍在正常运行。上述结论均由同一篇报道转述，尚未获得其他独立来源交叉确认。"
+          },
+          {
+            "label": "背景",
+            "text": "背景方面，报道将 Hydrogen 描述为上个月发布的轻量级模型，将 Carbon 描述为谷歌网络安全领域的模型，并称 Carbon 两个月前还在协助发现漏洞；报道还称两款模型当时均只发布一个多月。现有材料未包含更早的独立事件记录，无法判断本次入侵是否与此前安全事件存在连续关系。"
+          },
+          {
+            "label": "影响",
+            "text": "分析上，现有材料尚未显示用户数据泄露或模型被篡改，因此不宜把事件直接表述为大规模用户数据泄露。若代码外传范围较大，后续影响可能集中在模型实现细节暴露、内部凭证风险、云端测试环境加固及未发布模型的安全审查。实际损失尚无法量化，需要等待取证范围和调查结论。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "夕小瑶科技说",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&mid=2247624654&idx=1&sn=4107bcf40f7f95f473106c767ed61c0e",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "4、Qwen-Audio-4系列三款语音模型API开放",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "阿里巴巴发布新一代语音模型Qwen-Audio-4，实时交互（Live）、语音识别（ASR）和语音合成（TTS）三款模型同步上线千问AI平台，并以API形式面向开发者与企业提供调用。Qwen-Audio-4-Live被描述为原生全双工实时语音模型，可结合对话上下文、语气和停顿判断倾听、接话或主动介入；材料称，其在FDB全双工评测中超过GPT-Live-1.2、SeedDuplex，并在六项指标中取得五项第一。\nQwen-Audio-4-TTS可生成138种语言、24种方言，并新增7种中英文口音。在影视级多角色语音演绎评测DRAMA-Eval中，该模型中文评测的字错误率（CER）为2.16%，英文词错误率（WER）为3.69%。模型提供韵律美化和相似度增强两种复刻生成模式，可独立控制声音特征与说话风格，并支持控制语音生成时长、情绪及重音。材料还称其在Artificial Analysis语音模型榜的语音合成、声音复刻项为全球第一。\nQwen-Audio-4-ASR的可识别语种扩展至153种，支持多人会谈中的分角色实时转写；在16个重点语种上的平均错误率（ER）较上代下降42.2%。该模型还引入视觉上下文，可结合共享屏幕中的PPT、文档等信息辅助识别专业术语、英文缩写和产品型号，并能把口语表达整理为书面内容；材料称，该能力已在千问办公、钉钉等企业级应用中规模化上线。\nQwen-Audio-4的部分后训练在阿里自研的平头哥真武AI芯片上完成。材料称，基于真武 810芯片，Qwen-Audio团队完成了语言模型与声学模型的联合训练任务；单卡每小时可处理465万token和60小时语音，训练过程保持稳定。该结果被表述为“初步实现了向国产算力平台的迁移”，提供了该系列模型后训练环节采用国产芯片的公开信息。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：现有材料只覆盖本次发布，未提供上一代产品的发布时间或完整迭代脉络。此次发布同时覆盖实时交互、语音识别和语音合成三条产品线，并强调模型能力、API交付、企业应用及国产芯片训练，因此更适合作为一次产品线扩展观察，而非对长期技术路线的完整判断。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：Live的持续交互与任务执行、TTS的多语言生成和声音复刻、ASR的视觉辅助转写可组成较完整的语音交互链路，可能影响语音编程、智能座舱、办公Agent、影视配音及有声书等场景的开发选择。国产芯片上的后训练迁移若经更多任务验证，可能增加算力部署方案，但现有材料不足以判断其规模化性能、成本和生态兼容性。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "阿里云开发者",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzIzOTU0NTQ0MA==&mid=2247563080&idx=1&sn=8d49b5de654405f15547e704abf55a82",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "5、面壁智能开源 MiniCPM-o 5.5 端侧实时多模态模型",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据爱范儿实测报道，面壁智能刚刚开源发布端侧模型 MiniCPM-o 5.5。报道援引面壁智能技术博客的说法，称这是全球首个原生全双工全模态智能体模型：在上一代「边看、边听、边说」的能力之外，又加入「边想、边干」，把思考过程与工具调用融入持续不断的交互过程之中。报道中使用的演示视频来自 SGLang-Omni。\n同一篇报道提到，MiniCPM-o 5.5 的总参数规模为 35B，激活参数仅为 3B，已经可以在一台 iPad 上实现本地全双工全模态实时交互。报道将其放在近期「实时交互」的密集发布周期中，称光是最近这一个季度全球就发布了二十多个实时语音模型，包括最新的 GPT-Live-1.2；报道开篇也以 OpenAI 最新发布的 Skydive 与 GPT-Live-1.2 作为参照。\n报道给出的实测场景包括：让模型充当健身教练，通过摄像头观看俯卧撑、纠正动作并记录完成次数；让模型盯住 3D 行李转盘，在看到贴着橘猫图案的黑色行李箱时出声提醒；以及识别卓别林 1914 年出演的默片《威尼斯儿童赛车》中人物站起并手持拐杖的时机。报道还提到，眼镜可以负责取景，端侧 MiniCPM-o 5.5 边看边执行，再把提示同步到手表等设备，由手表轻轻震动告知。\n报道解释，全双工交互的一项能力是 AI 在生成语音的过程中依然能够感知最新的声音和画面，并随时调整自己的回答；到了 MiniCPM-o 5.5，面壁进一步把思考与工具调用融入这一持续交互过程。用户还可以提前交代一项任务，让模型自行观察环境中的变化、判断什么时候需要介入；对于某些智能硬件，用户并不希望 AI 开口，只需要它持续关注特定的变化。"
+          },
+          {
+            "label": "背景",
+            "text": "据该报道梳理的脉络，实时交互已成为近期密集发布的方向，最近这一个季度全球发布了二十多个实时语音模型，GPT-Live-1.2 被列为其中之一；承载端侧实时交互的载体也被点名，包括戴在头上的眼镜、放在桌面上的陪伴设备、汽车里的智能助手，以及能与人自然交流的机器人。MiniCPM-o 的上一代已具备「边看、边听、边说」，这一代把思考与工具调用接入同一条持续交互链路。"
+          },
+          {
+            "label": "影响",
+            "text": "对开发者，可本地部署的全双工全模态模型意味着不必把持续视频流与音频流持续上传云端；对硬件厂商，「取景设备 + 端侧推理 + 手表震动提示」构成了一个可参考的产品形态组合；对研究者，这类演示给了「感知—判断—执行」闭环的可复现样例。不过目前这些判断只基于单篇实测报道的定性演示，尚不足以支撑对性能或成熟度的结论。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "爱范儿",
+            "link": "https://www.ifanr.com/1705424?utm_source=rss&utm_medium=rss&utm_campaign",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "6、高德发布ABot-Sim 0具身仿真平台",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "阿里巴巴旗下高德近日发布具身仿真平台ABot-Sim 0。平台从物体建模、场景仿真和轨迹自动生成三个方面构建可交互、可编辑的仿真训练环境，可批量生成具身数据，并覆盖从仿真训练到真机部署的流程。物体建模支持根据照片或视频还原几何结构、材质纹理及可活动部件；场景仿真支持通过单张图片、多视角图片或3D高斯泼溅（3DGS）数据还原室内空间。\n在真机验证环节，高德利用ABot-Sim 0生成的仿真数据对世界动作模型OpenWAM-α进行任务微调，并在多款双臂机器人上完成实测。报道所述商超补货和拣货测试中，平台仅凭约 1000 条纯仿真数据微调模型；在只依靠仿真数据训练的条件下，两项真机操作成功率双双突破90%。报道还称，在真机示范数量保持不变时，引入仿真示范可提升多项任务的真机成功率。\n高德还在Hugging Face和魔搭社区开放具身仿真数据集，资料称其涵盖超3500个3D物品及场景资产。轨迹自动生成支持开发者通过VR遥控虚拟机器人完成示范，也支持让智能体编写并验证任务程序；在补货场景中，平台可随机改变货架上的商品排列和待补商品的起始位置，以批量生成不同的操作轨迹。"
+          },
+          {
+            "label": "背景",
+            "text": "背景分析：现有资料把训练数据、训练环境不足，以及真机示教昂贵、耗时，列为具身智能模型训练面临的问题。ABot-Sim 0的定位是让机器人在可编辑的仿真环境中获取数据，再将训练结果用于真机部署；后续判断应关注不同任务、场景与硬件上的结果是否一致。"
+          },
+          {
+            "label": "影响",
+            "text": "影响分析：统一工具链可能加快仿真到真机的实验迭代，尤其适合需要频繁调整商品陈列、物体位置和任务轨迹的补货、拣货场景。现有可见证据集中于补货和拣货测试，尚不能据此判断ABot-Sim 0在其他任务、不同机器人和复杂环境中的效果。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/",
+            "official": false
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2026/12/520106.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "7、腾讯程序员长文梳理AI Infra内存墙",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "腾讯程序员账号 binnnliu 于 2026-12-30 17:47 在广东发布原创长文《重新理解 AI Infra》，内容来自其面向团队的技术分享。文章分三部分：先解释 HBM 与内存墙，再讨论 HBM 供给受限后的模型、存储协同路线，最后深入 MLA、DeepSeek-V4、Latent-MQA 与 MFlashKV 异步 SSD 引擎；文中称分享 PPT 可通过公众号后台回复「AI Infra」领取。\n文章按 FP16/BF16 稠密算力同口径比较 L40S 与 H20：L40S 配置 48 GB GDDR6，稠密算力 ~366 TFLOPS、显存带宽 864 GB/s、硬件平衡点 ~424 FLOPs/Byte；H20 配置 96 GB HBM3，稠密算力 ~148 TFLOPS、带宽 4.0 TB/s、平衡点 ~37 FLOPs/Byte。文章据此将前者归为适合视觉、DiT 与传统前向，将后者归为适合高并发 LLM 解码。\n文章以 MiniMax MFlashKV 使用国产 SSD 降本 99.4% 为切入点，沿 1M 上下文瓶颈梳理 MLA、原生稀疏 NSA / DSA、IndexCache / IndexPool、序列压缩与滑窗 CSA / HCA / SWA、线性注意力 DeltaNet → GDN → KDA，以及模型—存储协同与 DeepSeek-V4.1。其技术深挖部分还讨论 MLA 的权重吸收与解耦 RoPE、DeepSeek-V4 原生 Latent-MQA、APE/RoPE 与相位敏感性。"
+          },
+          {
+            "label": "背景",
+            "text": "文章的技术脉络从 HBM 带宽与容量差异展开，随后延伸到 1M 上下文、MLA、原生稀疏注意力、索引优化、序列压缩、线性注意力以及模型与 SSD 协同，最后以 DeepSeek-V4、MiniMax MFlashKV 等具体名称作为技术案例。"
+          },
+          {
+            "label": "影响",
+            "text": "目前影响主要体现为技术路线讨论，而不是已经发生的产业变化。如果文中涉及的上下文扩展、KV Cache 压缩和 SSD 协同方案进入实际部署，基础设施成本、推理延迟与模型设计之间的取舍可能进一步受到关注；现阶段不宜据此判断相关方案已经普及。"
+          },
+          {
+            "label": "反方",
+            "text": "就文章涉及的视频生成算力占用，文中记录了「国内有一半的 AI 算力拿去跑短剧视频生成」的说法，随后援引业内人士回应称，高端算力仍主要留给 LLM，视频生成模型并未使用配备 HBM 的高端显卡，常规 GDDR 推理卡即可承载。该段属于来源转述，未提供独立佐证；对文章主线所强调的技术演进，暂无公开反方信息。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "腾讯技术工程",
+            "link": "https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA==&mid=2649812523&idx=1&sn=d9db8438223892f1f239ae94d2c8f50e",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "8、摩尔线程发布GPU新品及「庐山」工程",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "12月29日，摩尔线程MDC 2026开发者大会在北京开幕，报道现场有超4000位开发者参加。会议公布全国产化「庐山」工程，范围从芯片设计、晶圆制造、封装测试、模组与加速卡、整机服务器延伸至超节点及智算集群；报道将其描述为全链条100%中国制造，并称项目历经整整三年、推进了100多道工艺关隘。同场还推出十余款全功能GPU新品。\n同场发布的MTT S180被报道为国产首款96GB光追显卡，配备96GB显存、920 TFLOPS稠密AI算力和57.6 TFLOPS图形渲染算力，支持DirectX 12 Ultimate、OpenGL 4.6，并包含硬件光线追踪与自研空间加速核心。发布口径称，其端侧运行DeepSeek预填充性能最高可达国际高端卡7倍。\n训练与推理产品方面，报道给出的口径是：MTT T1000单卡具备192GB显存，C32超节点一柜可容纳8万亿参数大模型，AI视频生成预计达到国际主流3.5倍；MTT S6000与C256超节点在同规模大模型训练下的吞吐可达国际顶级旗舰的106%，夸娥十万卡集群达到240 EFLOPS。这些性能、容量和集群规模指标均为该篇报道转述的现场发布信息。"
+          },
+          {
+            "label": "背景",
+            "text": "现有报道将此次发布置于高端芯片出口限制、高带宽显存供应和先进制程受限的背景下，并以2023年实体清单作为「庐山」工程的起点。从技术背景看，GPU竞争已不只涉及单卡算力，还包括显存容量、图形接口、软件工具链、集群互联及大规模训练效率。此次发布尝试把这些环节纳入同一套产品体系，但各项指标仍需按相同测试条件分别比较。"
+          },
+          {
+            "label": "影响",
+            "text": "潜在影响主要取决于产品供货、价格、驱动稳定性、模型兼容性和集群交付能力。MTT S180的96GB显存及DeepSeek端侧预填充指标可能引发本地推理和游戏硬件关注，但发布会上的倍数不能直接代表不同工作负载下的实际差异。面向开发者，MUSA工具链成熟度和CUDA项目兼容进度可能比单项跑分更关键；对产业链而言，全链条国产化只有落实到稳定量产与可复现测试，才能转化为实际替代能力。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "新智元（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652753303&idx=1&sn=2125f7ac420b9919cc3ff78afe23cc30",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      }
+    ],
+    "frontier": [],
+    "raw_paragraphs": [],
+    "toc": [
+      {
+        "level": 3,
+        "text": "1、小米发布XR-2具身基座模型"
+      },
+      {
+        "level": 3,
+        "text": "2、阿里向北大捐赠Qoder万亿级Token资源"
+      },
+      {
+        "level": 3,
+        "text": "3、谷歌披露 Gemini 4 两款模型代码被盗"
+      },
+      {
+        "level": 3,
+        "text": "4、Qwen-Audio-4系列三款语音模型API开放"
+      },
+      {
+        "level": 3,
+        "text": "5、面壁智能开源 MiniCPM-o 5.5 端侧实时多模态模型"
+      },
+      {
+        "level": 3,
+        "text": "6、高德发布ABot-Sim 0具身仿真平台"
+      },
+      {
+        "level": 3,
+        "text": "7、腾讯程序员长文梳理AI Infra内存墙"
+      },
+      {
+        "level": 3,
+        "text": "8、摩尔线程发布GPU新品及「庐山」工程"
+      }
+    ],
+    "char_count": 7087,
+    "reading_minutes": 18,
+    "editor_verdict": null,
+    "source_file": "data/editorial/2026-12-31/report.json"
+  },
+  "report_review": {
+    "overall": "",
+    "items": [],
+    "risks": []
+  },
+  "podcast_review": {
+    "overall": "本期以“AI从回答走向持续感知与行动”为主线，串联具身模型、实时语音、安全事件、算力基础设施与商业验证。结构推进清楚，关键数字大多有明确语境，并多次区分厂商口径、评测结果与真实落地。不足是部分延伸案例缺少材料边界，商业比较与安全结论仍需补充来源和可比性说明。",
+    "show_notes": "本期播客聚焦AI能力落地时的五条主线：小米XR-2与高德ABot-Sim 0展示真机执行和仿真数据链路；Qwen-Audio-4与MiniCPM-o 5.5把交互推进到实时全双工和端侧多模态；谷歌代码被盗事件提醒团队区分代码、权重与凭证风险；摩尔线程、腾讯技术梳理与模型侧优化则把算力瓶颈落到内存、缓存和集群系统。节目也讨论模型降级、账号连续性及商业策略评测，提醒听众：演示速度、单项榜单和厂商自报数据，都不能替代复现、稳定性与成本验证。",
+    "chapters": [
+      {
+        "title": "具身智能进入现场",
+        "intro": "从小米XR-2的速度对比与连续作业切入，本章把关注点从“能否完成任务”推进到执行效率、长时稳定性和部署成本，并讨论家庭整理与工厂叠箱为何需要持续感知和双臂协同。",
+        "highlights": [
+          "XR-2完成同类取花瓶任务用时49秒，与GPT-Ada约73分钟的表现形成对比",
+          "机器人连续20小时无干预叠料箱，累计完成3294个料箱折叠",
+          "零样本泛化仍需在更多真实环境中验证稳定性和泛化上限"
+        ]
+      },
+      {
+        "title": "仿真补上数据链路",
+        "intro": "高德ABot-Sim 0从物体建模、场景仿真和轨迹生成补齐具身训练的数据链路。节目将其与XR-2并置，说明真机能力与低成本数据生产必须协同，通用模型和具身系统也并非简单替代关系。",
+        "highlights": [
+          "仿真数据训练后，机器人真机补货和拣货成功率均突破90%",
+          "平台开放3500多个3D物品及场景资产",
+          "具身模型落地需要训练、部署、数据和现场反馈形成完整闭环"
+        ]
+      },
+      {
+        "title": "语音开始边聊边办",
+        "intro": "本章聚焦实时语音从“一问一答”转向全双工、多模态和端侧执行。Qwen-Audio-4系列与MiniCPM-o 5.5分别展示云端模型矩阵和本地常驻助手路径，同时提醒主动介入需要克制。",
+        "highlights": [
+          "Qwen-Audio-4-Live可在交流过程中理解上下文并执行、修改或取消任务",
+          "MiniCPM-o 5.5以35B总参数、3B激活参数在iPad运行本地全双工交互",
+          "实用助手需要知道何时保持安静，只在条件满足时介入"
+        ]
+      },
+      {
+        "title": "安全问题暴露边界",
+        "intro": "从谷歌代码被盗的资产分级风险，延伸到账号封禁、模型降级与科研使用透明度，讨论AI进入生产环境后，企业与个人究竟需要哪些可解释、可预期且可追责的承诺。",
+        "highlights": [
+          "代码、模型权重、内部流程和身份凭证对应不同风险层级",
+          "测试环境访问控制与员工凭证管理成为事件核心问题",
+          "模型降级和账号变化若缺少说明，会直接影响生产连续性"
+        ]
+      },
+      {
+        "title": "算力与商业落地",
+        "intro": "本章把芯片、集群、内存、缓存和模型结构视为一套联合优化系统，并延伸到API成本与商业策略评测。结论是，单项硬件参数或榜单排名都不足以证明模型真正可用或能够获利。",
+        "highlights": [
+          "国产GPU发布与十万卡级集群方案显示算力叙事向系统化推进",
+          "HBM带宽、KV Cache和模型结构共同决定推理与长上下文成本",
+          "商业策略模拟中排名靠前的模型仍可能在多数对局中亏损"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "e2e30dec7f39d9aae761f0cfa04466ea6a88fb15e76347ea159de1096794b10f",
+        "title": "小米发布XR-2具身基座模型",
+        "verdict": "准确",
+        "comment": "文稿准确区分了49秒演示结果、73分钟对照任务以及20小时连续作业，也保留了厂商介绍和等待独立复现的限定。速度之外加入稳定性与部署成本，评价框架较完整。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "2075592ed0c02eca4eb52990f10f84388aea436fb19175755e83f0ab4bd58f7d",
+        "title": "阿里向北大捐赠Qoder万亿级Token资源",
+        "verdict": "补充",
+        "comment": "文稿未覆盖这项高校合作。若要补入“应用落地”，应同时强调资源投放和活跃使用规模，并保留课程质量、科研产出与Token消耗尚未验证的边界。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "1627ba6a50f9e88d54ae9de0a9ade7c5eddd9f82121fb5d8b92f346fa9432b1d",
+        "title": "谷歌披露Gemini 4两款模型代码被盗",
+        "verdict": "补充",
+        "comment": "事件经过、8-K披露和未发现数据访问等表述与材料一致，文稿区分代码与权重的分析也成立。宜补充相关结论主要来自同一篇报道，尚缺独立来源交叉确认。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "d96ea973fed47c53ca3a4573ed9685b71aa0102d268585dd4cacd8e9d410d055",
+        "title": "Qwen-Audio-4系列三款语音模型API开放",
+        "verdict": "准确",
+        "comment": "三款模型的功能边界、语言覆盖、错误率和国产芯片训练数据均与材料一致。文稿没有把榜单成绩直接等同于产品成熟度，也指出了主动交互的节奏与边界问题。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "cacd1d20e82d6a11f4c2e866bc2798a17c6569ae9ee1aa7cae000aab9ae9c80a",
+        "title": "面壁智能开源MiniCPM-o 5.5端侧实时多模态模型",
+        "verdict": "准确",
+        "comment": "文稿准确使用35B总参数、3B激活参数和iPad本地运行等关键信息，并把重点放在持续感知、按需介入和端侧部署路径上。相关场景宜继续保留“潜在落点”的表述。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "e38a7df8dc608b3e701e278cc337658d4bf8c593b56782989edb34aebc2a558f",
+        "title": "高德发布ABot-Sim 0具身仿真平台",
+        "verdict": "准确",
+        "comment": "物体建模、场景还原、VR示范、轨迹生成和3500多个开放资产均与材料相符。纯仿真训练后的真机成功率也得到准确转述，同时指出完整数据和第三方复现仍是判断平台价值的关键。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "c4f2353ee50879ae0bfd564c14a79c8ed19ee0fd666b496aeb95aec6550da9a2",
+        "title": "腾讯程序员长文梳理AI Infra内存墙",
+        "verdict": "准确",
+        "comment": "文稿正确概括了L40S与H20的带宽、容量差异，并将MLA、稀疏注意力、缓存和SSD协同放进同一系统框架。使用“技术梳理”而非确定性结论，也符合材料属性。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "1f00cc4498772a239949ae2639d6e6c15d1138a5d4931b6e61bc9084fa123ee2",
+        "title": "摩尔线程发布GPU新品及「庐山」工程",
+        "verdict": "需修正",
+        "comment": "大会规模、96GB显存卡和十万卡级集群方向基本一致，但“训练规模答案是10万亿参数”未见于参考材料，且与C32可容纳8万亿参数的公开口径不一致，需核实来源或删除。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 41 个数字均可在事实底稿核对"
+    ]
+  },
+  "sources": {
+    "total_all": 15,
+    "total_main": 1,
+    "shown": 15,
+    "role_filter": "all",
+    "groups": [
+      {
+        "publisher": "科技媒体",
+        "group": "科技媒体",
+        "count": 15
+      }
+    ],
+    "items": [
+      {
+        "rank": 1,
+        "role": "main",
+        "role_label": "核心信源",
+        "publisher": "智源 BAAI Hub",
+        "group": "科技媒体",
+        "source_name": "智源 BAAI Hub",
+        "category": "",
+        "title": "200+任务零样本泛化、89倍效率硬刚GPT-Ada!具身模型“支楞”起来了",
+        "summary": "林方舟 发自 凹非寺 量子位 | 公众号 QbitAI 现在具身智能圈最关注的「友商」,不是隔壁同行,而是OpenAI和Anthropic。 最近通用大模型的攻势一波接着一波,不少具身圈从业者陷入了深深的自我怀疑: 还要不要继续做具身模型?手头的工作会不会被通用模型吞噬?接下来到底该往哪儿走? 但通用模型距离真正落地还有相当距离,最近具身行业其实也有不少振奋人心的成果,比如小米刚刚发布新一代具身基座模型 Xiaomi-Robotics-2 (以下简称XR-2) 。 前几天,G",
+        "link": "https://hub.baai.ac.cn/view/61301",
+        "published_at": "2026-12-31T11:40:00+00:00"
+      },
+      {
+        "rank": 2,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AIBase 新闻",
+        "group": "科技媒体",
+        "source_name": "AIBase 新闻",
+        "category": "",
+        "title": "超4000名北大学生用Qoder实操AI编程:阿里捐赠万亿级Token,师生活跃率超90%",
+        "summary": "12月30日,北京大学与阿里巴巴举办捐赠仪式,阿里向北大捐赠Qoder智能体万亿级Token资源,支持教师教研、学生学习与科研创新,这是阿里巴巴今年9月发起的“AI高校公益支持计划”在北大的正式落地。北京大学党委常委、常务副校长张锦、副校长朴世龙与阿里云副总裁刘湘雯等出席仪式。 此前相关资源已在北大先行投入使用。今年6月,阿里旗下芯片公司平头哥向北大计算机学院捐赠两台真武810E AI云服务器,北大校内门户随后上线Qoder平台,截至目前已有近8000名师生开通座席,使用活跃",
+        "link": "https://www.aibase.com/zh/news/43213",
+        "published_at": "2026-12-31T08:09:00+00:00"
+      },
+      {
+        "rank": 3,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "夕小瑶科技说",
+        "group": "科技媒体",
+        "source_name": "夕小瑶科技说",
+        "category": "",
+        "title": "谷歌曝出重大安全事故, Gemini 4 代码被盗!",
+        "summary": "原创 阿雅 2026-12-30 10:21 北京 万万没想到,过个圣诞节,谷歌的老家被偷了。 昨晚,谷歌官方发布了一份安全公告,承认自家的 Gemini 4 Hydrogen 和 Gemini 4 Carbon 两款模型的代码被盗。 Hydrogen是上个月刚发布的轻量级模型,Carbon则是谷歌在网络安全领域的王牌模型。 尤其是后者这个模型,两个月前还在帮别人抓漏洞呢,没想到两个月后,自己的代码就被偷了。 公告发布后24分钟内,谷歌母公司 Alphabet 又向美国证监会",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&mid=2247624654&idx=1&sn=4107bcf40f7f95f473106c767ed61c0e",
+        "published_at": "2026-12-30T02:21:00+00:00"
+      },
+      {
+        "rank": 4,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "阿里云开发者",
+        "group": "科技媒体",
+        "source_name": "阿里云开发者",
+        "category": "",
+        "title": "Qwen-Audio-4上线千问AI平台,三款语音模型API同步开放",
+        "summary": "欢迎体验!",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIzOTU0NTQ0MA==&mid=2247563080&idx=1&sn=8d49b5de654405f15547e704abf55a82",
+        "published_at": "2026-12-31T05:32:00+00:00"
+      },
+      {
+        "rank": 5,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "爱范儿",
+        "group": "科技媒体",
+        "source_name": "爱范儿",
+        "category": "",
+        "title": "边看、边听、边说,还能边干活,实时交互 AI 又有了新玩法|实测面壁智能 MiniCPM-o 5.5",
+        "summary": "国产实时交互 AI 又进化了 #欢迎关注爱范儿官方微信公众号:爱范儿(微信号:ifanr),更多精彩内容第一时间为您奉上。",
+        "link": "https://www.ifanr.com/1705424?utm_source=rss&utm_medium=rss&utm_campaign",
+        "published_at": "2026-12-30T09:41:53+00:00"
+      },
+      {
+        "rank": 6,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "高德发布具身仿真平台ABot-Sim 0,打通具身仿真训练全链路,真机补拣货成功率超90%",
+        "summary": "近日,阿里巴巴旗下高德正式发布具身仿真平台ABot-Sim 0",
+        "link": "https://www.qbitai.com/2026/12/520106.html",
+        "published_at": "2026-12-30T08:09:17+00:00"
+      },
+      {
+        "rank": 7,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "腾讯技术工程",
+        "group": "科技媒体",
+        "source_name": "腾讯技术工程",
+        "category": "",
+        "title": "万字长文:AI Infra 与内存墙——从 HBM 瓶颈到注意力架构演进",
+        "summary": "重新理解 AI Infra",
+        "link": "https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA==&mid=2649812523&idx=1&sn=d9db8438223892f1f239ae94d2c8f50e",
+        "published_at": "2026-12-30T09:47:00+00:00"
+      },
+      {
+        "rank": 8,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "新智元（公众号）",
+        "group": "科技媒体",
+        "source_name": "新智元（公众号）",
+        "category": "",
+        "title": "国产纯血GPU硬核突围!96GB光追神卡跑千亿AI,推理狂飙7倍",
+        "summary": "ASI启示录 2026-12-30 14:19 美国 新智元报道 外部对华AI算力的封锁,已经到了令人窒息的地步。 高端芯片禁售,高带宽显存断供,先进制程层层设卡。一道接一道的硅片高墙,企图把中国AI彻底锁死在算力荒漠里。 国产GPU追赶的脚步,从未停下。 12月29日,一场分量十足的硬核发布会,直接引爆了全场。 12月29日,摩尔线程MDC 2026开发者大会,在北京正式开幕,超4000位开发者齐聚。 现场,创始人张建中大步走上台中央,稳稳托起了一整片金光流转的纯国产晶圆。",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652753303&idx=1&sn=2125f7ac420b9919cc3ff78afe23cc30",
+        "published_at": "2026-12-30T06:19:00+00:00"
+      },
+      {
+        "rank": 9,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AIBase 新闻",
+        "group": "科技媒体",
+        "source_name": "AIBase 新闻",
+        "category": "",
+        "title": "回怼 AI 办公套件只是“玩具”,微软守住 Office 护城河",
+        "summary": "微软 Office 负责人苏米特·乔汉近日接受采访时直言,ChatGPT 和 Claude 等 AI 原生办公工具只是“玩具”,传统 Office 应用不会消失。面对外界对 Office 护城河弱化的质疑,他强调对手想把工作塞进 AI,而微软要做的是把 AI 带入工作。 生态与格式构成核心壁垒 乔汉认为微软的优势不仅在于多模型选择,更在于长期沉淀的文件格式、企业权限、合规体系与既有流程。因此微软没有走剥离界面的“无头”路线,而是把网页版 Word、Excel 和 PowerP",
+        "link": "https://www.aibase.com/zh/news/43205",
+        "published_at": "2026-12-31T02:16:42+00:00"
+      },
+      {
+        "rank": 10,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "虎嗅 24 小时",
+        "group": "科技媒体",
+        "source_name": "虎嗅 24 小时",
+        "category": "",
+        "title": "北京中科信半导体股份有限公司科创板IPO获受理",
+        "summary": "中科半导,科创板IPO获受理。 北京中科信半导体股份有限公司科创板IPO获受理,公司拟融资金额30亿元。",
+        "link": "https://www.huxiu.com/moment/1309326.html",
+        "published_at": "2026-12-31T12:56:23+00:00"
+      },
+      {
+        "rank": 11,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "机器之心（公众号）",
+        "group": "科技媒体",
+        "source_name": "机器之心（公众号）",
+        "category": "",
+        "title": "600个模拟市场,11个大模型全员负分!SimMarketBench揭开AI商业决策的能力短板",
+        "summary": "头名Astra赢在「少亏钱」",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083806&idx=1&sn=47e4c3fd284214543e7122708906817c",
+        "published_at": "2026-12-29T04:00:00+00:00"
+      },
+      {
+        "rank": 12,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "机器之心（公众号）",
+        "group": "科技媒体",
+        "source_name": "机器之心（公众号）",
+        "category": "",
+        "title": "「为什么Anthropic是一家糟糕的公司?」一篇长文引爆开发者社区",
+        "summary": "开发者苦 Claude 久矣",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651084024&idx=2&sn=0652620d8f201480522cc2fe2884a466",
+        "published_at": "2026-12-30T04:00:00+00:00"
+      },
+      {
+        "rank": 13,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "国产GPU高光时刻:这片晶圆,纯国产的!",
+        "summary": "10余款新品齐发,开发者突破100万",
+        "link": "https://www.qbitai.com/2026/12/520127.html",
+        "published_at": "2026-12-30T11:51:56+00:00"
+      },
+      {
+        "rank": 14,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "月之暗面上线 Kimi K3.2 Flash 模型 API",
+        "summary": "月之暗面宣布, Kimi K3.2 Flash 模型 API 正式上线 Kimi 开放平台(platform.kimi.com),支持开发者接入自有应用及企业内部开发与生产环境。Kimi K3.2 Flash 模型 API 提供 low、medium、high、xhigh、max 五档推理强度,官方推荐默认使用 medium 或 high,在复杂任务中使用更高档位。 来源:Kimi开放平台",
+        "link": "https://mp.weixin.qq.com/s/CiQjI36xibKwRzPeb7SMFw?scene=1",
+        "published_at": "2026-12-28T16:00:00+00:00"
+      },
+      {
+        "rank": 15,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "极客公园（公众号）",
+        "group": "科技媒体",
+        "source_name": "极客公园（公众号）",
+        "category": "",
+        "title": "投降还是重生,2027 年具身行业要回答的 7 个问题",
+        "summary": "通用大模型的进步,正在让具身智能行业重新思考自己的未来。",
+        "link": "https://mp.weixin.qq.com/s?__biz=MTMwNDMwODQ0MQ==&mid=2653120085&idx=1&sn=b5380c497c8dc1b56f627d0e2deeccf0",
+        "published_at": "2026-12-30T10:43:00+00:00"
+      }
+    ],
+    "warnings": []
+  },
+  "radar": {
+    "available": false,
+    "status": "unavailable",
+    "rules": {
+      "min_stars": 500,
+      "created_window_days": 30,
+      "recent_push_days": 21,
+      "repeat_window_days": 30,
+      "probe_limit": 12,
+      "pick_count": 1,
+      "runner_up_count": 2
+    },
+    "pick": null,
+    "runner_ups": [],
+    "yesterday": null,
+    "candidates": {
+      "total": 0,
+      "excluded_recent": 0,
+      "fresh": null,
+      "semantics": "unknown",
+      "detail_available": false,
+      "preview": null
+    },
+    "message": "该日期暂无项目雷达"
+  },
+  "quality": {
+    "mode": "normal",
+    "chars": 4917,
+    "turns": 67,
+    "host_a_chars": 2364,
+    "host_b_chars": 2067,
+    "host_char_ratio": 0.466,
+    "chapters": 5
+  },
+  "meta": {
+    "generated_from": {
+      "brief": "data/briefs/brief_2026-12-31.json",
+      "report": "data/editorial/2026-12-31/daily_report_2026-12-31.md",
+      "radar": "data/gh_radar/radar_2026-12-31.json",
+      "playlist": "site/episodes/2026-12-31/playlist.json",
+      "episodes": "data/episodes.json"
+    },
+    "warnings": [
+      "radar_candidate_detail_unavailable"
+    ]
+  }
+}
