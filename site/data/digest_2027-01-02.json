@@ -1,0 +1,928 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-02",
+  "date_label": "2027年01月02日",
+  "issue": {
+    "number": null,
+    "label": null,
+    "source": "unavailable"
+  },
+  "availability": {
+    "podcast": true,
+    "transcript": true,
+    "playlist": true,
+    "report": true,
+    "sources": true,
+    "radar": false
+  },
+  "podcast": {
+    "title": "今日AI看点 | 2027-01-02",
+    "subtitle": "越扒越有!停用Claude后隐私聊天外泄,哈佛教授揪出隐藏追踪器",
+    "mp3_url": "https://nicekai-jpg.github.io/ai-news-podcast/episodes/2027-01-02.mp3",
+    "duration_seconds": 839.623,
+    "duration_label": "14:00",
+    "speech_seconds": 811.02,
+    "segment_count": 62,
+    "hosts": [
+      {
+        "key": "A",
+        "name": "林夏",
+        "gender": "female",
+        "variants": [
+          {
+            "id": "lively",
+            "label": "青春女声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "professional",
+            "label": "亲切女声",
+            "available": false,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "B",
+        "name": "陈默",
+        "gender": "male",
+        "variants": [
+          {
+            "id": "professional",
+            "label": "专业男声",
+            "available": true,
+            "default": true
+          },
+          {
+            "id": "lively",
+            "label": "活力男声",
+            "available": false,
+            "default": false
+          }
+        ]
+      }
+    ],
+    "transcript": {
+      "format": "playlist",
+      "segment_count": 62,
+      "segments_url": "episodes/2027-01-02/playlist.json",
+      "text_url": "episodes/2027-01-02.txt"
+    }
+  },
+  "lead": {
+    "text": "AI 正同时变得更主动，也更贴近设备与数据。本期先审视 ChatGPT 桌面端被质疑回传本地文件、Claude 客户端被指存在第三方追踪等隐私争议，区分“数据被发送”与“数据用于训练”；随后讨论 FP4 模拟 FP64、国产桌面 CPU、Volta 老卡推理和 Meta-Infer 开源如何重塑算力路线；最后关注 Qwen-Audio-4 与多款桌面助手，展示实时语音和屏幕操作从回答问题走向代办任务，同时审视权限边界、过程可见与企业采购风险。",
+    "source": "podcast_review",
+    "source_file": "data/editorial/2027-01-02/daily_report_2027-01-02.md"
+  },
+  "metrics": [
+    {
+      "key": "deduped_items",
+      "label": "今日入库",
+      "value": 377,
+      "unit": "条",
+      "source": "brief.metadata.total_deduped"
+    },
+    {
+      "key": "main_stories",
+      "label": "核心研判",
+      "value": 1,
+      "unit": "条",
+      "source": "brief.stories[role=main]"
+    },
+    {
+      "key": "podcast_segments",
+      "label": "双人对谈",
+      "value": 62,
+      "unit": "段",
+      "source": "playlist.chunks"
+    },
+    {
+      "key": "media_outlets",
+      "label": "覆盖媒体",
+      "value": 7,
+      "unit": "家",
+      "source": "brief.stories[].items[0].source_name"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "隐私开关失灵",
+      "start": 17.239,
+      "label": "00:17",
+      "source": "script"
+    },
+    {
+      "title": "算力路线之争",
+      "start": 322.441,
+      "label": "05:22",
+      "source": "script"
+    },
+    {
+      "title": "助手开始动手",
+      "start": 657.569,
+      "label": "10:58",
+      "source": "script"
+    }
+  ],
+  "report": {
+    "title": "深度日报 2027-01-02",
+    "lead": "量子位报道，哈佛大学统计学博士、AI研究员David Bellamy在检查自己Mac的本地缓存时发现，Claude桌面客户端的数百条后台请求中包含私密聊天标题、聊天链接、用户账号ID，以及约75项浏览器和设备指纹参数。其中一份样本涉及维生素B12和身体麻刺感缓解的咨询标题。Bellamy将两份未经修改的原始缓存文件上传至GitHub，供其他人验证。",
+    "deep_dives": [
+      {
+        "heading": "1、研究者称Claude桌面端存在第三方追踪",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "量子位报道，哈佛大学统计学博士、AI研究员David Bellamy在检查自己Mac的本地缓存时发现，Claude桌面客户端的数百条后台请求中包含私密聊天标题、聊天链接、用户账号ID，以及约75项浏览器和设备指纹参数。其中一份样本涉及维生素B12和身体麻刺感缓解的咨询标题。Bellamy将两份未经修改的原始缓存文件上传至GitHub，供其他人验证。\n报道援引Bellamy的检查结果称，本地缓存中的请求反复访问s-cdn.anthropic.com；沿DNS解析记录查看，该域名实际指向第三方反欺诈服务商Sift Science使用的域名，这种情况被称为CNAME Cloaking。记录于2026年9月11日的一次请求表面上是在获取1×1像素GIF图片，但请求URL包含可读取的健康咨询标题，并带有聊天链接、账号唯一标识符、会话ID及约75项浏览器和设备指纹参数。\n报道援引后续开发者的审计结果称，这一追踪机制不仅出现在macOS版，Windows客户端也存在相同机制，付费的Enterprise版本也被涉及。报道还称，唯一被设置豁免白名单的是使用@anthropic.com邮箱的Anthropic员工。Bellamy提供的原始样本来自Mac本地缓存；Windows与Enterprise部分属于报道对其他开发者审计结果的转述。"
+          },
+          {
+            "label": "背景",
+            "text": "背景口径：CNAME Cloaking通过DNS别名让第三方服务以第一方域名形式出现。量子位指出，互联网公司会因多种业务需求采用类似技术，Sift Science的业务定位是反欺诈。报道还回顾称，一周前Anthropic曾就“Umber Finch”监控脚本道歉并撤回，该脚本被描述为会扫描用户硬件并统计击键次数；它与本次Sift Science追踪属于两条不同证据链。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：短期影响主要体现在用户信任与数据治理方面。用户需要判断聊天标题等元数据是否会在停用后继续被保留或关联，企业管理员需要核查终端外联、第三方服务和员工豁免配置，开发者也需检查类似缓存及后台请求。若后续确认缺少适当告知或同意、保留时间过长，或数据流向超出反欺诈目的，责任与合规影响可能扩大；目前材料不足以判定实际用户规模、数据保存期限或最终流向。"
+          },
+          {
+            "label": "反方",
+            "text": "不同观点与限定：CNAME Cloaking及第三方反欺诈服务并非天然意味着不当，报道也指出类似技术会因多种业务需求被互联网公司使用。所给材料未展示Anthropic针对本次发现的完整公开回应，也未说明这些字段的收集授权、目的配置和数据保留规则，因此不能仅凭请求中出现相关字段就推断行为动机或泄露规模。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/",
+            "official": true
+          },
+          {
+            "label": "智源 BAAI Hub",
+            "link": "https://hub.baai.ac.cn/view/61368",
+            "official": true
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2027/01/520542.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "2、论文称 B300 上 FP4 模拟 FP64 快 83 倍",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据《关注计算的》报道，NVIDIA 新一代 Blackwell 架构 B300 的单卡原生 FP64 算力从 B200 的约 37 TFLOP/s 降至约 1.4 TFLOP/s，降幅约 26 倍；B300 的 8 位整数（INT8）稠密张量核心吞吐量也从 B200 的 4,500 TOP/s 降至约 167 TOP/s。报道将这一变化归因于 NVIDIA、AMD 等厂商近年把大部分硅片面积投入低精度 AI 算力，FP64 硬件单元被削减。\n报道同时称，即将登场的 Vera Rubin 架构单卡仍保留 33 TFLOP/s 的原生 FP64 向量算力，但在科学计算常用的 FP64 矩阵（DGEMM）规格上不再给出原生硬件速率，仅通过脚注标明以「基于张量核心的模拟算法」实现 200 TFLOP/s，单卡稠密 INT8 算力维持在 250 TOP/s。原文引用了 NVIDIA 开发者博客页面作为 Rubin 平台规格出处。\n苏黎世联邦理工学院（ETH Zurich）研究者 Pratyai Mazumder、Alexandru Calotoiu 与 Torsten Hoefler 在一篇新论文中，把此前依赖人工逐个推导的低精度模拟方案统一建模为组合优化问题，使算法可自动为任意低精度格式寻找最优的双精度模拟路径；团队在三款 Blackwell GPU 上实测，用 4 位浮点（FP4）AI 张量核心模拟精确的 64 位矩阵乘法，在 B300 上最高比原生 FP64 硬件快 83 倍。\n该报道指出，AI 训练与推理可以容忍 8 位、6 位甚至 4 位（FP8、FP6、FP4）的粗粒度运算，而气候建模、流体力学、量子化学和天体物理等高性能计算（HPC）任务依然依赖 64 位双精度通用矩阵乘法（DGEMM）；报道称，小数点后十几位的细微舍入偏差经过数百万步迭代后也会让整场物理仿真失真。"
+          },
+          {
+            "label": "背景",
+            "text": "编辑分析：报道以 NVIDIA 与 AMD 近年把硅片面积集中投向低精度 AI 算力为背景，指出在主流 GPU 各精度峰值吞吐量对比中，B300 的 FP64 与 INT8 均被削减，而 Rubin 架构的 FP64 DGEMM 规格只以脚注形式给出「基于张量核心的模拟算法」速率。原始材料为《关注计算的》于 2027-01-02 12:18（北京）发布的单则报道，证据强度被标注为 weak，全文在现有资料中被截断。"
+          },
+          {
+            "label": "影响",
+            "text": "编辑分析：对研究者与 HPC 用户，落地门槛在于模拟方案的精度验证、与现有数值库和编译器的衔接以及端到端求解时间，而不只是单次矩阵乘法的峰值吞吐；对开发者与芯片路线图观察者，Rubin 以脚注模拟方式呈现 FP64 DGEMM，提示后续架构中科学计算算力的供给方式可能持续由低精度张量核心承担；83 倍这一数字本身属于单一来源的实验结论，在独立复现前不宜作为采购或迁移依据。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息；现有材料仅一则来源，未包含独立复现结果、同行评审状态或任何质疑表述。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "NVIDIA 开发者博客：Inside the NVIDIA Rubin Platform: Six New Chips, One AI Supercomputer（原文引用）",
+            "link": "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/",
+            "official": true
+          },
+          {
+            "label": "机器之心（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651084541&idx=2&sn=dd375631820e98875e34cca7109ea4dc",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "3、阿里发布 Qwen-Audio-4 语音模型系列",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "千问大模型发布Qwen-Audio-4系列，沿实时交互、语音合成和语音识别三条技术路线，推出Qwen-Audio-4-Live、Qwen-Audio-4-TTS和Qwen-Audio-4-ASR三款专项模型。发布材料称，该系列进一步推进音频理解、音频生成与轮次式语音交互的统一建模；三款模型分别对应实时语音交互、语音合成和语音识别。\nQwen-Audio-4-Live被定位为原生全双工实时语音模型，可在模型说话时持续倾听，并结合上下文、语气和停顿判断何时接话、让话或主动介入，支持双向打断。材料称，该模型在Qwen-Audio-3.1-Live基础上降低应答时延，并增强实时推理和多步任务执行能力；内部双工语义控制测试中，应答延迟为625毫秒，跟读延迟为704毫秒，回答内容和时机两项得分均为本组最高。\nFull-Duplex-Bench（FDB）用于考察模型处理停顿和重叠语音的表现。材料称，Qwen-Audio-4-Live在v1.0自然接话及v1.5全部四项测试中均位列第一，用户打断后回应率为94.5%。此外，在Artificial Analysis最新的全球语音模型榜中，Qwen-Audio-4-TTS取得语音合成、声音复刻的双项全球第一。"
+          },
+          {
+            "label": "背景",
+            "text": "现有材料将Qwen-Audio-4-Live描述为在Qwen-Audio-3.1-Live基础上的迭代，涉及应答时延、实时推理、多步任务执行和声音稳定性。更早版本的产品沿革、训练数据、参数规模、开放方式与部署条件在当前材料中没有展开，因此尚不足以判断本次更新相对既有产品线的实际改动幅度。"
+          },
+          {
+            "label": "影响",
+            "text": "如果Live的时延和打断控制能力能够在不同网络、噪声及说话人条件下稳定复现，其潜在应用主要面向需要连续对话、边听边说和动态修改要求的语音助手、客服及协作工具。对平台方和用户而言，后续仍需结合独立测试、开放范围、定价与实际任务成功率评估落地价值。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息。现有材料主要呈现发布方给出的测试与榜单表现，尚缺少来自独立第三方的场景稳定性、资源消耗和部署成本数据。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "千问大模型：Qwen-Audio-4-Live",
+            "link": "https://www.qianwenai.com/models/qwen-audio-4-live?region=cn-beijing&service-site=asia-pacific-china",
+            "official": true
+          },
+          {
+            "label": "千问大模型：Qwen-Audio-4-TTS",
+            "link": "https://www.qianwenai.com/models/qwen-audio-4-tts?region=cn-beijing&service-site=asia-pacific-china",
+            "official": true
+          },
+          {
+            "label": "千问大模型：Qwen-Audio-4-ASR",
+            "link": "https://www.qianwenai.com/models/qwen-audio-4-asr?region=cn-beijing&service-site=asia-pacific-china",
+            "official": true
+          },
+          {
+            "label": "AI 工具集",
+            "link": "https://mp.weixin.qq.com/s/LZc_UNTCO_7K-QkkbFvfCQ",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "4、龙芯3B6600首次公开，披露性能与规格信息",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "2027年01月02日，快科技拾柒报道，央视新闻发布的一段视频中，龙芯中科董事长、“龙芯”研制者胡伟武首次公开展示了国产CPU龙芯3B6600。报道将这次公开露面置于龙芯经过“十几年的自主研发和技术迭代”的背景下，并称相关成果体现在处理器性能和生产制造自主化方面。胡伟武在视频中表示：“所以这个芯片实际上是代表了我们国家到现在为止，集成电路从设计到生产完全自主的最高水平。”\n胡伟武介绍，龙芯3B6600的性能“至少达到英特尔第15代酷睿处理器水平”。据同一报道，该芯片采用“十几纳米工艺制造”，实现了英特尔、AMD“7nm至3nm工艺芯片的性能”；报道还称，其所使用的生产设备“绝大多数为国产设备”。这些性能、制程和设备信息均来自该则报道，证据文本未附具体对照芯片型号、测试软件、功耗设定、散热条件或第三方测试结果。\n据快科技介绍，龙芯3B6600是龙芯第五代桌面CPU的首款芯片，采用8个LA864大核，集成自研LG220通用GPU，并支持双通道DDR5内存及PCIe 4.0接口。现有材料将上述内容作为该芯片已经公开的规格信息，但未列出处理器频率、缓存容量、功耗、接口数量、芯片尺寸或操作系统支持范围，因此这些细节不能由当前来源确定。"
+          },
+          {
+            "label": "背景",
+            "text": "分析口径：据现有报道，龙芯3B6600被放在“经过十几年的自主研发和技术迭代”的脉络中，是龙芯第五代桌面CPU的首款芯片。本次材料集中于产品首次公开、规格披露和性能表述，尚不足以覆盖完整的商业化信息，后续验证重点应包括量产进度、实际供货与第三方测试。"
+          },
+          {
+            "label": "影响",
+            "text": "影响口径：若性能、制程和设备自主化说法获得验证，可能提高国产桌面CPU在采购评估和市场讨论中的关注度；但在独立基准、功耗效率、兼容性、量产规模与价格信息缺失的情况下，不宜据此直接判断其对现有英特尔、AMD产品的替代程度。当前更直接的影响是形成后续实测与产品进展的验证需求。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "快科技（AI/智能）",
+            "link": "https://m.mydrivers.com/newsview/1177556.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "5、用户测试质疑ChatGPT桌面端回传本地文件",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "量子位援引X用户@binkg_的测试称，其排查ChatGPT桌面端Mac版（版本号26.1218.102019）通信时，在本地项目目录放入几组伪造的AWS和Stripe密钥及名为“untracked_secret_plan”的敏感文件，并关闭测试账号的数据分析与模型训练许可。报道转述的测试结果是：仅在该项目目录下输入“hi”，客户端即被观察到在几秒钟内抓取本地未提交更改、未被.gitignore排除的孤立文件，连同密钥明文上传至OpenAI服务器。\n同一测试还覆盖了另一个场景：研究员在完全无关的文本编辑器中新建文件并写入伪造的生产环境密钥，随后在ChatGPT中发送日常对话，测试帖称该文件内容仍被原封不动地上传。报道据此指出，该应用在发送满意度问卷前会核查隐私设置，但回传本地代码的路径没有执行同等检查。所给引文未展示OpenAI对实际上传范围、触发条件或服务器端处理方式作出完整确认。\nCodex负责人Tibo在争议出现后3个小时内在GitHub和X上作出回应。他表示，只要用户在Codex中关闭模型训练选项，OpenAI就不会使用其数据训练模型；该规则由服务器端强制执行，而非取决于客户端发送的数据。现有材料只保留了这部分说明，没有呈现其回应的完整技术解释，也未提供独立复现结果。"
+          },
+          {
+            "label": "背景",
+            "text": "报道将此次事件放在Anthropic此前就隐私问题道歉的连续报道中，并同时讨论ChatGPT桌面端与Codex联动应用。现有证据没有展开Anthropic事件的处置细节，也没有说明两家公司是否存在相似实现，因此这里仅将其作为行业隐私讨论的时间背景，不据此判断两起事件在技术或责任层面相同。"
+          },
+          {
+            "label": "影响",
+            "text": "短期看，开发者需要将桌面端更新后的网络行为纳入代码审查，避免在含真实密钥的目录中触发对话，并核对分析与训练开关及.gitignore配置。产品侧若要降低争议，需要说明本地文件扫描的触发条件、排除机制、加密传输及留存删除边界；政策侧可将“是否采集”“是否用于训练”“用户能否退出”拆分为可审计的三项要求。以上属于风险与治理判断，不是对实际损害已经发生的认定。"
+          },
+          {
+            "label": "反方",
+            "text": "Tibo的回应构成一项重要限定：用户关闭Codex的模型训练选项后，OpenAI不会使用相关数据训练模型，而且这一限制由服务器端执行。因此，“发生数据回传”与“数据被用于训练”不能直接画等号。不过，该说明没有直接回答本地文件为何会在相关选项关闭时被回传以及传输范围有多大。除这一点外，暂无公开反方信息。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位（2027-01-01）：OpenAI也在偷偷回传用户隐私数据……",
+            "link": "https://www.qbitai.com/",
+            "official": false
+          },
+          {
+            "label": "X用户@binkg_的测试帖（经量子位转述）",
+            "link": "https://x.com/binkg_",
+            "official": false
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2027/01/520518.html",
+            "official": false
+          },
+          {
+            "label": "智源 BAAI Hub",
+            "link": "https://hub.baai.ac.cn/view/61367",
+            "official": true
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "6、是石科技开源Meta-Infer推理引擎",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "量子位于2027-01-01 16:22:55发布的报道显示，是石科技（META-STONE）已将其线上生产环境使用过的推理引擎Meta-Infer以Apache 2.0协议开源，同时公开559处生产级补丁。报道将其表述为“整套推理引擎底盘”开放，并称开源对象是在自有线上业务中运行过的代码，而非另行编写的演示项目。文章未展示外部开发者对全部补丁的复现结果。\n同一报道回顾了量子位此前的PCIe显卡推理实测：文章称，在不换显卡、不动模型结构的前提下，是石科技通过一套底层软件优化，把同一台服务器运行DeepSeek的输入吞吐提升近7倍，并注明该数据来自是石科技测试。报道还称，是石科技从2024年起持续盈利；这一经营背景与此次推理引擎开源在原文中被同时呈现。\n按文章转述的是石科技测算，跑Step-5的16卡PCIe集群每月可形成约10.25万元结余，平摊至每台服务器约5.1万元。其测算方法是以每月推理流水扣除服务器硬件租金，再把余额均摊到单台服务器；文章明确提示，该口径尚未剔除电费、机房等运维杂费，因而10.25万元不能直接视为按完整成本口径核算的净利润。"
+          },
+          {
+            "label": "背景",
+            "text": "分析背景：该事件承接量子位此前关于PCIe显卡运行大模型推理的实测。原文以DeepSeek输入吞吐测试和是石科技线上生产环境为技术背景，再把关注点转向Meta-Infer开源以及16卡PCIe集群的经营测算，形成“性能测试—代码开放—成本披露”的连续叙事。"
+          },
+          {
+            "label": "影响",
+            "text": "分析：短期影响主要体现在代码可研究性和同类实现比较；中长期影响取决于开源项目维护、第三方兼容性、社区采用及复现结果。若外部团队能够复现相关吞吐提升并核算完整成本，Meta-Infer可能成为PCIe推理部署的参考实现；目前材料不足以判断其行业采用规模或对现有商业服务定价的影响。"
+          },
+          {
+            "label": "反方",
+            "text": "商业化结论受到测算口径限制：10.25万元结余只扣除服务器硬件租金，未剔除电费、机房等运维杂费，实际业务还受订单饱和度与折扣影响，因此不能据此直接判断完整净利润。除这项来源自身提示的口径限制外，暂无公开反方信息。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/",
+            "official": false
+          },
+          {
+            "label": "量子位",
+            "link": "https://www.qbitai.com/2027/01/520603.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "7、Meta AI负责人就闭门言论致歉",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "据《纽约时报》收到的一段45分钟闭门录音（该信息见于所给单一报道），Meta超级智能实验室负责人Alexandr Wang在Greenoaks组织的闭门交流会上称“人类太蠢了”，并称AI在创办和经营企业上会强于人类。录音流出后，Wang发文表示“那样说既蠢又错，责任全在我”；据报道，他为相关粗俗措辞道歉，但没有收回“AI终将取代人类”的判断。\n同一报道描述，闭门会面向一群初创企业创始人，Wang在会上称传统资本主义是虚假目标，依靠理想创办公司的路径已经走不通；他还认为全球经济的命脉很快会被少数顶级AI实验室垄断，并把大型科技公司比作会“慢慢掏空整个人类社会与经济”的“吸管（siphon）”。\n报道还称，Wang在录音中表示，自己去年加入Meta的目标是把原有AI业务负责人“彻底夺权架空”，并把Meta此前的研发称为“烂摊子（shit show）”，称Llama 4是“一个烂模型”。就未来普通人的角色，他提出政府可以重新分配AI创造的财富，并以“去给社区唱歌”提升人类福祉作例。"
+          },
+          {
+            "label": "背景",
+            "text": "需要区分三个层次：闭门会上的个人判断、录音披露后的回应，以及回应是否撤回原有观点。按现有报道，Wang为粗俗贬损承担责任，但没有放弃AI终将取代人类的长期判断。后续报道宜将措辞道歉与观点坚持分开呈现，避免把两者混为一谈。"
+          },
+          {
+            "label": "影响",
+            "text": "目前可观察的影响主要在舆论层面。相关言论可能促使外界进一步讨论科技公司高管的个人表态与机构立场之间应如何划界。不过，现有材料没有显示该事件已经影响Meta的业务、研发项目、监管进程或人事安排。"
+          },
+          {
+            "label": "反方",
+            "text": "Wang的道歉只针对相关措辞，报道显示其没有收回“AI终将取代人类”的判断，因此道歉不等于撤回技术趋势判断。除这一立场差异外，暂无公开反方信息。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "新智元（公众号）",
+            "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652753691&idx=2&sn=62ae334b56847a38f09d630c5fdb30a5",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      },
+      {
+        "heading": "8、Dyalith用四张Volta GPU运行DeepSeek",
+        "category": "",
+        "points": [
+          {
+            "label": "事实",
+            "text": "一名开发者近日推出AI推理引擎Dyalith。该引擎采用Rust语言开发，通过英伟达底层GPU驱动直接执行SASS机器指令，并利用自定义计算内核，让四张基于2017年发布的英伟达Volta架构GPU运行DeepSeek V4.1 Flash，无需依赖CUDA软件库；文本生成速度最高达到284.1 Token/s。\n测试平台为惠普Z8 G4工作站，搭载两颗英特尔至强Gold 6240R处理器、640GB系统内存以及四张32GB Volta架构GPU，总HBM2显存容量达到128GB。显卡之间通过PCIe 3.0通信，无需NVLink高速互联；该方案仍需英伟达底层驱动及大容量系统内存支持。Dyalith同时支持RTX 5080、RTX 5090等新一代Blackwell架构GPU。\n实测数据显示，DeepSeek V4.1 Flash在IQ2_XXS低比特量化模式下，代码生成速度最高达到284.1 Token/s，在82.9万Token上下文条件下仍可达到102.2 Token/s。采用MXFP4格式运行时，文本生成速度最高达到142.3 Token/s，提示词处理速度最高达到5224 Token/s。这些峰值分别对应不同量化格式和上下文条件。\n借助TurboQuant KV缓存压缩技术，Dyalith最高支持1050万Token上下文，但报道明确指出，上述峰值生成速度并非在上下文完全填满的情况下测得。Dyalith还支持RTX 5080、RTX 5090等新一代Blackwell架构GPU；其中RTX 5080运行Llama 3 8B模型时，Q8量化模式下的生成速度达到103.66 Token/s。"
+          },
+          {
+            "label": "背景",
+            "text": "背景脉络（分析）：此次事件的核心不是硬件发布，而是既有Volta工作站上的推理引擎实践。来源中的速度数字分别对应IQ2_XXS、MXFP4与Q8等不同量化配置，并涉及不同上下文长度和模型，因此横向比较时需要保留测试条件，不能把峰值速度直接当作通用性能。"
+          },
+          {
+            "label": "影响",
+            "text": "分析口径：短期影响主要在开发者和小型研究团队，这类方案可作为评估旧工作站能否承担本地推理的候选路径，但目前更适合视为技术验证，而非经过独立验证的通用部署方案。实际采用仍需验证具体GPU型号、驱动版本、内存占用、长期稳定性及不同工作负载下的吞吐表现；面向RTX 5080、RTX 5090的支持则提供了与新硬件对照的测试线索。"
+          },
+          {
+            "label": "反方",
+            "text": "暂无公开反方信息"
+          }
+        ],
+        "sources": [
+          {
+            "label": "快科技（AI/智能）",
+            "link": "https://m.mydrivers.com/newsview/1177557.html",
+            "official": false
+          }
+        ],
+        "raw_sections": [],
+        "background": "",
+        "breakthrough": "",
+        "impact": ""
+      }
+    ],
+    "frontier": [],
+    "raw_paragraphs": [],
+    "toc": [
+      {
+        "level": 3,
+        "text": "1、研究者称Claude桌面端存在第三方追踪"
+      },
+      {
+        "level": 3,
+        "text": "2、论文称 B300 上 FP4 模拟 FP64 快 83 倍"
+      },
+      {
+        "level": 3,
+        "text": "3、阿里发布 Qwen-Audio-4 语音模型系列"
+      },
+      {
+        "level": 3,
+        "text": "4、龙芯3B6600首次公开，披露性能与规格信息"
+      },
+      {
+        "level": 3,
+        "text": "5、用户测试质疑ChatGPT桌面端回传本地文件"
+      },
+      {
+        "level": 3,
+        "text": "6、是石科技开源Meta-Infer推理引擎"
+      },
+      {
+        "level": 3,
+        "text": "7、Meta AI负责人就闭门言论致歉"
+      },
+      {
+        "level": 3,
+        "text": "8、Dyalith用四张Volta GPU运行DeepSeek"
+      }
+    ],
+    "char_count": 7558,
+    "reading_minutes": 19,
+    "editor_verdict": "整份日报整体克制，已较好区分媒体披露、企业或个人表态与独立事实。最需修正的是事件1、事件5的独立来源计数：现有证据实际指向同一篇量子位报道。事件2的83倍仍是单一媒体转述，事件4的性能对标也缺少可复现测试条件。\n\n【需修正】研究者称Claude桌面端存在第三方追踪：聊天标题、聊天链接、账号标识、约75项指纹参数及2026年9月11日等数字均与证据一致，且正文对Windows、Enterprise和员工白名单的转述属性交代清楚。主要问题是两段证据都指向量子位同一篇报道，不能据此认定为两个独立来源。\n\n【补充】论文称 B300 上 FP4 模拟 FP64 快 83 倍：B300的FP64从约37降至1.4 TFLOP/s、Rubin的33 TFLOP/s与200 TFLOP/s脚注，以及83倍结论均忠于报道。编辑已注明单一来源，但标题仍略显确定，宜补充论文链接、精度阈值、测试规模及三款GPU型号。\n\n【补充】阿里发布 Qwen-Audio-4 语音模型系列：三款模型、625毫秒应答延迟、704毫秒跟读延迟、94.5%回应率及榜单排名均与发布材料一致，且已注明内部测试属性。可补充TTS支持138种语言、ASR支持153种语言和视觉上下文增强，使三款模型的定位更完整。\n\n【补充】龙芯3B6600首次公开，披露性能与规格信息：8个LA864大核、LG220 GPU、双通道DDR5、PCIe 4.0及“十几纳米”等规格均来自快科技转述，和证据一致。性能、制程与国产设备比例缺少具体对照型号及测试条件，标题宜继续保留“胡伟武称”的归因，避免形成已验证结论。\n\n【需修正】用户测试质疑ChatGPT桌面端回传本地文件：版本号、蜜罐文件、输入“hi”后的上传行为以及Tibo关于不用于训练的回应，均能在证据中找到。正文对“回传”“用于训练”作了必要区分，但两段证据实质上来自同一篇量子位报道，不能按两个独立来源计算。\n\n【准确】是石科技开源Meta-Infer推理引擎：Apache 2.0、559处补丁、近7倍输入吞吐及16卡集群每月约10.25万元结余均与证据一致。正文准确指出该测算只扣除了服务器硬件租金，不能等同完整净利润，并保留了缺乏仓库和第三方复现的限制。\n\n【准确】Meta AI负责人就闭门言论致歉：45分钟录音、Greenoaks闭门会、相关引语以及“道歉但未收回AI取代人类判断”的核心结论均与证据一致。正文没有把个人闭门言论扩展为Meta正式战略，也明确列出录音、致歉帖和会议日期尚待核验，处理较稳妥。\n\n【准确】Dyalith用四张Volta GPU运行DeepSeek：284.1、102.2、142.3、5224和103.66 Token/s均与证据一致，且正文保留了各数字对应的量化格式、上下文条件和模型差异。“无需CUDA但仍依赖底层驱动”的边界说明准确，1050万Token峰值限制也已交代。",
+    "source_file": "data/editorial/2027-01-02/report.json"
+  },
+  "report_review": {
+    "overall": "整份日报整体克制，已较好区分媒体披露、企业或个人表态与独立事实。最需修正的是事件1、事件5的独立来源计数：现有证据实际指向同一篇量子位报道。事件2的83倍仍是单一媒体转述，事件4的性能对标也缺少可复现测试条件。",
+    "items": [
+      {
+        "event_id": "d418f17e6d0fc3694da29b00aa154c5d28044fb20689d347579d5a38a513a8f0",
+        "title": "研究者称Claude桌面端存在第三方追踪",
+        "verdict": "需修正",
+        "comment": "聊天标题、聊天链接、账号标识、约75项指纹参数及2026年9月11日等数字均与证据一致，且正文对Windows、Enterprise和员工白名单的转述属性交代清楚。主要问题是两段证据都指向量子位同一篇报道，不能据此认定为两个独立来源。",
+        "corrections": [
+          "两个 evidence_ids 均为量子位同一篇报道的不同抓取版本；在未补充GitHub原样本、开发者审计或企业说明等独立材料前，应将 single_source 调整为 true，并下调独立来源数。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "67a8e493d889a14949fb003bf1b34e33d87639abd6edc7b2f1af3f4fd0058de6",
+        "title": "论文称 B300 上 FP4 模拟 FP64 快 83 倍",
+        "verdict": "补充",
+        "comment": "B300的FP64从约37降至1.4 TFLOP/s、Rubin的33 TFLOP/s与200 TFLOP/s脚注，以及83倍结论均忠于报道。编辑已注明单一来源，但标题仍略显确定，宜补充论文链接、精度阈值、测试规模及三款GPU型号。",
+        "corrections": [
+          "补充论文正式标题、链接、发表渠道及同行评审状态；现有材料只能表述为媒体转述的论文结论。",
+          "说明83倍对应的矩阵规模、精度误差界限、硬件型号和基线设置，避免将其表述为普遍性能倍数。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "f303d117a9a2b11c16b7c9d3b69f120b7e53dbc266319d0228d9997cc182c771",
+        "title": "阿里发布 Qwen-Audio-4 语音模型系列",
+        "verdict": "补充",
+        "comment": "三款模型、625毫秒应答延迟、704毫秒跟读延迟、94.5%回应率及榜单排名均与发布材料一致，且已注明内部测试属性。可补充TTS支持138种语言、ASR支持153种语言和视觉上下文增强，使三款模型的定位更完整。",
+        "corrections": [
+          "补充Qwen-Audio-4-TTS支持138种语言、Qwen-Audio-4-ASR支持153种语言，并注明ASR的视觉上下文增强能力。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "f4fc52e148fdd613be3af93222a56ca56b7c4a7e6d9f05de36ef107df8e53efd",
+        "title": "龙芯3B6600首次公开，披露性能与规格信息",
+        "verdict": "补充",
+        "comment": "8个LA864大核、LG220 GPU、双通道DDR5、PCIe 4.0及“十几纳米”等规格均来自快科技转述，和证据一致。性能、制程与国产设备比例缺少具体对照型号及测试条件，标题宜继续保留“胡伟武称”的归因，避免形成已验证结论。",
+        "corrections": [
+          "标题或导语建议明确为“胡伟武称3B6600性能至少达到第15代酷睿水平”，避免将企业负责人表述呈现为第三方实测结论。",
+          "补充央视原始视频链接或完整出处，以便核验首次公开、具体工艺节点及“绝大多数为国产设备”等说法。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "a97c1913c05a22011a9b38cc13baac7f1b1bd667632a0543d8554b16682e29a6",
+        "title": "用户测试质疑ChatGPT桌面端回传本地文件",
+        "verdict": "需修正",
+        "comment": "版本号、蜜罐文件、输入“hi”后的上传行为以及Tibo关于不用于训练的回应，均能在证据中找到。正文对“回传”“用于训练”作了必要区分，但两段证据实质上来自同一篇量子位报道，不能按两个独立来源计算。",
+        "corrections": [
+          "两个 evidence_ids 均对应同一篇量子位报道；在未提供用户原始测试帖、GitHub回应原文或独立复现材料前，应将 single_source 调整为 true。",
+          "在标题或导语中注明“据单一用户测试”，避免“用户测试”暗示已有多人复现。"
+        ],
+        "highlights": []
+      },
+      {
+        "event_id": "fefccbccd23e2508b138fbf9e00cd89c13fef2fd17fb41b36b69344863dbbaf3",
+        "title": "是石科技开源Meta-Infer推理引擎",
+        "verdict": "准确",
+        "comment": "Apache 2.0、559处补丁、近7倍输入吞吐及16卡集群每月约10.25万元结余均与证据一致。正文准确指出该测算只扣除了服务器硬件租金，不能等同完整净利润，并保留了缺乏仓库和第三方复现的限制。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "7dc9410afb25c9dd767b47c4f634abe0a549e4db6d5dc684c4d668be59eada57",
+        "title": "Meta AI负责人就闭门言论致歉",
+        "verdict": "准确",
+        "comment": "45分钟录音、Greenoaks闭门会、相关引语以及“道歉但未收回AI取代人类判断”的核心结论均与证据一致。正文没有把个人闭门言论扩展为Meta正式战略，也明确列出录音、致歉帖和会议日期尚待核验，处理较稳妥。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "218a666e8bf90d8ab34b2bd1e808d78593eb25e0cde96213b2b94c0fbc3d28c",
+        "title": "Dyalith用四张Volta GPU运行DeepSeek",
+        "verdict": "准确",
+        "comment": "284.1、102.2、142.3、5224和103.66 Token/s均与证据一致，且正文保留了各数字对应的量化格式、上下文条件和模型差异。“无需CUDA但仍依赖底层驱动”的边界说明准确，1050万Token峰值限制也已交代。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "risks": [
+      "事件1与事件5的证据编号指向同一篇量子位报道，却被计为两个独立来源，可能高估证据强度。",
+      "事件2的83倍结论缺少论文原文、测试配置和独立复现，不宜用作采购或架构判断依据。",
+      "事件4缺少具体对照芯片、基准软件及功耗散热条件，“达到第15代酷睿水平”仍是未量化的人物表述。",
+      "事件6的10.25万元是扣除服务器租金后的测算结余，尚非包含电费、机房的完整净利润。",
+      "事件7缺少录音全文、致歉帖原始链接和纽约时报原文链接，需继续核对引语与时间线。"
+    ]
+  },
+  "podcast_review": {
+    "overall": "本期以隐私、算力和智能助手三条线索串联 AI 产业变化，结构清晰，技术数据与限制条件交代得较充分。核心判断总体稳妥：上传与训练应分开看，峰值性能不能直接外推，主动型助手必须强化权限与可中断机制。个别桌面端隐私事件仍需补充独立复现与官方材料，硬件性能也待统一基准验证。",
+    "show_notes": "AI 正同时变得更主动，也更贴近设备与数据。本期先审视 ChatGPT 桌面端被质疑回传本地文件、Claude 客户端被指存在第三方追踪等隐私争议，区分“数据被发送”与“数据用于训练”；随后讨论 FP4 模拟 FP64、国产桌面 CPU、Volta 老卡推理和 Meta-Infer 开源如何重塑算力路线；最后关注 Qwen-Audio-4 与多款桌面助手，展示实时语音和屏幕操作从回答问题走向代办任务，同时审视权限边界、过程可见与企业采购风险。",
+    "chapters": [
+      {
+        "title": "隐私开关失灵",
+        "intro": "当 AI 助手能够接触代码、聊天记录和设备信息，隐私设置究竟覆盖了哪些数据链路成为核心问题。本章对照 OpenAI 与 Anthropic 的两项争议，强调数据发送、第三方处理和模型训练是不同层面的风险。",
+        "highlights": [
+          "ChatGPT 桌面端本地文件回传测试引发对隐私开关覆盖范围的质疑",
+          "Claude 客户端缓存中的第三方追踪请求暴露元数据与设备指纹风险",
+          "发送数据、用于训练和第三方反欺诈处理需要分别审查"
+        ]
+      },
+      {
+        "title": "算力路线之争",
+        "intro": "硬件专用单元减少，并不等于高精计算力需求消失。本章从低精度模拟 FP64、自主 CPU 软件适配、老旧 GPU 推理与生产级引擎开源四个案例，观察算法和软件如何重新填补硬件变化带来的缺口。",
+        "highlights": [
+          "FP4 张量核心模拟 FP64 的特定测试最高加速 83 倍",
+          "龙芯 3B6600 公布性能与规格，但横向对比仍待独立验证",
+          "Volta 显卡和 Meta-Infer 开源显示存量硬件仍可被重新利用"
+        ]
+      },
+      {
+        "title": "助手开始动手",
+        "intro": "语音模型正在从轮次问答转向连续交流，桌面助手则进一步获得读取屏幕和跨应用操作能力。本章观察 Qwen-Audio-4 及多款主动式助手的技术进展，同时关注执行确认、权限控制和用户接管机制。",
+        "highlights": [
+          "Qwen-Audio-4 以全双工交互、语音合成和识别覆盖不同语音环节",
+          "桌面助手结合屏幕理解与可中断执行机制处理跨应用任务",
+          "下单、付款等敏感操作仍需明确确认与清晰的过程反馈"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "event_id": "a97c1913c05a22011a9b38cc13baac7f1b1bd667632a0543d8554b16682e29a6",
+        "title": "用户测试质疑ChatGPT桌面端回传本地文件",
+        "verdict": "补充",
+        "comment": "文稿准确区分了本地文件是否离开设备与数据是否用于训练，也保留了测试来源和版本号。但上传范围及触发机制主要来自单个用户排查，尚缺官方完整确认与独立复现，宜继续使用“被质疑”而非确定表述。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "d418f17e6d0fc3694da29b00aa154c5d28044fb20689d347579d5a38a513a8f0",
+        "title": "研究者称Claude桌面端存在第三方追踪",
+        "verdict": "补充",
+        "comment": "缓存样本、CNAME 指向、追踪像素及约 75 项指纹参数与参考材料一致，Windows 与 Enterprise 范围则来自其他开发者的转述。另提及的“Umber Finch”事件缺少给定资料支持，建议另补可靠来源或删除。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "67a8e493d889a14949fb003bf1b34e33d87639abd6edc7b2f1af3f4fd0058de6",
+        "title": "论文称 B300 上 FP4 模拟 FP64 快 83 倍",
+        "verdict": "准确",
+        "comment": "文稿正确引用 B200 与 B300 的 FP64 算力变化，并解释 ETH 团队以组合优化寻找模拟路径的方法。文中也明确 83 倍属于特定测试的最高结果，没有将结果泛化到所有科学计算负载。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "f4fc52e148fdd613be3af93222a56ca56b7c4a7e6d9f05de36ef107df8e53efd",
+        "title": "龙芯3B6600首次公开，披露性能与规格信息",
+        "verdict": "补充",
+        "comment": "核心参数与参考材料一致，且文稿没有直接用工艺节点判断性能。不过“达到第 15 代酷睿水平”目前主要来自企业公开表述，仍缺具体对照型号、测试负载、功耗与第三方复现，宜保留验证条件。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "218a666e8bf90d8ab34b2bd1ee808d78593eb25e0cde96213b2b94c0fbc3d28c",
+        "title": "Dyalith用四张Volta GPU运行DeepSeek",
+        "verdict": "准确",
+        "comment": "文稿准确呈现了 Rust、直接执行 SASS、自定义内核和 284.1 Token/s 峰值，也完整列出工作站与显存条件。强调其仍依赖底层驱动和大量系统内存，避免了将“非 CUDA 库”误解为脱离 NVIDIA 生态。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "fefccbccd23e2508b138fbf9e00cd89c13fef2fd17fb41b36b69344863dbbaf3",
+        "title": "是石科技开源Meta-Infer推理引擎",
+        "verdict": "准确",
+        "comment": "Apache 2.0、559 处生产级补丁及 Step-5 集群测算均与参考材料一致。文稿明确指出结余尚未扣除电费和机房成本，也没有将其直接等同于净利润，对商业价值的呈现较为克制。",
+        "corrections": [],
+        "highlights": []
+      },
+      {
+        "event_id": "f303d117a9a2b11c16b7c9d3b69f120b7e53dbc266319d0228d9997cc182c771",
+        "title": "阿里发布 Qwen-Audio-4 语音模型系列",
+        "verdict": "需修正",
+        "comment": "Live 的延迟、打断回应率及系列拆分与发布材料一致，但“TTS 支持 138 种语言、ASR 支持 153 种语言”未见于给定事实依据，宜补充官方模型卡出处或删除具体数字，避免误写为已验证指标。",
+        "corrections": [],
+        "highlights": []
+      }
+    ],
+    "fact_check_notes": [
+      "文稿内 31 个数字均可在事实底稿核对"
+    ]
+  },
+  "sources": {
+    "total_all": 15,
+    "total_main": 1,
+    "shown": 15,
+    "role_filter": "all",
+    "groups": [
+      {
+        "publisher": "科技媒体",
+        "group": "科技媒体",
+        "count": 15
+      }
+    ],
+    "items": [
+      {
+        "rank": 1,
+        "role": "main",
+        "role_label": "核心信源",
+        "publisher": "智源 BAAI Hub",
+        "group": "科技媒体",
+        "source_name": "智源 BAAI Hub",
+        "category": "",
+        "title": "越扒越有!停用Claude后隐私聊天外泄,哈佛教授揪出隐藏追踪器",
+        "summary": "晏林 发自 凹非寺 量子位 | 公众号 QbitAI 新年第一天,Anthropic就把用户惹毛了。 一位早已停用Claude的哈佛大学统计学博士、AI研究员David Bellamy,在检查自己Mac的本地缓存时, 意外发现Claude桌面客户端引入了一款第三方追踪工具 。 翻查数百条后台请求记录后,他发现,被发送出去的数据包括: 私密聊天标题、对话链接、用户账号ID,以及约75项浏览器和设备指纹参数。 最要命的是,其中甚至 涉及敏感的个人健康咨询 。 帖子发布后,数小时内",
+        "link": "https://hub.baai.ac.cn/view/61368",
+        "published_at": "2027-01-02T08:10:00+00:00"
+      },
+      {
+        "rank": 2,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "机器之心（公众号）",
+        "group": "科技媒体",
+        "source_name": "机器之心（公众号）",
+        "category": "",
+        "title": "B300的FP64加速83倍!英伟达高精度计算有救了",
+        "summary": "千年「孙子定理」救场:4位算64位反快83倍",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651084541&idx=2&sn=dd375631820e98875e34cca7109ea4dc",
+        "published_at": "2027-01-02T04:18:00+00:00"
+      },
+      {
+        "rank": 3,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "阿里千问推出新一代语音大模型系列 Qwen-Audio-4",
+        "summary": "阿里正式推出 Qwen-Audio-4 系列语音模型,包含 Live、TTS、ASR 三款专项模型。Qwen-Audio-4-Live 为原生全双工实时语音模型,应答延迟仅 625 毫秒,支持双向打断与边听边说、边聊边办;Qwen-Audio-4-TTS 支持 138 种语言,可独立控制音色与情感韵律;Qwen-Audio-4-ASR 支持 153 种语言,具备分角色识别与视觉上下文增强能力。 来源:千问大模型",
+        "link": "https://mp.weixin.qq.com/s/LZc_UNTCO_7K-QkkbFvfCQ",
+        "published_at": "2027-12-30T16:00:00+00:00"
+      },
+      {
+        "rank": 4,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "快科技（AI/智能）",
+        "group": "科技媒体",
+        "source_name": "快科技（AI/智能）",
+        "category": "",
+        "title": "国产CPU重大突破!龙芯3B6600首次公开:十几纳米工艺实现英特尔、AMD 7至3nm芯片性能",
+        "summary": "快科技1月2日消息,在今日央视新闻发布的一段视频中, 龙芯中科董事长、“龙芯”研制者胡伟武首次公开展示了国产CPU——龙芯3B6600。 经过十几年的自主研发和技术迭代,龙芯在处理器性能和生产制造自主化上取得重大突破。 胡伟武介绍,龙芯3B6600的性能至少达到英特尔第15代酷睿处理器水平。 更值得关注的是, 龙芯3B6600采用十几纳米工艺制造,却实现了英特尔、AMD 7nm至3nm工艺芯片的性能。 与此同时,龙芯3B6600所使用的生产设备绝大多数为国产设备。 “所以这个",
+        "link": "https://m.mydrivers.com/newsview/1177556.html",
+        "published_at": "2027-01-02T06:22:00+00:00"
+      },
+      {
+        "rank": 5,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "OpenAI也在偷偷回传用户隐私数据......",
+        "summary": "敲句hi就偷传代码密码?ChatGPT桌面端隐私翻车。",
+        "link": "https://www.qbitai.com/2027/01/520518.html",
+        "published_at": "2027-01-01T07:35:00+00:00"
+      },
+      {
+        "rank": 6,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "一家一直盈利的AI Infra企业,竟然把自家推理引擎代码全开源了",
+        "summary": "16张卡单月抠出10万利润",
+        "link": "https://www.qbitai.com/2027/01/520603.html",
+        "published_at": "2027-01-01T08:22:55+00:00"
+      },
+      {
+        "rank": 7,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "新智元（公众号）",
+        "group": "科技媒体",
+        "source_name": "新智元（公众号）",
+        "category": "",
+        "title": "29岁华裔AI掌门公开道歉!45分钟闭门谈话,把全人类都骂了",
+        "summary": "ASI启示录 2027-01-01 08:04 北京 新智元报道 刚刚,Meta首席AI官Alexandr Wang 为辱骂人类公开道歉 了! 就在几小时前流出的私密语音里,这位29岁的超级智能掌门人还在爆粗贬损人类,嘲讽 「人类太蠢了」 。 结果舆论瞬间炸锅,他又赶紧发文认错,转头骂起了自己: 「 那样说既蠢又错,责任全在我。 」 逼得他连夜出面灭火的,是一段被捅给《纽约时报》的 45分钟闭门录音 。 原来,在一场严禁外传的硅谷创业者私享会上,以为没人录音的Wang彻底放飞",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652753691&idx=2&sn=62ae334b56847a38f09d630c5fdb30a5",
+        "published_at": "2027-01-01T00:04:00+00:00"
+      },
+      {
+        "rank": 8,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "快科技（AI/智能）",
+        "group": "科技媒体",
+        "source_name": "快科技（AI/智能）",
+        "category": "",
+        "title": "10年前的老GPU焕发第二春!四张英伟达Volta显卡运行DeepSeek:速度最高达284 Token/s",
+        "summary": "快科技1月2日消息, 一名开发者近日推出了名为Dyalith的AI推理引擎,成功利用四张基于2017年发布的英伟达Volta架构的GPU运行DeepSeek V4.1 Flash大模型,无需依赖CUDA软件库,文本生成速度最高达到284.1 Token/s。 Dyalith采用Rust语言开发,通过英伟达底层GPU驱动直接执行SASS机器指令,并利用自定义计算内核,让老款GPU支持MXFP4、FP8及BF16等AI计算格式。 测试平台为惠普Z8 G4工作站,搭载两颗英特尔至强",
+        "link": "https://m.mydrivers.com/newsview/1177557.html",
+        "published_at": "2027-01-02T06:29:00+00:00"
+      },
+      {
+        "rank": 9,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "模思智能推出全双工实时操作电脑的 AI 助手 Mossdive",
+        "summary": "模思智能推出基于 MOSS-Live 全双工实时交互能力的AI助手 Mossdive ,中文名「纸飞机」。Mossdive能边听边看边说,实时理解屏幕内容并直接操控电脑,可自主规划任务、跨应用执行,覆盖微信发消息、日历创建、航班查询、写英文邮件、刷视频乃至打游戏、Blender建模等场景。 来源:Moss模思智能",
+        "link": "https://mp.weixin.qq.com/s/Gx_lwBg6GPIIdutf81b4tA",
+        "published_at": "2027-12-30T16:00:00+00:00"
+      },
+      {
+        "rank": 10,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "机器之心（公众号）",
+        "group": "科技媒体",
+        "source_name": "机器之心（公众号）",
+        "category": "",
+        "title": "AAAI 2027 Oral|拒绝闭眼推理!Attention Harness用「视觉仪表盘」盯住视觉证据",
+        "summary": "瞄准多模态长推理中棘手的 「视觉遗忘」 困局。",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651084541&idx=3&sn=f8190917be2966df653c4440eaa75b94",
+        "published_at": "2027-01-02T04:18:00+00:00"
+      },
+      {
+        "rank": 11,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "Flova 推出桌面端 AI 视频剪辑工作台 Flova Koda",
+        "summary": "Flova 推出桌面端 AI 视频剪辑工作台 Flova Koda ,支持 Mac 与 Windows 平台。用户通过自然语言指令可完成素材语义搜索、多机位声音同步、采访自动精剪、卡点快剪等全流程操作,还能复刻 AE 级特效并输出可编辑模板、自动检测修复穿帮镜头。 来源:AI工具集",
+        "link": "https://ai-bot.cn/flova-koda/",
+        "published_at": "2027-12-30T16:00:00+00:00"
+      },
+      {
+        "rank": 12,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "量子位",
+        "group": "科技媒体",
+        "source_name": "量子位",
+        "category": "",
+        "title": "爱思科技发布Agnes 3.1系列大模型,全面提升3D建模、许愿式编程与长程编程能力",
+        "summary": "全模态大模型企业爱思科技(Agnes AI)正式发布 Agnes 3.1 系列大模型",
+        "link": "https://www.qbitai.com/2027/01/520632.html",
+        "published_at": "2027-01-01T14:33:22+00:00"
+      },
+      {
+        "rank": 13,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "我爱计算机视觉",
+        "group": "科技媒体",
+        "source_name": "我爱计算机视觉",
+        "category": "",
+        "title": "华中科大联合腾讯等提出SpecWM:把验证变成修正,流式世界模型实现1.63倍加速与画质控制双赢",
+        "summary": "让算力落在转弯处",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668874&idx=1&sn=31b0187a740db69f32ec1b507a7a698c",
+        "published_at": "2026-12-31T15:55:00+00:00"
+      },
+      {
+        "rank": 14,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "机器之心（公众号）",
+        "group": "科技媒体",
+        "source_name": "机器之心（公众号）",
+        "category": "",
+        "title": "Nature Scientific Data|移动网络数据「求而不得」?清华、北邮团队基于生成式AI发布40城蜂窝网络数据集",
+        "summary": "大规模蜂窝网络合成数据集 MobileCN",
+        "link": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651084494&idx=2&sn=1eab3b23e5feb8a6f2666ddca4fdcf44",
+        "published_at": "2027-01-01T04:22:00+00:00"
+      },
+      {
+        "rank": 15,
+        "role": "quick",
+        "role_label": "快讯",
+        "publisher": "AI 工具集",
+        "group": "科技媒体",
+        "source_name": "AI 工具集",
+        "category": "",
+        "title": "腾讯元宝团队推出个人 AI 助手「小元」",
+        "summary": "腾讯元宝 团队推出个人AI助手 「小元」 ,目前处于邀请制内测阶段。与侧重对话的腾讯元宝不同,小元定位为主动式AI伙伴,能记住用户偏好并主动跟进事务。依托微信生态,小元可一句话点外卖、订机票、挂号,还能长期盯票价、管理日程、创建会议,支持语音通话和屏幕共享指导操作。 来源:AI工具集",
+        "link": "https://ai-bot.cn/xy-tencent/",
+        "published_at": "2027-12-29T16:00:00+00:00"
+      }
+    ],
+    "warnings": []
+  },
+  "radar": {
+    "available": false,
+    "status": "unavailable",
+    "rules": {
+      "min_stars": 500,
+      "created_window_days": 30,
+      "recent_push_days": 21,
+      "repeat_window_days": 30,
+      "probe_limit": 12,
+      "pick_count": 1,
+      "runner_up_count": 2
+    },
+    "pick": null,
+    "runner_ups": [],
+    "yesterday": null,
+    "candidates": {
+      "total": 0,
+      "excluded_recent": 0,
+      "fresh": null,
+      "semantics": "unknown",
+      "detail_available": false,
+      "preview": null
+    },
+    "message": "该日期暂无项目雷达"
+  },
+  "quality": {
+    "mode": "normal",
+    "chars": 4866,
+    "turns": 62,
+    "host_a_chars": 1852,
+    "host_b_chars": 2580,
+    "host_char_ratio": 0.418,
+    "chapters": 3
+  },
+  "meta": {
+    "generated_from": {
+      "brief": "data/briefs/brief_2027-01-02.json",
+      "report": "data/editorial/2027-01-02/daily_report_2027-01-02.md",
+      "radar": "data/gh_radar/radar_2027-01-02.json",
+      "playlist": "site/episodes/2027-01-02/playlist.json",
+      "episodes": "data/episodes.json"
+    },
+    "warnings": [
+      "radar_candidate_detail_unavailable"
+    ]
+  }
+}

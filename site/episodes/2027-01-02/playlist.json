@@ -1,0 +1,814 @@
+{
+  "episode_id": "2027-01-02",
+  "chunks": [
+    {
+      "id": 1,
+      "host": "A",
+      "text": "今天的 AI 圈，一边是聊天工具悄悄传走本地隐私，一边是老显卡和低精度算法重新找回用武之地；技术进展很热闹，风险也贴得很近，值得我们坐下来把热闹背后的门道聊清楚。",
+      "start": 1.0,
+      "duration": 15.79,
+      "audios": {
+        "lively": "chunk_001_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 2,
+      "host": "B",
+      "text": "先从最让人不安的隐私争议说起。ChatGPT 桌面端被曝在关闭数据分析开关和模型训练许可后，仍会把本地未提交代码、密码甚至未被忽略的私密配置文件上传到 OpenAI 的服务器。",
+      "start": 17.239,
+      "duration": 14.27,
+      "audios": {
+        "professional": "chunk_002_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      },
+      "chapter": "隐私开关失灵"
+    },
+    {
+      "id": 3,
+      "host": "A",
+      "text": "这就很离谱。你以为关掉的是“数据出口”，实际更像只关掉了门上的一块牌子。",
+      "start": 32.006,
+      "duration": 7.2,
+      "audios": {
+        "lively": "chunk_003_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 4,
+      "host": "B",
+      "text": "测试来自一名网友对 ChatGPT 桌面端 Mac 版 Version 26.1218.102019 的排查。他在项目目录里放入伪造的 AWS 和 Stripe 密钥，还创建了名为untracked_secret_plan的敏感文件，结果只输入一句hi，文件内容就出现在发往 OpenAI 服务器的数据里。",
+      "start": 39.659,
+      "duration": 22.43,
+      "audios": {
+        "professional": "chunk_004_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 5,
+      "host": "A",
+      "text": "那个hi突然有了很高的压力。更让人后背发凉的是，另一个完全无关的编辑器里新建的文件，也会在日常对话后被原样抓取上传。",
+      "start": 62.494,
+      "duration": 10.68,
+      "audios": {
+        "lively": "chunk_005_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 6,
+      "host": "B",
+      "text": "关键点不只是“上传”本身，而是隐私开关没有覆盖这条数据链路。Codex 负责人 Tibo 后来在 GitHub 和 X 上解释，只要用户关闭模型训练选项，OpenAI 就不会使用相关数据训练模型，这一规则由服务器端执行。",
+      "start": 73.607,
+      "duration": 16.91,
+      "audios": {
+        "professional": "chunk_006_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 7,
+      "host": "A",
+      "text": "这两件事要拆开看。数据可能被发送，和数据会不会被拿去训练，并不是同一个问题；可对开发者来说，只要本地文件离开机器，保密边界就已经被改写了。",
+      "start": 90.982,
+      "duration": 13.0,
+      "audios": {
+        "lively": "chunk_007_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 8,
+      "host": "B",
+      "text": "没错。更敏感的是，测试环境里不只有普通代码，还有假密钥、.env 本地环境变量和未提交内容。一次普通的问候可以变成一次资料打包。",
+      "start": 104.444,
+      "duration": 10.72,
+      "audios": {
+        "professional": "chunk_008_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 9,
+      "host": "A",
+      "text": "而且开发者不会每天都写检查清单。他们习惯相信项目目录隔离、.gitignore 和桌面端自己的隐私控制，却没想到这些机制未必覆盖客户端到底会发送什么。",
+      "start": 115.615,
+      "duration": 14.36,
+      "audios": {
+        "lively": "chunk_009_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 10,
+      "host": "B",
+      "text": "有意思的是，Tibo 在舆论发酵后 3 个小时内亲自下场解释技术原因，还强调服务器端的训练限制。及时回应比沉默好，但解释“不会用于训练”，并不能自动消除“为何仍会发送”的疑问。",
+      "start": 130.475,
+      "duration": 13.91,
+      "audios": {
+        "professional": "chunk_010_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 11,
+      "host": "A",
+      "text": "这就像饭店说食材不会拿来训练厨师，可你真正关心的是，它为什么未经确认就被送出了后厨。数据流向得让人看得懂，才谈得上信任。",
+      "start": 144.823,
+      "duration": 13.0,
+      "audios": {
+        "lively": "chunk_011_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 12,
+      "host": "B",
+      "text": "与此同时，Anthropic 也遇到了类似质疑。哈佛大学统计学博士、AI 研究员 David Bellamy 早已停用 Claude，却在自己 Mac 的本地缓存里发现了第三方追踪机制。",
+      "start": 158.284,
+      "duration": 13.11,
+      "audios": {
+        "professional": "chunk_012_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 13,
+      "host": "A",
+      "text": "这比 OpenAI 那条争议更怪，因为用户连客户端都可能不打开了，旧缓存里却还留着证据。",
+      "start": 171.839,
+      "duration": 7.76,
+      "audios": {
+        "lively": "chunk_013_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 14,
+      "host": "B",
+      "text": "Bellamy 翻查数百条后台请求记录后发现，被发送的数据包括私密聊天标题、对话链接、用户账号 ID，以及约 75 项浏览器和设备指纹参数，其中还涉及敏感的个人健康咨询。",
+      "start": 180.073,
+      "duration": 14.51,
+      "audios": {
+        "professional": "chunk_014_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 15,
+      "host": "A",
+      "text": "聊天标题里出现健康咨询，这个场景本身就很容易让人紧张。哪怕服务方觉得自己只是做风控，用户看到的却是私人语境被塞进了一条外部请求。",
+      "start": 195.01,
+      "duration": 15.0,
+      "audios": {
+        "lively": "chunk_015_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 16,
+      "host": "B",
+      "text": "技术路径也值得注意。缓存里反复出现 s-cdn.anthropic.com，继续追踪域名解析，才发现它实际指向第三方反欺诈服务商 Sift Science 使用的域名，这被称为 CNAME Cloaking。",
+      "start": 210.474,
+      "duration": 15.99,
+      "audios": {
+        "professional": "chunk_016_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 17,
+      "host": "A",
+      "text": "域名看起来属于 Anthropic，后台服务却是另一家公司。像是快递单写着品牌名，实际送件方却另有其人。",
+      "start": 226.881,
+      "duration": 9.36,
+      "audios": {
+        "lively": "chunk_017_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 18,
+      "host": "B",
+      "text": "一条表面上的请求是在获取 1×1 像素 GIF 图片，也就是常见的追踪像素，但请求 URL 带有可以直接读取的私密对话标题，相关内容还包括聊天链接、账号唯一标识符、会话 ID 和约 75 项指纹参数。",
+      "start": 236.677,
+      "duration": 17.87,
+      "audios": {
+        "professional": "chunk_018_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 19,
+      "host": "A",
+      "text": "这张图片小到几乎看不见，携带的信息却一点都不轻。",
+      "start": 254.964,
+      "duration": 4.88,
+      "audios": {
+        "lively": "chunk_019_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 20,
+      "host": "B",
+      "text": "后续开发者审计还发现，macOS 客户端和 Windows 客户端都存在这种追踪机制，付费的企业版（Enterprise）也没有幸免；唯一被设置豁免白名单的是带有 @anthropic.com 邮箱的自家员工。",
+      "start": 260.34,
+      "duration": 13.31,
+      "audios": {
+        "professional": "chunk_020_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 21,
+      "host": "A",
+      "text": "连付费版本都不能自动换来更严格的隐私待遇，这会直接影响企业采购时的判断。",
+      "start": 274.062,
+      "duration": 7.0,
+      "audios": {
+        "lively": "chunk_021_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 22,
+      "host": "B",
+      "text": "是啊。Anthropic 一周前还因激进扫描用户硬件、统计击键次数的“Umber Finch”监控脚本受到批评，官方已经道歉撤回；这次又出现第三方追踪争议，两件事连在一起看，很难只当作孤立事故。",
+      "start": 281.541,
+      "duration": 16.11,
+      "audios": {
+        "professional": "chunk_022_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 23,
+      "host": "A",
+      "text": "还有一个细节挺关键。Bellamy 上传了未经修改的原始缓存文件，让其他人可以验证；Anthropic 方面的原始请求则给出了具体域名、请求内容和关联服务。",
+      "start": 298.083,
+      "duration": 11.84,
+      "audios": {
+        "lively": "chunk_023_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 24,
+      "host": "B",
+      "text": "所以这期节目不会替任何一方下法律结论，但可以确定两件事：AI 产品的数据边界不能靠用户猜，隐私开关也必须有清晰、可验证的覆盖范围。",
+      "start": 310.391,
+      "duration": 11.56,
+      "audios": {
+        "professional": "chunk_024_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 25,
+      "host": "A",
+      "text": "看完隐私，我们换件轻松点的衣服聊聊硬件。英伟达 B300 的高精度计算没有彻底失业，反而被一种很数学的办法救场了。",
+      "start": 322.441,
+      "duration": 10.48,
+      "audios": {
+        "lively": "chunk_025_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "算力路线之争"
+    },
+    {
+      "id": 26,
+      "host": "B",
+      "text": "背景是 NVIDIA 和 AMD 等厂商把大量硅片面积投向低精度 AI 算力。在 NVIDIA 新一代 Blackwell 架构的 B300 上，单卡原生 FP64 算力从 B200 的约 37 TFLOP/s 降至约 1.4 TFLOP/s，降幅约 26 倍。",
+      "start": 333.398,
+      "duration": 24.47,
+      "audios": {
+        "professional": "chunk_026_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 27,
+      "host": "A",
+      "text": "气候建模、流体力学、量子化学和天体物理这些任务，偏偏又离不开 64 位双精度通用矩阵乘法，也就是 DGEMM。模型可以粗一点，物理仿真可不能想当然地凑合。",
+      "start": 358.286,
+      "duration": 15.64,
+      "audios": {
+        "lively": "chunk_027_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 28,
+      "host": "B",
+      "text": "对，因为一点舍入偏差经过数百万步迭代，可能让整个模拟失真。苏黎世联邦理工学院的研究者把低精度模拟方案统一建模成组合优化问题，让算法自动寻找双精度模拟路径。",
+      "start": 374.365,
+      "duration": 16.08,
+      "audios": {
+        "professional": "chunk_028_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 29,
+      "host": "A",
+      "text": "这就像原本只有一条越来越窄的专业公路，工程师干脆重新规划路线，用适合新硬件的低精度部件拼出更快的等价方案。",
+      "start": 390.857,
+      "duration": 11.12,
+      "audios": {
+        "lively": "chunk_029_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 30,
+      "host": "B",
+      "text": "团队在三款 Blackwell GPU 上实测，用 FP4 AI 张量核心模拟精确的 64 位矩阵乘法，在 B300 上最高比原生 FP64 硬件快出 83 倍。",
+      "start": 402.47,
+      "duration": 12.67,
+      "audios": {
+        "professional": "chunk_030_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 31,
+      "host": "A",
+      "text": "83 倍，这个反差确实够大。不过这里说的是特定模拟路径和特定硬件上的最高结果，不能简单理解成所有科学计算任务都会统一快这么多。",
+      "start": 415.549,
+      "duration": 13.6,
+      "audios": {
+        "lively": "chunk_031_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 32,
+      "host": "B",
+      "text": "对，这也是技术新闻最容易被一句话带偏的地方。算法创新很有价值，但它不能抹掉原生 FP64 单元减少带来的硬件压力，更像是软件团队重新夺回一部分工作空间。",
+      "start": 429.636,
+      "duration": 13.72,
+      "audios": {
+        "professional": "chunk_032_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 33,
+      "host": "A",
+      "text": "说到国产处理器，这边也有新进展。龙芯 3B6600 首次公开亮相，采用十几纳米工艺，却实现了英特尔、AMD 7nm 至 3nm 工艺芯片的性能。",
+      "start": 443.798,
+      "duration": 12.76,
+      "audios": {
+        "lively": "chunk_033_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 34,
+      "host": "B",
+      "text": "龙芯中科董事长胡伟武介绍，它的性能至少达到英特尔第 15 代酷睿处理器水平，而且所使用的生产设备绝大多数为国产设备。",
+      "start": 457.018,
+      "duration": 11.72,
+      "audios": {
+        "professional": "chunk_034_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 35,
+      "host": "A",
+      "text": "工艺数字不占优，性能却要追上去，这里面显然不只是把电路图画出来这么简单，还包括架构、指令、内存、接口和软件适配。",
+      "start": 469.209,
+      "duration": 12.4,
+      "audios": {
+        "lively": "chunk_035_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 36,
+      "host": "B",
+      "text": "这句话要说准确。公开信息强调的是性能与生产制造自主化，并没有把不同产品的全部负载表现展开，因此不能只用工艺节点做一对一判断。",
+      "start": 482.021,
+      "duration": 11.64,
+      "audios": {
+        "professional": "chunk_036_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 37,
+      "host": "A",
+      "text": "龙芯 3B6600 是龙芯第五代桌面 CPU 的首款芯片，采用 8 个 LA864 大核，集成自研 LG220 通用 GPU，支持双通道 DDR5 内存及 PCIe 4.0 接口。",
+      "start": 494.106,
+      "duration": 16.27,
+      "audios": {
+        "lively": "chunk_037_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 38,
+      "host": "B",
+      "text": "这几个配置说明它瞄准的是完整桌面平台，而不是只展示一颗计算核心。能不能形成成熟生态，仍然会决定用户实际用起来是否顺手。",
+      "start": 510.831,
+      "duration": 10.6,
+      "audios": {
+        "professional": "chunk_038_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 39,
+      "host": "A",
+      "text": "还有一条新闻很有反差味：一张 2017 年发布的 Volta 架构老显卡，居然能跑 DeepSeek V4.1 Flash。开发者 Dyalith 用四张 Volta GPU，在不依赖 CUDA 软件库的情况下，把文本生成速度做到最高 284.1 Token/s。",
+      "start": 521.871,
+      "duration": 18.99,
+      "audios": {
+        "lively": "chunk_039_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 40,
+      "host": "B",
+      "text": "Dyalith 用 Rust 开发，通过英伟达底层 GPU 驱动直接执行 SASS 机器指令，再利用自定义计算内核，让老款 GPU 支持 MXFP4、FP8 及 BF16 等 AI 计算格式。",
+      "start": 541.339,
+      "duration": 14.27,
+      "audios": {
+        "professional": "chunk_040_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 41,
+      "host": "A",
+      "text": "这相当于绕开原来那套熟悉的工具链，直接跟更底层的指令打交道。老硬件没有被嫌弃，而是换了更会省油的驾驶方式。",
+      "start": 556.09,
+      "duration": 11.76,
+      "audios": {
+        "lively": "chunk_041_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 42,
+      "host": "B",
+      "text": "测试平台是惠普 Z8 G4 工作站，搭载两颗英特尔至强 Gold 6240R 处理器、640GB 系统内存以及四张 32GB Volta 架构 GPU，总 HBM2 显存容量达到 128GB，显卡之间通过 PCIe 3.0 通信，无需 NVLink 高速互联。",
+      "start": 568.276,
+      "duration": 19.99,
+      "audios": {
+        "professional": "chunk_042_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 43,
+      "host": "A",
+      "text": "这里也得泼一点冷静的水：方案仍需要英伟达底层驱动和大容量系统内存支持，所以“老卡复活”不是零成本魔法。",
+      "start": 588.736,
+      "duration": 10.52,
+      "audios": {
+        "lively": "chunk_043_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 44,
+      "host": "B",
+      "text": "还有一个更适合商业环境的例子。石科技把线上生产环境使用的推理引擎 Meta-Infer 以 Apache 2.0 协议开源，同时公开了整整 559 处生产级补丁。",
+      "start": 599.717,
+      "duration": 13.43,
+      "audios": {
+        "professional": "chunk_044_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 45,
+      "host": "A",
+      "text": "一家从 2024 年起就持续盈利的 AI Infra 企业，把帮自己赚钱的推理底盘放出来，确实少见。",
+      "start": 613.603,
+      "duration": 8.4,
+      "audios": {
+        "lively": "chunk_045_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 46,
+      "host": "B",
+      "text": "它给出的经营测算是，跑 Step-5 的 16 卡集群每月可省出约 10.25 万元结余，平摊后每台服务器约 5.1 万元。不过这笔账尚未剔除电费、机房等运维杂费，也不等于净利润。",
+      "start": 622.469,
+      "duration": 14.03,
+      "audios": {
+        "professional": "chunk_046_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 47,
+      "host": "A",
+      "text": "但账本已经把推理服务的痛点说得很直白：服务器租金按时扣除，Token 却要等真实请求。闲置时间越少，同样的机器越有机会多接几单。",
+      "start": 636.932,
+      "duration": 12.0,
+      "audios": {
+        "lively": "chunk_047_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 48,
+      "host": "B",
+      "text": "对。低价硬件能不能用起来，关键往往不是有没有卡，而是软件能不能把硬件组织得足够高效。",
+      "start": 649.339,
+      "duration": 7.76,
+      "audios": {
+        "professional": "chunk_048_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 49,
+      "host": "A",
+      "text": "算力折腾得这么热闹，应用端也在变化。以前 AI 主要是回答问题，现在它开始一边听、一边看、一边动手。",
+      "start": 657.569,
+      "duration": 8.4,
+      "audios": {
+        "lively": "chunk_049_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      },
+      "chapter": "助手开始动手"
+    },
+    {
+      "id": 50,
+      "host": "B",
+      "text": "阿里正式推出 Qwen-Audio-4 系列，包含 Live、TTS 和 ASR 三款专项模型。Qwen-Audio-4-Live 是原生全双工实时语音模型，应答延迟为 625 毫秒，支持双向打断与边听边说、边聊边办。",
+      "start": 666.37,
+      "duration": 16.95,
+      "audios": {
+        "professional": "chunk_050_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 51,
+      "host": "A",
+      "text": "625 毫秒意味着什么？至少在对话体验上，人不用等太久才敢插话，模型也得学会分辨你是想接着说，还是让它停下。",
+      "start": 683.731,
+      "duration": 12.92,
+      "audios": {
+        "lively": "chunk_051_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 52,
+      "host": "B",
+      "text": "它能结合上下文、语气和停顿判断何时接话、让话或主动介入。内部双工语义控制测试里，它的应答延迟为 625 毫秒，跟读延迟为 704 毫秒；Full-Duplex-Bench（FDB）中，用户打断后的回应率为 94.5%。",
+      "start": 697.143,
+      "duration": 18.43,
+      "audios": {
+        "professional": "chunk_052_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 53,
+      "host": "A",
+      "text": "过去语音助手像radio，你说完它才回答。全双工更像会议搭档，插话本身也成了需要理解的语义。",
+      "start": 716.024,
+      "duration": 8.76,
+      "audios": {
+        "lively": "chunk_053_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 54,
+      "host": "B",
+      "text": "同一个系列里，Qwen-Audio-4-TTS 支持 138 种语言，可以独立控制音色与情感韵律；Qwen-Audio-4-ASR 支持 153 种语言，具备分角色识别与视觉上下文增强能力。",
+      "start": 725.274,
+      "duration": 14.51,
+      "audios": {
+        "professional": "chunk_054_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 55,
+      "host": "A",
+      "text": "生成、识别、实时交互被拆成专门模型，再通过统一建模往一块接，这个产品路线很清楚。",
+      "start": 740.284,
+      "duration": 8.36,
+      "audios": {
+        "lively": "chunk_055_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 56,
+      "host": "B",
+      "text": "但它也暴露了一个问题：助手越会“听我怎么说”，就越需要准确知道什么时候该执行，什么时候只是聊天。语音模型和处理本地文件的桌面工具放在一起时，权限边界尤其重要。",
+      "start": 749.129,
+      "duration": 14.28,
+      "audios": {
+        "professional": "chunk_056_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 57,
+      "host": "A",
+      "text": "这正好接到模思智能的 Mossdive，中文名叫纸飞机。它基于 MOSS-Live 全双工实时交互能力，能够边听边看边说，实时理解屏幕内容并直接操控电脑。",
+      "start": 763.889,
+      "duration": 14.08,
+      "audios": {
+        "lively": "chunk_057_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 58,
+      "host": "B",
+      "text": "它可以自主规划任务、跨应用执行，覆盖微信发消息、日历创建、航班查询、写英文邮件、刷视频、打游戏和 Blender 建模等场景。",
+      "start": 778.369,
+      "duration": 10.04,
+      "audios": {
+        "professional": "chunk_058_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 59,
+      "host": "A",
+      "text": "最有用的设计是执行过程全程可见，用户可以随时打断、纠正或接管。这比一句“交给我吧”然后黑箱操作更让人放心。",
+      "start": 788.887,
+      "duration": 10.64,
+      "audios": {
+        "lively": "chunk_059_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 60,
+      "host": "B",
+      "text": "它已经上线 MosMos macOS 桌面端。语音助手能看懂屏幕，再加上可中断、可纠正的机制，AI 工具才真正从“给建议”跨到“替人操作”。",
+      "start": 799.99,
+      "duration": 11.28,
+      "audios": {
+        "professional": "chunk_060_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    },
+    {
+      "id": 61,
+      "host": "A",
+      "text": "腾讯元宝团队的小元也走的是主动式路线，不过目前还在邀请制内测。它能记住用户偏好并主动跟进事务，可以一句话点外卖、订机票、挂号，还能盯票价、管理日程和创建会议。",
+      "start": 811.712,
+      "duration": 15.44,
+      "audios": {
+        "lively": "chunk_061_lively.mp3"
+      },
+      "voices": {
+        "lively": "host_a_lively"
+      }
+    },
+    {
+      "id": 62,
+      "host": "B",
+      "text": "它支持语音通话和屏幕共享指导操作。和元宝共用账号和记忆，依托微信小程序生态连接外部服务；下单、付款、拨打电话等敏感操作会先征求确认。",
+      "start": 827.583,
+      "duration": 12.04,
+      "audios": {
+        "professional": "chunk_062_professional.mp3"
+      },
+      "voices": {
+        "professional": "host_b_professional"
+      }
+    }
+  ]
+}
